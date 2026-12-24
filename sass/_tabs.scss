@@ -8,6 +8,10 @@
   @return color.mix($val, #ffffff, 8%);
 }
 
+@function tabs-pill-hover-bg($val) {
+  @return color.mix($val, #ffffff, 15%);
+}
+
 @function tabs-active-text($val) {
   $l: color.channel($val, 'lightness', $space: hsl);
   @if $l > 30% {
@@ -47,6 +51,7 @@
   --fz-tabs-tab-color: #{colors.$gray-2};
   --fz-tabs-tab-hover-color: #{colors.$gray-0};
   --fz-tabs-tab-hover-bg: #{tabs-hover-bg(colors.$blue)};
+  --fz-tabs-pill-hover-bg: #{tabs-pill-hover-bg(colors.$blue)};
   --fz-tabs-tab-disabled-color: #{colors.$gray-4};
   --fz-tabs-active-color: #{tabs-active-text(colors.$blue)};
   --fz-tabs-focus-color: #{colors.$blue};
@@ -105,6 +110,7 @@
     @if $color-name != 'white' {
       &:is(.fz-tabs--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
         --fz-tabs-tab-hover-bg: #{tabs-hover-bg($color-val)};
+        --fz-tabs-pill-hover-bg: #{tabs-pill-hover-bg($color-val)};
         --fz-tabs-active-color: #{tabs-active-text($color-val)};
         --fz-tabs-focus-color: #{$color-val};
         --fz-tabs-pill-active-bg: #{$color-val};
@@ -166,7 +172,6 @@ fz-tabs {
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
     &:hover:not(:disabled):not([aria-disabled="true"]) {
       color: var(--fz-tabs-tab-hover-color);
@@ -228,6 +233,11 @@ fz-tabs {
       border: none;
       border-radius: var(--fz-tabs-pill-radius);
 
+      &:hover:not(:disabled):not([aria-disabled="true"]):not(.is-active):not(.active):not([aria-selected="true"]) {
+        color: var(--fz-tabs-tab-hover-color);
+        background-color: var(--fz-tabs-pill-hover-bg);
+      }
+
       &:is(.is-active, .active, [aria-selected="true"]) {
         background-color: var(--fz-tabs-pill-active-bg);
         color: var(--fz-tabs-pill-active-color);
@@ -235,6 +245,7 @@ fz-tabs {
         &:hover:not(:disabled):not([aria-disabled="true"]) {
           background-color: var(--fz-tabs-pill-active-bg);
           color: var(--fz-tabs-pill-active-color);
+          filter: brightness(0.94);
         }
       }
     }

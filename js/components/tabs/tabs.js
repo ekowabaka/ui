@@ -319,17 +319,29 @@ export class TabsComponent extends HTMLElement {
         this.setAttribute('active', name);
         this.#isSyncing = false;
 
-        tabs.forEach((t, i) => {
+        tabs.forEach((t) => {
             const isSelected = t === tab;
-            t.toggleAttribute('active', isSelected);
-            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            const selectedStr = isSelected ? 'true' : 'false';
+            const tabindexStr = isSelected ? '0' : '-1';
+            if (t.hasAttribute('active') !== isSelected) {
+                t.toggleAttribute('active', isSelected);
+            }
+            if (t.getAttribute('aria-selected') !== selectedStr) {
+                t.setAttribute('aria-selected', selectedStr);
+            }
+            if (t.getAttribute('tabindex') !== tabindexStr) {
+                t.setAttribute('tabindex', tabindexStr);
+            }
         });
 
         panels.forEach((p) => {
             const isActivePanel = p === panel;
-            p.toggleAttribute('active', isActivePanel);
-            p.hidden = !isActivePanel;
+            if (p.hasAttribute('active') !== isActivePanel) {
+                p.toggleAttribute('active', isActivePanel);
+            }
+            if (p.hidden !== !isActivePanel) {
+                p.hidden = !isActivePanel;
+            }
         });
 
         if (focus) {
@@ -428,14 +440,26 @@ export class TabsComponent extends HTMLElement {
                 this.#activeIndex = index;
                 tabs.forEach((t) => {
                     const isSelected = t === tab;
-                    t.toggleAttribute('active', isSelected);
-                    t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                    t.setAttribute('tabindex', isSelected ? '0' : '-1');
+                    const selectedStr = isSelected ? 'true' : 'false';
+                    const tabindexStr = isSelected ? '0' : '-1';
+                    if (t.hasAttribute('active') !== isSelected) {
+                        t.toggleAttribute('active', isSelected);
+                    }
+                    if (t.getAttribute('aria-selected') !== selectedStr) {
+                        t.setAttribute('aria-selected', selectedStr);
+                    }
+                    if (t.getAttribute('tabindex') !== tabindexStr) {
+                        t.setAttribute('tabindex', tabindexStr);
+                    }
                 });
                 panels.forEach((p) => {
                     const isActivePanel = p === activePanel;
-                    p.toggleAttribute('active', isActivePanel);
-                    p.hidden = !isActivePanel;
+                    if (p.hasAttribute('active') !== isActivePanel) {
+                        p.toggleAttribute('active', isActivePanel);
+                    }
+                    if (p.hidden !== !isActivePanel) {
+                        p.hidden = !isActivePanel;
+                    }
                 });
                 return;
             }
