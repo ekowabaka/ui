@@ -1,0 +1,250 @@
+<div class="component-header">
+    <h2>Tabs</h2>
+    <p>Accessible WAI-ARIA tab groups with keyboard navigation (arrow keys, <kbd>Home</kbd>, <kbd>End</kbd>), supporting boxed (default) and pills layouts, vertical orientation, colors, sizes, closable tabs, and pure CSS classes.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Boxed Tabs (Default — Icons, Badges &amp; Disabled)</h3>
+        <fz-tabs label="Workspace sections">
+            <fz-tab panel="overview" active>
+                <span slot="icon" class="material-symbols-outlined">dashboard</span>
+                Overview
+            </fz-tab>
+            <fz-tab panel="messages">
+                <span slot="icon" class="material-symbols-outlined">mail</span>
+                Messages
+                <span slot="badge">12</span>
+            </fz-tab>
+            <fz-tab panel="settings">
+                <span slot="icon" class="material-symbols-outlined">settings</span>
+                Settings
+            </fz-tab>
+            <fz-tab panel="billing" disabled>
+                <span slot="icon" class="material-symbols-outlined">credit_card</span>
+                Billing
+            </fz-tab>
+
+            <fz-tab-panel name="overview">
+                <p>Use arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> to move between tabs. Tabs auto-slot themselves into the tablist and link to panels via <code>aria-controls</code> and <code>aria-labelledby</code>.</p>
+            </fz-tab-panel>
+            <fz-tab-panel name="messages">
+                <p>You have 12 unread messages awaiting review across your active workspaces.</p>
+            </fz-tab-panel>
+            <fz-tab-panel name="settings">
+                <p>Configure notification preferences, team access controls, and integrations here.</p>
+            </fz-tab-panel>
+            <fz-tab-panel name="billing">
+                <p>Billing is disabled for this role.</p>
+            </fz-tab-panel>
+        </fz-tabs>
+    </div>
+
+    <div class="variant">
+        <h3>Pills &amp; Elevated Boxed</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; width: 100%;">
+            <div>
+                <h4>Pills (<code>pills</code>)</h4>
+                <fz-tabs pills>
+                    <fz-tab panel="p1" active>All</fz-tab>
+                    <fz-tab panel="p2">Active</fz-tab>
+                    <fz-tab panel="p3">Archived</fz-tab>
+                    <fz-tab-panel name="p1"><p>Showing all records across categories.</p></fz-tab-panel>
+                    <fz-tab-panel name="p2"><p>Showing currently active records.</p></fz-tab-panel>
+                    <fz-tab-panel name="p3"><p>Showing archived records.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+
+            <div>
+                <h4>Elevated Boxed (<code>layer="1"</code>)</h4>
+                <fz-tabs layer="1">
+                    <fz-tab panel="b1" active>Details</fz-tab>
+                    <fz-tab panel="b2">Activity</fz-tab>
+                    <fz-tab panel="b3">Files</fz-tab>
+                    <fz-tab-panel name="b1"><p>Default boxed tabs seamlessly attach the active tab to the panel with optional shadow elevation.</p></fz-tab-panel>
+                    <fz-tab-panel name="b2"><p>Recent changes and comments appear here.</p></fz-tab-panel>
+                    <fz-tab-panel name="b3"><p>Attachments and exported documents appear here.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Vertical Orientation</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; width: 100%;">
+            <div>
+                <h4>Vertical Boxed</h4>
+                <fz-tabs vertical>
+                    <fz-tab panel="v1" active>Profile</fz-tab>
+                    <fz-tab panel="v2">Security</fz-tab>
+                    <fz-tab panel="v3">Notifications</fz-tab>
+                    <fz-tab-panel name="v1"><p>Manage your display name, avatar, and public biography.</p></fz-tab-panel>
+                    <fz-tab-panel name="v2"><p>Update passwords, passkeys, and two-factor authentication.</p></fz-tab-panel>
+                    <fz-tab-panel name="v3"><p>Choose which events trigger email or in-app alerts.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+
+            <div>
+                <h4>Vertical Pills</h4>
+                <fz-tabs vertical pills color="purple">
+                    <fz-tab panel="vp1" active>General</fz-tab>
+                    <fz-tab panel="vp2">Members</fz-tab>
+                    <fz-tab panel="vp3">API Keys</fz-tab>
+                    <fz-tab-panel name="vp1"><p>General workspace metadata and regional settings.</p></fz-tab-panel>
+                    <fz-tab-panel name="vp2"><p>Invite teammates and manage workspace permissions.</p></fz-tab-panel>
+                    <fz-tab-panel name="vp3"><p>Create and revoke scoped API tokens.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Sizes &amp; Alignment</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; width: 100%;">
+            <fz-tabs small centered>
+                <fz-tab panel="sc1" active>Small</fz-tab>
+                <fz-tab panel="sc2">Centered</fz-tab>
+                <fz-tab panel="sc3">Tabs</fz-tab>
+                <fz-tab-panel name="sc1"><p>Compact centered boxed tabs using <code>small centered</code>.</p></fz-tab-panel>
+                <fz-tab-panel name="sc2"><p>Useful for card headers and modal sub-navigation.</p></fz-tab-panel>
+                <fz-tab-panel name="sc3"><p>Tab panel 3 content.</p></fz-tab-panel>
+            </fz-tabs>
+
+            <fz-tabs large stretch pills>
+                <fz-tab panel="ls1" active>Step 1: Details</fz-tab>
+                <fz-tab panel="ls2">Step 2: Review</fz-tab>
+                <fz-tab panel="ls3">Step 3: Confirm</fz-tab>
+                <fz-tab-panel name="ls1"><p>Large stretched pills using <code>large stretch pills</code>.</p></fz-tab-panel>
+                <fz-tab-panel name="ls2"><p>Every tab shares equal width across the container.</p></fz-tab-panel>
+                <fz-tab-panel name="ls3"><p>Step 3 panel content.</p></fz-tab-panel>
+            </fz-tabs>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Colors &amp; Corners</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; width: 100%;">
+            <fz-tabs color="green" pills sharp>
+                <fz-tab panel="cg1" active>Green</fz-tab>
+                <fz-tab panel="cg2">Sharp</fz-tab>
+                <fz-tab-panel name="cg1"><p><code>color="green" pills sharp</code></p></fz-tab-panel>
+                <fz-tab-panel name="cg2"><p>Second tab panel.</p></fz-tab-panel>
+            </fz-tabs>
+
+            <fz-tabs color="purple">
+                <fz-tab panel="cp1" active>Purple</fz-tab>
+                <fz-tab panel="cp2">Boxed</fz-tab>
+                <fz-tab-panel name="cp1"><p><code>color="purple"</code></p></fz-tab-panel>
+                <fz-tab-panel name="cp2"><p>Second tab panel.</p></fz-tab-panel>
+            </fz-tabs>
+
+            <fz-tabs color="red" pills curved>
+                <fz-tab panel="cr1" active>Red</fz-tab>
+                <fz-tab panel="cr2">Curved</fz-tab>
+                <fz-tab-panel name="cr1"><p><code>color="red" pills curved</code></p></fz-tab-panel>
+                <fz-tab-panel name="cr2"><p>Second tab panel.</p></fz-tab-panel>
+            </fz-tabs>
+
+            <fz-tabs color="yellow" pills>
+                <fz-tab panel="cy1" active>Yellow</fz-tab>
+                <fz-tab panel="cy2">Contrast</fz-tab>
+                <fz-tab-panel name="cy1"><p><code>color="yellow" pills</code> uses dark text for readability.</p></fz-tab-panel>
+                <fz-tab-panel name="cy2"><p>Second tab panel.</p></fz-tab-panel>
+            </fz-tabs>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Manual Activation &amp; Dynamic Closable Tabs</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; width: 100%;">
+            <div>
+                <h4>Manual Activation (<code>activation="manual"</code>)</h4>
+                <fz-tabs activation="manual" id="demo-manual-tabs">
+                    <fz-tab panel="m1" active>First</fz-tab>
+                    <fz-tab panel="m2">Second</fz-tab>
+                    <fz-tab panel="m3">Third</fz-tab>
+                    <fz-tab-panel name="m1"><p>Arrow keys move focus only; press <kbd>Enter</kbd> or <kbd>Space</kbd> to activate the focused tab.</p></fz-tab-panel>
+                    <fz-tab-panel name="m2"><p>Helpful when switching tabs triggers expensive data fetches.</p></fz-tab-panel>
+                    <fz-tab-panel name="m3"><p>Third manual tab panel.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+
+            <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <h4 style="margin: 0;">Closable Tabs</h4>
+                    <button type="button" class="button small blue" id="demo-add-tab-btn">+ Add Tab</button>
+                </div>
+                <fz-tabs id="demo-closable-tabs">
+                    <fz-tab panel="doc-1" active closable>Tab 1</fz-tab>
+                    <fz-tab panel="doc-2" closable>Tab 2</fz-tab>
+                    <fz-tab-panel name="doc-1"><p>Content for Tab 1. Click the close icon on any tab to remove it.</p></fz-tab-panel>
+                    <fz-tab-panel name="doc-2"><p>Content for Tab 2.</p></fz-tab-panel>
+                </fz-tabs>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Pure CSS <code>.fz-tabs</code></h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; width: 100%;">
+            <div class="fz-tabs">
+                <div class="fz-tabs__list" role="tablist" aria-label="Pure CSS Boxed Tabs">
+                    <button type="button" class="fz-tabs__tab is-active" role="tab" aria-selected="true">Code</button>
+                    <button type="button" class="fz-tabs__tab" role="tab" aria-selected="false">Preview</button>
+                    <button type="button" class="fz-tabs__tab" role="tab" aria-selected="false" disabled>Disabled</button>
+                </div>
+                <div class="fz-tabs__panel" role="tabpanel">
+                    <p>Default boxed pure CSS tabs using <code>.fz-tabs</code>, <code>.fz-tabs__list</code>, <code>.fz-tabs__tab</code>, and <code>.fz-tabs__panel</code>.</p>
+                </div>
+            </div>
+
+            <div class="fz-tabs fz-tabs--pills">
+                <div class="fz-tabs__list" role="tablist" aria-label="Pure CSS Pills Tabs">
+                    <button type="button" class="fz-tabs__tab is-active" role="tab" aria-selected="true">Overview</button>
+                    <button type="button" class="fz-tabs__tab" role="tab" aria-selected="false">Details</button>
+                    <button type="button" class="fz-tabs__tab" role="tab" aria-selected="false" disabled>Disabled</button>
+                </div>
+                <div class="fz-tabs__panel" role="tabpanel">
+                    <p>Pure CSS pills tabs using <code>.fz-tabs.fz-tabs--pills</code>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const closableTabs = document.getElementById('demo-closable-tabs');
+            const addBtn = document.getElementById('demo-add-tab-btn');
+            let count = 2;
+
+            addBtn?.addEventListener('click', () => {
+                count += 1;
+                const key = 'doc-' + count;
+                const tab = document.createElement('fz-tab');
+                tab.setAttribute('panel', key);
+                tab.setAttribute('closable', '');
+                tab.textContent = 'Tab ' + count;
+
+                const panel = document.createElement('fz-tab-panel');
+                panel.setAttribute('name', key);
+                panel.innerHTML = '<p>Dynamically added content for Tab ' + count + '.</p>';
+
+                closableTabs.appendChild(tab);
+                closableTabs.appendChild(panel);
+                closableTabs.select(key, { emit: true });
+            });
+
+            closableTabs?.addEventListener('tab-close', (e) => {
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Closed tab: ' + e.detail.name);
+                }
+            });
+
+            document.getElementById('demo-manual-tabs')?.addEventListener('tab-change', (e) => {
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Activated tab: ' + e.detail.name);
+                }
+            });
+        })();
+    </script>
+</section>

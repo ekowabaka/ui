@@ -1,0 +1,222 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--fz-pagination-justify, flex-start);
+    gap: 0.75rem 1rem;
+    width: 100%;
+}
+
+:host(:is([centered], [align="center"], .centered, .fz-pagination--centered)) .pagination {
+    justify-content: center;
+}
+
+:host(:is([end], [align="end"], .end, .fz-pagination--end)) .pagination {
+    justify-content: flex-end;
+}
+
+:host(:is([between], [align="between"], .between, .fz-pagination--between)) .pagination {
+    justify-content: space-between;
+}
+
+.pagination__summary {
+    font-size: var(--fz-pagination-summary-size, 0.875em);
+    color: var(--fz-pagination-muted-color, #6d6d6d);
+    white-space: nowrap;
+}
+
+.pagination__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pagination__list {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fz-pagination-gap, 0.25rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pagination__item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.pagination__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--fz-pagination-btn-size, 34px);
+    height: var(--fz-pagination-btn-size, 34px);
+    padding: var(--fz-pagination-btn-padding, 0 0.6em);
+    font-family: inherit;
+    font-size: var(--fz-pagination-font-size, 14px);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--fz-pagination-color, #494949);
+    background-color: var(--fz-pagination-bg, #ffffff);
+    border: 1px solid var(--fz-pagination-border-color, #dbdbdb);
+    border-radius: var(--fz-pagination-border-radius, 3px);
+    box-shadow: var(--fz-pagination-box-shadow, none);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover:not(:disabled):not([aria-current="page"]) {
+        background-color: var(--fz-pagination-hover-bg, rgba(33, 173, 211, 0.1));
+        color: var(--fz-pagination-hover-color, #167a96);
+        border-color: var(--fz-pagination-hover-border, #21add3);
+        position: relative;
+        z-index: 1;
+    }
+
+    &[aria-current="page"] {
+        background-color: var(--fz-pagination-active-bg, #21add3);
+        color: var(--fz-pagination-active-color, #ffffff);
+        border-color: var(--fz-pagination-active-border, #21add3);
+        font-weight: 600;
+        cursor: default;
+        position: relative;
+        z-index: 1;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fz-pagination-focus-color, #21add3);
+        outline-offset: 1px;
+        z-index: 2;
+        position: relative;
+    }
+}
+
+.pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--fz-pagination-btn-size, 34px);
+    height: var(--fz-pagination-btn-size, 34px);
+    color: var(--fz-pagination-muted-color, #6d6d6d);
+    user-select: none;
+    font-size: var(--fz-pagination-font-size, 14px);
+}
+
+.pagination__compact-info {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.65em;
+    font-size: var(--fz-pagination-font-size, 14px);
+    color: var(--fz-pagination-color, #494949);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pagination__size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--fz-pagination-summary-size, 0.875em);
+    color: var(--fz-pagination-muted-color, #6d6d6d);
+    white-space: nowrap;
+}
+
+.pagination__select {
+    height: var(--fz-pagination-btn-size, 34px);
+    padding: 0 0.55em;
+    font-family: inherit;
+    font-size: var(--fz-pagination-font-size, 14px);
+    color: var(--fz-pagination-color, #494949);
+    background-color: var(--fz-pagination-bg, #ffffff);
+    border: 1px solid var(--fz-pagination-border-color, #dbdbdb);
+    border-radius: var(--fz-pagination-border-radius, 3px);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--fz-pagination-focus-color, #21add3);
+        outline-offset: 1px;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+}
+
+// Joined / bar variant
+:host(:is([joined], [bar], [variant="joined"], [variant="bar"], .joined, .bar, .fz-pagination--joined, .fz-pagination--bar)) {
+    .pagination__list {
+        gap: 0;
+    }
+
+    .pagination__item + .pagination__item .pagination__btn,
+    .pagination__item + .pagination__item .pagination__ellipsis {
+        margin-left: -1px;
+    }
+
+    .pagination__btn {
+        border-radius: 0;
+    }
+
+    .pagination__item:first-child .pagination__btn {
+        border-start-start-radius: var(--fz-pagination-border-radius, 3px);
+        border-end-start-radius: var(--fz-pagination-border-radius, 3px);
+    }
+
+    .pagination__item:last-child .pagination__btn {
+        border-start-end-radius: var(--fz-pagination-border-radius, 3px);
+        border-end-end-radius: var(--fz-pagination-border-radius, 3px);
+    }
+}
+
+// Pills variant
+:host(:is([pills], [variant="pills"], .pills, .fz-pagination--pills)) {
+    .pagination__btn {
+        border-radius: 999px;
+    }
+}
+
+// Minimal / ghost variant
+:host(:is([minimal], [ghost], [variant="minimal"], [variant="ghost"], .minimal, .ghost, .fz-pagination--minimal, .fz-pagination--ghost)) {
+    .pagination__btn {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+
+        &:hover:not(:disabled):not([aria-current="page"]) {
+            background-color: var(--fz-pagination-hover-bg, rgba(33, 173, 211, 0.1));
+            border-color: transparent;
+        }
+
+        &[aria-current="page"] {
+            background-color: var(--fz-pagination-active-bg, #21add3);
+            color: var(--fz-pagination-active-color, #ffffff);
+            border-color: transparent;
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    .pagination__btn[aria-current="page"] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}

@@ -1,0 +1,205 @@
+<div class="component-header">
+    <h2>Badges</h2>
+    <p>Compact status labels, numeric counters, status dots, dismissible filter chips, and anchored overlay indicators with solid, soft, and outline fill styles.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Classifications &amp; Colors</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Solid (Default)</h4>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <fz-badge info>Info</fz-badge>
+                    <fz-badge success>Success</fz-badge>
+                    <fz-badge warning>Warning</fz-badge>
+                    <fz-badge error>Error</fz-badge>
+                    <fz-badge neutral>Neutral</fz-badge>
+                    <fz-badge blue>Blue</fz-badge>
+                    <fz-badge green>Green</fz-badge>
+                    <fz-badge yellow>Yellow</fz-badge>
+                    <fz-badge red>Red</fz-badge>
+                    <fz-badge purple>Purple</fz-badge>
+                    <fz-badge brown>Brown</fz-badge>
+                    <fz-badge gray-0>Dark</fz-badge>
+                    <fz-badge white>White</fz-badge>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Soft (<code>soft</code> / <code>tinted</code>)</h4>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <fz-badge soft info>Info</fz-badge>
+                    <fz-badge soft success>Success</fz-badge>
+                    <fz-badge soft warning>Warning</fz-badge>
+                    <fz-badge soft error>Error</fz-badge>
+                    <fz-badge soft neutral>Neutral</fz-badge>
+                    <fz-badge soft blue>Blue</fz-badge>
+                    <fz-badge soft green>Green</fz-badge>
+                    <fz-badge soft yellow>Yellow</fz-badge>
+                    <fz-badge soft red>Red</fz-badge>
+                    <fz-badge soft purple>Purple</fz-badge>
+                    <fz-badge soft brown>Brown</fz-badge>
+                    <fz-badge soft gray-0>Dark</fz-badge>
+                    <fz-badge soft white>White</fz-badge>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Outline (<code>outline</code>)</h4>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <fz-badge outline info>Info</fz-badge>
+                    <fz-badge outline success>Success</fz-badge>
+                    <fz-badge outline warning>Warning</fz-badge>
+                    <fz-badge outline error>Error</fz-badge>
+                    <fz-badge outline neutral>Neutral</fz-badge>
+                    <fz-badge outline blue>Blue</fz-badge>
+                    <fz-badge outline green>Green</fz-badge>
+                    <fz-badge outline yellow>Yellow</fz-badge>
+                    <fz-badge outline red>Red</fz-badge>
+                    <fz-badge outline purple>Purple</fz-badge>
+                    <fz-badge outline brown>Brown</fz-badge>
+                    <fz-badge outline gray-0>Dark</fz-badge>
+                    <fz-badge outline white>White</fz-badge>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Sizes, Corners &amp; Elevation</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                <fz-badge mini blue>Mini</fz-badge>
+                <fz-badge small blue>Small</fz-badge>
+                <fz-badge normal blue>Normal</fz-badge>
+                <fz-badge large blue>Large</fz-badge>
+                <fz-badge mega blue>Mega</fz-badge>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                <fz-badge sharp purple>Sharp</fz-badge>
+                <fz-badge corner="subtle" purple>Subtle</fz-badge>
+                <fz-badge curved purple>Curved</fz-badge>
+                <fz-badge pill purple>Pill</fz-badge>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                <fz-badge white layer="1">Layer 1</fz-badge>
+                <fz-badge white layer="2">Layer 2</fz-badge>
+                <fz-badge white layer="3">Layer 3</fz-badge>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Status Dots &amp; Icons</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+            <fz-badge dot soft green>Online</fz-badge>
+            <fz-badge dot soft yellow>Degraded</fz-badge>
+            <fz-badge dot soft red>Offline</fz-badge>
+            <fz-badge dot pulse green>Live</fz-badge>
+
+            <span style="display: inline-flex; align-items: center; gap: 0.45rem; margin-inline-start: 0.5rem;">
+                <fz-badge dot green label="Online"></fz-badge>
+                <fz-badge dot yellow label="Away"></fz-badge>
+                <fz-badge dot red label="Busy"></fz-badge>
+                <fz-badge dot pulse blue label="Syncing"></fz-badge>
+            </span>
+
+            <fz-badge soft blue style="margin-inline-start: 0.5rem;">
+                <span slot="icon" class="material-symbols-outlined">verified</span>
+                Verified
+            </fz-badge>
+            <fz-badge soft green>
+                <span slot="icon" class="material-symbols-outlined">check_circle</span>
+                Deployed
+            </fz-badge>
+            <fz-badge soft red>
+                <span slot="icon" class="material-symbols-outlined">error</span>
+                Failed
+            </fz-badge>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Numeric Counters &amp; Anchored Overlays</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <fz-badge value="4" blue></fz-badge>
+                <fz-badge value="128" max="99" red></fz-badge>
+                <fz-badge value="0" hide-zero red></fz-badge>
+                <span style="font-size: 0.85em; color: #6d6d6d;">(<code>value="0" hide-zero</code> hidden)</span>
+            </div>
+
+            <span class="fz-badge-anchor">
+                <button type="button" class="button">Notifications</button>
+                <fz-badge overlay value="12" red></fz-badge>
+            </span>
+
+            <span class="fz-badge-anchor">
+                <button type="button" class="button">Inbox</button>
+                <fz-badge overlay value="128" max="99" blue></fz-badge>
+            </span>
+
+            <span class="fz-badge-anchor" style="padding: 6px; border: 1px solid #dbdbdb; border-radius: 6px;">
+                <span class="material-symbols-outlined">mail</span>
+                <fz-badge overlay dot pulse red label="Unread mail"></fz-badge>
+            </span>
+
+            <span class="fz-badge-anchor">
+                <fz-avatar size="medium" src="assets/avatar.jpg" name="Ekow Ainooson"></fz-avatar>
+                <fz-badge overlay position="bottom-right" dot green label="Online"></fz-badge>
+            </span>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Dismissible Chips</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;" id="demo-badge-chips">
+            <fz-badge closable soft blue>Type: Bug</fz-badge>
+            <fz-badge closable soft green>Status: Open</fz-badge>
+            <fz-badge closable soft purple>Team: UI</fz-badge>
+            <fz-badge closable outline red>Priority: High</fz-badge>
+        </div>
+        <div style="margin-top: 0.75rem;">
+            <button type="button" class="button small" id="demo-reset-chips-btn">Reset Chips</button>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Pure CSS <code>.fz-badge</code></h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+            <span class="fz-badge">Default</span>
+            <span class="fz-badge fz-badge--soft fz-badge--green">Soft Green</span>
+            <span class="fz-badge fz-badge--outline fz-badge--purple">Outline Purple</span>
+            <span class="fz-badge fz-badge--soft fz-badge--yellow">
+                <span class="fz-badge__dot" aria-hidden="true"></span>
+                Pending
+            </span>
+            <span class="fz-badge fz-badge--dot fz-badge--pulse fz-badge--green" aria-label="Online"></span>
+            <span class="fz-badge-anchor">
+                <button type="button" class="button small">Messages</button>
+                <span class="fz-badge fz-badge--overlay fz-badge--numeric fz-badge--red">7</span>
+            </span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const container = document.getElementById('demo-badge-chips');
+            const resetBtn = document.getElementById('demo-reset-chips-btn');
+            const initialHtml = container?.innerHTML || '';
+
+            container?.addEventListener('dismiss', (e) => {
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Removed chip: ' + e.target.textContent.trim());
+                }
+            });
+
+            resetBtn?.addEventListener('click', () => {
+                if (container) container.innerHTML = initialHtml;
+            });
+        })();
+    </script>
+</section>

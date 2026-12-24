@@ -1,7 +1,6 @@
 @use "sass:color";
 @use "colors" as colors;
 @use "sizes" as sizes;
-@use "modifiers" as modifiers;
 
 // CSS custom properties for a given button color (solid + outline states)
 @mixin button-color-vars($color) {

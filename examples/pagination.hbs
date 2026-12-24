@@ -1,0 +1,75 @@
+<div class="component-header">
+    <h2>Pagination</h2>
+    <p>Accessible page navigation with smart ellipsis truncation, summary readouts, page-size selection, visual variants (outline, joined, pills, minimal), colors, sizes, and pure CSS classes.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Standard, Edges &amp; Summary with Page Size</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; width: 100%;">
+            <fz-pagination id="demo-pagination-basic" page="3" total-pages="12"></fz-pagination>
+
+            <fz-pagination page="5" total-pages="20" show-edges siblings="1" boundaries="1"></fz-pagination>
+
+            <fz-pagination id="demo-pagination-items" page="1" total-items="247" page-size="10" page-sizes="10,25,50,100" show-edges show-summary between></fz-pagination>
+
+            <fz-pagination page="2" total-pages="8" compact show-edges></fz-pagination>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Visual Variants</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; width: 100%;">
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Joined / Bar (<code>joined</code>)</h4>
+                <fz-pagination joined page="3" total-pages="8" show-edges></fz-pagination>
+            </div>
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Pills (<code>pills</code>)</h4>
+                <fz-pagination pills page="4" total-pages="10" color="purple"></fz-pagination>
+            </div>
+            <div>
+                <h4 style="margin: 0 0 0.45rem;">Minimal / Ghost (<code>minimal</code>)</h4>
+                <fz-pagination minimal page="2" total-pages="9" color="green"></fz-pagination>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Sizes, Colors &amp; Alignment</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+            <fz-pagination small page="2" total-pages="7" color="blue"></fz-pagination>
+            <fz-pagination large page="2" total-pages="7" color="red" curved centered></fz-pagination>
+            <fz-pagination page="2" total-pages="7" color="yellow" pills end></fz-pagination>
+            <fz-pagination page="2" total-pages="5" disabled></fz-pagination>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Pure CSS <code>.fz-pagination</code></h3>
+        <nav class="fz-pagination fz-pagination--joined" aria-label="Pure CSS Pagination">
+            <ul class="fz-pagination__list">
+                <li><a class="fz-pagination__btn" href="#prev">‹</a></li>
+                <li><a class="fz-pagination__btn" href="#1">1</a></li>
+                <li><a class="fz-pagination__btn is-active" href="#2" aria-current="page">2</a></li>
+                <li><a class="fz-pagination__btn" href="#3">3</a></li>
+                <li><a class="fz-pagination__btn" href="#next">›</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            document.getElementById('demo-pagination-basic')?.addEventListener('page-change', (e) => {
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Page ' + e.detail.page + ' of ' + e.detail.totalPages);
+                }
+            });
+            document.getElementById('demo-pagination-items')?.addEventListener('page-size-change', (e) => {
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Page size changed to ' + e.detail.pageSize);
+                }
+            });
+        })();
+    </script>
+</section>

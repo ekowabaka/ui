@@ -1,0 +1,80 @@
+<div class="component-header">
+    <h2>Combobox</h2>
+    <p>Form-associated searchable select supporting declarative <code>&lt;option&gt;</code> / <code>&lt;optgroup&gt;</code> items, multi-select chips, keyboard navigation, clearing, and validation states.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Single, Grouped &amp; Multi-Select</h3>
+        <form id="demo-combobox-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; width: 100%;">
+            <div class="form-element">
+                <label>Framework (Clearable)</label>
+                <fz-combobox name="framework" clearable placeholder="Search frameworks…">
+                    <option value="vanilla">Vanilla Web Components</option>
+                    <option value="react">React</option>
+                    <option value="vue">Vue</option>
+                    <option value="svelte">Svelte</option>
+                    <option value="solid">Solid</option>
+                    <option value="angular" disabled>Angular (Disabled)</option>
+                </fz-combobox>
+            </div>
+
+            <div class="form-element">
+                <label>Region (Grouped)</label>
+                <fz-combobox name="region" value="gh" placeholder="Choose region…">
+                    <optgroup label="Africa">
+                        <option value="gh">Ghana</option>
+                        <option value="ng">Nigeria</option>
+                        <option value="ke">Kenya</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                        <option value="gb">United Kingdom</option>
+                        <option value="de">Germany</option>
+                    </optgroup>
+                    <optgroup label="Americas">
+                        <option value="us">United States</option>
+                        <option value="ca">Canada</option>
+                    </optgroup>
+                </fz-combobox>
+            </div>
+
+            <div class="form-element">
+                <label>Tags (Multiple)</label>
+                <fz-combobox name="tags" multiple clearable color="purple" placeholder="Select tags…">
+                    <option value="ui" selected>UI Kit</option>
+                    <option value="a11y" selected>Accessibility</option>
+                    <option value="scss">SCSS</option>
+                    <option value="wc">Web Components</option>
+                    <option value="forms">Forms</option>
+                </fz-combobox>
+            </div>
+
+            <div class="form-element">
+                <label>Large / Error State</label>
+                <fz-combobox large error placeholder="Required field…">
+                    <option value="a">Option A</option>
+                    <option value="b">Option B</option>
+                </fz-combobox>
+            </div>
+        </form>
+        <div style="margin-top: 0.5rem;">
+            <button type="submit" form="demo-combobox-form" class="button blue small">Inspect FormData</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            document.getElementById('demo-combobox-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const result = {};
+                for (const [k, v] of fd.entries()) {
+                    result[k] = k in result ? [].concat(result[k], v) : v;
+                }
+                if (window.fzui?.notify) {
+                    fzui.notify.info('Combobox FormData: ' + JSON.stringify(result));
+                }
+            });
+        })();
+    </script>
+</section>

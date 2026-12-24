@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Foundations — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/foundations.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" aria-current="page" class="doc-nav-link is-active"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overview</div>
+          <h1 class="doc-h1">Design Foundations</h1>
+          <p class="doc-summary">Shared visual tokens from sass/_colors.scss, _sizes.scss, _modifiers.scss, and _typography.scss that power consistent modifiers across every fzui component.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--css">sass/_colors.scss</span><span class="doc-chip doc-chip--css">sass/_sizes.scss</span><span class="doc-chip doc-chip--css">sass/_modifiers.scss</span><span class="doc-chip doc-chip--css">sass/_typography.scss</span><span class="doc-chip doc-chip--css">dist/css/core.css</span><a class="doc-chip doc-chip-link" href="llms/foundations.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="colors">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#colors" aria-label="Link to section">#</a>Color Palette (26 Tokens)</h2>
+  
+        <p>Each base color generates a <code>light-*</code> (+20% lightness) and <code>dark-*</code> (-20% lightness) shade, plus 6 grays, <code>black</code>, and <code>white</code>. Every key is exposed as <code>--fz-color-&lt;name&gt;</code> on <code>:root</code> along with <code>.bg-&lt;name&gt;</code> and <code>.fg-&lt;name&gt;</code> utility classes.</p>
+        <div class="doc-swatches">
+          <div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-red" title="light-red"></div>
+              <div class="bg-red" title="red"></div>
+              <div class="bg-dark-red" title="dark-red"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">red</div>
+              <div class="doc-swatch-hex">#fc4e4e (±20% shades)</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-blue" title="light-blue"></div>
+              <div class="bg-blue" title="blue"></div>
+              <div class="bg-dark-blue" title="dark-blue"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">blue</div>
+              <div class="doc-swatch-hex">#21add3 (±20% shades)</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-yellow" title="light-yellow"></div>
+              <div class="bg-yellow" title="yellow"></div>
+              <div class="bg-dark-yellow" title="dark-yellow"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">yellow</div>
+              <div class="doc-swatch-hex">#ffb724 (±20% shades)</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-green" title="light-green"></div>
+              <div class="bg-green" title="green"></div>
+              <div class="bg-dark-green" title="dark-green"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">green</div>
+              <div class="doc-swatch-hex">#3bbf7e (±20% shades)</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-purple" title="light-purple"></div>
+              <div class="bg-purple" title="purple"></div>
+              <div class="bg-dark-purple" title="dark-purple"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">purple</div>
+              <div class="doc-swatch-hex">#c36ad1 (±20% shades)</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-bars">
+              <div class="bg-light-brown" title="light-brown"></div>
+              <div class="bg-brown" title="brown"></div>
+              <div class="bg-dark-brown" title="dark-brown"></div>
+            </div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">brown</div>
+              <div class="doc-swatch-hex">#d06f06 (±20% shades)</div>
+            </div>
+          </div>
+        </div>
+        <div class="doc-swatches">
+          <div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-black" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">black</div>
+              <div class="doc-swatch-hex">#000000</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-0" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-0</div>
+              <div class="doc-swatch-hex">#242424</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-1" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-1</div>
+              <div class="doc-swatch-hex">#494949</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-2" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-2</div>
+              <div class="doc-swatch-hex">#6d6d6d</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-3" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-3</div>
+              <div class="doc-swatch-hex">#929292</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-4" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-4</div>
+              <div class="doc-swatch-hex">#b6b6b6</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-gray-5" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">gray-5</div>
+              <div class="doc-swatch-hex">#dbdbdb</div>
+            </div>
+          </div><div class="doc-swatch-group">
+            <div class="doc-swatch-single bg-white" style="border-bottom:1px solid #e2e8f0;"></div>
+            <div class="doc-swatch-meta">
+              <div class="doc-swatch-name">white</div>
+              <div class="doc-swatch-hex">#ffffff</div>
+            </div>
+          </div>
+        </div>
+        <aside class="doc-note doc-note--info" role="note">
+  <div class="doc-note-title">Where <code>white</code> is excluded</div>
+  <div class="doc-note-body"><p>Components with light default surfaces exclude <code>white</code> from color loops: <strong>breadcrumbs, tabs, pagination, dialogs, drawers, popovers, switches, comboboxes, file-upload, progress, and skeletons</strong>. All other color-enabled components (cards, callouts, badges, tooltips, spinners, buttons, tables, dropdowns, menus, dividers, sidebars) accept all 26 colors.</p></div>
+</aside>
+      
+</section>
+
+<section class="doc-section" id="sizes">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#sizes" aria-label="Link to section">#</a>Size Scale</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Token</th><th>Font Size</th><th>Button Padding</th><th>Form Control Height</th></tr></thead><tbody><tr><td><code>mini</code></td><td><code>12px</code></td><td><code>3px 6px</code></td><td>—</td></tr><tr><td><code>small</code></td><td><code>14px</code></td><td><code>5px 12px</code></td><td>— (<code>30px</code> in combobox)</td></tr><tr><td><code>normal</code> (default)</td><td><code>14px</code></td><td><code>7px 15px</code></td><td><code>34px</code></td></tr><tr><td><code>large</code></td><td><code>16px</code></td><td><code>10px 18px</code></td><td><code>42px</code></td></tr><tr><td><code>mega</code></td><td><code>18px</code></td><td><code>12px 24px</code></td><td><code>48px</code></td></tr></tbody></table></div>
+</section>
+
+<section class="doc-section" id="corners-layers">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#corners-layers" aria-label="Link to section">#</a>Corners &amp; Elevation Layers</h2>
+  
+        <div class="fz-grid fz-grid--cols-2 fz-grid--gap-md">
+          <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Corner Radii (sass/_modifiers.scss)</caption><thead><tr><th>Corner Modifier</th><th>Radius</th></tr></thead><tbody><tr><td><code>sharp</code></td><td><code>0px</code></td></tr><tr><td><code>subtle</code> (default on most)</td><td><code>3px</code></td></tr><tr><td><code>curved</code></td><td><code>10px</code></td></tr><tr><td><code>circle</code> / <code>pill</code></td><td><code>50%</code> (or <code>999px</code> in pill-based controls)</td></tr></tbody></table></div>
+          <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Elevation Layers (sass/_modifiers.scss)</caption><thead><tr><th>Layer</th><th>Shadow Formula</th></tr></thead><tbody><tr><td><code>layer="0"</code> / <code>layer-0</code></td><td><code>0 0 0 rgba(0,0,0,0.2)</code> (flat)</td></tr><tr><td><code>layer="1"</code> / <code>layer-1</code></td><td><code>1.2px 1.2px 4px rgba(0,0,0,0.2)</code></td></tr><tr><td><code>layer="2"</code> / <code>layer-2</code></td><td><code>3.6px 3.6px 12px rgba(0,0,0,0.2)</code></td></tr><tr><td><code>layer="3"</code> / <code>layer-3</code></td><td><code>10.8px 10.8px 36px rgba(0,0,0,0.2)</code></td></tr></tbody></table></div>
+        </div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Live Corner &amp; Layer Comparison</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--grid"><fz-card sharp layer="0"><span slot="title">sharp · layer 0</span><div>Flat with square corners.</div></fz-card>
+<fz-card subtle layer="1"><span slot="title">subtle · layer 1</span><div>Default 3px radius and subtle shadow.</div></fz-card>
+<fz-card curved layer="2"><span slot="title">curved · layer 2</span><div>10px radius and raised shadow.</div></fz-card>
+<fz-card curved layer="3"><span slot="title">curved · layer 3</span><div>Highest elevation shadow.</div></fz-card></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-card sharp layer=&quot;0&quot;&gt;&lt;span slot=&quot;title&quot;&gt;sharp · layer 0&lt;/span&gt;&lt;div&gt;Flat with square corners.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card subtle layer=&quot;1&quot;&gt;&lt;span slot=&quot;title&quot;&gt;subtle · layer 1&lt;/span&gt;&lt;div&gt;Default 3px radius and subtle shadow.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card curved layer=&quot;2&quot;&gt;&lt;span slot=&quot;title&quot;&gt;curved · layer 2&lt;/span&gt;&lt;div&gt;10px radius and raised shadow.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card curved layer=&quot;3&quot;&gt;&lt;span slot=&quot;title&quot;&gt;curved · layer 3&lt;/span&gt;&lt;div&gt;Highest elevation shadow.&lt;/div&gt;&lt;/fz-card&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="typography">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#typography" aria-label="Link to section">#</a>Typography &amp; Utility Classes</h2>
+  
+        <p><code>sass/_typography.scss</code> defines base CSS variables on <code>:root</code> (<code>--fz-font-sans</code>, <code>--fz-font-mono</code>, <code>--fz-font-size-base: 1rem</code>, <code>--fz-line-height-base: 1.5</code>, <code>--fz-color-text: #242424</code>, <code>--fz-color-text-muted: #6d6d6d</code>).</p>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Category</th><th>Classes</th></tr></thead><tbody><tr><td>Families</td><td><code>.font-sans</code>, <code>.font-mono</code></td></tr><tr><td>Weights</td><td><code>.font-light</code> (300), <code>.font-normal</code> (400), <code>.font-medium</code> (500), <code>.font-semibold</code> (600), <code>.font-bold</code> (700), <code>.font-extrabold</code> (800)</td></tr><tr><td>Sizes</td><td><code>.text-xs</code> (12px), <code>.text-sm</code> (14px), <code>.text-base</code> (16px), <code>.text-lg</code> (18px), <code>.text-xl</code> (20px), <code>.text-2xl</code> (24px), <code>.text-3xl</code> (30px), <code>.text-4xl</code> (36px)</td></tr><tr><td>Alignment</td><td><code>.text-left</code>, <code>.text-center</code>, <code>.text-right</code>, <code>.text-justify</code></td></tr><tr><td>Helpers</td><td><code>.text-muted</code>, <code>.text-truncate</code></td></tr><tr><td>Colors</td><td><code>.bg-&lt;color&gt;</code>, <code>.fg-&lt;color&gt;</code> for all 26 palette colors</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="modifier-conventions">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#modifier-conventions" aria-label="Link to section">#</a>Flexible Modifier Syntax</h2>
+  
+        <p>Nearly all fzui components accept the same modifier in four interchangeable styles so you can write HTML that matches your codebase:</p>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;!-- 1. Boolean attribute --&gt;
+&lt;fz-card blue curved layer-2&gt;&lt;/fz-card&gt;
+
+&lt;!-- 2. Key-value attribute --&gt;
+&lt;fz-card color=&quot;blue&quot; corner=&quot;curved&quot; layer=&quot;2&quot;&gt;&lt;/fz-card&gt;
+
+&lt;!-- 3. Bare utility class --&gt;
+&lt;fz-card class=&quot;blue curved layer-2&quot;&gt;&lt;/fz-card&gt;
+
+&lt;!-- 4. BEM modifier class --&gt;
+&lt;fz-card class=&quot;fz-card--blue fz-card--curved fz-card--layer-2&quot;&gt;&lt;/fz-card&gt;</code></pre>
+</div>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="layout-utilities.html">
+    <div class="doc-rel-title">Layout Utilities</div>
+    <div class="doc-rel-tag">.fz-divider / .fz-stack / .fz-grid</div>
+    <div class="doc-rel-reason">Compose spacing and layout around components using shared gap tokens.</div>
+  </a>
+  <a class="doc-rel-card" href="buttons.html">
+    <div class="doc-rel-title">Buttons</div>
+    <div class="doc-rel-tag">.button</div>
+    <div class="doc-rel-reason">Uses the full color, outline, size, and layer token set.</div>
+  </a>
+  <a class="doc-rel-card" href="cards.html">
+    <div class="doc-rel-title">Cards</div>
+    <div class="doc-rel-tag">fz-card</div>
+    <div class="doc-rel-reason">Showcases luminance-aware color theming, corners, and layers.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="architecture.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Architecture &amp; Relations</span></a>
+  <a class="doc-pager-link doc-pager-next" href="layout-utilities.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Layout Utilities</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#colors">Color Palette (26 Tokens)</a>
+          <a class="doc-toc-link" href="#sizes">Size Scale</a>
+          <a class="doc-toc-link" href="#corners-layers">Corners &amp;amp; Elevation Layers</a>
+          <a class="doc-toc-link" href="#typography">Typography &amp;amp; Utility Classes</a>
+          <a class="doc-toc-link" href="#modifier-conventions">Flexible Modifier Syntax</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

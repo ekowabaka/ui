@@ -1,0 +1,201 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+    font-family: inherit;
+    container-type: inline-size;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+// Default: Boxed tabs
+.tabs__list {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: var(--fz-tabs-gap, 0.25rem);
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: thin;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background-color: var(--fz-tabs-border-color, #dbdbdb);
+        z-index: 0;
+        pointer-events: none;
+    }
+}
+
+.tabs__panels {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 1px solid var(--fz-tabs-border-color, #dbdbdb);
+    border-top: none;
+    border-radius: 0 0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px);
+    background-color: var(--fz-tabs-panel-bg, #ffffff);
+    box-shadow: var(--fz-tabs-box-shadow, none);
+    padding: var(--fz-tabs-panel-padding, 1.25rem);
+
+    &--empty {
+        display: none;
+    }
+}
+
+// Alignment modifiers
+:host(:is([centered], [align="center"], .centered, .fz-tabs--centered)) .tabs__list {
+    justify-content: center;
+}
+
+:host(:is([end], [align="end"], .end, .fz-tabs--end)) .tabs__list {
+    justify-content: flex-end;
+}
+
+:host(:is([stretch], [justified], [full-width], .stretch, .justified, .fz-tabs--stretch)) .tabs__list {
+    gap: var(--fz-tabs-gap, 0);
+}
+
+// Pills variant
+:host(:is([pills], [variant="pills"], .pills, .fz-tabs--pills)) {
+    .tabs__list {
+        align-items: stretch;
+        gap: var(--fz-tabs-gap, 0.35rem);
+
+        &::after {
+            display: none;
+        }
+    }
+
+    .tabs__panels {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+        padding: var(--fz-tabs-pills-panel-padding, 1rem 0);
+    }
+}
+
+// Vertical orientation (default: vertical boxed)
+:host(:is([vertical], [orientation="vertical"], .vertical, .fz-tabs--vertical)) {
+    .tabs {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .tabs__list {
+        flex-direction: column;
+        align-items: stretch;
+        flex-shrink: 0;
+        overflow-x: visible;
+        overflow-y: auto;
+        min-width: var(--fz-tabs-vertical-list-width, 160px);
+
+        &::after {
+            left: auto;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 1px;
+            height: auto;
+        }
+    }
+
+    .tabs__panels {
+        border: 1px solid var(--fz-tabs-border-color, #dbdbdb);
+        border-left: none;
+        border-radius: 0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px) 0;
+        padding: var(--fz-tabs-panel-padding, 1.25rem);
+    }
+}
+
+// Vertical pills
+:host(:is([vertical], [orientation="vertical"], .vertical, .fz-tabs--vertical):is([pills], [variant="pills"], .pills, .fz-tabs--pills)) {
+    .tabs {
+        gap: var(--fz-tabs-vertical-gap, 1.25rem);
+    }
+
+    .tabs__list::after {
+        display: none;
+    }
+
+    .tabs__panels {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+        padding: var(--fz-tabs-vertical-panel-padding, 0.25rem 0);
+    }
+}
+
+@container (max-width: 520px) {
+    :host(:is([vertical], [orientation="vertical"], .vertical, .fz-tabs--vertical)) {
+        .tabs {
+            flex-direction: column;
+        }
+
+        .tabs__list {
+            flex-direction: row;
+            align-items: flex-end;
+            overflow-x: auto;
+            min-width: 0;
+
+            &::after {
+                left: 0;
+                right: 0;
+                top: auto;
+                bottom: 0;
+                width: auto;
+                height: 1px;
+            }
+        }
+
+        .tabs__panels {
+            border-left: 1px solid var(--fz-tabs-border-color, #dbdbdb);
+            border-top: none;
+            border-radius: 0 0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px);
+        }
+    }
+
+    :host(:is([vertical], [orientation="vertical"], .vertical, .fz-tabs--vertical):is([pills], [variant="pills"], .pills, .fz-tabs--pills)) {
+        .tabs {
+            gap: 0;
+        }
+
+        .tabs__list {
+            align-items: stretch;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .tabs__panels {
+            border: none;
+            border-radius: 0;
+            padding: var(--fz-tabs-pills-panel-padding, 1rem 0);
+        }
+    }
+}
+
+@media (forced-colors: active) {
+    .tabs__panels {
+        border-color: CanvasText;
+    }
+
+    .tabs__list::after {
+        background-color: CanvasText;
+    }
+}

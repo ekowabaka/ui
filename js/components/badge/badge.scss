@@ -1,0 +1,190 @@
+:host {
+    display: inline-flex;
+    vertical-align: middle;
+    box-sizing: border-box;
+    font-family: inherit;
+    line-height: 1;
+}
+
+:host([hidden]),
+:host([data-hidden]) {
+    display: none;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@keyframes fz-badge-pulse {
+    0% {
+        box-shadow: 0 0 0 0 var(--fz-badge-pulse-color, rgba(33, 173, 211, 0.55));
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(33, 173, 211, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(33, 173, 211, 0);
+    }
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    min-width: var(--fz-badge-min-width, auto);
+    padding: var(--fz-badge-padding, 0.25em 0.65em);
+    font-size: var(--fz-badge-font-size, 12px);
+    font-weight: var(--fz-badge-font-weight, 600);
+    line-height: var(--fz-badge-line-height, 1.25);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    background-color: var(--fz-badge-bg, #21add3);
+    color: var(--fz-badge-color, #ffffff);
+    border: var(--fz-badge-border-width, 1px) solid var(--fz-badge-border-color, transparent);
+    border-radius: var(--fz-badge-border-radius, 999px);
+    box-shadow: var(--fz-badge-box-shadow, none);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+
+    &--numeric {
+        min-width: 1.75em;
+        padding-inline: 0.45em;
+    }
+
+    &__dot {
+        display: none;
+        width: var(--fz-badge-dot-size, 0.55em);
+        height: var(--fz-badge-dot-size, 0.55em);
+        border-radius: 50%;
+        background-color: var(--fz-badge-dot-color, currentColor);
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    &--has-dot {
+        .badge__dot {
+            display: inline-block;
+        }
+    }
+
+    &--dot-only {
+        width: var(--fz-badge-standalone-dot-size, 10px);
+        height: var(--fz-badge-standalone-dot-size, 10px);
+        min-width: 0;
+        padding: 0;
+        border-radius: 50%;
+        background-color: var(--fz-badge-dot-bg, var(--fz-badge-bg, #21add3));
+        border: var(--fz-badge-dot-border, none);
+
+        .badge__dot,
+        .badge__icon,
+        .badge__label,
+        .badge__close {
+            display: none !important;
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        flex-shrink: 0;
+
+        &--empty {
+            display: none;
+        }
+    }
+
+    &__label {
+        display: inline-flex;
+        align-items: center;
+        line-height: inherit;
+    }
+
+    &__value {
+        display: none;
+        line-height: inherit;
+
+        &--visible {
+            display: inline;
+        }
+    }
+
+    &__close {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 0.1em;
+        margin-inline-end: -0.2em;
+        border: none;
+        background: transparent;
+        color: currentColor;
+        opacity: 0.72;
+        border-radius: 999px;
+        cursor: pointer;
+        line-height: 1;
+        transition: opacity 0.15s ease, background-color 0.15s ease;
+
+        &:hover {
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.12);
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 1px;
+        }
+
+        svg {
+            display: block;
+            width: 1em;
+            height: 1em;
+        }
+    }
+}
+
+::slotted([slot="icon"]) {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.15em;
+    line-height: 1;
+}
+
+:host(:is([interactive], [clickable], .interactive, .clickable)) .badge {
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+        filter: brightness(0.95);
+    }
+}
+
+:host(:is([closable], [removable], [dismissible])) .badge__close {
+    display: inline-flex;
+}
+
+:host(:is([pulse], .pulse, .fz-badge--pulse)) {
+    .badge--dot-only,
+    .badge--has-dot .badge__dot {
+        animation: fz-badge-pulse 1.8s ease-out infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge,
+    .badge__close,
+    .badge--dot-only,
+    .badge--has-dot .badge__dot {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .badge {
+        border: 1px solid CanvasText;
+    }
+}

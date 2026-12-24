@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Frame &amp; Sidebar — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/app-frame.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" aria-current="page" class="doc-nav-link is-active"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Shell &amp; Navigation</div>
+          <h1 class="doc-h1">App Frame &amp; Sidebar</h1>
+          <p class="doc-summary">A responsive application shell (<code>&lt;fz-app-frame&gt;</code>) paired with a themable, nestable navigation sidebar (<code>&lt;fz-sidebar&gt;</code> and <code>&lt;fz-sidebar-item&gt;</code>).</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-app-frame&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-sidebar&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-sidebar-item&gt;</span><span class="doc-chip doc-chip--css">dist/css/sidebar.css</span><a class="doc-chip doc-chip-link" href="llms/app-frame.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="live-shell">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#live-shell" aria-label="Link to section">#</a>Live Responsive App Shell</h2>
+  
+        <p>Because <code>&lt;fz-app-frame&gt;</code> is a full-viewport layout shell, the demo below runs in an embedded frame so you can test the header, nested sidebar, topnav dropdown, and mobile drawer.</p>
+        <div class="doc-iframe-wrap">
+          <div class="doc-iframe-bar">
+            <span>Interactive Demo: <code>examples/app-frame-demo.html</code></span>
+            <a href="examples/app-frame-demo.html" target="_blank" rel="noopener">Open in new tab &nearr;</a>
+          </div>
+          <iframe class="doc-iframe" src="examples/app-frame-demo.html" title="Live fz-app-frame demo"></iframe>
+        </div>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-app-frame&gt;
+  &lt;img slot=&quot;logo&quot; src=&quot;assets/img/logo.png&quot; alt=&quot;Fahodzi UI&quot; /&gt;
+  &lt;input slot=&quot;search&quot; type=&quot;search&quot; placeholder=&quot;Search workspace…&quot; /&gt;
+  &lt;fz-dropdown slot=&quot;topnav&quot; right no-arrow&gt;
+    &lt;fz-avatar slot=&quot;button&quot; size=&quot;mini&quot;&gt;
+      &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+      &lt;span slot=&quot;name&quot;&gt;Ama&lt;/span&gt;
+    &lt;/fz-avatar&gt;
+    &lt;fz-menu&gt;
+      &lt;fz-menu-item&gt;Profile&lt;/fz-menu-item&gt;
+      &lt;fz-menu-separator&gt;&lt;/fz-menu-separator&gt;
+      &lt;fz-menu-item&gt;Sign out&lt;/fz-menu-item&gt;
+    &lt;/fz-menu&gt;
+  &lt;/fz-dropdown&gt;
+
+  &lt;fz-sidebar slot=&quot;sidebar&quot; color=&quot;blue&quot;&gt;
+    &lt;fz-sidebar-item selected&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;dashboard&lt;/span&gt;
+      Dashboard
+    &lt;/fz-sidebar-item&gt;
+    &lt;fz-sidebar-item expanded&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;inventory_2&lt;/span&gt;
+      Projects
+      &lt;!-- Nested &lt;fz-sidebar&gt; auto-slots into slot=&quot;subitems&quot; --&gt;
+      &lt;fz-sidebar&gt;
+        &lt;fz-sidebar-item&gt;
+          &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;folder&lt;/span&gt;
+          Active
+        &lt;/fz-sidebar-item&gt;
+      &lt;/fz-sidebar&gt;
+    &lt;/fz-sidebar-item&gt;
+  &lt;/fz-sidebar&gt;
+
+  &lt;main&gt;Page content goes in the default slot&lt;/main&gt;
+  &lt;div slot=&quot;footer&quot;&gt;Footer content&lt;/div&gt;
+&lt;/fz-app-frame&gt;</code></pre>
+</div>
+      
+</section>
+
+<section class="doc-section" id="sidebar-colors">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#sidebar-colors" aria-label="Link to section">#</a>Standalone Sidebar &amp; Color Themes</h2>
+  
+        <p><code>&lt;fz-sidebar&gt;</code> inherits color variables down through nested items. Individual <code>&lt;fz-sidebar-item&gt;</code> elements can also override the color.</p>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Colored Sidebars &amp; Per-Item Override</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--grid"><div style="border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;">
+  <fz-sidebar color="blue">
+    <fz-sidebar-item selected>
+      <span slot="icon" class="material-symbols-outlined">dashboard</span>
+      Dashboard
+    </fz-sidebar-item>
+    <fz-sidebar-item>
+      <span slot="icon" class="material-symbols-outlined">analytics</span>
+      Analytics
+    </fz-sidebar-item>
+    <fz-sidebar-item color="red">
+      <span slot="icon" class="material-symbols-outlined">warning</span>
+      Alerts (override)
+    </fz-sidebar-item>
+  </fz-sidebar>
+</div>
+<div style="border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;">
+  <fz-sidebar purple>
+    <fz-sidebar-item expanded>
+      <span slot="icon" class="material-symbols-outlined">folder</span>
+      Library
+      <fz-sidebar>
+        <fz-sidebar-item selected>Components</fz-sidebar-item>
+        <fz-sidebar-item>Tokens</fz-sidebar-item>
+      </fz-sidebar>
+    </fz-sidebar-item>
+  </fz-sidebar>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div style=&quot;border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;&quot;&gt;
+  &lt;fz-sidebar color=&quot;blue&quot;&gt;
+    &lt;fz-sidebar-item selected&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;dashboard&lt;/span&gt;
+      Dashboard
+    &lt;/fz-sidebar-item&gt;
+    &lt;fz-sidebar-item&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;analytics&lt;/span&gt;
+      Analytics
+    &lt;/fz-sidebar-item&gt;
+    &lt;fz-sidebar-item color=&quot;red&quot;&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;warning&lt;/span&gt;
+      Alerts (override)
+    &lt;/fz-sidebar-item&gt;
+  &lt;/fz-sidebar&gt;
+&lt;/div&gt;
+&lt;div style=&quot;border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;&quot;&gt;
+  &lt;fz-sidebar purple&gt;
+    &lt;fz-sidebar-item expanded&gt;
+      &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;folder&lt;/span&gt;
+      Library
+      &lt;fz-sidebar&gt;
+        &lt;fz-sidebar-item selected&gt;Components&lt;/fz-sidebar-item&gt;
+        &lt;fz-sidebar-item&gt;Tokens&lt;/fz-sidebar-item&gt;
+      &lt;/fz-sidebar&gt;
+    &lt;/fz-sidebar-item&gt;
+  &lt;/fz-sidebar&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api-app-frame">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api-app-frame" aria-label="Link to section">#</a>&lt;fz-app-frame&gt; API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Attributes &amp; Properties</caption><thead><tr><th>Attribute / Property</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>open</code></td><td>boolean (attr &amp; prop)</td><td><code>false</code></td><td>Controls off-canvas drawer visibility at <code>&lt;= 600px</code>. Automatically resets when crossing the <code>600px</code> media query boundary.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Slots</caption><thead><tr><th>Slot</th><th>Landmark</th><th>Behavior</th></tr></thead><tbody><tr><td><code>logo</code></td><td><code>&lt;header&gt;</code></td><td>Applies <code>height: 100%; width: auto; object-fit: contain</code> to slotted <code>&lt;img&gt;</code>.</td></tr><tr><td><code>search</code></td><td><code>&lt;header&gt;</code></td><td>Gets <code>flex-grow: 1; text-align: center</code>.</td></tr><tr><td><code>topnav</code></td><td><code>&lt;header&gt;</code></td><td>Right side of header (e.g. account dropdown + avatar).</td></tr><tr><td><code>sidebar</code></td><td><code>&lt;aside&gt;</code></td><td>280px desktop, 64px icon rail (<code>&lt;= 1024px</code>), drawer (<code>&lt;= 600px</code>).</td></tr><tr><td><em>(default)</em></td><td><code>&lt;main&gt;</code></td><td>Main scrollable page content.</td></tr><tr><td><code>footer</code></td><td><code>&lt;footer&gt;</code></td><td>Bottom application footer.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">CSS Custom Properties</caption><thead><tr><th>CSS Custom Property</th><th>Default</th></tr></thead><tbody><tr><td><code>--fz-app-frame-sidebar-width</code></td><td><code>280px</code></td></tr><tr><td><code>--fz-app-frame-sidebar-collapsed-width</code></td><td><code>64px</code> (active <code>&lt;= 1024px</code>)</td></tr><tr><td><code>--fz-app-frame-drawer-width</code></td><td><code>280px</code> (active <code>&lt;= 600px</code>, <code>max-width: 85%</code>)</td></tr><tr><td><code>--fz-app-frame-drawer-bg</code></td><td><code>#fff</code></td></tr></tbody></table></div>
+        <aside class="doc-note doc-note--info" role="note">
+  <div class="doc-note-title">Exports &amp; Pure CSS</div>
+  <div class="doc-note-body"><p><code>AppFrameComponent</code>, <code>SidebarComponent</code>, and <code>SidebarItemComponent</code> are exported from <code>js/components/layouts/layouts.js</code> and registered by <code>fzui.initialize()</code>, though not re-exported at the root of <code>js/fzui.js</code>. <code>dist/css/sidebar.css</code> provides color-variable modifiers (<code>.fz-sidebar--&lt;color&gt;</code>, <code>.fz-sidebar-item--&lt;color&gt;</code>) for all 26 colors; <code>&lt;fz-app-frame&gt;</code> has no pure-CSS equivalent.</p></div>
+</aside>
+      
+</section>
+
+<section class="doc-section" id="api-sidebar">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api-sidebar" aria-label="Link to section">#</a>&lt;fz-sidebar&gt; &amp; &lt;fz-sidebar-item&gt; API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Element</th><th>Attribute / Prop</th><th>Description</th></tr></thead><tbody><tr><td><code>fz-sidebar</code></td><td><code>color="&lt;all-colors&gt;"</code> / <code>[&lt;color&gt;]</code> / <code>.fz-sidebar--&lt;color&gt;</code></td><td>Sets inherited selection/hover CSS variables for all descendant items.</td></tr><tr><td><code>fz-sidebar-item</code></td><td><code>selected</code> (boolean attr &amp; prop)</td><td>Highlights item and sets <code>aria-current="page"</code> on host.</td></tr><tr><td><code>fz-sidebar-item</code></td><td><code>expanded</code> (boolean attr &amp; prop)</td><td>Shows nested <code>subitems</code> and rotates caret 90deg.</td></tr><tr><td><code>fz-sidebar-item</code></td><td><code>has-children</code> (attr) / <code>hasChildren</code> (getter)</td><td>Auto-managed when <code>slot="subitems"</code> has elements.</td></tr><tr><td><code>fz-sidebar-item</code></td><td><code>color="&lt;all-colors&gt;"</code> / <code>[&lt;color&gt;]</code> / <code>.fz-sidebar-item--&lt;color&gt;</code></td><td>Per-item color override.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Slot on &lt;fz-sidebar-item&gt;</th><th>Purpose</th></tr></thead><tbody><tr><td><code>icon</code></td><td>Leading icon (enlarged to <code>--fz-sidebar-item-compact-icon-size</code> at 601–1024px).</td></tr><tr><td><em>(default)</em></td><td>Label text. Direct child <code>fz-sidebar</code> or <code>.sidebar</code> without <code>slot</code> auto-reassigns to <code>slot="subitems"</code>.</td></tr><tr><td><code>subitems</code></td><td>Nested sidebar revealed when <code>expanded</code>.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Sidebar CSS Custom Properties</caption><thead><tr><th>CSS Custom Property</th><th>Default</th></tr></thead><tbody><tr><td><code>--fz-sidebar-item-selected-bg</code></td><td><code>mix($blue, #fff, 18%)</code></td></tr><tr><td><code>--fz-sidebar-item-selected-color</code></td><td>darkened <code>$blue</code></td></tr><tr><td><code>--fz-sidebar-item-hover-bg</code></td><td><code>mix($blue, #fff, 8%)</code></td></tr><tr><td><code>--fz-sidebar-item-hover-color</code></td><td><code>black</code></td></tr><tr><td><code>--fz-sidebar-item-selected-radius</code></td><td><code>5px</code></td></tr><tr><td><code>--fz-sidebar-item-selected-font-weight</code></td><td><code>600</code></td></tr><tr><td><code>--fz-sidebar-item-children-indent</code></td><td><code>16px</code></td></tr><tr><td><code>--fz-sidebar-item-margin</code></td><td><code>2px 6px</code></td></tr><tr><td><code>--fz-sidebar-item-padding</code></td><td><code>7px 15px</code></td></tr><tr><td><code>--fz-sidebar-item-label-padding</code></td><td><code>3px 6px</code></td></tr><tr><td><code>--fz-sidebar-item-compact-icon-size</code></td><td><code>28px</code></td></tr></tbody></table></div>
+        <h3>Keyboard &amp; Accessibility</h3>
+        <ul>
+          <li><code>&lt;fz-app-frame&gt;</code> renders semantic <code>&lt;header&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> landmarks; pressing <code>Escape</code> closes the mobile drawer and returns focus to the hamburger button.</li>
+          <li>When <code>hasChildren</code> is true, <code>&lt;fz-sidebar-item&gt;</code> sets <code>role="button"</code>, <code>tabindex="0"</code>, and <code>aria-expanded</code>; click, <code>Enter</code>, or <code>Space</code> toggles <code>expanded</code>.</li>
+          <li>No custom events are dispatched by layout components. Honors <code>prefers-reduced-motion: reduce</code>.</li>
+        </ul>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="dropdown-menu.html">
+    <div class="doc-rel-title">Dropdown &amp; Menu</div>
+    <div class="doc-rel-tag">fz-dropdown</div>
+    <div class="doc-rel-reason">Typically placed in slot="topnav" with an avatar trigger.</div>
+  </a>
+  <a class="doc-rel-card" href="avatars.html">
+    <div class="doc-rel-title">Avatars</div>
+    <div class="doc-rel-tag">fz-avatar</div>
+    <div class="doc-rel-reason">Used in mini size inside the top navigation bar.</div>
+  </a>
+  <a class="doc-rel-card" href="breadcrumbs.html">
+    <div class="doc-rel-title">Breadcrumbs</div>
+    <div class="doc-rel-tag">fz-breadcrumb</div>
+    <div class="doc-rel-reason">Shows current location inside the main slot.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="layout-utilities.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Layout Utilities</span></a>
+  <a class="doc-pager-link doc-pager-next" href="breadcrumbs.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Breadcrumbs</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#live-shell">Live Responsive App Shell</a>
+          <a class="doc-toc-link" href="#sidebar-colors">Standalone Sidebar &amp;amp; Color Themes</a>
+          <a class="doc-toc-link" href="#api-app-frame">&amp;lt;fz-app-frame&amp;gt; API Reference</a>
+          <a class="doc-toc-link" href="#api-sidebar">&amp;lt;fz-sidebar&amp;gt; &amp;amp; &amp;lt;fz-sidebar-item&amp;gt; API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

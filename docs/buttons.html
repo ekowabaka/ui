@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buttons — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/buttons.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" aria-current="page" class="doc-nav-link is-active"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Actions &amp; Forms</div>
+          <h1 class="doc-h1">Buttons</h1>
+          <p class="doc-summary">Pure-CSS styled buttons and button groups supporting all 26 palette colors, outline mode, 5 sizes, 2 elevation layers, and automatic submit button integration.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--css">button</span><span class="doc-chip doc-chip--css">.button</span><span class="doc-chip doc-chip--css">.button-group</span><span class="doc-chip doc-chip--css">dist/css/buttons.css</span><a class="doc-chip doc-chip-link" href="llms/buttons.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="colors">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#colors" aria-label="Link to section">#</a>Colors &amp; Outlines</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Solid Colors</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><button type="button">Default</button>
+<button type="button" color="red">Red</button>
+<button type="button" color="yellow">Yellow</button>
+<button type="button" color="blue">Blue</button>
+<button type="button" green>Green</button>
+<button type="button" brown>Brown</button>
+<button type="button" purple>Purple</button></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;button type=&quot;button&quot;&gt;Default&lt;/button&gt;
+&lt;button type=&quot;button&quot; color=&quot;red&quot;&gt;Red&lt;/button&gt;
+&lt;button type=&quot;button&quot; color=&quot;yellow&quot;&gt;Yellow&lt;/button&gt;
+&lt;button type=&quot;button&quot; color=&quot;blue&quot;&gt;Blue&lt;/button&gt;
+&lt;button type=&quot;button&quot; green&gt;Green&lt;/button&gt;
+&lt;button type=&quot;button&quot; brown&gt;Brown&lt;/button&gt;
+&lt;button type=&quot;button&quot; purple&gt;Purple&lt;/button&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Outline Variants</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><button type="button" outline>Default</button>
+<button type="button" outline color="red">Red</button>
+<button type="button" outline color="yellow">Yellow</button>
+<button type="button" outline color="blue">Blue</button>
+<button type="button" outline green>Green</button>
+<button type="button" outline brown>Brown</button>
+<button type="button" outline purple>Purple</button></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;button type=&quot;button&quot; outline&gt;Default&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline color=&quot;red&quot;&gt;Red&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline color=&quot;yellow&quot;&gt;Yellow&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline color=&quot;blue&quot;&gt;Blue&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline green&gt;Green&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline brown&gt;Brown&lt;/button&gt;
+&lt;button type=&quot;button&quot; outline purple&gt;Purple&lt;/button&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="sizes-layers">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#sizes-layers" aria-label="Link to section">#</a>Sizes, Layers &amp; Button Groups</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Sizes &amp; Layers (0 = Flat, 1 = Default)</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <button type="button" color="blue" size="mini">Mini</button>
+  <button type="button" color="blue" size="small">Small</button>
+  <button type="button" color="blue">Default</button>
+  <button type="button" color="blue" size="large">Large</button>
+  <button type="button" color="blue" size="mega">Mega</button>
+</div>
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <button type="button" color="green" layer="0">Layer 0 (Flat)</button>
+  <button type="button" color="green" layer="1">Layer 1 (Default)</button>
+  <button type="button" color="blue" outline size="small">Outline Small</button>
+  <button type="button" color="blue" outline size="large">Outline Large</button>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; size=&quot;mini&quot;&gt;Mini&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; size=&quot;small&quot;&gt;Small&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot;&gt;Default&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; size=&quot;large&quot;&gt;Large&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; size=&quot;mega&quot;&gt;Mega&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+  &lt;button type=&quot;button&quot; color=&quot;green&quot; layer=&quot;0&quot;&gt;Layer 0 (Flat)&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;green&quot; layer=&quot;1&quot;&gt;Layer 1 (Default)&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; outline size=&quot;small&quot;&gt;Outline Small&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot; outline size=&quot;large&quot;&gt;Outline Large&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Button Groups (.button-group)</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><div class="button-group">
+  <button type="button" outline color="blue">Left</button>
+  <button type="button" outline color="blue">Center</button>
+  <button type="button" outline color="blue">Right</button>
+</div>
+<div class="button-group button-group--small">
+  <button type="button" color="blue">Day</button>
+  <button type="button" color="blue">Week</button>
+  <button type="button" color="blue">Month</button>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;button-group&quot;&gt;
+  &lt;button type=&quot;button&quot; outline color=&quot;blue&quot;&gt;Left&lt;/button&gt;
+  &lt;button type=&quot;button&quot; outline color=&quot;blue&quot;&gt;Center&lt;/button&gt;
+  &lt;button type=&quot;button&quot; outline color=&quot;blue&quot;&gt;Right&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;button-group button-group--small&quot;&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot;&gt;Day&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot;&gt;Week&lt;/button&gt;
+  &lt;button type=&quot;button&quot; color=&quot;blue&quot;&gt;Month&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="composition">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#composition" aria-label="Link to section">#</a>Composing Buttons with Other Components</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Loading Spinner &amp; Notification Badge on Buttons</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><button type="button" color="blue" style="display:inline-flex;align-items:center;gap:0.5rem;">
+  <fz-spinner size="mini" current></fz-spinner>
+  Saving…
+</button>
+<span class="fz-badge-anchor">
+  <button type="button" outline color="blue">Inbox</button>
+  <fz-badge overlay error value="12" max="9"></fz-badge>
+</span></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;button type=&quot;button&quot; color=&quot;blue&quot; style=&quot;display:inline-flex;align-items:center;gap:0.5rem;&quot;&gt;
+  &lt;fz-spinner size=&quot;mini&quot; current&gt;&lt;/fz-spinner&gt;
+  Saving…
+&lt;/button&gt;
+&lt;span class=&quot;fz-badge-anchor&quot;&gt;
+  &lt;button type=&quot;button&quot; outline color=&quot;blue&quot;&gt;Inbox&lt;/button&gt;
+  &lt;fz-badge overlay error value=&quot;12&quot; max=&quot;9&quot;&gt;&lt;/fz-badge&gt;
+&lt;/span&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Category</th><th>Selectors / Attributes</th><th>Notes</th></tr></thead><tbody><tr><td>Targets</td><td><code>button</code>, <code>.button</code>, <code>.form-submit-area input[type="submit"]</code></td><td>Submit inputs inside <code>.form-submit-area</code> default to <code>blue</code>.</td></tr><tr><td>Colors</td><td>All 26 palette colors</td><td><code>.button-&lt;c&gt;</code>, <code>.button--&lt;c&gt;</code>, <code>.&lt;c&gt;</code>, <code>[&lt;c&gt;]</code>, <code>[color="&lt;c&gt;"]</code></td></tr><tr><td>Outline</td><td><code>.button--outline</code>, <code>.outline</code>, <code>[outline]</code></td><td>Uses <code>--fz-btn-border-offset: 1px</code> to preserve exact button height.</td></tr><tr><td>Layers</td><td><code>layer="0"</code>, <code>[layer-0]</code>, <code>.button--layer-0</code></td><td>2 levels: <code>0</code> (flat, no press offset) and <code>1</code> (default elevation).</td></tr><tr><td>Sizes</td><td><code>mini</code>, <code>small</code>, <code>normal</code>, <code>large</code>, <code>mega</code></td><td>Via <code>[size]</code>, boolean attr, <code>.&lt;s&gt;</code>, <code>.button-&lt;s&gt;</code>, <code>.button--&lt;s&gt;</code>.</td></tr><tr><td>Groups</td><td><code>.button-group</code>, <code>.button-group--{mini|small|large|mega}</code></td><td>Removes inner radii/borders; rounds first and last children (including <code>.dropdown</code> triggers).</td></tr></tbody></table></div>
+        <p><strong>CSS custom properties (<code>--fz-btn-*</code>):</strong> <code>bg</code>, <code>shadow</code>, <code>hover-bg</code>, <code>hover-shadow</code>, <code>active-bg</code>, <code>active-shadow</code>, <code>outline-hover-bg</code>, <code>outline-active-bg</code>, <code>outline-active-shadow</code>, <code>font-size</code>, <code>v-pad</code>, <code>h-pad</code>, <code>border-offset</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="dropdown-menu.html">
+    <div class="doc-rel-title">Dropdown &amp; Menu</div>
+    <div class="doc-rel-tag">fz-dropdown</div>
+    <div class="doc-rel-reason">Place a button in slot="button" as the dropdown trigger.</div>
+  </a>
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Overlay unread counts onto buttons via .fz-badge-anchor.</div>
+  </a>
+  <a class="doc-rel-card" href="spinners.html">
+    <div class="doc-rel-title">Spinners</div>
+    <div class="doc-rel-tag">fz-spinner</div>
+    <div class="doc-rel-reason">Use current color to inherit button text color during async work.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="dropdown-menu.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Dropdown &amp; Menu</span></a>
+  <a class="doc-pager-link doc-pager-next" href="forms.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Forms</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#colors">Colors &amp;amp; Outlines</a>
+          <a class="doc-toc-link" href="#sizes-layers">Sizes, Layers &amp;amp; Button Groups</a>
+          <a class="doc-toc-link" href="#composition">Composing Buttons with Other Components</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

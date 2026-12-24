@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tables — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/tables.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" aria-current="page" class="doc-nav-link is-active"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Content &amp; Data Display</div>
+          <h1 class="doc-h1">Tables</h1>
+          <p class="doc-summary">Pure-CSS data tables with solid row dividers, sparse dotted column guides, rounded corner clipping, striping, hover states, 5 sizes, 4 elevation layers, and 26 color themes.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--css">.fz-table</span><span class="doc-chip doc-chip--css">dist/css/tables.css</span><a class="doc-chip doc-chip-link" href="llms/tables.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Radius, Colors, Striping &amp; Hover</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Curved, Striped &amp; Hoverable Table with Badges</h3>
+      
+    </div>
+  <div class="doc-preview"><table class="fz-table curved striped hover" blue>
+  <thead>
+    <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ama Mensah</td><td>Designer</td><td><fz-badge soft success dot>Active</fz-badge></td></tr>
+    <tr><td>Kofi Boateng</td><td>Engineer</td><td><fz-badge soft warning dot>Away</fz-badge></td></tr>
+    <tr><td>Esi Quaye</td><td>Product Manager</td><td><fz-badge soft success dot>Active</fz-badge></td></tr>
+  </tbody>
+  <caption>Dotted column separators preserve solid horizontal borders across all rows.</caption>
+</table></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;table class=&quot;fz-table curved striped hover&quot; blue&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Ama Mensah&lt;/td&gt;&lt;td&gt;Designer&lt;/td&gt;&lt;td&gt;&lt;fz-badge soft success dot&gt;Active&lt;/fz-badge&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Kofi Boateng&lt;/td&gt;&lt;td&gt;Engineer&lt;/td&gt;&lt;td&gt;&lt;fz-badge soft warning dot&gt;Away&lt;/fz-badge&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Esi Quaye&lt;/td&gt;&lt;td&gt;Product Manager&lt;/td&gt;&lt;td&gt;&lt;fz-badge soft success dot&gt;Active&lt;/fz-badge&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;caption&gt;Dotted column separators preserve solid horizontal borders across all rows.&lt;/caption&gt;
+&lt;/table&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Corner Radii &amp; Colors</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--grid"><table class="fz-table sharp" size="small">
+  <thead><tr><th>Sharp</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>0px</td></tr><tr><td>Size</td><td>small</td></tr></tbody>
+</table>
+<table class="fz-table curved" green size="small" hover>
+  <thead><tr><th>Green</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>10px</td></tr><tr><td>Hover</td><td>on</td></tr></tbody>
+</table>
+<table class="fz-table subtle" purple size="small" striped>
+  <thead><tr><th>Purple</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>3px</td></tr><tr><td>Striped</td><td>on</td></tr></tbody>
+</table></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;table class=&quot;fz-table sharp&quot; size=&quot;small&quot;&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Sharp&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Radius&lt;/td&gt;&lt;td&gt;0px&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Size&lt;/td&gt;&lt;td&gt;small&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;table class=&quot;fz-table curved&quot; green size=&quot;small&quot; hover&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Green&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Radius&lt;/td&gt;&lt;td&gt;10px&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Hover&lt;/td&gt;&lt;td&gt;on&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;table class=&quot;fz-table subtle&quot; purple size=&quot;small&quot; striped&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Purple&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Radius&lt;/td&gt;&lt;td&gt;3px&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Striped&lt;/td&gt;&lt;td&gt;on&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>Modifiers &amp; CSS Custom Properties</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Option</th><th>Classes / Attributes</th><th>Notes</th></tr></thead><tbody><tr><td>Corner radius</td><td><code>sharp</code> (0px), <code>subtle</code> (3px, default), <code>curved</code> (10px)</td><td>Via class, boolean attr, <code>.fz-table--*</code>, <code>[corner]</code>, or <code>[radius]</code>. (<code>circle</code> excluded.)</td></tr><tr><td>Row modifiers</td><td><code>striped</code> / <code>.fz-table--striped</code>, <code>hover</code> / <code>.fz-table--hover</code></td><td>Applies even-row zebra striping and row hover highlight.</td></tr><tr><td>Sizes</td><td><code>mini</code>, <code>small</code>, <code>normal</code> (default), <code>large</code>, <code>mega</code></td><td>Controls font size and cell padding.</td></tr><tr><td>Layers</td><td><code>layer="0..3"</code> / <code>[layer-0..3]</code> / <code>.fz-table--layer-*</code></td><td>Applies shadow elevation around the table frame.</td></tr><tr><td>Colors</td><td>All 26 palette colors</td><td>Tints border, dotted columns, header tint, hover, and stripe fills.</td></tr></tbody></table></div>
+        <p><strong>CSS custom properties (<code>--fz-table-*</code>):</strong> <code>border-color</code>, <code>column-color</code>, <code>dot-gap</code> (<code>6px</code>), <code>header-bg</code>, <code>header-color</code>, <code>hover-bg</code>, <code>stripe-bg</code>, <code>radius</code>, <code>font-size</code>, <code>cell-padding</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="pagination.html">
+    <div class="doc-rel-title">Pagination</div>
+    <div class="doc-rel-tag">fz-pagination</div>
+    <div class="doc-rel-reason">Standard footer control for paged tables.</div>
+  </a>
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Inline status indicators inside table cells.</div>
+  </a>
+  <a class="doc-rel-card" href="avatars.html">
+    <div class="doc-rel-title">Avatars</div>
+    <div class="doc-rel-tag">fz-avatar</div>
+    <div class="doc-rel-reason">Use size="mini" inside user/member columns.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="cards.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Cards</span></a>
+  <a class="doc-pager-link doc-pager-next" href="avatars.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Avatars</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Radius, Colors, Striping &amp;amp; Hover</a>
+          <a class="doc-toc-link" href="#api">Modifiers &amp;amp; CSS Custom Properties</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

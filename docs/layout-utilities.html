@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout Utilities — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/layout-utilities.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" aria-current="page" class="doc-nav-link is-active"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overview</div>
+          <h1 class="doc-h1">Layout Utilities</h1>
+          <p class="doc-summary">Lightweight pure-CSS primitives for horizontal/vertical dividers, flex stacks/toolbars with spacers, and responsive auto-fit or explicit grids.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--css">.fz-divider</span><span class="doc-chip doc-chip--css">.fz-stack</span><span class="doc-chip doc-chip--css">.fz-grid</span><span class="doc-chip doc-chip--css">dist/css/layout.css</span><a class="doc-chip doc-chip-link" href="llms/layout-utilities.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="dividers">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#dividers" aria-label="Link to section">#</a>Dividers (.fz-divider)</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Horizontal, Labeled, Styled &amp; Vertical Dividers</h3>
+      
+    </div>
+  <div class="doc-preview"><div style="width: 100%; max-width: 720px;">
+  <hr class="fz-divider" />
+  <div class="fz-divider">OR</div>
+  <div class="fz-divider fz-divider--start fz-divider--dashed">Section Start</div>
+  <div class="fz-divider fz-divider--end fz-divider--dotted fz-divider--blue">Section End</div>
+  <hr class="fz-divider fz-divider--thick fz-divider--purple" />
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm" style="height: 36px;">
+    <span>Item A</span>
+    <hr class="fz-divider fz-divider--vertical" />
+    <span>Item B</span>
+    <div class="fz-divider fz-divider--vertical fz-divider--dashed"></div>
+    <span>Item C</span>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div style=&quot;width: 100%; max-width: 720px;&quot;&gt;
+  &lt;hr class=&quot;fz-divider&quot; /&gt;
+  &lt;div class=&quot;fz-divider&quot;&gt;OR&lt;/div&gt;
+  &lt;div class=&quot;fz-divider fz-divider--start fz-divider--dashed&quot;&gt;Section Start&lt;/div&gt;
+  &lt;div class=&quot;fz-divider fz-divider--end fz-divider--dotted fz-divider--blue&quot;&gt;Section End&lt;/div&gt;
+  &lt;hr class=&quot;fz-divider fz-divider--thick fz-divider--purple&quot; /&gt;
+  &lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm&quot; style=&quot;height: 36px;&quot;&gt;
+    &lt;span&gt;Item A&lt;/span&gt;
+    &lt;hr class=&quot;fz-divider fz-divider--vertical&quot; /&gt;
+    &lt;span&gt;Item B&lt;/span&gt;
+    &lt;div class=&quot;fz-divider fz-divider--vertical fz-divider--dashed&quot;&gt;&lt;/div&gt;
+    &lt;span&gt;Item C&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Option</th><th>Classes / Attributes</th><th>Effect</th></tr></thead><tbody><tr><td>Line style</td><td><code>.fz-divider--dashed</code> / <code>[dashed]</code>, <code>.fz-divider--dotted</code> / <code>[dotted]</code></td><td>Changes <code>--fz-divider-style</code></td></tr><tr><td>Thickness</td><td><code>.fz-divider--thick</code> / <code>[thick]</code></td><td>Sets <code>--fz-divider-thickness: 2px</code></td></tr><tr><td>Vertical</td><td><code>.fz-divider--vertical</code> / <code>[vertical]</code></td><td>Switches to vertical separator inside flex rows</td></tr><tr><td>Label align</td><td><code>.fz-divider--start</code> / <code>[align="start"]</code>, <code>.fz-divider--end</code> / <code>[align="end"]</code></td><td>Pins non-<code>&lt;hr&gt;</code> label toward start or end</td></tr><tr><td>Spacing</td><td><code>flush</code> (<code>0</code>), <code>compact</code>/<code>small</code> (<code>0.5rem</code>), <code>spacious</code>/<code>large</code> (<code>1.75rem</code>)</td><td>Controls vertical/horizontal margin</td></tr><tr><td>Colors</td><td>All 26 colors via <code>.fz-divider--&lt;color&gt;</code>, <code>.&lt;color&gt;</code>, <code>[&lt;color&gt;]</code>, <code>[color="…"]</code></td><td>Tints line and label (except label on <code>white</code>)</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="stacks">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#stacks" aria-label="Link to section">#</a>Stacks &amp; Toolbars (.fz-stack)</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Vertical Divided Stack &amp; Horizontal Toolbar with Spacer</h3>
+      
+    </div>
+  <div class="doc-preview"><div class="fz-grid fz-grid--cols-2 fz-grid--gap-lg">
+  <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;">
+    <h4 style="margin: 0 0 0.75rem;">Vertical Divided Stack</h4>
+    <div class="fz-stack fz-stack--gap-sm fz-stack--divided">
+      <div>Profile settings</div>
+      <div>Notification preferences</div>
+      <div>API tokens &amp; webhooks</div>
+    </div>
+  </div>
+  <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;">
+    <h4 style="margin: 0 0 0.75rem;">Horizontal Toolbar</h4>
+    <div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+      <strong>Users</strong>
+      <fz-badge soft blue value="24"></fz-badge>
+      <span class="fz-stack__spacer"></span>
+      <button type="button" class="button small">Export</button>
+      <button type="button" class="button small blue">Invite</button>
+    </div>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-grid fz-grid--cols-2 fz-grid--gap-lg&quot;&gt;
+  &lt;div style=&quot;border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;&quot;&gt;
+    &lt;h4 style=&quot;margin: 0 0 0.75rem;&quot;&gt;Vertical Divided Stack&lt;/h4&gt;
+    &lt;div class=&quot;fz-stack fz-stack--gap-sm fz-stack--divided&quot;&gt;
+      &lt;div&gt;Profile settings&lt;/div&gt;
+      &lt;div&gt;Notification preferences&lt;/div&gt;
+      &lt;div&gt;API tokens &amp;amp; webhooks&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;&quot;&gt;
+    &lt;h4 style=&quot;margin: 0 0 0.75rem;&quot;&gt;Horizontal Toolbar&lt;/h4&gt;
+    &lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+      &lt;strong&gt;Users&lt;/strong&gt;
+      &lt;fz-badge soft blue value=&quot;24&quot;&gt;&lt;/fz-badge&gt;
+      &lt;span class=&quot;fz-stack__spacer&quot;&gt;&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button small&quot;&gt;Export&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;button small blue&quot;&gt;Invite&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Option</th><th>Classes / Attributes</th><th>Values / Notes</th></tr></thead><tbody><tr><td>Direction</td><td><code>.fz-stack--row</code> / <code>[row]</code> / <code>[horizontal]</code> / <code>[direction="row"]</code>, <code>.fz-stack--reverse</code></td><td>Row defaults <code>align-items: center</code></td></tr><tr><td>Wrap / Inline</td><td><code>.fz-stack--wrap</code> / <code>[wrap]</code>, <code>.fz-stack--inline</code> / <code>[inline]</code></td><td>Enables wrapping or <code>inline-flex</code></td></tr><tr><td>Gap</td><td><code>.fz-stack--gap-&lt;k&gt;</code> / <code>[gap="&lt;k&gt;"]</code></td><td><code>none</code>/<code>0</code>, <code>xs</code> (0.25rem), <code>sm</code>/<code>small</code> (0.5rem), <code>md</code>/<code>normal</code> (1rem), <code>lg</code>/<code>large</code> (1.5rem), <code>xl</code>/<code>mega</code> (2.25rem)</td></tr><tr><td>Align / Justify</td><td><code>.fz-stack--align-*</code> / <code>[align="*"]</code>, <code>.fz-stack--justify-*</code> / <code>[justify="*"]</code></td><td>Align: <code>start|center|end|stretch|baseline</code>; Justify: <code>start|center|end|between|around|evenly</code></td></tr><tr><td>Divided</td><td><code>.fz-stack--divided</code> / <code>[divided]</code></td><td>Adds 1px border between sibling items</td></tr><tr><td>Spacer</td><td><code>.fz-stack__spacer</code></td><td><code>flex: 1 1 auto</code> pushes trailing items to the edge</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="grids">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#grids" aria-label="Link to section">#</a>Responsive Grids (.fz-grid)</h2>
+  
+        <p>By default, <code>.fz-grid</code> uses <code>repeat(auto-fit, minmax(min(260px, 100%), 1fr))</code>. Explicit column counts automatically collapse to 2 columns at <code>&lt;= 768px</code> and 1 column at <code>&lt;= 480px</code> unless <code>.fz-grid--fixed</code> / <code>[fixed]</code> is set.</p>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Auto-fit &amp; Explicit 3-Column Grid with Spans</h3>
+      
+    </div>
+  <div class="doc-preview"><div class="fz-stack fz-stack--gap-lg">
+  <div>
+    <h4 style="margin: 0 0 0.5rem;">Auto-fit (<code>.fz-grid--min-sm</code>)</h4>
+    <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 1</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 2</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 3</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 4</div>
+    </div>
+  </div>
+  <div>
+    <h4 style="margin: 0 0 0.5rem;">Explicit 3-Column Grid with Spans</h4>
+    <div class="fz-grid fz-grid--cols-3 fz-grid--gap-sm">
+      <div class="fz-col-span-full" style="background: #e0f2fe; padding: 0.85rem; border-radius: 6px;"><code>.fz-col-span-full</code></div>
+      <div class="fz-col-span-2" style="background: #e2e8f0; padding: 0.85rem; border-radius: 6px;"><code>.fz-col-span-2</code></div>
+      <div style="background: #e2e8f0; padding: 0.85rem; border-radius: 6px;">Col 3</div>
+    </div>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-stack fz-stack--gap-lg&quot;&gt;
+  &lt;div&gt;
+    &lt;h4 style=&quot;margin: 0 0 0.5rem;&quot;&gt;Auto-fit (&lt;code&gt;.fz-grid--min-sm&lt;/code&gt;)&lt;/h4&gt;
+    &lt;div class=&quot;fz-grid fz-grid--min-sm fz-grid--gap-md&quot;&gt;
+      &lt;div style=&quot;background: #e2e8f0; padding: 0.9rem; border-radius: 6px;&quot;&gt;Auto 1&lt;/div&gt;
+      &lt;div style=&quot;background: #e2e8f0; padding: 0.9rem; border-radius: 6px;&quot;&gt;Auto 2&lt;/div&gt;
+      &lt;div style=&quot;background: #e2e8f0; padding: 0.9rem; border-radius: 6px;&quot;&gt;Auto 3&lt;/div&gt;
+      &lt;div style=&quot;background: #e2e8f0; padding: 0.9rem; border-radius: 6px;&quot;&gt;Auto 4&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h4 style=&quot;margin: 0 0 0.5rem;&quot;&gt;Explicit 3-Column Grid with Spans&lt;/h4&gt;
+    &lt;div class=&quot;fz-grid fz-grid--cols-3 fz-grid--gap-sm&quot;&gt;
+      &lt;div class=&quot;fz-col-span-full&quot; style=&quot;background: #e0f2fe; padding: 0.85rem; border-radius: 6px;&quot;&gt;&lt;code&gt;.fz-col-span-full&lt;/code&gt;&lt;/div&gt;
+      &lt;div class=&quot;fz-col-span-2&quot; style=&quot;background: #e2e8f0; padding: 0.85rem; border-radius: 6px;&quot;&gt;&lt;code&gt;.fz-col-span-2&lt;/code&gt;&lt;/div&gt;
+      &lt;div style=&quot;background: #e2e8f0; padding: 0.85rem; border-radius: 6px;&quot;&gt;Col 3&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Option</th><th>Classes / Attributes</th><th>Values / Notes</th></tr></thead><tbody><tr><td>Auto-fit min</td><td><code>.fz-grid--min-&lt;k&gt;</code> / <code>[min="&lt;k&gt;"]</code></td><td><code>sm</code> (180px), <code>md</code> (260px), <code>lg</code> (340px), <code>xl</code> (440px)</td></tr><tr><td>Explicit columns</td><td><code>.fz-grid--cols-&lt;n&gt;</code> / <code>.cols-&lt;n&gt;</code> / <code>[cols="&lt;n&gt;"]</code></td><td><code>1, 2, 3, 4, 5, 6, 12</code></td></tr><tr><td>Gap</td><td><code>.fz-grid--gap-&lt;k&gt;</code> / <code>[gap="&lt;k&gt;"]</code></td><td><code>none|0|xs|sm|small|md|normal|lg|large|xl|mega</code></td></tr><tr><td>Align items</td><td><code>.fz-grid--align-*</code> / <code>[align="*"]</code></td><td><code>start|center|end|stretch</code></td></tr><tr><td>Column spans</td><td><code>.fz-col-span-&lt;n&gt;</code> / <code>[col-span="&lt;n&gt;"]</code></td><td><code>2, 3, 4, 5, 6, full</code></td></tr><tr><td>Disable collapse</td><td><code>.fz-grid--fixed</code> / <code>[fixed]</code></td><td>Keeps column count across mobile breakpoints</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="css-vars">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#css-vars" aria-label="Link to section">#</a>CSS Custom Properties</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Utility</th><th>Variable</th><th>Default</th></tr></thead><tbody><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-color</code></td><td><code>#dbdbdb</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-thickness</code></td><td><code>1px</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-style</code></td><td><code>solid</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-spacing</code></td><td><code>1rem</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-label-color</code></td><td><code>#6d6d6d</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-label-size</code></td><td><code>0.82rem</code></td></tr><tr><td><code>.fz-divider</code></td><td><code>--fz-divider-gap</code></td><td><code>0.75rem</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-gap</code></td><td><code>1rem</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-direction</code></td><td><code>column</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-align</code></td><td><code>stretch</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-justify</code></td><td><code>flex-start</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-wrap</code></td><td><code>nowrap</code></td></tr><tr><td><code>.fz-stack</code></td><td><code>--fz-stack-divider-color</code></td><td><code>#dbdbdb</code></td></tr><tr><td><code>.fz-grid</code></td><td><code>--fz-grid-gap</code></td><td><code>1rem</code></td></tr><tr><td><code>.fz-grid</code></td><td><code>--fz-grid-min-width</code></td><td><code>260px</code></td></tr></tbody></table></div>
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="cards.html">
+    <div class="doc-rel-title">Cards</div>
+    <div class="doc-rel-tag">fz-card</div>
+    <div class="doc-rel-reason">Place cards inside .fz-grid for responsive dashboards.</div>
+  </a>
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Combine with .fz-stack__spacer for section headers and toolbars.</div>
+  </a>
+  <a class="doc-rel-card" href="foundations.html">
+    <div class="doc-rel-title">Design Foundations</div>
+    <div class="doc-rel-tag">Tokens</div>
+    <div class="doc-rel-reason">Shared gap scale and 26-color palette used by dividers.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="foundations.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Design Foundations</span></a>
+  <a class="doc-pager-link doc-pager-next" href="app-frame.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">App Frame &amp; Sidebar</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#dividers">Dividers (.fz-divider)</a>
+          <a class="doc-toc-link" href="#stacks">Stacks &amp;amp; Toolbars (.fz-stack)</a>
+          <a class="doc-toc-link" href="#grids">Responsive Grids (.fz-grid)</a>
+          <a class="doc-toc-link" href="#css-vars">CSS Custom Properties</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

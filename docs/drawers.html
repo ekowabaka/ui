@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawers — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/drawers.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" aria-current="page" class="doc-nav-link is-active"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overlays &amp; Feedback</div>
+          <h1 class="doc-h1">Drawers</h1>
+          <p class="doc-summary">Edge-anchored slide-over sheets (<code>right</code>, <code>left</code>, <code>top</code>, <code>bottom</code>) built on native <code>&lt;dialog&gt;</code>, mirroring <code>&lt;fz-dialog&gt;</code>’s lifecycle, scroll lock, and event API.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-drawer&gt;</span><span class="doc-chip doc-chip--css">dialog.fz-drawer</span><span class="doc-chip doc-chip--css">dist/css/drawers.css</span><a class="doc-chip doc-chip-link" href="llms/drawers.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>All 4 Edge Placements</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Open Interactive Slide-Over Drawers</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><button type="button" color="blue" id="dr-right">Right (Default)</button>
+<button type="button" outline color="blue" id="dr-left">Left</button>
+<button type="button" outline color="green" id="dr-top">Top</button>
+<button type="button" outline color="purple" id="dr-bottom">Bottom</button></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-drawer id=&quot;inspector&quot; placement=&quot;right&quot; size=&quot;normal&quot; heading=&quot;Inspector&quot; blue&gt;
+  &lt;p&gt;Slide-over body content scrolls independently.&lt;/p&gt;
+  &lt;div slot=&quot;footer&quot;&gt;
+    &lt;button type=&quot;button&quot; outline data-drawer-close=&quot;cancel&quot;&gt;Cancel&lt;/button&gt;
+    &lt;button type=&quot;button&quot; color=&quot;blue&quot; data-drawer-close=&quot;apply&quot;&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/fz-drawer&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="comparison">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#comparison" aria-label="Link to section">#</a>Dialog vs Drawer Differences</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Feature</th><th><code>&lt;fz-dialog&gt;</code></th><th><code>&lt;fz-drawer&gt;</code></th></tr></thead><tbody><tr><td>Native <code>&lt;dialog&gt;</code>, events, slots, parts, scroll lock</td><td>Yes</td><td>Yes (identical API)</td></tr><tr><td>Placement</td><td>Centered (or <code>top</code>)</td><td><code>right</code> (def), <code>left</code>, <code>top</code>, <code>bottom</code></td></tr><tr><td>Corner radius modifiers</td><td><code>sharp|subtle|curved</code></td><td>Not supported (edge-flush)</td></tr><tr><td><code>alert</code> boolean attribute</td><td>Yes</td><td>No (use <code>role="alertdialog"</code>)</td></tr><tr><td>Programmatic helper</td><td><code>fzui.dialog()</code> / <code>.alert()</code> / <code>.confirm()</code></td><td>None (control element directly)</td></tr><tr><td>Close trigger attributes</td><td><code>[data-dialog-close]</code>, <code>[dialog-close]</code></td><td><code>[data-drawer-close]</code>, <code>[drawer-close]</code>, <code>[data-dialog-close]</code></td></tr></tbody></table></div>
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <p><strong>Attributes &amp; Props:</strong> <code>open</code>, <code>placement</code> (<code>right|left|top|bottom</code>, plus boolean shortcuts), <code>heading</code>, <code>label</code>/<code>aria-label</code>, <code>role="alertdialog"</code>, <code>non-modal</code>/<code>modal="false"</code>, <code>persistent</code>/<code>static</code>, <code>no-close</code>/<code>non-closable</code>/<code>closable="false"</code>, <code>no-backdrop-close</code>, <code>no-escape</code>, <code>returnValue</code>.</p>
+        <p><strong>Sizes:</strong> <code>small</code> (<code>320px</code>), <code>normal</code> (<code>420px</code> default), <code>large</code> (<code>560px</code>), <code>mega</code> (<code>720px</code>), <code>full</code>/<code>fullscreen</code> (<code>100vw × 100dvh</code>). <strong>Layers:</strong> <code>0..3</code> (default <code>3</code>). <strong>Classifications:</strong> <code>info|success|warning|error|danger</code> (3px inner edge bar). <strong>Colors:</strong> all except <code>white</code>.</p>
+        <p><strong>Methods:</strong> <code>showModal()</code>, <code>show()</code>, <code>close(returnValue?, reason = 'api')</code>, <code>toggle()</code>. <strong>Events:</strong> <code>open</code>, <code>cancel</code> (cancelable), <code>before-close</code> (cancelable), <code>close</code>.</p>
+        <p><strong>CSS custom properties (<code>--fz-drawer-*</code>):</strong> <code>size</code>, <code>bg</code>, <code>border-color</code>, <code>divider-color</code>, <code>accent-color</code>, <code>accent-bar</code>, <code>header-bg</code>, <code>header-padding</code>, <code>footer-bg</code>, <code>footer-padding</code>, <code>body-padding</code>, <code>title-color</code>, <code>title-font-size</code>, <code>body-color</code>, <code>close-color</code>, <code>focus-color</code>, <code>icon-color</code>, <code>box-shadow</code>, <code>backdrop</code>, <code>backdrop-filter</code>, <code>font-size</code>, <code>line-height</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>DrawerComponent</code> (from <code>js/fzui.js</code>); pure-CSS <code>dialog.fz-drawer</code> supports <code>right</code>/<code>left</code> placement modifiers.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="dialogs.html">
+    <div class="doc-rel-title">Dialogs</div>
+    <div class="doc-rel-tag">fz-dialog</div>
+    <div class="doc-rel-reason">Centered modal sibling with Promise helpers.</div>
+  </a>
+  <a class="doc-rel-card" href="app-frame.html">
+    <div class="doc-rel-title">App Frame &amp; Sidebar</div>
+    <div class="doc-rel-tag">fz-app-frame</div>
+    <div class="doc-rel-reason">Built-in responsive mobile drawer for main navigation.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="dialogs.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Dialogs</span></a>
+  <a class="doc-pager-link doc-pager-next" href="tooltips.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Tooltips</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">All 4 Edge Placements</a>
+          <a class="doc-toc-link" href="#comparison">Dialog vs Drawer Differences</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+    <fz-drawer id="docs-dr-right" placement="right" size="small" heading="Right Drawer" blue>
+      <p style="margin:0;">Default slide-over edge for detail views, filters, and settings panels.</p>
+      <div slot="footer"><button type="button" color="blue" data-drawer-close="done">Done</button></div>
+    </fz-drawer>
+    <fz-drawer id="docs-dr-left" placement="left" size="small" heading="Left Drawer" blue>
+      <p style="margin:0;">Commonly used for secondary navigation or filter sidebars.</p>
+      <div slot="footer"><button type="button" outline data-drawer-close="close">Close</button></div>
+    </fz-drawer>
+    <fz-drawer id="docs-dr-top" placement="top" size="small" heading="Top Drawer" green>
+      <p style="margin:0;">Slides down from the top edge of the viewport.</p>
+      <div slot="footer"><button type="button" outline data-drawer-close="close">Close</button></div>
+    </fz-drawer>
+    <fz-drawer id="docs-dr-bottom" placement="bottom" size="small" heading="Bottom Sheet" purple>
+      <p style="margin:0;">Slides up from the bottom edge of the viewport.</p>
+      <div slot="footer"><button type="button" outline data-drawer-close="close">Close</button></div>
+    </fz-drawer>
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  [['dr-right', 'docs-dr-right'], ['dr-left', 'docs-dr-left'], ['dr-top', 'docs-dr-top'], ['dr-bottom', 'docs-dr-bottom']].forEach(function (pair) {
+    var btn = document.getElementById(pair[0]);
+    var dr = document.getElementById(pair[1]);
+    if (btn && dr) btn.addEventListener('click', function () { dr.showModal(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2639 @@
+# Fahodzi UI (fzui) — Full LLM Reference
+
+> Package: `@ekowabaka/ui` v0.2.0 (Composer: `ekowabaka/ui`) · Init: `fzui.initialize()` · 28 custom elements · 24 CSS bundles
+
+## Critical Rules for Code Generation
+
+- Call `fzui.initialize()` once before using any `<fz-*>` custom element. It registers all 28 elements.
+- Mind the non-`--fz-` CSS custom property prefixes: `<fz-card>` uses `--card-*`, `<fz-callout>`/`<fz-notification>` use `--callout-*`, `<fz-dropdown>` uses `--dropdown-*`, and `<fz-file-upload>` uses `--fz-upload-*`. All other components use `--fz-<name>-*`.
+- Root `js/fzui.js` exports `initialize`, `notify`, `dialog`, and 19 component classes. It does NOT re-export `AppFrameComponent`, `SidebarComponent`, `SidebarItemComponent`, `DropdownComponent`, `MenuComponent`, `MenuItemComponent`, `MenuSeparatorComponent`, `CardComponent`, or `AvatarComponent` — those are registered by `initialize()` and exported from their own `js/components/*` files.
+- `<fz-avatar>` uses slots (`slot="image"`, `slot="name"`, `slot="subname"`), NOT `src` or `name` attributes. Valid sizes are `mini` (24px), `small` (40px), `default`/`normal` (64px), `large` (96px), and `mega` (128px) — there is no `size="medium"` and no `dist/css/avatars.css`.
+- Clicking `<fz-menu-item>` inside `<fz-dropdown>` does NOT auto-close the dropdown. Attach a click listener and call `dropdown.close()`. `<fz-menu-item>` and `<fz-menu-separator>` warn in the console if placed outside `<fz-menu>`.
+- `<fz-tooltip>` defaults `open-delay` and `close-delay` to `0ms` when omitted (because `Number(null) === 0`); pass explicit positive integers if delay is desired. Tooltips emit no custom events.
+- `white` is excluded from color modifiers on: breadcrumbs, tabs, pagination, dialogs, drawers, popovers, switches, comboboxes, file-upload, progress, and skeletons. It is included on: cards, callouts, badges, tooltips, spinners, buttons, tables, dropdowns, menus, dividers, and sidebars.
+- Form-associated elements (`static formAssociated = true`, `ElementInternals`): `<fz-switch>`, `<fz-combobox>`, and `<fz-file-upload>`. `<fz-switch>` and `<fz-combobox>` expose `checkValidity()`/`reportValidity()`; `<fz-file-upload>` validates via its parent `<form>`.
+- `<fz-dialog>` and `<fz-drawer>` both wrap native `<dialog>` (browser top-layer, scroll lock, `showModal()`/`show()`/`close()`/`toggle()`, `<form method="dialog">`). `<fz-drawer>` has no `alert` boolean, no corner-radius modifiers, and no programmatic helper; it accepts `[data-drawer-close]`, `[drawer-close]`, and `[data-dialog-close]`.
+- Standard modifier syntax works interchangeably in most components: boolean attribute (`blue curved layer-2`), key-value attribute (`color="blue" corner="curved" layer="2"`), bare class (`.blue .curved .layer-2`), or BEM class (`.fz-card--blue .fz-card--curved .fz-card--layer-2`).
+
+## Quick Cheat Sheet (All 28 Custom Elements)
+
+| Tag | Class | Root Export | CSS Var Prefix | Form-Assoc. | Allows `white` |
+| --- | --- | --- | --- | --- | --- |
+| `<fz-app-frame>` | `AppFrameComponent` | No* | `--fz-app-frame-*` | No | Yes |
+| `<fz-sidebar>` | `SidebarComponent` | No* | `--fz-sidebar-item-*` | No | Yes |
+| `<fz-sidebar-item>` | `SidebarItemComponent` | No* | `--fz-sidebar-item-*` | No | Yes |
+| `<fz-breadcrumb>` | `BreadcrumbComponent` | Yes | `--fz-breadcrumb-*` | No | No |
+| `<fz-breadcrumb-item>` | `BreadcrumbItemComponent` | Yes | `--fz-breadcrumb-*` | No | No |
+| `<fz-tabs>` | `TabsComponent` | Yes | `--fz-tabs-*` | No | No |
+| `<fz-tab>` | `TabComponent` | Yes | `--fz-tabs-*` | No | No |
+| `<fz-tab-panel>` | `TabPanelComponent` | Yes | `--fz-tabs-*` | No | No |
+| `<fz-pagination>` | `PaginationComponent` | Yes | `--fz-pagination-*` | No | No |
+| `<fz-dropdown>` | `DropdownComponent` | No* | `--dropdown-*` | No | Yes |
+| `<fz-menu>` | `MenuComponent` | No* | `--fz-menu-*` | No | Yes |
+| `<fz-menu-item>` | `MenuItemComponent` | No* | `--fz-menu-item-*` | No | Yes |
+| `<fz-menu-separator>` | `MenuSeparatorComponent` | No* | `--fz-menu-separator-*` | No | Yes |
+| `<fz-switch>` | `SwitchComponent` | Yes | `--fz-switch-*` | Yes | No |
+| `<fz-combobox>` | `ComboboxComponent` | Yes | `--fz-combobox-*` | Yes | No |
+| `<fz-file-upload>` | `FileUploadComponent` | Yes | `--fz-upload-*` | Yes | No |
+| `<fz-card>` | `CardComponent` | No* | `--card-*` | No | Yes |
+| `<fz-avatar>` | `AvatarComponent` | No* | `--fz-avatar-*` | No | Yes |
+| `<fz-badge>` | `BadgeComponent` | Yes | `--fz-badge-*` | No | Yes |
+| `<fz-callout>` | `CalloutComponent` | Yes | `--callout-*` | No | Yes |
+| `<fz-notification>` | `NotificationComponent` | Yes | `--callout-*` | No | Yes |
+| `<fz-dialog>` | `DialogComponent` | Yes | `--fz-dialog-*` | No | No |
+| `<fz-drawer>` | `DrawerComponent` | Yes | `--fz-drawer-*` | No | No |
+| `<fz-tooltip>` | `TooltipComponent` | Yes | `--fz-tooltip-*` | No | Yes |
+| `<fz-popover>` | `PopoverComponent` | Yes | `--fz-popover-*` | No | No |
+| `<fz-spinner>` | `SpinnerComponent` | Yes | `--fz-spinner-*` | No | Yes |
+| `<fz-progress>` | `ProgressComponent` | Yes | `--fz-progress-*` | No | No |
+| `<fz-skeleton>` | `SkeletonComponent` | Yes | `--fz-skeleton-*` | No | No |
+
+*Registered by `fzui.initialize()`; exported from individual `js/components/*` modules rather than root `js/fzui.js`.
+
+---
+# Fahodzi UI
+
+> A lightweight, framework-agnostic UI library combining modular SCSS styles and 28 Shadow-DOM Web Components for fast, accessible web interfaces.
+
+## Installation
+
+Fahodzi UI (`fzui`) ships prebuilt JS/CSS bundles in `dist/`, modular component stylesheets in `dist/css/`, and raw SCSS/JS sources in `sass/` and `js/`.
+
+```bash
+npm install @ekowabaka/ui
+```
+
+```bash
+composer require ekowabaka/ui
+```
+
+| Bundle / Export | Path | Use Case |
+| --- | --- | --- |
+| Full stylesheet | `dist/fzui.css` / `dist/fzui.min.css` | All global styles, tokens, utilities, and component modifier rules |
+| Full JS (UMD) | `dist/fzui.js` / `dist/fzui.min.js` | Exposes global `fzui` with `initialize()`, classes, `notify()`, and `dialog()` |
+| Individual CSS | `dist/css/<name>.css` (24 modules) | Import only needed modules (`@ekowabaka/ui/css/buttons.css`, etc.) |
+| SCSS sources | `sass/fzui.scss` & `sass/_*.scss` | Compile inside your own Sass pipeline for deep theming |
+
+## Quick Start
+
+### Option 1: Direct Script & Stylesheet
+
+Include the compiled bundles and call `fzui.initialize()` once to register all 28 custom elements.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="dist/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="dist/fzui.js"></script>
+  <script>fzui.initialize();</script>
+</head>
+<body>
+  <fz-app-frame>
+    <fz-sidebar slot="sidebar">
+      <fz-sidebar-item selected>
+        <span slot="icon" class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </fz-sidebar-item>
+      <fz-sidebar-item>
+        <span slot="icon" class="material-symbols-outlined">settings</span>
+        Settings
+      </fz-sidebar-item>
+    </fz-sidebar>
+    <main>
+      <h1>Welcome</h1>
+      <button color="blue">Get Started</button>
+    </main>
+  </fz-app-frame>
+</body>
+</html>
+```
+
+### Option 2: ES Module Import
+
+```js
+import '@ekowabaka/ui/css';
+import { initialize, notify, dialog } from '@ekowabaka/ui';
+
+initialize();
+
+notify.success('Workspace ready', { title: 'Loaded' });
+const confirmed = await dialog.confirm('Deploy latest changes?');
+```
+
+> **Icons:** Several examples use [Google Material Symbols Outlined](https://fonts.google.com/icons) inside `slot="icon"`, or inline SVGs. Fahodzi UI does not bundle an icon font, so you can plug in any icon library or SVG markup.
+
+## How the Library Fits Together
+
+Every component follows a consistent two-layer design: **global SCSS** in `sass/` establishes design tokens, CSS custom properties, and host modifiers, while **Shadow-DOM Web Components** in `js/components/` encapsulate markup, slots, keyboard handling, and ARIA semantics.
+
+- **Design Tokens** (`sass/_colors.scss`, `_sizes.scss`, `_modifiers.scss`, `_typography.scss`): 26 palette colors, 5 size scales, 4 corner radii, and 4 elevation layers.
+- **Pure-CSS Primitives**: Buttons, forms, tables, dividers, stacks, and grids work with zero JavaScript required.
+- **Custom Elements**: 28 tags registered by `fzui.initialize()`, including 3 form-associated controls (`fz-switch`, `fz-combobox`, `fz-file-upload`).
+- **Programmatic Helpers**: `fzui.notify()` creates `<fz-callout>` toasts and `fzui.dialog()` creates Promise-based `<fz-dialog>` modals.
+
+Explore the visual diagrams and a full composed workspace example in [Architecture & Relations](architecture.md).
+
+## Explore by Category
+
+- [Architecture & Relations](architecture.md): Visual diagrams, z-index stack, and a live composed dashboard demo.
+- [Design Foundations](foundations.md): Color palette, typography scale, sizes, corners, elevation layers, and modifier syntax.
+- [Layout Utilities](layout-utilities.md): CSS primitives for dividers, flex stacks/toolbars, and responsive grids.
+- [App Frame & Sidebar](app-frame.md): Responsive app shell, collapsible icon rail, nested sidebars, and breadcrumbs/tabs/pagination.
+- [Buttons & Forms](forms.md): Styled buttons, standard/grid forms, switches, searchable comboboxes, and file uploads.
+- [Cards, Tables & Badges](cards.md): Media cards, dotted-column data tables, user avatars, and status badges.
+- [Callouts, Dialogs & Overlays](dialogs.md): Inline alerts, toast notifications, native top-layer dialogs/drawers, tooltips, and popovers.
+- [Spinners, Progress & Skeletons](spinners.md): Indeterminate spinners, determinate progress bars, and shimmering placeholders.
+
+## Building from Source
+
+```bash
+# Build production bundles (dist/fzui.{js,min.js,css,min.css} + dist/css/*.css)
+npm run build
+
+# Build Handlebars example pages (demo/*.html)
+npm run build:examples
+
+# Build both bundles and demo pages
+npm run build:all
+
+# Watch mode
+npm run watch
+npm run watch:examples
+```
+
+## Related Components
+
+- [Architecture & Relations](architecture.md) (`System Map`): See how tokens, SCSS modules, Web Components, and helpers connect.
+- [Design Foundations](foundations.md) (`Tokens`): Inspect all 26 colors, corners, elevation layers, and modifier rules.
+- [Master Reference Index](reference.md) (`28 Tags / 24 CSS`): Look up every element, export, CSS bundle, event, and prefix in one table.
+
+---
+
+# Architecture & Component Relations
+
+> Understand how Fahodzi UI layers design tokens, CSS utilities, Shadow-DOM Web Components, form-associated controls, and programmatic overlay helpers into one coherent system.
+
+## 1. Four-Layer Architecture
+
+Every visual and interactive primitive in `fzui` flows upward from shared Sass tokens through global CSS and Shadow-DOM custom elements:
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│ LAYER 4 · PROGRAMMATIC HELPERS (js/fzui.js)                             │
+│   fzui.notify() → <fz-callout>                                          │
+│   fzui.dialog() / .alert() / .confirm() → <fz-dialog>                   │
+│   fzui.initialize() → registers all 28 custom elements                  │
+└────────────────────────────────────▲────────────────────────────────────┘
+┌────────────────────────────────────┴────────────────────────────────────┐
+│ LAYER 3 · SHADOW-DOM WEB COMPONENTS (js/components/* · 28 elements)     │
+│   Shell/Nav: fz-app-frame, fz-sidebar, fz-sidebar-item, fz-breadcrumb,  │
+│              fz-breadcrumb-item, fz-tabs, fz-tab, fz-tab-panel,         │
+│              fz-pagination, fz-dropdown, fz-menu, fz-menu-item,         │
+│              fz-menu-separator                                          │
+│   Forms/UI:  fz-switch, fz-combobox, fz-file-upload, fz-card,           │
+│              fz-avatar, fz-badge, fz-callout, fz-notification,          │
+│              fz-dialog, fz-drawer, fz-tooltip, fz-popover,              │
+│              fz-spinner, fz-progress, fz-skeleton                       │
+└────────────────────────────────────▲────────────────────────────────────┘
+┌────────────────────────────────────┴────────────────────────────────────┐
+│ LAYER 2 · PURE-CSS PRIMITIVES & HOST MODIFIERS (sass/_*.scss · 24 CSS)  │
+│   .fz-divider, .fz-stack, .fz-grid, button/.button, .form-grid,         │
+│   .form-element, .fz-table, .fz-badge-anchor, host CSS var theming      │
+└────────────────────────────────────▲────────────────────────────────────┘
+┌────────────────────────────────────┴────────────────────────────────────┐
+│ LAYER 1 · DESIGN TOKENS                                                 │
+│   _colors.scss (26 colors) · _sizes.scss (5 scales)                     │
+│   _modifiers.scss (4 corners, 4 layers) · _typography.scss              │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+## 2. App Shell & Navigation Composition
+
+Application layouts compose the structural shell (`<fz-app-frame>`) with named slots holding navigation, branding, search, and account controls:
+
+```text
+<fz-app-frame>
+├── header
+│   ├── slot="logo"     → <img src="logo.png" alt="Brand" />
+│   ├── slot="search"   → <input type="search" />
+│   └── slot="topnav"   → <fz-dropdown right no-arrow>
+│                           ├── <fz-avatar slot="button" size="mini">
+│                           └── <fz-menu> (<fz-menu-item>, <fz-menu-separator>)
+├── aside (slot="sidebar")
+│   └── <fz-sidebar color="blue">
+│       ├── <fz-sidebar-item selected>
+│       └── <fz-sidebar-item expanded>
+│           └── nested <fz-sidebar> (auto-slotted into slot="subitems")
+├── main (default slot)
+│   ├── <fz-breadcrumb> → <fz-breadcrumb-item> (last auto-marked current)
+│   ├── <fz-tabs> → <fz-tab slot="tab"> + <fz-tab-panel>
+│   └── .fz-table / <fz-card> / <fz-callout> + <fz-pagination>
+└── footer (slot="footer")
+```
+
+## 3. Form & Validation Architecture
+
+Standard HTML controls and 3 custom **form-associated Web Components** share identical control heights (`34px` / `42px` / `48px`), validation classes (`.form-error`, `.form-warning`, `.form-success`), and native `FormData` submission.
+
+```text
+<form> or <form class="form-grid"> [size: normal (34px) | large (42px) | mega (48px)]
+├── Native CSS controls: <input>, <select>, <textarea>, checkbox/radio, <fieldset>/<legend>, .form-submit-area
+├── Form-associated Web Components (ElementInternals / FormData):
+│   ├── <fz-switch name="..." value="on">        (checkValidity, reportValidity, reset, disabled)
+│   ├── <fz-combobox name="..." multiple>        (wraps <option>/<optgroup>; checkValidity, reportValidity, reset)
+│   └── <fz-file-upload name="..." accept="..."> (File/FormData, max-size, max-files; parent form validation)
+└── Shared validation state classes: .form-error · .form-warning · .form-success
+```
+
+| Component | `formAssociated` | `FormData` Output | `checkValidity()` / `reportValidity()` | `formResetCallback()` |
+| --- | --- | --- | --- | --- |
+| `<fz-switch>` | Yes | `value` (default `"on"`) if checked; else `null` | Yes (both methods exposed) | Restores initial `checked` state |
+| `<fz-combobox>` | Yes | Single string or multi-entry `FormData` | Yes (both methods exposed) | Restores initial selection & clears query |
+| `<fz-file-upload>` | Yes | `File` or multi-entry `FormData` | Via parent `form.checkValidity()` (no wrapper methods) | Calls `clear()` & revokes object URLs |
+
+## 4. Overlay & Feedback Stacking Order
+
+Floating overlays use a deliberate `z-index` ladder so transient hints never hide behind panels, while modal dialogs and slide-over drawers occupy the browser's native **top layer** (`<dialog>`).
+
+```text
+TOP LAYER      : <fz-dialog> & <fz-drawer> (native <dialog>::backdrop + focus trap + scroll lock)
+z-index: 9999  : .fz-notification-container (toast stack created by fzui.notify())
+z-index: 1100  : <fz-tooltip> (--fz-tooltip-z-index · hover/focus/click micro-hints)
+z-index: 1050  : <fz-popover> (--fz-popover-z-index · rich anchored dialog panels)
+z-index: 1000  : <fz-callout> (--callout-z-index) & <fz-combobox> listbox (--fz-combobox-z-index)
+DOCUMENT FLOW  : <fz-dropdown> · <fz-card> · .fz-table · .fz-badge-anchor
+```
+
+Use [Callouts](callouts.md) for inline feedback, [Tooltips](tooltips.md) for brief labels, [Popovers](popovers.md) for anchored mini-forms/details, [Drawers](drawers.md) for side panels and editors, and [Dialogs](dialogs.md) for focused confirmations or tasks.
+
+## 5. Live Composed Mini-App Example
+
+This interactive workspace demonstrates how 10+ fzui primitives collaborate cleanly in real code: `.fz-stack`, `.fz-grid`, `<fz-tabs>`, `.fz-table`, `<fz-badge>`, `<fz-pagination>`, `<fz-dropdown>` + `<fz-menu>`, `<fz-drawer>`, `<fz-dialog>`, and `fzui.notify()`.
+
+### Team Directory Workspace
+
+Switch tabs, inspect a member in the slide-over drawer, open the row action menu, paginate, or trigger a confirmation dialog.
+
+```html
+<div class="fz-stack fz-stack--gap-md">
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+    <strong style="font-size: 1.05rem;">Team Members</strong>
+    <fz-badge soft blue value="18"></fz-badge>
+    <span class="fz-stack__spacer"></span>
+    <button type="button" size="small" outline id="arch-refresh-btn">Refresh</button>
+    <button type="button" size="small" color="blue" id="arch-invite-btn">Invite Member</button>
+  </div>
+
+  <fz-tabs pills id="arch-tabs">
+    <fz-tab panel="directory" active>Directory <span slot="badge">18</span></fz-tab>
+    <fz-tab panel="roles">Roles</fz-tab>
+
+    <fz-tab-panel name="directory">
+      <div class="fz-stack fz-stack--gap-md">
+        <table class="fz-table subtle hover">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th style="width: 120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <fz-avatar size="mini">
+                  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+                  <span slot="name">Ama Mensah</span>
+                </fz-avatar>
+              </td>
+              <td>Lead Designer</td>
+              <td><fz-badge soft success dot>Active</fz-badge></td>
+              <td>
+                <fz-dropdown right no-arrow id="arch-row-dd">
+                  <button slot="button" size="mini" outline>Actions</button>
+                  <fz-menu>
+                    <fz-menu-item id="arch-view-btn">Inspect in Drawer</fz-menu-item>
+                    <fz-menu-separator></fz-menu-separator>
+                    <fz-menu-item id="arch-remove-btn">Remove Member</fz-menu-item>
+                  </fz-menu>
+                </fz-dropdown>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <fz-avatar size="mini">
+                  <img slot="image" src="assets/img/avatar.jpg" alt="Kofi Boateng" />
+                  <span slot="name">Kofi Boateng</span>
+                </fz-avatar>
+              </td>
+              <td>Frontend Engineer</td>
+              <td><fz-badge soft warning dot>Away</fz-badge></td>
+              <td><button type="button" size="mini" outline id="arch-view-kofi">Inspect</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <fz-pagination id="arch-pager" total-items="18" page-size="5" page="1" show-summary end></fz-pagination>
+      </div>
+    </fz-tab-panel>
+
+    <fz-tab-panel name="roles">
+      <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+        <fz-card layer="1">
+          <span slot="title">Admins</span>
+          <div>Full access to billing, members, and deployment keys.</div>
+        </fz-card>
+        <fz-card layer="1">
+          <span slot="title">Editors</span>
+          <div>Can edit content, review PRs, and publish releases.</div>
+        </fz-card>
+      </div>
+    </fz-tab-panel>
+  </fz-tabs>
+</div>
+```
+
+```js
+document.getElementById('arch-refresh-btn').addEventListener('click', () => {
+  fzui.notify.info('Directory synced from server.', { title: 'Refreshed' });
+});
+
+document.getElementById('arch-invite-btn').addEventListener('click', () => {
+  document.getElementById('arch-invite-dialog').showModal();
+});
+
+document.getElementById('arch-view-btn').addEventListener('click', () => {
+  document.getElementById('arch-row-dd').close();
+  document.getElementById('arch-member-drawer').showModal();
+});
+
+document.getElementById('arch-view-kofi').addEventListener('click', () => {
+  document.getElementById('arch-member-drawer').showModal();
+});
+
+document.getElementById('arch-remove-btn').addEventListener('click', async () => {
+  document.getElementById('arch-row-dd').close();
+  const ok = await fzui.dialog.confirm('Remove Ama Mensah from the workspace?', {
+    title: 'Remove Member',
+    classification: 'danger',
+    confirmText: 'Remove',
+  });
+  if (ok) fzui.notify.success('Member removed.');
+});
+
+document.getElementById('arch-pager').addEventListener('page-change', (e) => {
+  fzui.notify('Showing page ' + e.detail.page + ' of ' + e.detail.totalPages, { duration: 2200 });
+});
+```
+
+## Related Components
+
+- [App Frame & Sidebar](app-frame.md) (`fz-app-frame`): Responsive outer shell that wraps composed pages.
+- [Layout Utilities](layout-utilities.md) (`.fz-stack / .fz-grid`): Zero-JS flex and grid composition helpers.
+- [Master Reference Index](reference.md) (`API Matrix`): Complete table of all 28 elements, exports, and CSS bundles.
+
+---
+
+# Design Foundations
+
+> Shared visual tokens from sass/_colors.scss, _sizes.scss, _modifiers.scss, and _typography.scss that power consistent modifiers across every fzui component.
+
+## Color Palette (26 Tokens)
+
+Each base color generates a `light-*` (+20% lightness) and `dark-*` (-20% lightness) shade, plus 6 grays, `black`, and `white`. Every key is exposed as `--fz-color-<name>` on `:root` along with `.bg-<name>` and `.fg-<name>` utility classes.
+
+| Token | Value |
+| --- | --- |
+| `red` | `#fc4e4e (±20% shades)` |
+| `blue` | `#21add3 (±20% shades)` |
+| `yellow` | `#ffb724 (±20% shades)` |
+| `green` | `#3bbf7e (±20% shades)` |
+| `purple` | `#c36ad1 (±20% shades)` |
+| `brown` | `#d06f06 (±20% shades)` |
+
+| Token | Value |
+| --- | --- |
+| `black` | `#000000` |
+| `gray-0` | `#242424` |
+| `gray-1` | `#494949` |
+| `gray-2` | `#6d6d6d` |
+| `gray-3` | `#929292` |
+| `gray-4` | `#b6b6b6` |
+| `gray-5` | `#dbdbdb` |
+| `white` | `#ffffff` |
+
+> **Where `white` is excluded:** Components with light default surfaces exclude `white` from color loops: **breadcrumbs, tabs, pagination, dialogs, drawers, popovers, switches, comboboxes, file-upload, progress, and skeletons**. All other color-enabled components (cards, callouts, badges, tooltips, spinners, buttons, tables, dropdowns, menus, dividers, sidebars) accept all 26 colors.
+
+## Size Scale
+
+| Token | Font Size | Button Padding | Form Control Height |
+| --- | --- | --- | --- |
+| `mini` | `12px` | `3px 6px` | — |
+| `small` | `14px` | `5px 12px` | — (`30px` in combobox) |
+| `normal` (default) | `14px` | `7px 15px` | `34px` |
+| `large` | `16px` | `10px 18px` | `42px` |
+| `mega` | `18px` | `12px 24px` | `48px` |
+
+## Corners & Elevation Layers
+
+**Corner Radii (sass/_modifiers.scss)**
+
+| Corner Modifier | Radius |
+| --- | --- |
+| `sharp` | `0px` |
+| `subtle` (default on most) | `3px` |
+| `curved` | `10px` |
+| `circle` / `pill` | `50%` (or `999px` in pill-based controls) |
+
+**Elevation Layers (sass/_modifiers.scss)**
+
+| Layer | Shadow Formula |
+| --- | --- |
+| `layer="0"` / `layer-0` | `0 0 0 rgba(0,0,0,0.2)` (flat) |
+| `layer="1"` / `layer-1` | `1.2px 1.2px 4px rgba(0,0,0,0.2)` |
+| `layer="2"` / `layer-2` | `3.6px 3.6px 12px rgba(0,0,0,0.2)` |
+| `layer="3"` / `layer-3` | `10.8px 10.8px 36px rgba(0,0,0,0.2)` |
+
+### Live Corner & Layer Comparison
+
+```html
+<fz-card sharp layer="0"><span slot="title">sharp · layer 0</span><div>Flat with square corners.</div></fz-card>
+<fz-card subtle layer="1"><span slot="title">subtle · layer 1</span><div>Default 3px radius and subtle shadow.</div></fz-card>
+<fz-card curved layer="2"><span slot="title">curved · layer 2</span><div>10px radius and raised shadow.</div></fz-card>
+<fz-card curved layer="3"><span slot="title">curved · layer 3</span><div>Highest elevation shadow.</div></fz-card>
+```
+
+## Typography & Utility Classes
+
+`sass/_typography.scss` defines base CSS variables on `:root` (`--fz-font-sans`, `--fz-font-mono`, `--fz-font-size-base: 1rem`, `--fz-line-height-base: 1.5`, `--fz-color-text: #242424`, `--fz-color-text-muted: #6d6d6d`).
+
+| Category | Classes |
+| --- | --- |
+| Families | `.font-sans`, `.font-mono` |
+| Weights | `.font-light` (300), `.font-normal` (400), `.font-medium` (500), `.font-semibold` (600), `.font-bold` (700), `.font-extrabold` (800) |
+| Sizes | `.text-xs` (12px), `.text-sm` (14px), `.text-base` (16px), `.text-lg` (18px), `.text-xl` (20px), `.text-2xl` (24px), `.text-3xl` (30px), `.text-4xl` (36px) |
+| Alignment | `.text-left`, `.text-center`, `.text-right`, `.text-justify` |
+| Helpers | `.text-muted`, `.text-truncate` |
+| Colors | `.bg-<color>`, `.fg-<color>` for all 26 palette colors |
+
+## Flexible Modifier Syntax
+
+Nearly all fzui components accept the same modifier in four interchangeable styles so you can write HTML that matches your codebase:
+
+```html
+<!-- 1. Boolean attribute -->
+<fz-card blue curved layer-2></fz-card>
+
+<!-- 2. Key-value attribute -->
+<fz-card color="blue" corner="curved" layer="2"></fz-card>
+
+<!-- 3. Bare utility class -->
+<fz-card class="blue curved layer-2"></fz-card>
+
+<!-- 4. BEM modifier class -->
+<fz-card class="fz-card--blue fz-card--curved fz-card--layer-2"></fz-card>
+```
+
+## Related Components
+
+- [Layout Utilities](layout-utilities.md) (`.fz-divider / .fz-stack / .fz-grid`): Compose spacing and layout around components using shared gap tokens.
+- [Buttons](buttons.md) (`.button`): Uses the full color, outline, size, and layer token set.
+- [Cards](cards.md) (`fz-card`): Showcases luminance-aware color theming, corners, and layers.
+
+---
+
+# Layout Utilities
+
+> Lightweight pure-CSS primitives for horizontal/vertical dividers, flex stacks/toolbars with spacers, and responsive auto-fit or explicit grids.
+
+## Dividers (.fz-divider)
+
+### Horizontal, Labeled, Styled & Vertical Dividers
+
+```html
+<div style="width: 100%; max-width: 720px;">
+  <hr class="fz-divider" />
+  <div class="fz-divider">OR</div>
+  <div class="fz-divider fz-divider--start fz-divider--dashed">Section Start</div>
+  <div class="fz-divider fz-divider--end fz-divider--dotted fz-divider--blue">Section End</div>
+  <hr class="fz-divider fz-divider--thick fz-divider--purple" />
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm" style="height: 36px;">
+    <span>Item A</span>
+    <hr class="fz-divider fz-divider--vertical" />
+    <span>Item B</span>
+    <div class="fz-divider fz-divider--vertical fz-divider--dashed"></div>
+    <span>Item C</span>
+  </div>
+</div>
+```
+
+| Option | Classes / Attributes | Effect |
+| --- | --- | --- |
+| Line style | `.fz-divider--dashed` / `[dashed]`, `.fz-divider--dotted` / `[dotted]` | Changes `--fz-divider-style` |
+| Thickness | `.fz-divider--thick` / `[thick]` | Sets `--fz-divider-thickness: 2px` |
+| Vertical | `.fz-divider--vertical` / `[vertical]` | Switches to vertical separator inside flex rows |
+| Label align | `.fz-divider--start` / `[align="start"]`, `.fz-divider--end` / `[align="end"]` | Pins non-`<hr>` label toward start or end |
+| Spacing | `flush` (`0`), `compact`/`small` (`0.5rem`), `spacious`/`large` (`1.75rem`) | Controls vertical/horizontal margin |
+| Colors | All 26 colors via `.fz-divider--<color>`, `.<color>`, `[<color>]`, `[color="…"]` | Tints line and label (except label on `white`) |
+
+## Stacks & Toolbars (.fz-stack)
+
+### Vertical Divided Stack & Horizontal Toolbar with Spacer
+
+```html
+<div class="fz-grid fz-grid--cols-2 fz-grid--gap-lg">
+  <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;">
+    <h4 style="margin: 0 0 0.75rem;">Vertical Divided Stack</h4>
+    <div class="fz-stack fz-stack--gap-sm fz-stack--divided">
+      <div>Profile settings</div>
+      <div>Notification preferences</div>
+      <div>API tokens &amp; webhooks</div>
+    </div>
+  </div>
+  <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem; background: #fff;">
+    <h4 style="margin: 0 0 0.75rem;">Horizontal Toolbar</h4>
+    <div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+      <strong>Users</strong>
+      <fz-badge soft blue value="24"></fz-badge>
+      <span class="fz-stack__spacer"></span>
+      <button type="button" class="button small">Export</button>
+      <button type="button" class="button small blue">Invite</button>
+    </div>
+  </div>
+</div>
+```
+
+| Option | Classes / Attributes | Values / Notes |
+| --- | --- | --- |
+| Direction | `.fz-stack--row` / `[row]` / `[horizontal]` / `[direction="row"]`, `.fz-stack--reverse` | Row defaults `align-items: center` |
+| Wrap / Inline | `.fz-stack--wrap` / `[wrap]`, `.fz-stack--inline` / `[inline]` | Enables wrapping or `inline-flex` |
+| Gap | `.fz-stack--gap-<k>` / `[gap="<k>"]` | `none`/`0`, `xs` (0.25rem), `sm`/`small` (0.5rem), `md`/`normal` (1rem), `lg`/`large` (1.5rem), `xl`/`mega` (2.25rem) |
+| Align / Justify | `.fz-stack--align-*` / `[align="*"]`, `.fz-stack--justify-*` / `[justify="*"]` | Align: `start\|center\|end\|stretch\|baseline`; Justify: `start\|center\|end\|between\|around\|evenly` |
+| Divided | `.fz-stack--divided` / `[divided]` | Adds 1px border between sibling items |
+| Spacer | `.fz-stack__spacer` | `flex: 1 1 auto` pushes trailing items to the edge |
+
+## Responsive Grids (.fz-grid)
+
+By default, `.fz-grid` uses `repeat(auto-fit, minmax(min(260px, 100%), 1fr))`. Explicit column counts automatically collapse to 2 columns at `<= 768px` and 1 column at `<= 480px` unless `.fz-grid--fixed` / `[fixed]` is set.
+
+### Auto-fit & Explicit 3-Column Grid with Spans
+
+```html
+<div class="fz-stack fz-stack--gap-lg">
+  <div>
+    <h4 style="margin: 0 0 0.5rem;">Auto-fit (<code>.fz-grid--min-sm</code>)</h4>
+    <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 1</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 2</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 3</div>
+      <div style="background: #e2e8f0; padding: 0.9rem; border-radius: 6px;">Auto 4</div>
+    </div>
+  </div>
+  <div>
+    <h4 style="margin: 0 0 0.5rem;">Explicit 3-Column Grid with Spans</h4>
+    <div class="fz-grid fz-grid--cols-3 fz-grid--gap-sm">
+      <div class="fz-col-span-full" style="background: #e0f2fe; padding: 0.85rem; border-radius: 6px;"><code>.fz-col-span-full</code></div>
+      <div class="fz-col-span-2" style="background: #e2e8f0; padding: 0.85rem; border-radius: 6px;"><code>.fz-col-span-2</code></div>
+      <div style="background: #e2e8f0; padding: 0.85rem; border-radius: 6px;">Col 3</div>
+    </div>
+  </div>
+</div>
+```
+
+| Option | Classes / Attributes | Values / Notes |
+| --- | --- | --- |
+| Auto-fit min | `.fz-grid--min-<k>` / `[min="<k>"]` | `sm` (180px), `md` (260px), `lg` (340px), `xl` (440px) |
+| Explicit columns | `.fz-grid--cols-<n>` / `.cols-<n>` / `[cols="<n>"]` | `1, 2, 3, 4, 5, 6, 12` |
+| Gap | `.fz-grid--gap-<k>` / `[gap="<k>"]` | `none\|0\|xs\|sm\|small\|md\|normal\|lg\|large\|xl\|mega` |
+| Align items | `.fz-grid--align-*` / `[align="*"]` | `start\|center\|end\|stretch` |
+| Column spans | `.fz-col-span-<n>` / `[col-span="<n>"]` | `2, 3, 4, 5, 6, full` |
+| Disable collapse | `.fz-grid--fixed` / `[fixed]` | Keeps column count across mobile breakpoints |
+
+## CSS Custom Properties
+
+| Utility | Variable | Default |
+| --- | --- | --- |
+| `.fz-divider` | `--fz-divider-color` | `#dbdbdb` |
+| `.fz-divider` | `--fz-divider-thickness` | `1px` |
+| `.fz-divider` | `--fz-divider-style` | `solid` |
+| `.fz-divider` | `--fz-divider-spacing` | `1rem` |
+| `.fz-divider` | `--fz-divider-label-color` | `#6d6d6d` |
+| `.fz-divider` | `--fz-divider-label-size` | `0.82rem` |
+| `.fz-divider` | `--fz-divider-gap` | `0.75rem` |
+| `.fz-stack` | `--fz-stack-gap` | `1rem` |
+| `.fz-stack` | `--fz-stack-direction` | `column` |
+| `.fz-stack` | `--fz-stack-align` | `stretch` |
+| `.fz-stack` | `--fz-stack-justify` | `flex-start` |
+| `.fz-stack` | `--fz-stack-wrap` | `nowrap` |
+| `.fz-stack` | `--fz-stack-divider-color` | `#dbdbdb` |
+| `.fz-grid` | `--fz-grid-gap` | `1rem` |
+| `.fz-grid` | `--fz-grid-min-width` | `260px` |
+
+## Related Components
+
+- [Cards](cards.md) (`fz-card`): Place cards inside .fz-grid for responsive dashboards.
+- [Badges](badges.md) (`fz-badge`): Combine with .fz-stack__spacer for section headers and toolbars.
+- [Design Foundations](foundations.md) (`Tokens`): Shared gap scale and 26-color palette used by dividers.
+
+---
+
+# App Frame & Sidebar
+
+> A responsive application shell (`<fz-app-frame>`) paired with a themable, nestable navigation sidebar (`<fz-sidebar>` and `<fz-sidebar-item>`).
+
+## Live Responsive App Shell
+
+Because `<fz-app-frame>` is a full-viewport layout shell, the demo below runs in an embedded frame so you can test the header, nested sidebar, topnav dropdown, and mobile drawer.
+
+> **Interactive Demo:** See `../examples/app-frame-demo.html` in the HTML docs.
+
+```html
+<fz-app-frame>
+  <img slot="logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+  <input slot="search" type="search" placeholder="Search workspace…" />
+  <fz-dropdown slot="topnav" right no-arrow>
+    <fz-avatar slot="button" size="mini">
+      <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+      <span slot="name">Ama</span>
+    </fz-avatar>
+    <fz-menu>
+      <fz-menu-item>Profile</fz-menu-item>
+      <fz-menu-separator></fz-menu-separator>
+      <fz-menu-item>Sign out</fz-menu-item>
+    </fz-menu>
+  </fz-dropdown>
+
+  <fz-sidebar slot="sidebar" color="blue">
+    <fz-sidebar-item selected>
+      <span slot="icon" class="material-symbols-outlined">dashboard</span>
+      Dashboard
+    </fz-sidebar-item>
+    <fz-sidebar-item expanded>
+      <span slot="icon" class="material-symbols-outlined">inventory_2</span>
+      Projects
+      <!-- Nested <fz-sidebar> auto-slots into slot="subitems" -->
+      <fz-sidebar>
+        <fz-sidebar-item>
+          <span slot="icon" class="material-symbols-outlined">folder</span>
+          Active
+        </fz-sidebar-item>
+      </fz-sidebar>
+    </fz-sidebar-item>
+  </fz-sidebar>
+
+  <main>Page content goes in the default slot</main>
+  <div slot="footer">Footer content</div>
+</fz-app-frame>
+```
+
+## Standalone Sidebar & Color Themes
+
+`<fz-sidebar>` inherits color variables down through nested items. Individual `<fz-sidebar-item>` elements can also override the color.
+
+### Colored Sidebars & Per-Item Override
+
+```html
+<div style="border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;">
+  <fz-sidebar color="blue">
+    <fz-sidebar-item selected>
+      <span slot="icon" class="material-symbols-outlined">dashboard</span>
+      Dashboard
+    </fz-sidebar-item>
+    <fz-sidebar-item>
+      <span slot="icon" class="material-symbols-outlined">analytics</span>
+      Analytics
+    </fz-sidebar-item>
+    <fz-sidebar-item color="red">
+      <span slot="icon" class="material-symbols-outlined">warning</span>
+      Alerts (override)
+    </fz-sidebar-item>
+  </fz-sidebar>
+</div>
+<div style="border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 8px 0;">
+  <fz-sidebar purple>
+    <fz-sidebar-item expanded>
+      <span slot="icon" class="material-symbols-outlined">folder</span>
+      Library
+      <fz-sidebar>
+        <fz-sidebar-item selected>Components</fz-sidebar-item>
+        <fz-sidebar-item>Tokens</fz-sidebar-item>
+      </fz-sidebar>
+    </fz-sidebar-item>
+  </fz-sidebar>
+</div>
+```
+
+## <fz-app-frame> API Reference
+
+**Attributes & Properties**
+
+| Attribute / Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | boolean (attr & prop) | `false` | Controls off-canvas drawer visibility at `<= 600px`. Automatically resets when crossing the `600px` media query boundary. |
+
+**Slots**
+
+| Slot | Landmark | Behavior |
+| --- | --- | --- |
+| `logo` | `<header>` | Applies `height: 100%; width: auto; object-fit: contain` to slotted `<img>`. |
+| `search` | `<header>` | Gets `flex-grow: 1; text-align: center`. |
+| `topnav` | `<header>` | Right side of header (e.g. account dropdown + avatar). |
+| `sidebar` | `<aside>` | 280px desktop, 64px icon rail (`<= 1024px`), drawer (`<= 600px`). |
+| *(default)* | `<main>` | Main scrollable page content. |
+| `footer` | `<footer>` | Bottom application footer. |
+
+**CSS Custom Properties**
+
+| CSS Custom Property | Default |
+| --- | --- |
+| `--fz-app-frame-sidebar-width` | `280px` |
+| `--fz-app-frame-sidebar-collapsed-width` | `64px` (active `<= 1024px`) |
+| `--fz-app-frame-drawer-width` | `280px` (active `<= 600px`, `max-width: 85%`) |
+| `--fz-app-frame-drawer-bg` | `#fff` |
+
+> **Exports & Pure CSS:** `AppFrameComponent`, `SidebarComponent`, and `SidebarItemComponent` are exported from `js/components/layouts/layouts.js` and registered by `fzui.initialize()`, though not re-exported at the root of `js/fzui.js`. `dist/css/sidebar.css` provides color-variable modifiers (`.fz-sidebar--<color>`, `.fz-sidebar-item--<color>`) for all 26 colors; `<fz-app-frame>` has no pure-CSS equivalent.
+
+## <fz-sidebar> & <fz-sidebar-item> API Reference
+
+| Element | Attribute / Prop | Description |
+| --- | --- | --- |
+| `fz-sidebar` | `color="<all-colors>"` / `[<color>]` / `.fz-sidebar--<color>` | Sets inherited selection/hover CSS variables for all descendant items. |
+| `fz-sidebar-item` | `selected` (boolean attr & prop) | Highlights item and sets `aria-current="page"` on host. |
+| `fz-sidebar-item` | `expanded` (boolean attr & prop) | Shows nested `subitems` and rotates caret 90deg. |
+| `fz-sidebar-item` | `has-children` (attr) / `hasChildren` (getter) | Auto-managed when `slot="subitems"` has elements. |
+| `fz-sidebar-item` | `color="<all-colors>"` / `[<color>]` / `.fz-sidebar-item--<color>` | Per-item color override. |
+
+| Slot on <fz-sidebar-item> | Purpose |
+| --- | --- |
+| `icon` | Leading icon (enlarged to `--fz-sidebar-item-compact-icon-size` at 601–1024px). |
+| *(default)* | Label text. Direct child `fz-sidebar` or `.sidebar` without `slot` auto-reassigns to `slot="subitems"`. |
+| `subitems` | Nested sidebar revealed when `expanded`. |
+
+**Sidebar CSS Custom Properties**
+
+| CSS Custom Property | Default |
+| --- | --- |
+| `--fz-sidebar-item-selected-bg` | `mix($blue, #fff, 18%)` |
+| `--fz-sidebar-item-selected-color` | darkened `$blue` |
+| `--fz-sidebar-item-hover-bg` | `mix($blue, #fff, 8%)` |
+| `--fz-sidebar-item-hover-color` | `black` |
+| `--fz-sidebar-item-selected-radius` | `5px` |
+| `--fz-sidebar-item-selected-font-weight` | `600` |
+| `--fz-sidebar-item-children-indent` | `16px` |
+| `--fz-sidebar-item-margin` | `2px 6px` |
+| `--fz-sidebar-item-padding` | `7px 15px` |
+| `--fz-sidebar-item-label-padding` | `3px 6px` |
+| `--fz-sidebar-item-compact-icon-size` | `28px` |
+
+### Keyboard & Accessibility
+
+- `<fz-app-frame>` renders semantic `<header>`, `<aside>`, `<main>`, and `<footer>` landmarks; pressing `Escape` closes the mobile drawer and returns focus to the hamburger button.
+- When `hasChildren` is true, `<fz-sidebar-item>` sets `role="button"`, `tabindex="0"`, and `aria-expanded`; click, `Enter`, or `Space` toggles `expanded`.
+- No custom events are dispatched by layout components. Honors `prefers-reduced-motion: reduce`.
+
+## Related Components
+
+- [Dropdown & Menu](dropdown-menu.md) (`fz-dropdown`): Typically placed in slot="topnav" with an avatar trigger.
+- [Avatars](avatars.md) (`fz-avatar`): Used in mini size inside the top navigation bar.
+- [Breadcrumbs](breadcrumbs.md) (`fz-breadcrumb`): Shows current location inside the main slot.
+
+---
+
+# Breadcrumbs
+
+> Semantic navigation trails with preset or custom separators, plain/bar/pills variants, icon slots, pure-CSS support, and automatic current-page marking.
+
+## Variants & Separators
+
+### Plain, Bar & Pills Variants
+
+```html
+<fz-breadcrumb>
+  <fz-breadcrumb-item href="#home">Home</fz-breadcrumb-item>
+  <fz-breadcrumb-item href="#docs">Docs</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Breadcrumbs</fz-breadcrumb-item>
+</fz-breadcrumb>
+
+<fz-breadcrumb bar chevron layer="1" curved>
+  <fz-breadcrumb-item href="#home">
+    <span slot="icon" class="material-symbols-outlined" style="font-size:16px;">home</span>
+    Home
+  </fz-breadcrumb-item>
+  <fz-breadcrumb-item href="#settings">Settings</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Security</fz-breadcrumb-item>
+</fz-breadcrumb>
+
+<fz-breadcrumb pills separator="arrow" purple>
+  <fz-breadcrumb-item href="#home">Home</fz-breadcrumb-item>
+  <fz-breadcrumb-item href="#team">Team</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Members</fz-breadcrumb-item>
+</fz-breadcrumb>
+```
+
+### Separators & Colors
+
+```html
+<fz-breadcrumb separator="gt" green>
+  <fz-breadcrumb-item href="#a">Root</fz-breadcrumb-item>
+  <fz-breadcrumb-item href="#b">Branch</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Leaf</fz-breadcrumb-item>
+</fz-breadcrumb>
+<fz-breadcrumb separator="dot" red size="small">
+  <fz-breadcrumb-item href="#a">2026</fz-breadcrumb-item>
+  <fz-breadcrumb-item href="#b">Reports</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Q4</fz-breadcrumb-item>
+</fz-breadcrumb>
+<fz-breadcrumb separator="::" size="large">
+  <fz-breadcrumb-item href="#a">App</fz-breadcrumb-item>
+  <fz-breadcrumb-item>Custom Separator</fz-breadcrumb-item>
+</fz-breadcrumb>
+```
+
+### Pure-CSS Equivalent (.fz-breadcrumb)
+
+```html
+<nav class="fz-breadcrumb fz-breadcrumb--bar fz-breadcrumb--chevron fz-breadcrumb--blue" aria-label="Pure CSS Breadcrumb">
+  <ol>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#item" aria-current="page">Shoes</a></li>
+  </ol>
+</nav>
+```
+
+## API Reference
+
+| Element | Attribute / Modifier | Values / Default | Notes |
+| --- | --- | --- | --- |
+| `fz-breadcrumb` | `label` / `aria-label` | Default `"Breadcrumbs"` | Sets `aria-label` on shadow `<nav>` (`label` wins). |
+| `fz-breadcrumb` | `separator` | `slash` (/), `chevron` (›), `gt` (>), `arrow` (→), `dot` (·), or custom string | Default `"/"`. Also `[chevron]` shorthand. |
+| `fz-breadcrumb` | `variant` | `plain` (default) \| `bar` \| `pills` | Shorthands: `[bar]`, `[pills]`; propagated via `data-variant`. |
+| `fz-breadcrumb` | Sizes | `mini`, `small`, `normal`, `large` | Via `[size]`, boolean attr, or `.fz-breadcrumb--*`. |
+| `fz-breadcrumb` | Corners & Layers (bar) | `sharp\|subtle\|curved\|circle` (999px); `layer="0..3"` | Affects bar container border-radius and shadow. |
+| `fz-breadcrumb` | Colors | All palette colors **except `white`** | Via `[color]`, boolean attr, or `.fz-breadcrumb--<color>`. |
+| `fz-breadcrumb-item` | `href`, `target`, `rel` | string | Forwarded to internal `<a>`; omitted `href` adds `role="link" tabindex="0"`. |
+| `fz-breadcrumb-item` | `current` | boolean (attr & prop) | Sets `aria-current="page"`. If none set, parent auto-marks last item with `data-auto-current`. |
+
+**Slots & Shadow Parts**
+
+| Element | Slot / Part | Details |
+| --- | --- | --- |
+| `fz-breadcrumb` | default slot | Holds `<fz-breadcrumb-item>` elements inside `<nav><ol>`. |
+| `fz-breadcrumb-item` | `icon` slot | Leading icon inside link. |
+| `fz-breadcrumb-item` | default slot | Label text or direct `<a>` (avoids nested anchors automatically). |
+| `fz-breadcrumb-item` | `::part(link)` | Internal `<a class="breadcrumb-item__link">`. |
+
+**CSS custom properties** (`--fz-breadcrumb-*`): `font-size`, `line-height`, `text-color`, `gap`, `separator`, `separator-size`, `separator-weight`, `separator-color`, `separator-margin`, `item-padding`, `item-radius`, `link-color`, `link-decoration`, `link-hover-color`, `link-hover-bg`, `current-color`, `current-bg`, `current-weight`, `focus-color`, `focus-offset`, `border-radius`, `box-shadow`, `bar-bg`, `bar-border`, `bar-item-padding`, `bar-hover-bg`, `bar-current-bg`, `bar-stacked-radius`, `pill-hover-bg`, `pill-current-bg`, `pill-current-color`.
+
+**Responsive & A11y:** Bar variant stacks vertically at `@container (max-width: 420px)`. Separators use empty alt text (`/ ""`) so screen readers skip them. Exports: `BreadcrumbComponent`, `BreadcrumbItemComponent` (from `js/fzui.js`). No custom events.
+
+## Related Components
+
+- [App Frame & Sidebar](app-frame.md) (`fz-app-frame`): Place breadcrumbs at the top of the main content area.
+- [Tabs](tabs.md) (`fz-tabs`): Pair breadcrumb hierarchy with in-page section switching.
+
+---
+
+# Tabs
+
+> WAI-ARIA tab containers supporting boxed (default), pills, and vertical layouts with roving tabindex, automatic/manual keyboard activation, icons, badges, closable tabs, and cancelable switch events.
+
+## Variants & Interactive Features
+
+### Boxed (Default) with Icons & Badges
+
+```html
+<fz-tabs blue active="overview">
+  <fz-tab panel="overview">
+    <span slot="icon" class="material-symbols-outlined" style="font-size:16px;">info</span>
+    Overview
+  </fz-tab>
+  <fz-tab panel="issues">
+    Issues <span slot="badge">7</span>
+  </fz-tab>
+  <fz-tab panel="settings" disabled>Settings (disabled)</fz-tab>
+
+  <fz-tab-panel name="overview">Overview panel content with automatic keyboard navigation (Arrow keys, Home, End).</fz-tab-panel>
+  <fz-tab-panel name="issues">Seven open issues awaiting triage.</fz-tab-panel>
+  <fz-tab-panel name="settings">Settings are locked for this role.</fz-tab-panel>
+</fz-tabs>
+```
+
+### Pills, Stretched & Closable Tabs
+
+```html
+<fz-tabs pills stretch green>
+  <fz-tab panel="a" active>Day</fz-tab>
+  <fz-tab panel="b">Week</fz-tab>
+  <fz-tab panel="c">Month</fz-tab>
+  <fz-tab-panel name="a">Daily metrics view.</fz-tab-panel>
+  <fz-tab-panel name="b">Weekly metrics view.</fz-tab-panel>
+  <fz-tab-panel name="c">Monthly metrics view.</fz-tab-panel>
+</fz-tabs>
+
+<fz-tabs purple id="docs-closable-tabs">
+  <fz-tab panel="t1" closable active>index.js</fz-tab>
+  <fz-tab panel="t2" closable>styles.scss</fz-tab>
+  <fz-tab panel="t3" closable>README.md</fz-tab>
+  <fz-tab-panel name="t1">Contents of <code>index.js</code>.</fz-tab-panel>
+  <fz-tab-panel name="t2">Contents of <code>styles.scss</code>.</fz-tab-panel>
+  <fz-tab-panel name="t3">Contents of <code>README.md</code>.</fz-tab-panel>
+</fz-tabs>
+```
+
+### Vertical Layout with Manual Activation
+
+```html
+<fz-tabs vertical manual>
+  <fz-tab panel="profile" active>Profile</fz-tab>
+  <fz-tab panel="billing">Billing</fz-tab>
+  <fz-tab panel="tokens">API Tokens</fz-tab>
+  <fz-tab-panel name="profile">With <code>manual</code> activation, arrow keys move focus and <code>Enter</code>/<code>Space</code> activates the tab.</fz-tab-panel>
+  <fz-tab-panel name="billing">Invoice history and payment methods.</fz-tab-panel>
+  <fz-tab-panel name="tokens">Personal access tokens and webhooks.</fz-tab-panel>
+</fz-tabs>
+```
+
+## API Reference
+
+| Element | Attribute / Modifier | Values / Default |
+| --- | --- | --- |
+| `fz-tabs` | `active` (attr & prop) | Tab name, `id`, or 0-based index; reflected back as name |
+| `fz-tabs` | `variant` / shorthands | `boxed` (default) \| `pills` (`[pills]`, `[boxed]`) |
+| `fz-tabs` | `orientation` / `vertical` | `horizontal` (default) \| `vertical` |
+| `fz-tabs` | `activation` / `manual` | `automatic` (default) \| `manual` |
+| `fz-tabs` | `stretch` / `justified` / `full-width` | Equal-width tabs |
+| `fz-tabs` | Alignment | `centered` / `[align="center"]`, `end` / `[align="end"]` |
+| `fz-tabs` | `label` / `aria-label` | Accessible label on `[role="tablist"]` |
+| `fz-tabs` | Sizes, Corners, Layers, Colors | `mini..mega`; `sharp\|subtle\|curved\|circle`; `layer="0..3"`; all colors except `white` |
+| `fz-tab` | `panel` / `name` / `for` | Matches `<fz-tab-panel name="…">` or `#id` |
+| `fz-tab` | `active`, `disabled`, `closable` | Boolean attributes & JS properties |
+| `fz-tab-panel` | `name`, `active` | `name` string; `active` boolean (triggers 0.15s fade-in) |
+
+**Public Methods**
+
+| Method on <fz-tabs> | Signature | Behavior |
+| --- | --- | --- |
+| `select()` | `select(target, { focus = false, emit = true }) → boolean` | Select by element, index, name, or id. Returns `false` if missing, disabled, or canceled. |
+| `next()` | `next({ focus = true }) → boolean` | Selects next enabled tab (wraps). |
+| `prev()` | `prev({ focus = true }) → boolean` | Selects previous enabled tab (wraps). |
+
+**Custom Events (bubbles: true, composed: true)**
+
+| Event | Cancelable | Detail |
+| --- | --- | --- |
+| `before-tab-change` | Yes | `{ name, index, tab, panel, previousName, previousIndex }` |
+| `tab-change` | No | `{ name, index, tab, panel, previousName, previousIndex }` |
+| `tab-close` | Yes | `{ name, index, tab, panel }` — preventing cancels removal |
+
+**Slots:** `fz-tabs` has `tab` (auto-assigned by direct child `<fz-tab>`) and default (panels). `fz-tab` has `icon`, default (label), and `badge`.
+
+**Shadow parts:** `fz-tabs`: `base`, `tablist`, `panels`. `fz-tab`: `tab`, `icon`, `label`, `badge`, `close`.
+
+**CSS custom properties:** `--fz-tabs-font-size`, `font-weight`, `active-weight`, `line-height`, `tab-padding`, `gap`, `border-color`, `border-radius`, `box-shadow`, `panel-bg`, `panel-padding`, `pills-panel-padding`, `vertical-list-width`, `vertical-gap`, `vertical-panel-padding`, `tab-color`, `tab-hover-color`, `tab-hover-bg`, `tab-disabled-color`, `active-color`, `focus-color`, `pill-active-bg`, `pill-active-color`, `pill-radius`, `badge-bg`.
+
+**Exports:** `TabsComponent`, `TabComponent`, `TabPanelComponent` (from `js/fzui.js`). Pure CSS: `.fz-tabs`, `.fz-tabs__list`, `.fz-tabs__tab`, `.fz-tabs__panel`.
+
+## Related Components
+
+- [Breadcrumbs](breadcrumbs.md) (`fz-breadcrumb`): Often sits directly above tabbed content views.
+- [Badges](badges.md) (`fz-badge`): Use slot="badge" on for numeric counts.
+- [Cards](cards.md) (`fz-card`): Organize panel contents into responsive card grids.
+
+---
+
+# Pagination
+
+> Accessible page navigation with smart ellipsis truncation, item-range summary, page-size selector, joined/pills/minimal visual variants, and cancelable page-change events.
+
+## Variants & Features
+
+### Full Controls: Summary, Edges & Page-Size Selector
+
+```html
+<fz-pagination
+  id="docs-pager-full"
+  total-items="247"
+  page-size="10"
+  page-sizes="10,25,50,100"
+  page="4"
+  show-edges
+  show-summary
+  between
+  blue
+></fz-pagination>
+```
+
+```js
+const pager = document.getElementById('docs-pager-full');
+pager.addEventListener('page-change', (e) => {
+  console.log(e.detail); // { page, previousPage, totalPages, pageSize, offset, startItem, endItem }
+});
+pager.addEventListener('page-size-change', (e) => {
+  console.log(e.detail); // { pageSize, previousPageSize, page, totalPages }
+});
+```
+
+### Visual Variants: Joined, Pills, Minimal & Compact
+
+```html
+<fz-pagination total-pages="12" page="5" joined purple></fz-pagination>
+<fz-pagination total-pages="12" page="5" pills green></fz-pagination>
+<fz-pagination total-pages="12" page="5" minimal red></fz-pagination>
+<fz-pagination total-pages="12" page="5" compact show-edges></fz-pagination>
+```
+
+### Sizes & Disabled State
+
+```html
+<fz-pagination total-pages="8" page="3" size="mini"></fz-pagination>
+<fz-pagination total-pages="8" page="3" size="small"></fz-pagination>
+<fz-pagination total-pages="8" page="3" size="large" disabled></fz-pagination>
+```
+
+## API Reference
+
+| Attribute / Property | Type / Values | Default | Description |
+| --- | --- | --- | --- |
+| `page` | int &ge; 1 (attr & prop) | `1` | Current 1-based page (clamped). Prop setter emits `false`. |
+| `total-pages` / `total` | int &ge; 1 (`totalPages`) | `1` | Total pages (ignored when `total-items` is set). |
+| `total-items` | int &ge; 0 (`totalItems`) | `null` | Computes pages via `ceil(totalItems / pageSize)`. |
+| `page-size` | int &ge; 1 (`pageSize`) | `10` | Items per page. |
+| `page-sizes` | CSV ints (e.g. `"10,25,50"`) | none | Renders "Per page" `<select>`. |
+| `siblings` | int &ge; 0 | `1` | Sibling buttons each side of current page. |
+| `boundaries` | int &ge; 1 | `1` | Buttons pinned at start and end. |
+| `show-edges` / `edges` | boolean | `false` | Shows First (&laquo;) and Last (&raquo;) buttons. |
+| `compact` / `simple` | boolean | `false` | Shows `Page X of Y` instead of numbers. |
+| `show-summary` / `summary` | boolean | `false` | Displays range or page summary. |
+| `disabled` | boolean | `false` | Disables controls and `goTo()`. |
+| `label` / `aria-label` | string | `"Pagination"` | Accessible label on shadow `<nav>`. |
+| Variants | `joined`/`bar`, `pills`, `minimal`/`ghost` | default | Also via `variant="…"` and BEM classes. |
+| Alignment | `centered`, `end`, `between` | `start` | Also via `align="center\|end\|between"`. |
+| Sizes, Corners, Layers, Colors | `mini..mega`; `sharp\|subtle\|curved\|circle\|pill`; `layer="0..3"`; all except `white` | — | Standard modifier syntax. |
+
+**Public Methods**
+
+| Method | Signature | Notes |
+| --- | --- | --- |
+| `goTo()` | `goTo(targetPage, { emit = true }) → boolean` | Clamps to `[1, totalPages]`; fires cancelable `before-page-change`. |
+| `next()` / `prev()` | `() → boolean` | Delegates to `goTo(page ± 1)`. |
+| `first()` / `last()` | `() → boolean` | Delegates to `goTo(1)` / `goTo(totalPages)`. |
+
+**Custom Events (bubbles: true, composed: true)**
+
+| Event | Cancelable | Detail |
+| --- | --- | --- |
+| `before-page-change` | Yes | `{ page, previousPage, totalPages, pageSize }` |
+| `page-change` | No | `{ page, previousPage, totalPages, pageSize, offset, startItem, endItem }` |
+| `page-size-change` | No | `{ pageSize, previousPageSize, page, totalPages }` (also emits `page-change`) |
+
+**Shadow parts:** `base`, `summary`, `list`, `button`, `button active`, `select`. **Slots:** none.
+
+**CSS custom properties:** `--fz-pagination-justify`, `font-size`, `btn-size`, `btn-padding`, `gap`, `summary-size`, `color`, `muted-color`, `bg`, `border-color`, `border-radius`, `box-shadow`, `hover-bg`, `hover-color`, `hover-border`, `active-bg`, `active-color`, `active-border`, `focus-color`.
+
+**Exports & Pure CSS:** `PaginationComponent` (from `js/fzui.js`); `.fz-pagination`, `.fz-pagination__list`, `.fz-pagination__btn`.
+
+## Related Components
+
+- [Tables](tables.md) (`.fz-table`): Place pagination directly below data tables.
+- [Skeletons](skeletons.md) (`fz-skeleton`): Show table skeleton rows while fetching the next page.
+
+---
+
+# Dropdown & Menu
+
+> Contextual popup triggers (`<fz-dropdown>`) composed with action menus (`<fz-menu>`, `<fz-menu-item>`, and `<fz-menu-separator>`).
+
+## Positioning, Colors & Custom Triggers
+
+### Standard, Right-Aligned & Dropup
+
+```html
+<fz-dropdown>
+  <button slot="button">Standard</button>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+    <fz-menu-item disabled>Disabled Option</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Logout</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown right>
+  <button slot="button">Right-Aligned</button>
+  <fz-menu>
+    <fz-menu-item>Option 1</fz-menu-item>
+    <fz-menu-item>Option 2</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown dropup>
+  <button slot="button">Dropup</button>
+  <fz-menu>
+    <fz-menu-item>Above 1</fz-menu-item>
+    <fz-menu-item>Above 2</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+```
+
+### Colors, Corners, Layers & Avatar Trigger (no-arrow)
+
+```html
+<fz-dropdown color="blue" layer="2" curved>
+  <button slot="button" color="blue">Blue Menu</button>
+  <fz-menu color="blue">
+    <fz-menu-item>Dashboard</fz-menu-item>
+    <fz-menu-item>Analytics</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Reports</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown red>
+  <button slot="button" outline red>Outline Trigger</button>
+  <fz-menu red>
+    <fz-menu-item>Delete Record</fz-menu-item>
+    <fz-menu-item>Revoke Access</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown right no-arrow>
+  <fz-avatar slot="button" size="mini">
+    <img slot="image" src="assets/img/avatar.jpg" alt="User Avatar" />
+    <span slot="name">Ama</span>
+  </fz-avatar>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Logout</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+```
+
+> **Auto-closing on item click & Menu warnings:** Clicking an `<fz-menu-item>` does **not** automatically close its parent `<fz-dropdown>`. Attach a click handler and call `dropdown.close()` when an action should dismiss the menu. Also, `<fz-menu-item>` and `<fz-menu-separator>` log a `console.warn` if placed outside `<fz-menu>`.
+
+## API Reference
+
+| Component | Option / Method / Slot | Details |
+| --- | --- | --- |
+| `fz-dropdown` | Positioning | `[right]` / `.fz-dropdown--right`; `[dropup]` / `[up]` / `.fz-dropdown--dropup` |
+| `fz-dropdown` | Arrow control | `no-arrow`, `without-arrow`, `no-caret`, `arrow="false"\|"none"` (on wrapper or slotted trigger). JS props: `noArrow`, `arrow`. |
+| `fz-dropdown` | Modifiers | Corners: `sharp\|subtle\|curved\|circle`; Layers: `0..3` (default `1`); Colors: all 26 colors. |
+| `fz-dropdown` | Methods | `open()`, `close()`, `toggle()` (outside click closes automatically). |
+| `fz-dropdown` | Slots | `button` (trigger), default (panel content, typically `<fz-menu>`). |
+| `fz-menu` | Modifiers | Sizes: `mini\|small\|large\|mega`; Corners: `sharp\|subtle\|curved\|circle`; Layers: `0..3`; Colors: all 26. |
+| `fz-menu-item` | `disabled` | Read once in `connectedCallback()` to set `aria-disabled="true"` (not dynamically observed). |
+| `fz-menu-separator` | ARIA | Renders `<hr role="separator" aria-orientation="horizontal">`. |
+
+### CSS Custom Properties
+
+- **Dropdown (`--dropdown-*` prefix, not `--fz-`):** `--dropdown-arrow` (`"▼"`), `--dropdown-arrow-padding`, `--dropdown-arrow-display`, `--dropdown-contents-top/bottom/left/right`, `--dropdown-contents-box-shadow`, `--dropdown-contents-margin`, `--dropdown-contents-background-color`, `--dropdown-contents-color`, `--dropdown-contents-border-color`, `--dropdown-contents-border`, `--dropdown-contents-border-radius`.
+- **Menu (`--fz-menu-*`):** `padding`, `bg`, `border-radius`, `box-shadow`, `min-width` (140px), `item-color`, `item-hover-bg`, `item-hover-color`, `item-disabled-color`, `item-font-size`, `item-padding`, `separator-color`, `separator-margin`.
+
+**Exports & A11y:** `DropdownComponent`, `MenuComponent`, `MenuItemComponent`, and `MenuSeparatorComponent` are registered by `fzui.initialize()` and exported from their own module files (not re-exported from root `js/fzui.js`). No custom events or arrow-key/Escape handlers are built into `fz-dropdown` or `fz-menu`; for keyboard-accessible rich panels with Escape & `aria-expanded`, see [Popovers](popovers.md).
+
+## Related Components
+
+- [Buttons](buttons.md) (`.button`): Standard trigger inside slot="button" (solid or outline).
+- [Avatars](avatars.md) (`fz-avatar`): Account menu trigger with no-arrow.
+- [Popovers](popovers.md) (`fz-popover`): Alternative anchored overlay with Escape handling and header/footer slots.
+
+---
+
+# Buttons
+
+> Pure-CSS styled buttons and button groups supporting all 26 palette colors, outline mode, 5 sizes, 2 elevation layers, and automatic submit button integration.
+
+## Colors & Outlines
+
+### Solid Colors
+
+```html
+<button type="button">Default</button>
+<button type="button" color="red">Red</button>
+<button type="button" color="yellow">Yellow</button>
+<button type="button" color="blue">Blue</button>
+<button type="button" green>Green</button>
+<button type="button" brown>Brown</button>
+<button type="button" purple>Purple</button>
+```
+
+### Outline Variants
+
+```html
+<button type="button" outline>Default</button>
+<button type="button" outline color="red">Red</button>
+<button type="button" outline color="yellow">Yellow</button>
+<button type="button" outline color="blue">Blue</button>
+<button type="button" outline green>Green</button>
+<button type="button" outline brown>Brown</button>
+<button type="button" outline purple>Purple</button>
+```
+
+## Sizes, Layers & Button Groups
+
+### Sizes & Layers (0 = Flat, 1 = Default)
+
+```html
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <button type="button" color="blue" size="mini">Mini</button>
+  <button type="button" color="blue" size="small">Small</button>
+  <button type="button" color="blue">Default</button>
+  <button type="button" color="blue" size="large">Large</button>
+  <button type="button" color="blue" size="mega">Mega</button>
+</div>
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <button type="button" color="green" layer="0">Layer 0 (Flat)</button>
+  <button type="button" color="green" layer="1">Layer 1 (Default)</button>
+  <button type="button" color="blue" outline size="small">Outline Small</button>
+  <button type="button" color="blue" outline size="large">Outline Large</button>
+</div>
+```
+
+### Button Groups (.button-group)
+
+```html
+<div class="button-group">
+  <button type="button" outline color="blue">Left</button>
+  <button type="button" outline color="blue">Center</button>
+  <button type="button" outline color="blue">Right</button>
+</div>
+<div class="button-group button-group--small">
+  <button type="button" color="blue">Day</button>
+  <button type="button" color="blue">Week</button>
+  <button type="button" color="blue">Month</button>
+</div>
+```
+
+## Composing Buttons with Other Components
+
+### Loading Spinner & Notification Badge on Buttons
+
+```html
+<button type="button" color="blue" style="display:inline-flex;align-items:center;gap:0.5rem;">
+  <fz-spinner size="mini" current></fz-spinner>
+  Saving…
+</button>
+<span class="fz-badge-anchor">
+  <button type="button" outline color="blue">Inbox</button>
+  <fz-badge overlay error value="12" max="9"></fz-badge>
+</span>
+```
+
+## API Reference
+
+| Category | Selectors / Attributes | Notes |
+| --- | --- | --- |
+| Targets | `button`, `.button`, `.form-submit-area input[type="submit"]` | Submit inputs inside `.form-submit-area` default to `blue`. |
+| Colors | All 26 palette colors | `.button-<c>`, `.button--<c>`, `.<c>`, `[<c>]`, `[color="<c>"]` |
+| Outline | `.button--outline`, `.outline`, `[outline]` | Uses `--fz-btn-border-offset: 1px` to preserve exact button height. |
+| Layers | `layer="0"`, `[layer-0]`, `.button--layer-0` | 2 levels: `0` (flat, no press offset) and `1` (default elevation). |
+| Sizes | `mini`, `small`, `normal`, `large`, `mega` | Via `[size]`, boolean attr, `.<s>`, `.button-<s>`, `.button--<s>`. |
+| Groups | `.button-group`, `.button-group--{mini\|small\|large\|mega}` | Removes inner radii/borders; rounds first and last children (including `.dropdown` triggers). |
+
+**CSS custom properties (`--fz-btn-*`):** `bg`, `shadow`, `hover-bg`, `hover-shadow`, `active-bg`, `active-shadow`, `outline-hover-bg`, `outline-active-bg`, `outline-active-shadow`, `font-size`, `v-pad`, `h-pad`, `border-offset`.
+
+## Related Components
+
+- [Dropdown & Menu](dropdown-menu.md) (`fz-dropdown`): Place a button in slot="button" as the dropdown trigger.
+- [Badges](badges.md) (`fz-badge`): Overlay unread counts onto buttons via .fz-badge-anchor.
+- [Spinners](spinners.md) (`fz-spinner`): Use current color to inherit button text color during async work.
+
+---
+
+# Forms
+
+> Pure-CSS form layouts (standard stacked and 30/70 horizontal `.form-grid`) with size modifiers, fieldsets, inline rows, and validation state classes shared by custom form-associated Web Components.
+
+## Standard Stacked Form & Validation States
+
+### Stacked Layout with Help Text, Validation & Fieldset
+
+```html
+<form style="max-width: 560px; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+  <div class="form-element">
+    <label for="f-user">Username</label>
+    <input id="f-user" type="text" name="username" placeholder="e.g. amamensah" />
+    <span>Helper text sits cleanly beneath the control.</span>
+  </div>
+  <div class="form-element form-error">
+    <label for="f-err">Password (Error)</label>
+    <input id="f-err" type="password" value="123" />
+    <ul><li>Must be at least 8 characters.</li></ul>
+  </div>
+  <div class="form-element form-warning">
+    <label for="f-warn">API Slug (Warning)</label>
+    <input id="f-warn" type="text" value="beta-v1" />
+    <ul><li>This slug is scheduled for deprecation.</li></ul>
+  </div>
+  <div class="form-element form-success">
+    <label for="f-ok">Domain (Success)</label>
+    <input id="f-ok" type="text" value="app.example.com" />
+    <ul><li>DNS verified successfully.</li></ul>
+  </div>
+  <fieldset>
+    <legend>Preferences</legend>
+    <div class="form-element">
+      <label>Plan</label>
+      <div class="check-group">
+        <label><input type="radio" name="plan" checked /> Starter</label>
+        <label><input type="radio" name="plan" /> Team</label>
+      </div>
+    </div>
+  </fieldset>
+  <div class="form-submit-area">
+    <input type="submit" value="Save Settings" />
+  </div>
+</form>
+```
+
+## Grid Layout (.form-grid), Inline Rows & Sizes
+
+### 30/70 Horizontal .form-grid with Form-Associated Components
+
+```html
+<form class="form-grid" style="max-width: 680px; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+  <div class="form-element">
+    <label for="fg-name">Full Name</label>
+    <input id="fg-name" type="text" placeholder="Ama Mensah" />
+  </div>
+  <div class="form-element">
+    <label>Department</label>
+    <div class="input-wrapper" style="padding-top:0;padding-bottom:0;">
+      <fz-combobox name="dept" placeholder="Choose department…">
+        <option value="design">Design</option>
+        <option value="eng">Engineering</option>
+        <option value="pm">Product</option>
+      </fz-combobox>
+    </div>
+  </div>
+  <div class="form-element">
+    <label>Notifications</label>
+    <div class="input-wrapper">
+      <fz-switch name="notify" checked>Email alerts enabled</fz-switch>
+    </div>
+  </div>
+  <div class="form-element elements-inline">
+    <label>Bank</label>
+    <select><option>Bank 1</option><option>Bank 2</option></select>
+    <label>Code</label>
+    <input type="text" style="width: 110px;" />
+  </div>
+  <div class="form-submit-area">
+    <input type="submit" value="Create Account" />
+  </div>
+</form>
+```
+
+## Classes & CSS Custom Properties
+
+| Class / Modifier | Purpose |
+| --- | --- |
+| `form` / `.form` | Default stacked layout (`normal` 34px control height). |
+| `.form-grid` | 30% right-aligned labels beside 70% controls. |
+| `.form--large` / `.form-grid--large` / `[large]` / `[size="large"]` | Large scale (`42px` control height, `16px` text). |
+| `.form--mega` / `.form-grid--mega` / `[mega]` / `[size="mega"]` | Mega scale (`48px` control height, `18px` text). |
+| `.form-element` (`--normal\|--large\|--mega`) | Field wrapper holding `<label>`, control, helper `<span>`, and `<ul>` messages. |
+| `.form-error`, `.form-warning`, `.form-success` | Semantic field validation tints (shared by `fz-combobox` and `fz-file-upload`). |
+| `.elements-inline` | Horizontal multi-control row inside `.form-element`. |
+| `.check-group` | Vertical group of radio/checkbox labels. |
+| `.input-wrapper` | Slot container for custom controls inside `.form-grid`. |
+| `.form-submit-area` | Aligns submit button (right-aligned in `.form-grid`); defaults `input[type="submit"]` to blue. |
+
+**CSS custom properties (`--fz-form-*`):** `control-font-size`, `control-padding`, `control-height`, `label-font-size`, `legend-font-size`, `help-font-size`, `legend-padding`, `fieldset-padding`, `fieldset-padding-top`, `submit-font-size`, `submit-v-pad`, `submit-h-pad`, `textarea-height` (80px), `mark-border`, `mark-shadow`, `mark-bg`, `mark-color`.
+
+## Related Components
+
+- [Switch](switch.md) (`fz-switch`): Form-associated toggle switch with FormData & required support.
+- [Combobox](combobox.md) (`fz-combobox`): Form-associated searchable select aligned to form control heights.
+- [File Upload](file-upload.md) (`fz-file-upload`): Form-associated drag-and-drop uploader.
+- [Buttons](buttons.md) (`.button`): Powers .form-submit-area buttons.
+
+---
+
+# Switch
+
+> A form-associated, accessible toggle switch (`role="switch"`) supporting loading spinners, readonly/disabled states, inline track labels, sizes, corners, layers, and colors.
+
+## States, Labels & Visual Variants
+
+### Basic, Inline Track Labels & Label Position
+
+```html
+<fz-switch checked>Enable email notifications</fz-switch>
+<fz-switch on-label="ON" off-label="OFF" checked green>Auto-deploy on push</fz-switch>
+<fz-switch label-left purple checked>Label positioned on the left</fz-switch>
+```
+
+### States: Disabled, Readonly & Loading
+
+```html
+<fz-switch disabled>Disabled off</fz-switch>
+<fz-switch disabled checked>Disabled on</fz-switch>
+<fz-switch readonly checked>Readonly on</fz-switch>
+<fz-switch loading checked blue>Syncing…</fz-switch>
+```
+
+### Sizes, Corners & Colors
+
+```html
+<fz-switch size="mini" checked></fz-switch>
+<fz-switch size="small" checked color="green"></fz-switch>
+<fz-switch size="normal" checked color="blue"></fz-switch>
+<fz-switch size="large" checked corner="subtle" color="purple"></fz-switch>
+<fz-switch size="mega" checked corner="sharp" color="red"></fz-switch>
+```
+
+### Form Integration Example
+
+```html
+<form id="docs-switch-form" class="fz-stack fz-stack--gap-sm" style="max-width: 420px;">
+  <fz-switch name="marketing" value="yes" checked>Subscribe to release notes</fz-switch>
+  <fz-switch name="terms" value="accepted" required>Accept terms of service (required)</fz-switch>
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm">
+    <button type="submit" size="small" color="blue">Submit</button>
+    <button type="reset" size="small" outline>Reset</button>
+  </div>
+</form>
+```
+
+```js
+const form = document.getElementById('docs-switch-form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  console.log(Object.fromEntries(new FormData(form)));
+});
+```
+
+## API Reference
+
+| Attribute / Property | Type / Values | Default | Notes |
+| --- | --- | --- | --- |
+| `checked` | boolean (attr & prop) | `false` | Form value is `this.value` when checked & enabled, else `null`. |
+| `disabled` | boolean (attr & prop) | `false` | Synced with `formDisabledCallback()`. |
+| `readonly` | boolean (attr & prop) | `false` | Sets `aria-readonly="true"`; blocks clicks. |
+| `required` | boolean (attr & prop) | `false` | Sets `valueMissing` validity when unchecked. |
+| `loading` | boolean (attr & prop) | `false` | Renders thumb spinner, `aria-busy="true"`, blocks clicks. |
+| `name` / `value` | string (attr & prop) | `""` / `"on"` | Submitted in `FormData` when checked. |
+| `on-label` / `off-label` | string | `""` | Inline track text; widens track to `58px`. |
+| `label` / `aria-label` | string | — | Fallback accessible label when default slot is empty. |
+| `label-left` / `label-position="left"` | CSS modifier | right | Places label before the track. |
+| Sizes / Corners / Layers / Colors | `mini..mega`; `sharp\|subtle\|curved\|circle\|pill`; `0..3`; all except `white` | `normal` / `pill` | Standard modifier syntax. |
+
+**Methods:** `toggle()` (flips `checked`; returns boolean; does not check `loading` or emit events), `focus(options)`, `checkValidity()`, `reportValidity()`. Property getter: `form`.
+
+**Events:** native `input` and `change` (`bubbles: true, composed: true`) fired on user click/key activation (`Space` / `Enter`).
+
+**Slots & Parts:** default slot (label); shadow parts `base`, `control`, `thumb`, `label`.
+
+**CSS custom properties (`--fz-switch-*`):** `width`, `height`, `inset`, `gap`, `font-size`, `radius`, `thumb-radius`, `box-shadow`, `off-bg`, `off-border`, `off-text`, `on-bg`, `on-text`, `focus-color`, `thumb-bg`, `thumb-shadow`, `label-color`.
+
+**Exports & Pure CSS:** `SwitchComponent` (from `js/fzui.js`); `<label class="fz-switch"><input type="checkbox" role="switch"><span class="fz-switch__track"></span><span class="fz-switch__label">…</span></label>`.
+
+## Related Components
+
+- [Forms](forms.md) (`.form-grid`): Integrates seamlessly with FormData, reset, and fieldset disabled.
+- [Spinners](spinners.md) (`fz-spinner`): Used conceptually during async loading states.
+
+---
+
+# Combobox
+
+> A form-associated searchable select supporting declarative `<option>`/`<optgroup>` markup, single or multi-select chips, clearable button, keyboard navigation, and dynamic JS `.options` binding.
+
+## Single, Multi-Select & Validation States
+
+### Single Select with Option Groups & Clearable
+
+```html
+<div style="max-width: 380px;">
+  <fz-combobox name="country" placeholder="Search countries…" clearable blue>
+    <optgroup label="West Africa">
+      <option value="gh">Ghana</option>
+      <option value="ng">Nigeria</option>
+      <option value="sn">Senegal</option>
+    </optgroup>
+    <optgroup label="East Africa">
+      <option value="ke">Kenya</option>
+      <option value="tz">Tanzania</option>
+      <option value="rw" disabled>Rwanda (unavailable)</option>
+    </optgroup>
+  </fz-combobox>
+</div>
+```
+
+### Multi-Select Chips & Sizes
+
+```html
+<div style="max-width: 460px;">
+  <fz-combobox multiple clearable name="tags" placeholder="Add frameworks…" purple value="js,css">
+    <option value="js" selected>JavaScript</option>
+    <option value="css" selected>SCSS / CSS</option>
+    <option value="html">Web Components</option>
+    <option value="a11y">Accessibility</option>
+    <option value="wp">Webpack</option>
+  </fz-combobox>
+</div>
+<div class="fz-grid fz-grid--cols-2 fz-grid--gap-md" style="max-width: 640px;">
+  <fz-combobox size="small" placeholder="Small (30px)" class="form-success" value="ok">
+    <option value="ok" selected>Verified</option>
+  </fz-combobox>
+  <fz-combobox size="large" placeholder="Large (42px)" class="form-error">
+    <option value="a">Option A</option>
+  </fz-combobox>
+</div>
+```
+
+## API Reference
+
+| Attribute / Property | Type / Default | Description |
+| --- | --- | --- |
+| `value` | string (attr & prop) | Single value or comma-separated in `multiple` mode. Setter also accepts `string[]`. |
+| `selectedValues` | `string[]` (JS prop only) | Array getter/setter copy of selected values. |
+| `options` | Array (JS prop only) | Get/set `Array<string \| { value?, label?, group?, disabled? }>`. |
+| `name` | string (`""`) | Submitted in `FormData` (multi-entry in `multiple` mode). |
+| `placeholder` | string (`"Select…"`) | Input placeholder text. |
+| `multiple` | boolean | Enables removable chips and keeps listbox open on select. |
+| `clearable` | boolean | Shows clear button when selection is non-empty. |
+| `disabled` / `readonly` / `required` | boolean | Full form-associated state & constraint validation. |
+| `open` | boolean (reflected) | Controls listbox visibility. |
+| `no-results-text` | string (`"No matching options"`) | Empty filter message. |
+| `label` / `aria-label` | string | Forwarded to internal `<input>`. |
+| Modifiers | Sizes: `small\|normal\|large\|mega`; Corners: `sharp\|subtle\|curved`; Layers: `0..3`; Colors: all except `white` | Also supports `.form-error`, `.form-warning`, `.form-success`. |
+
+**Methods:** `open()`, `close()`, `toggle()`, `checkValidity()`, `reportValidity()`. Property getter: `form`.
+
+**Events:** CustomEvent `open` and `close` (`bubbles: true, composed: true`); native `input` (typing/filtering) and `change` (selection changed).
+
+**Keyboard:** `ArrowDown`/`ArrowUp` (open or move), `Home`/`End`, `Enter` (select), `Escape`/`Tab` (close), `Backspace` (removes last chip in `multiple` mode when input empty).
+
+**Shadow parts:** `base`, `control`, `values`, `input`, `clear`, `caret`, `listbox`. **Slots:** default slot accepts live-synced `<option>` and `<optgroup>` (via `MutationObserver`).
+
+**CSS custom properties (`--fz-combobox-*`):** `height`, `font-size`, `bg`, `border-color`, `border-radius`, `box-shadow`, `text-color`, `focus-color`, `focus-ring`, `hover-bg`, `hover-color`, `active-color`, `chip-bg`, `chip-color`, `z-index` (`1000`), `max-height` (`240px`).
+
+> **Exports & Pure CSS:** Exported as `ComboboxComponent` from `js/fzui.js`. Note that `sass/_comboboxes.scss` defines token/modifier rules on `:is(fz-combobox, .fz-combobox)` but does not ship standalone pure-CSS dropdown markup.
+
+## Related Components
+
+- [Forms](forms.md) (`.form-grid`): Shares control heights and .form-error/.form-warning/.form-success classes.
+- [Badges](badges.md) (`fz-badge`): Complements selected chip UIs with status labels.
+
+---
+
+# File Upload
+
+> A form-associated drag-and-drop file uploader with MIME/extension validation, max-size and max-files limits, automatic image thumbnails, compact layout, and event hooks.
+
+## Standard, Multiple & Compact Uploaders
+
+### Image Uploader with Validation & File List
+
+```html
+<div style="max-width: 520px;">
+  <fz-file-upload
+    id="docs-uploader"
+    name="assets"
+    accept="image/*,.pdf"
+    multiple
+    max-files="4"
+    max-size="5242880"
+    hint="PNG, JPG, WebP, or PDF up to 5 MB (max 4 files)"
+    blue
+    curved
+  ></fz-file-upload>
+</div>
+```
+
+```js
+const uploader = document.getElementById('docs-uploader');
+uploader.addEventListener('file-add', (e) => console.log('added', e.detail.added));
+uploader.addEventListener('file-remove', (e) => console.log('removed', e.detail.file));
+uploader.addEventListener('file-error', (e) => console.warn('errors', e.detail.errors));
+```
+
+### Compact Layout & Validation State
+
+```html
+<div style="max-width: 520px;">
+  <fz-file-upload compact label="Attach receipt (compact)" accept=".pdf,.png,.jpg" green></fz-file-upload>
+</div>
+<div style="max-width: 520px;">
+  <fz-file-upload compact class="form-error" label="Required attachment missing"></fz-file-upload>
+</div>
+```
+
+## API Reference
+
+| Attribute / Property | Type / Default | Description |
+| --- | --- | --- |
+| `name` | string (attr & prop) | Submitted in `FormData` (multi-entry when `multiple`). |
+| `accept` | string (CSV) | Accepts `.ext`, `mime/*`, or exact MIME; enforced on both picker and drag-and-drop. |
+| `multiple` | boolean (attr & prop) | Allow selecting multiple files. |
+| `disabled` / `required` | boolean (attr & prop) | Synced with form disabled/validity APIs. |
+| `max-size` | number (bytes) | Rejects files with `file.size > maxSize`. |
+| `max-files` | integer | Enforced when `multiple` is set. |
+| `label` | string (`"Click to upload or drag and drop"`) | Dropzone prompt text (overridden by default slot). |
+| `hint` | string (`""`) | Secondary helper line beneath label. |
+| `compact` | boolean | Horizontal single-row dropzone layout. |
+| `files` | `File[]` (JS getter) | Shallow copy of currently queued files. |
+| `form` | `HTMLFormElement \| null` (getter) | Associated form owner. |
+| Modifiers | Sizes: `small\|large`; Corners: `sharp\|subtle\|curved` (default `6px`); Layers: `0..3`; Colors: all except `white` | Also supports `.form-error`, `.form-warning`, `.form-success`. |
+
+**Methods:** `openPicker()`, `clear()` (revokes object URLs, emits `change`), `removeFile(index)` (emits `file-remove` & `change`). Note: unlike `fz-switch` and `fz-combobox`, `fz-file-upload` does not define wrapper `checkValidity()` / `reportValidity()` methods — use parent `form.checkValidity()`.
+
+**Events:** `file-add` (`{ added, files }`), `file-remove` (`{ file, files }`), `file-error` (`{ errors }`), and native `change`.
+
+**Slots & Parts:** default slot (replaces label fallback), `icon` slot (replaces upload SVG). Shadow parts: `base`, `dropzone`, `icon`, `label`, `hint`, `errors`, `list`.
+
+**CSS custom properties (`--fz-upload-*` prefix, not `--fz-file-upload-*`):** `bg`, `border-color`, `border-radius`, `box-shadow`, `color`, `label-color`, `accent`, `hover-bg`, `focus-ring`, `padding`, `font-size`.
+
+**Keyboard & A11y:** Dropzone has `role="button" tabindex="0"`; `Enter`/`Space` opens picker. Errors render with `role="alert"`. Object URLs for image thumbnails are revoked automatically on remove/clear/disconnect. Export: `FileUploadComponent` (from `js/fzui.js`). Pure CSS: `.fz-file-upload`.
+
+## Related Components
+
+- [Progress](progress.md) (`fz-progress`): Display real-time upload percentage beneath the dropzone.
+- [Forms](forms.md) (`.form-grid`): Combine with .form-error/.form-success validation styles.
+
+---
+
+# Cards
+
+> Flexible content containers supporting auto-contrasting palette colors, 4 elevation layers, 4 corner radii, and padded or flush image layouts on any side.
+
+## Colors, Layers & Corners
+
+When a background color is applied, `sass/_cards.scss` checks `luminance($color) < 0.65` and automatically switches title and body text to crisp light or dark ink.
+
+### Palette Colors
+
+```html
+<fz-card>
+  <span slot="title">Default Card</span>
+  <div>Light background with dark title and muted body text.</div>
+</fz-card>
+<fz-card color="blue">
+  <span slot="title">Blue</span>
+  <div>Darker background automatically selects white text.</div>
+</fz-card>
+<fz-card color="yellow">
+  <span slot="title">Yellow</span>
+  <div>Bright background retains dark charcoal text.</div>
+</fz-card>
+<fz-card green>
+  <span slot="title">Green (bool attr)</span>
+  <div>Applied via boolean <code>[green]</code> attribute.</div>
+</fz-card>
+<fz-card purple>
+  <span slot="title">Purple</span>
+  <div>Works with all 26 palette colors including shades and grays.</div>
+</fz-card>
+<fz-card red>
+  <span slot="title">Red</span>
+  <div>High-contrast alert or feature card.</div>
+</fz-card>
+```
+
+### Elevation Layers & Corner Radii
+
+```html
+<fz-card layer="0" sharp><span slot="title">Layer 0 · Sharp</span><div>No shadow, 0px radius.</div></fz-card>
+<fz-card layer="1" corner="subtle"><span slot="title">Layer 1 · Subtle</span><div>Default 3px radius.</div></fz-card>
+<fz-card layer="2" curved><span slot="title">Layer 2 · Curved</span><div>Raised shadow, 10px radius.</div></fz-card>
+<fz-card layer="3" curved><span slot="title">Layer 3 · Floating</span><div>Strongest elevation shadow.</div></fz-card>
+```
+
+## Image Positioning (Padded & Flush)
+
+### Top, Bottom, Left & Right (Flush)
+
+```html
+<fz-card flush>
+  <span slot="title">Top (default)</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Edge-to-edge header image.</div>
+</fz-card>
+<fz-card image-position="bottom" flush>
+  <span slot="title">Bottom</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Image placed below the body.</div>
+</fz-card>
+<fz-card image-position="left" flush>
+  <span slot="title">Left</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Horizontal split layout (40% default image width).</div>
+</fz-card>
+<fz-card image-position="right" flush>
+  <span slot="title">Right</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Media anchored on the trailing edge.</div>
+</fz-card>
+```
+
+### Pure-CSS Equivalent (.fz-card)
+
+```html
+<div class="fz-card fz-card--curved fz-card--layer-1" style="max-width: 320px;">
+  <div class="fz-card__body">
+    <div style="font-weight:700;margin-bottom:0.3em;">Pure CSS Card</div>
+    <div>Rendered without JavaScript using <code>.fz-card</code> and <code>.fz-card__body</code>.</div>
+  </div>
+</div>
+```
+
+## API Reference
+
+| Option | Attributes / Classes | Default / Notes |
+| --- | --- | --- |
+| Image position | `image-position="top\|bottom\|left\|right"`, `[image-top\|bottom\|left\|right]`, `[top\|bottom\|left\|right]` | `top`. Also matched on child `[slot="image"]` via `:has()`. |
+| Image fit | `[flush]` / `[image-flush]` vs `[padded]` / `[image-padded]` / `[inset]` | Default is padded. |
+| Corners | `sharp` (0px), `subtle` (3px), `curved` (10px), `circle` (50%) | Via `[corner]`, `[radius]`, boolean attr, or `.fz-card--*`. |
+| Layers | `layer="0..3"` / `[layer-0..3]` / `.fz-card--layer-*` | Default `1`. |
+| Colors | All 26 palette colors (including `white`) | Auto-computes contrasting title & body ink. |
+
+**Slots:** `image` (media), `title` (heading; hidden when empty), default (body).
+
+**CSS custom properties (`--card-*` prefix, NOT `--fz-card-*`):** `padding` (`1.25em`), `image-padding`, `image-side-width` (`40%`), `border`, `border-color`, `box-shadow`, `border-radius`, `background-color`, `title-color`, `title-font-size`, `title-font-weight`, `title-margin-bottom`, `body-color`, `body-font-size`, `body-font-weight`, `flex-direction`, `image-order`, `image-width`, `image-height`, `image-object-fit`, `image-border-radius`.
+
+**Exports:** `CardComponent` is registered by `fzui.initialize()` and exported from `js/components/cards/cards.js` (not re-exported from root `js/fzui.js`). Pure CSS: `.fz-card`, `.fz-card__body`, `.fz-card__image`. No JS props, methods, or events.
+
+## Related Components
+
+- [Layout Utilities](layout-utilities.md) (`.fz-grid`): Arrange cards in auto-fit responsive grids.
+- [Skeletons](skeletons.md) (`fz-skeleton`): Wrap or mimic cards during loading.
+- [Callouts & Notify](callouts.md) (`fz-callout`): Sibling surface pattern tailored for alerts and notifications.
+
+---
+
+# Tables
+
+> Pure-CSS data tables with solid row dividers, sparse dotted column guides, rounded corner clipping, striping, hover states, 5 sizes, 4 elevation layers, and 26 color themes.
+
+## Radius, Colors, Striping & Hover
+
+### Curved, Striped & Hoverable Table with Badges
+
+```html
+<table class="fz-table curved striped hover" blue>
+  <thead>
+    <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ama Mensah</td><td>Designer</td><td><fz-badge soft success dot>Active</fz-badge></td></tr>
+    <tr><td>Kofi Boateng</td><td>Engineer</td><td><fz-badge soft warning dot>Away</fz-badge></td></tr>
+    <tr><td>Esi Quaye</td><td>Product Manager</td><td><fz-badge soft success dot>Active</fz-badge></td></tr>
+  </tbody>
+  <caption>Dotted column separators preserve solid horizontal borders across all rows.</caption>
+</table>
+```
+
+### Corner Radii & Colors
+
+```html
+<table class="fz-table sharp" size="small">
+  <thead><tr><th>Sharp</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>0px</td></tr><tr><td>Size</td><td>small</td></tr></tbody>
+</table>
+<table class="fz-table curved" green size="small" hover>
+  <thead><tr><th>Green</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>10px</td></tr><tr><td>Hover</td><td>on</td></tr></tbody>
+</table>
+<table class="fz-table subtle" purple size="small" striped>
+  <thead><tr><th>Purple</th><th>Value</th></tr></thead>
+  <tbody><tr><td>Radius</td><td>3px</td></tr><tr><td>Striped</td><td>on</td></tr></tbody>
+</table>
+```
+
+## Modifiers & CSS Custom Properties
+
+| Option | Classes / Attributes | Notes |
+| --- | --- | --- |
+| Corner radius | `sharp` (0px), `subtle` (3px, default), `curved` (10px) | Via class, boolean attr, `.fz-table--*`, `[corner]`, or `[radius]`. (`circle` excluded.) |
+| Row modifiers | `striped` / `.fz-table--striped`, `hover` / `.fz-table--hover` | Applies even-row zebra striping and row hover highlight. |
+| Sizes | `mini`, `small`, `normal` (default), `large`, `mega` | Controls font size and cell padding. |
+| Layers | `layer="0..3"` / `[layer-0..3]` / `.fz-table--layer-*` | Applies shadow elevation around the table frame. |
+| Colors | All 26 palette colors | Tints border, dotted columns, header tint, hover, and stripe fills. |
+
+**CSS custom properties (`--fz-table-*`):** `border-color`, `column-color`, `dot-gap` (`6px`), `header-bg`, `header-color`, `hover-bg`, `stripe-bg`, `radius`, `font-size`, `cell-padding`.
+
+## Related Components
+
+- [Pagination](pagination.md) (`fz-pagination`): Standard footer control for paged tables.
+- [Badges](badges.md) (`fz-badge`): Inline status indicators inside table cells.
+- [Avatars](avatars.md) (`fz-avatar`): Use size="mini" inside user/member columns.
+
+---
+
+# Avatars
+
+> Displays circular user profile images paired with name and optional subname in 5 responsive layout sizes from compact inline rows (`mini`, `small`) to stacked profile headers (`large`, `mega`).
+
+## All 5 Sizes
+
+### mini (24px), small (40px), default/normal (64px), large (96px), mega (128px)
+
+```html
+<fz-avatar size="mini">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Mini (24px)</span>
+  <span slot="subname">Hidden in mini</span>
+</fz-avatar>
+
+<fz-avatar size="small">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Small (40px)</span>
+  <span slot="subname">Hidden in small</span>
+</fz-avatar>
+
+<fz-avatar>
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Default (64px)</span>
+  <span slot="subname">Lead Designer</span>
+</fz-avatar>
+
+<fz-avatar size="large">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Large (96px)</span>
+  <span slot="subname">Product Design</span>
+</fz-avatar>
+
+<fz-avatar size="mega">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Mega (128px)</span>
+  <span slot="subname">Fahodzi Core Team</span>
+</fz-avatar>
+```
+
+### Composed with Badge Overlay & Dropdown Trigger
+
+```html
+<span class="fz-badge-anchor">
+  <fz-avatar size="small">
+    <img slot="image" src="assets/img/avatar.jpg" alt="Online user" />
+  </fz-avatar>
+  <fz-badge overlay position="bottom-right" dot success pulse label="Online"></fz-badge>
+</span>
+
+<fz-dropdown no-arrow>
+  <fz-avatar slot="button" size="mini">
+    <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+    <span slot="name">Ama Mensah</span>
+  </fz-avatar>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+```
+
+> **Exact Slot & Size Contract:** `<fz-avatar>` uses slots (`slot="image"`, `slot="name"`, `slot="subname"`) — it does **not** accept `src` or `name` attributes, and there is no `size="medium"` (use `default` or `normal`). Also, `avatars.scss` is bundled inside Shadow DOM only; there is no separate `dist/css/avatars.css` file.
+
+## API Reference
+
+| Size | Image Size | Layout | Subname Visible? |
+| --- | --- | --- | --- |
+| `mini` (`[mini]`, `[size="mini"]`) | `24px` | Inline horizontal | No (forced hidden) |
+| `small` (`[small]`, `[size="small"]`) | `40px` | Inline horizontal | No (forced hidden) |
+| `default` / `normal` | `64px` | 2-column grid | Yes |
+| `large` | `96px` | Centered vertical stack | Yes |
+| `mega` | `128px` | Centered vertical stack | Yes |
+
+**Slots:** `image` (circular `object-fit: cover`), `name` (bold display name), `subname` (muted secondary line). **CSS custom properties:** `--fz-avatar-*` are assigned internally inside Shadow DOM by each size mixin. **Exports:** `AvatarComponent` is registered by `fzui.initialize()` and exported from `js/components/avatars/avatars.js` (not re-exported from root `js/fzui.js`). No JS properties, methods, or custom events.
+
+## Related Components
+
+- [Badges](badges.md) (`fz-badge`): Anchor live presence dots onto avatars.
+- [Dropdown & Menu](dropdown-menu.md) (`fz-dropdown`): Mini avatar makes a clean topnav account trigger.
+- [Skeletons](skeletons.md) (`fz-skeleton`): Use while user data loads.
+
+---
+
+# Badges
+
+> Compact status labels, numeric counters with `max` capping, pulsing status dots, dismissible chips, and anchored overlays for buttons and avatars.
+
+## Classifications, Fill Variants & Status Dots
+
+### Solid, Soft & Outline Classifications
+
+```html
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <fz-badge notification>Notification</fz-badge>
+  <fz-badge info>Info</fz-badge>
+  <fz-badge success>Success</fz-badge>
+  <fz-badge warning>Warning</fz-badge>
+  <fz-badge error>Error</fz-badge>
+  <fz-badge neutral>Neutral</fz-badge>
+</div>
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <fz-badge soft info>Soft Info</fz-badge>
+  <fz-badge soft success>Soft Success</fz-badge>
+  <fz-badge soft warning>Soft Warning</fz-badge>
+  <fz-badge soft error>Soft Error</fz-badge>
+  <fz-badge outline blue>Outline Blue</fz-badge>
+  <fz-badge outline purple>Outline Purple</fz-badge>
+</div>
+```
+
+### Counters, Status Dots, Pulse, Closable Chips & Overlays
+
+```html
+<fz-badge value="42" blue></fz-badge>
+<fz-badge value="128" max="99" error></fz-badge>
+<fz-badge dot success pulse>Online</fz-badge>
+<fz-badge dot warning pulse label="Warning status"></fz-badge>
+<fz-badge closable soft purple id="docs-chip-demo">Design System</fz-badge>
+<span class="fz-badge-anchor">
+  <button type="button" outline color="blue" size="small">Notifications</button>
+  <fz-badge overlay error value="5"></fz-badge>
+</span>
+<span class="fz-badge-anchor">
+  <fz-avatar size="small">
+    <img slot="image" src="assets/img/avatar.jpg" alt="User" />
+  </fz-avatar>
+  <fz-badge overlay position="bottom-right" dot success pulse label="Online"></fz-badge>
+</span>
+```
+
+### Sizes & Corners
+
+```html
+<fz-badge size="mini" blue>Mini</fz-badge>
+<fz-badge size="small" blue>Small</fz-badge>
+<fz-badge size="normal" blue>Normal</fz-badge>
+<fz-badge size="large" blue>Large</fz-badge>
+<fz-badge size="mega" blue corner="sharp">Mega Sharp</fz-badge>
+<fz-badge green corner="subtle">Subtle</fz-badge>
+<fz-badge purple corner="curved">Curved</fz-badge>
+```
+
+## API Reference
+
+| Attribute / Property | Type / Values | Description |
+| --- | --- | --- |
+| `value` / `count` | string/number (`value` prop) | Displays formatted value; hides default slot when non-empty. |
+| `max` | number (attr & prop) | Caps numeric value as `<max>+` when exceeded. |
+| `dot` | boolean (attr & prop) | Shows dot; renders standalone dot if no label/value/icon. |
+| `pulse` | boolean / class | Animated ring pulse on dots. |
+| `hide-zero` / `show-zero="false"` | boolean / string | Sets `data-hidden` to hide host when value is `<= 0`. |
+| `closable` / `removable` / `dismissible` | boolean (`closable` prop) | Shows remove (`×`) button. |
+| `label` / `aria-label` | string | Accessible label; adds `role="status"` on dot-only badges. |
+| `soft` / `tinted`, `outline` / `outlined` | CSS variant | Also via `variant="soft\|outline"`. |
+| `interactive` / `clickable` | CSS modifier | Enables hover/focus pointer styles. |
+| `overlay` + `position` | `top-right` (def), `top-left`, `bottom-right`, `bottom-left` | Position relative to `.fz-badge-anchor`. |
+| Sizes / Corners / Layers / Colors | `mini..mega`; `sharp\|subtle\|curved\|circle\|pill`; `0..3`; all 26 colors | Standard modifier syntax. |
+
+**Methods:** `dismiss()` / `close()` (dispatches cancelable `dismiss`, animates 150ms, removes element, dispatches `dismissed`).
+
+**Slots & Parts:** default (label), `icon`. Shadow parts: `badge`, `dot`, `icon`, `label`, `value`, `close`.
+
+**CSS custom properties (`--fz-badge-*`):** `accent`, `bg`, `color`, `border-width`, `border-color`, `border-radius`, `box-shadow`, `font-size`, `font-weight`, `padding`, `line-height`, `min-width`, `dot-size`, `dot-color`, `dot-bg`, `dot-border`, `standalone-dot-size`, `pulse-color`, `soft-bg`, `soft-border`, `soft-color`.
+
+**Exports & Pure CSS:** `BadgeComponent` (from `js/fzui.js`); `.fz-badge`, `.fz-badge__dot`, `.fz-badge__close`, `.fz-badge-anchor`.
+
+## Related Components
+
+- [Buttons](buttons.md) (`.button`): Wrap inside .fz-badge-anchor for unread counters.
+- [Avatars](avatars.md) (`fz-avatar`): Overlay presence indicator dots onto avatars.
+- [Tables](tables.md) (`.fz-table`): Ideal for status columns inside data tables.
+
+---
+
+# Callouts & Notifications
+
+> Semantic alert banners (`<fz-callout>` and its subclass `<fz-notification>`) plus the programmatic toast manager `fzui.notify()`.
+
+## Classifications, Filled & Closable
+
+### Semantic Classifications
+
+```html
+<fz-callout notification>
+  <span slot="title">Notification</span>
+  <div>A new software update is available for download.</div>
+</fz-callout>
+<fz-callout error>
+  <span slot="title">Error</span>
+  <div>Failed to authenticate credentials. Please check your password.</div>
+</fz-callout>
+<fz-callout warning>
+  <span slot="title">Warning</span>
+  <div>Your storage quota has reached 90% capacity.</div>
+</fz-callout>
+<fz-callout success>
+  <span slot="title">Success</span>
+  <div>Your configuration profile has been saved successfully.</div>
+</fz-callout>
+<fz-callout neutral>
+  <span slot="title">Neutral Note</span>
+  <div>Scheduled maintenance will occur this Sunday at 02:00 UTC.</div>
+</fz-callout>
+```
+
+### Filled, Closable, Action Slot & Corner/Layer Styles
+
+```html
+<fz-callout success filled curved layer="2" closable>
+  <span slot="title">Filled Dismissible Callout</span>
+  <div>Payment processed successfully (#849204).</div>
+  <button slot="action" type="button" size="mini" outline color="white">Receipt</button>
+</fz-callout>
+<fz-notification>
+  <span slot="title">Inline &lt;fz-notification&gt;</span>
+  <div>Subclasses <code>CalloutComponent</code> and defaults to <code>classification="notification"</code>.</div>
+</fz-notification>
+<fz-callout warning sharp layer="0" no-icon>
+  <span slot="title">Sharp · Layer 0 · No Icon</span>
+  <div>Compact inline banner without default icon.</div>
+</fz-callout>
+```
+
+## Programmatic Toast Notifications (fzui.notify)
+
+`fzui.notify()` creates an `<fz-callout>` element inside a fixed `.fz-notification-container--<position>` stack (`z-index: 9999`) and auto-dismisses after `duration` ms.
+
+### Interactive Toast Launcher
+
+```html
+<button type="button" color="blue" id="n-info">Notification</button>
+<button type="button" color="red" id="n-err">Error</button>
+<button type="button" color="yellow" id="n-warn">Warning</button>
+<button type="button" color="green" id="n-ok">Success</button>
+<button type="button" outline color="blue" id="n-top">Top Center</button>
+<button type="button" outline color="purple" id="n-br">Bottom Right</button>
+```
+
+```js
+fzui.notify({
+  classification: 'notification',
+  title: 'New Notification',
+  message: 'You have 3 unread messages.',
+  layer: 2,
+  corner: 'curved',
+  duration: 4500,
+});
+
+// Shorthands: .notification(), .info(), .error(), .warning(), .success()
+fzui.notify.error('Could not reach auth service.', { title: 'Network Error' });
+fzui.notify.warning('Session expires in 5 minutes.', { title: 'Warning' });
+fzui.notify.success('Settings synchronized.', { title: 'Saved' });
+fzui.notify.info('Centered notice.', { position: 'top-center', layer: 3 });
+```
+
+## API Reference
+
+**<fz-callout> & <fz-notification>**
+
+| Option / Method | Values / Default | Notes |
+| --- | --- | --- |
+| `classification` / `type` | `notification` (def), `info`, `error`, `danger`, `warning`, `success`, `neutral` | Also boolean attributes. `<fz-notification>` subclasses `CalloutComponent` and defaults to `classification="notification"`. |
+| `closable` / `dismissible` | boolean (`false`) | Shows close button (`×`). |
+| `filled` / `no-icon` | CSS booleans | Solid accent fill or hide default SVG icon. |
+| Corners / Layers / Colors | `sharp\|subtle\|curved\|circle`; `layer="0..3"`; all 26 colors | Standard modifier syntax. |
+| `getClassification()` | method → string | Returns resolved active classification. |
+| `dismiss()` / `close()` | method → void | Dispatches cancelable `dismiss`, fades 200ms, removes element, dispatches `dismissed`. |
+
+**fzui.notify(optionsOrMessage, maybeOptions) — Shorthands: .notification, .info, .error, .warning, .success**
+
+| notify() Option | Default | Description |
+| --- | --- | --- |
+| `message` | `""` | String (`innerHTML`) or DOM `Node`. |
+| `title` | `""` | String inserted via `textContent` into `slot="title"`. |
+| `classification` | `"notification"` | Any callout classification. |
+| `layer` / `corner` | `"2"` / `"subtle"` | Visual elevation and corner radius. |
+| `duration` | `4500` | Auto-dismiss ms (`<= 0` stays open). |
+| `closable` | `true` | Shows dismiss button. |
+| `icon` | `null` | Custom SVG string or DOM `Node`. |
+| `position` | `"top-right"` | `top-right\|top-left\|top-center\|bottom-right\|bottom-left\|bottom-center`. |
+| `container` | `null` | Optional mount element; otherwise reuses/creates `.fz-notification-container--*`. |
+
+**Slots:** `icon`, `title`, default (body), `action`. **Events:** `dismiss` (cancelable) and `dismissed` (`bubbles: true, composed: true`).
+
+**CSS custom properties (`--callout-*` prefix, NOT `--fz-`):** `padding`, `border-width`, `border-style`, `border-color`, `accent-color`, `bg-color`, `title-color`, `title-font-size`, `title-font-weight`, `title-margin-bottom`, `body-color`, `body-font-size`, `icon-color`, `box-shadow`, `border-radius`, `font-size`, `line-height`, `z-index` (`1000`).
+
+**Exports & Pure CSS:** `CalloutComponent`, `NotificationComponent`, `notify` (from `js/fzui.js`); `.fz-callout` + BEM parts and `.fz-notification-container`.
+
+## Related Components
+
+- [Dialogs](dialogs.md) (`fz-dialog`): Use dialogs when feedback requires blocking user action.
+- [Badges](badges.md) (`fz-badge`): Compact inline alternative to full-width callout banners.
+
+---
+
+# Dialogs
+
+> Accessible modal and non-modal dialogs built on the native `<dialog>` element, featuring top-layer focus trapping, scroll lock, `<form method="dialog">`, declarative close triggers, and Promise-based `fzui.dialog()` helpers.
+
+## Declarative & Programmatic Dialogs
+
+### Launch Live Dialog Demos
+
+```html
+<fz-dialog id="my-dialog" size="normal" curved heading="Edit Profile" blue>
+  <form method="dialog" id="profile-form">
+    <div class="form-element">
+      <label for="pf-name">Display Name</label>
+      <input id="pf-name" type="text" value="Ama Mensah" />
+    </div>
+  </form>
+  <div slot="footer">
+    <button type="button" outline data-dialog-close="cancel">Cancel</button>
+    <button type="submit" form="profile-form" color="blue" value="save">Save</button>
+  </div>
+</fz-dialog>
+```
+
+```js
+// Declarative
+document.getElementById('my-dialog').showModal();
+
+// Programmatic alert
+await fzui.dialog.alert('Deployment finished cleanly.', {
+  title: 'Success',
+  classification: 'success',
+});
+
+// Programmatic confirm (returns Promise<boolean>)
+const ok = await fzui.dialog.confirm('Delete this project permanently?', {
+  title: 'Confirm Delete',
+  classification: 'danger',
+  confirmText: 'Delete',
+});
+
+// Custom actions (returns Promise<string> returnValue)
+const choice = await fzui.dialog({
+  title: 'Unsaved Changes',
+  message: 'Save changes before closing?',
+  classification: 'warning',
+  actions: [
+    { label: 'Discard', value: 'discard', color: 'red' },
+    { label: 'Cancel', value: 'cancel' },
+    { label: 'Save', value: 'save', color: 'blue', autofocus: true },
+  ],
+});
+```
+
+## API Reference
+
+| Attribute / Property | Values / Default | Notes |
+| --- | --- | --- |
+| `open` | boolean (attr & prop) | Reflects inner `<dialog>.open`. |
+| `heading` | string | Fallback title when `slot="title"` is empty. |
+| `label` / `aria-label` | string (`"Dialog"`) | Accessible label when no title exists. |
+| `role` / `alert` | `"alertdialog"` / boolean | Sets `role="alertdialog"` on inner `<dialog>`. |
+| `non-modal` / `modal="false"` | boolean (`nonModal` prop) | Uses `.show()` instead of `.showModal()`. |
+| `persistent` / `static` | boolean (`persistent` prop) | Blocks Escape & backdrop close with shake animation. |
+| `no-close` / `non-closable` / `closable="false"` | boolean (`closable` prop) | Hides header close button (default `closable = true`). |
+| `no-backdrop-close` / `no-escape` | boolean | Individually block backdrop or Escape dismissal. |
+| Sizes / Placement | `small` (360px), `normal` (520px), `large` (720px), `mega` (960px), `full`/`fullscreen`; `top` | `[top]` pins near top via `--fz-dialog-top-offset: 5vh`. |
+| Corners / Layers / Classifications / Colors | `sharp\|subtle\|curved`; `0..3` (def `3`); `info\|error\|danger\|warning\|success`; colors except `white` | Adds 3px top accent bar for classification/color. |
+
+**Methods & Props:** `showModal()`, `show()`, `close(returnValue?, reason = 'api')`, `toggle()`; getter/setter `returnValue`.
+
+**Declarative Triggers:** `[data-dialog-close="value"]` or `[dialog-close]` inside the dialog (`reason: 'trigger'`), and `<form method="dialog">` (`reason: 'form'`).
+
+**Slots & Parts:** Slots: `icon`, `title`, default (body), `footer`. Parts: `dialog`, `surface`, `header`, `icon`, `title`, `close`, `body`, `footer`.
+
+**Events (`bubbles: true, composed: true`):** `open`, `cancel` (cancelable, `{ reason }`), `before-close` (cancelable, `{ returnValue, reason }`), `close` (`{ returnValue, reason }` where reason is `api|close-button|trigger|form|escape|backdrop`).
+
+**CSS custom properties (`--fz-dialog-*`):** `width`, `top-offset`, `bg`, `border-width`, `border-color`, `divider-color`, `accent-color`, `accent-bar`, `header-bg`, `header-padding`, `footer-bg`, `footer-padding`, `body-padding`, `title-color`, `title-font-size`, `title-font-weight`, `body-color`, `close-color`, `focus-color`, `icon-color`, `border-radius`, `box-shadow`, `backdrop`, `backdrop-filter`, `font-size`, `line-height`.
+
+**Exports & Pure CSS:** `DialogComponent`, `dialog` (from `js/fzui.js`); `dialog.fz-dialog` + BEM header/title/close/body/footer.
+
+## Related Components
+
+- [Drawers](drawers.md) (`fz-drawer`): Edge-anchored slide-over sibling sharing native architecture.
+- [Callouts & Notify](callouts.md) (`fz-callout`): Non-blocking toast alternative for status confirmations.
+
+---
+
+# Drawers
+
+> Edge-anchored slide-over sheets (`right`, `left`, `top`, `bottom`) built on native `<dialog>`, mirroring `<fz-dialog>`’s lifecycle, scroll lock, and event API.
+
+## All 4 Edge Placements
+
+### Open Interactive Slide-Over Drawers
+
+```html
+<fz-drawer id="inspector" placement="right" size="normal" heading="Inspector" blue>
+  <p>Slide-over body content scrolls independently.</p>
+  <div slot="footer">
+    <button type="button" outline data-drawer-close="cancel">Cancel</button>
+    <button type="button" color="blue" data-drawer-close="apply">Apply</button>
+  </div>
+</fz-drawer>
+```
+
+## Dialog vs Drawer Differences
+
+| Feature | `<fz-dialog>` | `<fz-drawer>` |
+| --- | --- | --- |
+| Native `<dialog>`, events, slots, parts, scroll lock | Yes | Yes (identical API) |
+| Placement | Centered (or `top`) | `right` (def), `left`, `top`, `bottom` |
+| Corner radius modifiers | `sharp\|subtle\|curved` | Not supported (edge-flush) |
+| `alert` boolean attribute | Yes | No (use `role="alertdialog"`) |
+| Programmatic helper | `fzui.dialog()` / `.alert()` / `.confirm()` | None (control element directly) |
+| Close trigger attributes | `[data-dialog-close]`, `[dialog-close]` | `[data-drawer-close]`, `[drawer-close]`, `[data-dialog-close]` |
+
+## API Reference
+
+**Attributes & Props:** `open`, `placement` (`right|left|top|bottom`, plus boolean shortcuts), `heading`, `label`/`aria-label`, `role="alertdialog"`, `non-modal`/`modal="false"`, `persistent`/`static`, `no-close`/`non-closable`/`closable="false"`, `no-backdrop-close`, `no-escape`, `returnValue`.
+
+**Sizes:** `small` (`320px`), `normal` (`420px` default), `large` (`560px`), `mega` (`720px`), `full`/`fullscreen` (`100vw × 100dvh`). **Layers:** `0..3` (default `3`). **Classifications:** `info|success|warning|error|danger` (3px inner edge bar). **Colors:** all except `white`.
+
+**Methods:** `showModal()`, `show()`, `close(returnValue?, reason = 'api')`, `toggle()`. **Events:** `open`, `cancel` (cancelable), `before-close` (cancelable), `close`.
+
+**CSS custom properties (`--fz-drawer-*`):** `size`, `bg`, `border-color`, `divider-color`, `accent-color`, `accent-bar`, `header-bg`, `header-padding`, `footer-bg`, `footer-padding`, `body-padding`, `title-color`, `title-font-size`, `body-color`, `close-color`, `focus-color`, `icon-color`, `box-shadow`, `backdrop`, `backdrop-filter`, `font-size`, `line-height`.
+
+**Exports & Pure CSS:** `DrawerComponent` (from `js/fzui.js`); pure-CSS `dialog.fz-drawer` supports `right`/`left` placement modifiers.
+
+## Related Components
+
+- [Dialogs](dialogs.md) (`fz-dialog`): Centered modal sibling with Promise helpers.
+- [App Frame & Sidebar](app-frame.md) (`fz-app-frame`): Built-in responsive mobile drawer for main navigation.
+
+---
+
+# Tooltips
+
+> Accessible hover, focus, or click micro-hints (`role="tooltip"`) with directional placement, optional arrows, light/dark themes, rich `content` slots, and a zero-JS pure-CSS variant.
+
+## Placements, Triggers & Themes
+
+### Directional Placements
+
+```html
+<fz-tooltip content="Top tooltip" placement="top"><button type="button" outline>Top</button></fz-tooltip>
+<fz-tooltip content="Bottom tooltip" bottom><button type="button" outline>Bottom</button></fz-tooltip>
+<fz-tooltip content="Left tooltip" left><button type="button" outline>Left</button></fz-tooltip>
+<fz-tooltip content="Right tooltip" right><button type="button" outline>Right</button></fz-tooltip>
+```
+
+### Light, Colors, Classifications, Rich Slot & Click Trigger
+
+```html
+<fz-tooltip content="Light theme" light><button type="button" size="small">Light</button></fz-tooltip>
+<fz-tooltip content="Saved!" success><button type="button" size="small" color="green">Success</button></fz-tooltip>
+<fz-tooltip content="Danger zone" danger><button type="button" size="small" color="red">Danger</button></fz-tooltip>
+<fz-tooltip content="Click to toggle" trigger="click" purple><button type="button" size="small" color="purple">Click Trigger</button></fz-tooltip>
+<fz-tooltip placement="top" curved>
+  <button type="button" size="small" outline color="blue">Rich Slot</button>
+  <span slot="content"><strong>Shortcut:</strong> Press <code>/</code> to search</span>
+</fz-tooltip>
+<span class="fz-tooltip fz-tooltip--bottom fz-tooltip--blue" tabindex="0" data-tooltip="Pure CSS tooltip" style="padding: 6px 10px; border: 1px dashed #94a3b8; border-radius: 6px; font-size: 0.85rem;">Pure CSS</span>
+```
+
+> **Delay Attribute Behavior:** In `tooltip.js`, omitted `open-delay` / `close-delay` attributes resolve to `0ms` because `Number(null) === 0`. Pass explicit positive numbers (e.g. `open-delay="200"`) if you want delayed open/close behavior. Tooltips do not emit custom events.
+
+## API Reference
+
+| Attribute / Property | Values / Default | Description |
+| --- | --- | --- |
+| `content` / `text` | string | Plain-text content (overridden by `slot="content"`). |
+| `placement` | `top` (def), `bottom`, `left`, `right` | Also boolean shortcuts `[top\|bottom\|left\|right]`. |
+| `trigger` | `"hover focus"` (def) | Space-separated: `hover`, `focus`, `click`, `manual`. |
+| `open` / `disabled` | boolean (attr & prop) | Reflects visibility / disables showing. |
+| `open-delay` / `close-delay` | non-negative ms (eff. `0` if omitted) | Show/hide timer delay. |
+| `no-arrow` | boolean | Hides directional triangle arrow. |
+| Modifiers | `light`/`variant="light"`; sizes `mini..mega`; corners `sharp\|subtle\|curved`; layers `0..3` (def `2`); classifications; all 26 colors | Auto-contrasts text color via luminance. |
+
+**Methods:** `show()`, `hide()`, `toggle()`. **Slots:** default (trigger), `content` (rich bubble content). **Parts:** `base`, `trigger`, `bubble`. **Keyboard:** `Escape` closes; trigger carries `aria-describedby` pointing to `role="tooltip"`.
+
+**CSS custom properties (`--fz-tooltip-*`):** `z-index` (`1100`), `bg`, `color`, `border-color`, `border-radius`, `box-shadow`, `font-size`, `font-weight`, `padding`, `max-width`.
+
+**Exports & Pure CSS:** `TooltipComponent` (from `js/fzui.js`); `.fz-tooltip[data-tooltip]` (supports top and `.fz-tooltip--bottom`).
+
+## Related Components
+
+- [Popovers](popovers.md) (`fz-popover`): Use when the overlay needs interactive buttons, inputs, or a header/footer.
+- [Badges](badges.md) (`fz-badge`): Wrap status dots in tooltips to explain meaning on hover.
+
+---
+
+# Popovers
+
+> Rich interactive anchored overlays (`role="dialog"`) with 8 placements, header/title/close button/footer slots, Escape focus restoration, and declarative `[data-popover-close]` triggers.
+
+## Interactive Popovers & Placements
+
+### Rich Content with Title, Closable & Footer
+
+```html
+<fz-popover heading="Share Link" closable curved blue placement="bottom-start">
+  <button slot="trigger" type="button" color="blue">Share</button>
+  <div class="fz-stack fz-stack--gap-sm">
+    <input type="text" value="https://example.com/ui" readonly style="width:100%;padding:6px 8px;border:1px solid #dbdbdb;border-radius:4px;" />
+    <small style="color:#64748b;">Anyone with the link can view.</small>
+  </div>
+  <div slot="footer" style="display:flex;justify-content:flex-end;gap:0.5rem;">
+    <button type="button" size="mini" outline data-popover-close>Close</button>
+    <button type="button" size="mini" color="blue" data-popover-close>Copy Link</button>
+  </div>
+</fz-popover>
+
+<fz-popover heading="Quick Note" placement="top" size="small" warning>
+  <button slot="trigger" type="button" outline color="yellow">Top</button>
+  <div>Press <code>Escape</code> to close and return focus to this button.</div>
+</fz-popover>
+
+<fz-popover placement="right" size="small" trigger="hover">
+  <button slot="trigger" type="button" outline>Hover Right</button>
+  <div>Triggered on hover with no header bar.</div>
+</fz-popover>
+```
+
+## API Reference
+
+| Attribute / Property | Values / Default | Description |
+| --- | --- | --- |
+| `open` / `disabled` | boolean (attr & prop) | Controls visibility / disables trigger. |
+| `placement` | `bottom` (def), `bottom-start`, `bottom-end`, `top`, `top-start`, `top-end`, `left`, `right` | Attr/prop only (no boolean placement shortcuts). |
+| `trigger` | `"click"` (def) | Space-separated: `click`, `hover`, `focus`, `manual`. |
+| `heading` / `label` / `aria-label` | string | Fallback title & dialog `aria-label`. |
+| `closable` / `no-arrow` | boolean | Shows header close button / hides arrow. |
+| Sizes / Corners / Layers / Classifications / Colors | `small` (220px), `normal` (300px), `large` (400px), `mega` (520px); `sharp\|subtle\|curved`; `0..3` (def `2`); `info\|success\|warning\|error\|danger`; all except `white` | Adds 3px top accent bar for classification/color. |
+
+**Methods:** `show()`, `hide()`, `close()`, `toggle()`. **Declarative close:** `[data-popover-close]` or `[popover-close]` inside the popover.
+
+**Slots:** `trigger`, `title`, default (body), `footer`. **Parts:** `base`, `trigger`, `panel`, `header`, `title`, `close`, `body`, `footer`.
+
+**Events:** `open` and `close` (`bubbles: true, composed: true`). **Keyboard & A11y:** Syncs `aria-expanded` on trigger; `Escape` closes and restores focus to trigger; outside click closes unless `trigger="manual"`.
+
+**CSS custom properties (`--fz-popover-*`):** `z-index` (`1050`), `width`, `bg`, `border-color`, `divider-color`, `accent-bar`, `header-bg`, `footer-bg`, `title-color`, `body-color`, `close-color`, `focus-color`, `border-radius`, `box-shadow`, `font-size`.
+
+**Exports & Pure CSS:** `PopoverComponent` (from `js/fzui.js`); static `.fz-popover`, `.fz-popover__header`, `.fz-popover__body`, `.fz-popover__footer`.
+
+## Related Components
+
+- [Tooltips](tooltips.md) (`fz-tooltip`): Lighter micro-hint for plain non-interactive labels.
+- [Dropdown & Menu](dropdown-menu.md) (`fz-dropdown`): Simpler trigger container tailored for action menus.
+- [Dialogs](dialogs.md) (`fz-dialog`): Use dialogs when interaction should block the page.
+
+---
+
+# Spinners
+
+> Accessible indeterminate loading indicators with `ring`, `dots`, and `bars` variants, 5 sizes, speed controls, inline or stacked labels, and `currentColor` inheritance for buttons.
+
+## Variants, Sizes, Speeds & Composition
+
+### Ring, Dots & Bars Variants
+
+```html
+<fz-spinner blue>Ring</fz-spinner>
+<fz-spinner dots green>Dots</fz-spinner>
+<fz-spinner bars purple>Bars</fz-spinner>
+<fz-spinner size="large" speed="slow" yellow stacked>Slow &amp; Stacked</fz-spinner>
+<fz-spinner size="large" speed="fast" red></fz-spinner>
+```
+
+### Sizes & Inside Buttons (color="current")
+
+```html
+<fz-spinner size="mini" blue></fz-spinner>
+<fz-spinner size="small" blue></fz-spinner>
+<fz-spinner size="normal" blue></fz-spinner>
+<fz-spinner size="large" blue></fz-spinner>
+<fz-spinner size="mega" blue></fz-spinner>
+<button type="button" color="blue" style="display:inline-flex;align-items:center;gap:0.45rem;">
+  <fz-spinner size="mini" current></fz-spinner> Loading…
+</button>
+<span class="fz-spinner fz-spinner--green" role="status" aria-label="Loading"></span>
+```
+
+## API Reference
+
+| Attribute / Property | Values / Default | Description |
+| --- | --- | --- |
+| `variant` | `ring` (def) \| `dots` \| `bars` | JS prop getter/setter; boolean shorthands `[dots]`, `[bars]`. |
+| `speed` | `slow` (1.4s) \| normal (0.75s) \| `fast` (0.45s) | Controls `--fz-spinner-speed`. |
+| `size` | `mini` (14px), `small` (18px), `normal` (24px), `large` (36px), `mega` (48px) | Standard modifier syntax. |
+| `stacked` / `label-position="bottom"` | CSS boolean | Places default slot label below spinner. |
+| `label` / `aria-label` | string (`"Loading"`) | Screen-reader text when default slot is empty. |
+| Colors | All 26 palette colors + `current` (`currentColor`) | Inherits button text color with `current`. |
+
+**Slots & Parts:** default slot (visible label). Parts: `base`, `visual`, `label`. **CSS vars (`--fz-spinner-*`):** `size`, `color`, `speed`, `gap`, `label-size`, `label-color`.
+
+**A11y & Exports:** Root has `role="status"`; respects `prefers-reduced-motion: reduce` (slows animation). Export: `SpinnerComponent` (from `js/fzui.js`). Pure CSS: `.fz-spinner`.
+
+## Related Components
+
+- [Progress](progress.md) (`fz-progress`): Use when percentage completion is known.
+- [Skeletons](skeletons.md) (`fz-skeleton`): Preserve layout geometry while content fetches.
+- [Buttons](buttons.md) (`.button`): Embed with size="mini" current inside submitting buttons.
+
+---
+
+# Progress
+
+> Determinate and indeterminate progress bars (`role="progressbar"`) with buffer tracks, striped/animated styles, header or inside value labels, custom `value-text`, and semantic classifications.
+
+## Determinate, Buffer, Striped & Indeterminate
+
+### Common Progress Bar Configurations
+
+```html
+<fz-progress label="Uploading assets…" value="64" show-value blue></fz-progress>
+<fz-progress label="Streaming buffer" value="42" buffer="76" show-value purple></fz-progress>
+<fz-progress label="Deployment" value="80" striped animated success show-value size="large" value-position="inside"></fz-progress>
+<fz-progress label="Disk usage" value="92" error show-value value-text="92 GB / 100 GB"></fz-progress>
+<fz-progress label="Waiting for worker…" indeterminate warning></fz-progress>
+```
+
+### Interactive Control Demo
+
+```html
+<div class="fz-stack fz-stack--gap-sm">
+  <fz-progress id="docs-prog-live" label="Sync progress" value="35" show-value blue size="large" value-position="inside"></fz-progress>
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm">
+    <button type="button" size="small" outline id="docs-prog-dec">-15%</button>
+    <button type="button" size="small" color="blue" id="docs-prog-inc">+15%</button>
+    <button type="button" size="small" outline id="docs-prog-toggle">Toggle Indeterminate</button>
+  </div>
+</div>
+```
+
+## API Reference
+
+| Attribute / Property | Type / Default | Description |
+| --- | --- | --- |
+| `value` | number \| null | Omitting puts bar in indeterminate mode. |
+| `min` / `max` | number (`0` / `100`) | Range bounds for ARIA and bar width. |
+| `buffer` | number \| null | Secondary buffered bar width (hidden when indeterminate). |
+| `indeterminate` | boolean (attr & prop) | Continuous sliding bar animation. |
+| `label` / `aria-label` | string | Visible header label (overridden by default slot) / fallback `"Progress"`. |
+| `show-value` | boolean | Shows percentage (or `value-text`). |
+| `value-position` | `"header"` (def) \| `"inside"` | Places value text above or inside track. |
+| `value-text` | string | Custom formatted readout & `aria-valuetext`. |
+| `striped` / `animated` | boolean | Diagonal stripe fill & motion. |
+| Sizes / Corners / Layers / Classifications / Colors | `mini` (4px) .. `mega` (24px); `sharp\|subtle\|curved\|circle\|pill`; `0..3`; `info\|success\|warning\|error\|danger\|neutral`; all except `white` | Standard modifier syntax. |
+
+**Slots & Parts:** default slot (header label). Parts: `base`, `header`, `label`, `value`, `track`, `buffer`, `bar`. **CSS vars (`--fz-progress-*`):** `height`, `border-radius`, `box-shadow`, `track-bg`, `bar-bg`, `bar-text`, `buffer-bg`, `label-size`, `label-color`, `value-color`, `inside-font-size`.
+
+**Exports & Pure CSS:** `ProgressComponent` (from `js/fzui.js`); `.fz-progress`, `.fz-progress__header`, `.fz-progress__track`, `.fz-progress__bar`. No custom events.
+
+## Related Components
+
+- [File Upload](file-upload.md) (`fz-file-upload`): Show transfer progress beneath queued files.
+- [Spinners](spinners.md) (`fz-spinner`): Use for compact or unknown-duration tasks.
+
+---
+
+# Skeletons
+
+> Animated loading placeholders (`text`, `rect`, `circle`/`avatar`, `button`) that also work in **wrapper mode** to toggle between placeholder bones and real content.
+
+## Variants, Effects & Wrapper Mode
+
+### Composed Card Placeholder (Avatar + Lines + Button)
+
+```html
+<div style="max-width: 360px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.1rem;">
+  <div class="fz-stack fz-stack--gap-md">
+    <div class="fz-stack fz-stack--row fz-stack--gap-sm">
+      <fz-skeleton avatar size="small"></fz-skeleton>
+      <div style="flex:1;" class="fz-stack fz-stack--gap-xs">
+        <fz-skeleton width="60%"></fz-skeleton>
+        <fz-skeleton size="mini" width="40%"></fz-skeleton>
+      </div>
+    </div>
+    <fz-skeleton rect height="120px" curved></fz-skeleton>
+    <fz-skeleton lines="3" last-line-width="55%"></fz-skeleton>
+    <fz-skeleton button width="110px"></fz-skeleton>
+  </div>
+</div>
+```
+
+### Animation Effects & Wrapper Mode Toggle
+
+```html
+<div class="fz-grid fz-grid--cols-3 fz-grid--gap-md">
+  <div><small>shimmer (default)</small><fz-skeleton lines="2"></fz-skeleton></div>
+  <div><small>pulse</small><fz-skeleton lines="2" pulse blue></fz-skeleton></div>
+  <div><small>static / none</small><fz-skeleton lines="2" static></fz-skeleton></div>
+</div>
+<div class="fz-stack fz-stack--gap-sm" style="max-width: 420px;">
+  <fz-skeleton id="docs-skel-wrap" loading lines="2" label="Loading profile">
+    <fz-card><span slot="title">Ama Mensah</span><div>Loaded content replaces the skeleton when <code>loading</code> is false.</div></fz-card>
+  </fz-skeleton>
+  <div><button type="button" size="small" color="blue" id="docs-skel-btn">Toggle Loading</button></div>
+</div>
+```
+
+## API Reference
+
+| Attribute / Property | Values / Default | Description |
+| --- | --- | --- |
+| `variant` | `text` (def), `rect`/`block`, `circle`/`avatar`, `button` | Also boolean shorthands. |
+| `lines` | int `1..50` (def `1`) | Multi-line stack for `text` variant. |
+| `width`, `height`, `gap`, `last-line-width`, `aspect-ratio` | CSS lengths / ratios | Mapped directly to inline `--fz-skeleton-*` vars. |
+| `effect` | `shimmer` (def), `pulse`, `none`/`static` | Shorthands: `[shimmer]`, `[pulse]`, `[static]`, `[no-animation]`. |
+| `loading` | boolean (attr & prop) | Wrapper mode switch when default slot has content (sets `aria-busy="true"`). |
+| `label` / `aria-label` | string | Optional `role="status"` announcement while visible. |
+| Modifiers | `dark`; sizes `mini..mega`; corners `sharp\|subtle\|curved\|circle\|pill`; colors except `white` | Soft 16% tinted palette variants. |
+
+**Slots & Parts:** default slot (wrapped real content). Parts: `base`, `bones`, `bone`, `content`. **CSS vars (`--fz-skeleton-*`):** `host-width`, `bg`, `sheen`, `border-radius`, `line-height`, `avatar-size`, `button-height`, `gap`, `speed`, `width`, `height`, `last-line-width`, `aspect-ratio`.
+
+**Exports & Pure CSS:** `SkeletonComponent` (from `js/fzui.js`); `.fz-skeleton` + variant/effect/size/corner/color modifiers. No custom events.
+
+## Related Components
+
+- [Cards](cards.md) (`fz-card`): Wrap cards inside during async fetch.
+- [Avatars](avatars.md) (`fz-avatar`): Pair circle/avatar skeletons with text lines.
+- [Spinners](spinners.md) (`fz-spinner`): Compact inline loading alternative.
+
+---
+
+# Master Reference Index
+
+> One-page index of all 28 registered custom elements, all 24 modular CSS bundles, JS root exports vs module-only exports, CSS variable prefixes, and custom events.
+
+## All 28 Registered Custom Elements
+
+***Registered by fzui.initialize(); exported from individual js/components/* modules rather than root js/fzui.js.**
+
+| Tag | Class | Root Export? | CSS Var Prefix | Form-Assoc. | Doc Page |
+| --- | --- | --- | --- | --- | --- |
+| `<fz-app-frame>` | `AppFrameComponent` | No* | `--fz-app-frame-*` | No | [App Frame](app-frame.md) |
+| `<fz-sidebar>` | `SidebarComponent` | No* | `--fz-sidebar-item-*` | No | [App Frame](app-frame.md) |
+| `<fz-sidebar-item>` | `SidebarItemComponent` | No* | `--fz-sidebar-item-*` | No | [App Frame](app-frame.md) |
+| `<fz-breadcrumb>` | `BreadcrumbComponent` | Yes | `--fz-breadcrumb-*` | No | [Breadcrumbs](breadcrumbs.md) |
+| `<fz-breadcrumb-item>` | `BreadcrumbItemComponent` | Yes | `--fz-breadcrumb-*` | No | [Breadcrumbs](breadcrumbs.md) |
+| `<fz-tabs>` | `TabsComponent` | Yes | `--fz-tabs-*` | No | [Tabs](tabs.md) |
+| `<fz-tab>` | `TabComponent` | Yes | `--fz-tabs-*` | No | [Tabs](tabs.md) |
+| `<fz-tab-panel>` | `TabPanelComponent` | Yes | `--fz-tabs-*` | No | [Tabs](tabs.md) |
+| `<fz-pagination>` | `PaginationComponent` | Yes | `--fz-pagination-*` | No | [Pagination](pagination.md) |
+| `<fz-dropdown>` | `DropdownComponent` | No* | `--dropdown-*` | No | [Dropdown](dropdown-menu.md) |
+| `<fz-menu>` | `MenuComponent` | No* | `--fz-menu-*` | No | [Dropdown](dropdown-menu.md) |
+| `<fz-menu-item>` | `MenuItemComponent` | No* | `--fz-menu-item-*` | No | [Dropdown](dropdown-menu.md) |
+| `<fz-menu-separator>` | `MenuSeparatorComponent` | No* | `--fz-menu-separator-*` | No | [Dropdown](dropdown-menu.md) |
+| `<fz-switch>` | `SwitchComponent` | Yes | `--fz-switch-*` | Yes | [Switch](switch.md) |
+| `<fz-combobox>` | `ComboboxComponent` | Yes | `--fz-combobox-*` | Yes | [Combobox](combobox.md) |
+| `<fz-file-upload>` | `FileUploadComponent` | Yes | `--fz-upload-*` | Yes | [File Upload](file-upload.md) |
+| `<fz-card>` | `CardComponent` | No* | `--card-*` | No | [Cards](cards.md) |
+| `<fz-avatar>` | `AvatarComponent` | No* | `--fz-avatar-*` | No | [Avatars](avatars.md) |
+| `<fz-badge>` | `BadgeComponent` | Yes | `--fz-badge-*` | No | [Badges](badges.md) |
+| `<fz-callout>` | `CalloutComponent` | Yes | `--callout-*` | No | [Callouts](callouts.md) |
+| `<fz-notification>` | `NotificationComponent` | Yes | `--callout-*` | No | [Callouts](callouts.md) |
+| `<fz-dialog>` | `DialogComponent` | Yes | `--fz-dialog-*` | No | [Dialogs](dialogs.md) |
+| `<fz-drawer>` | `DrawerComponent` | Yes | `--fz-drawer-*` | No | [Drawers](drawers.md) |
+| `<fz-tooltip>` | `TooltipComponent` | Yes | `--fz-tooltip-*` | No | [Tooltips](tooltips.md) |
+| `<fz-popover>` | `PopoverComponent` | Yes | `--fz-popover-*` | No | [Popovers](popovers.md) |
+| `<fz-spinner>` | `SpinnerComponent` | Yes | `--fz-spinner-*` | No | [Spinners](spinners.md) |
+| `<fz-progress>` | `ProgressComponent` | Yes | `--fz-progress-*` | No | [Progress](progress.md) |
+| `<fz-skeleton>` | `SkeletonComponent` | Yes | `--fz-skeleton-*` | No | [Skeletons](skeletons.md) |
+
+## All 24 Modular CSS Bundles (dist/css/)
+
+| Bundle File | Covers | Doc Page |
+| --- | --- | --- |
+| `core.css` | Color tokens, typography, `.bg-*`/`.fg-*` | [Foundations](foundations.md) |
+| `layout.css` | `.fz-divider`, `.fz-stack`, `.fz-grid` | [Layout Utilities](layout-utilities.md) |
+| `sidebar.css` | `fz-sidebar` / `fz-sidebar-item` color themes | [App Frame & Sidebar](app-frame.md) |
+| `breadcrumbs.css` | `fz-breadcrumb` / `.fz-breadcrumb` | [Breadcrumbs](breadcrumbs.md) |
+| `tabs.css` | `fz-tabs` / `.fz-tabs` | [Tabs](tabs.md) |
+| `pagination.css` | `fz-pagination` / `.fz-pagination` | [Pagination](pagination.md) |
+| `dropdowns.css` | `fz-dropdown` / `.fz-dropdown` | [Dropdown & Menu](dropdown-menu.md) |
+| `menus.css` | `fz-menu` / `.fz-menu` | [Dropdown & Menu](dropdown-menu.md) |
+| `buttons.css` | `button`, `.button`, `.button-group` | [Buttons](buttons.md) |
+| `forms.css` | `form`, `.form-grid`, `.form-element`, states | [Forms](forms.md) |
+| `switches.css` | `fz-switch` / `.fz-switch` | [Switch](switch.md) |
+| `comboboxes.css` | `fz-combobox` tokens & modifiers | [Combobox](combobox.md) |
+| `file-upload.css` | `fz-file-upload` / `.fz-file-upload` | [File Upload](file-upload.md) |
+| `cards.css` | `fz-card` / `.fz-card` | [Cards](cards.md) |
+| `tables.css` | `.fz-table` | [Tables](tables.md) |
+| `badges.css` | `fz-badge` / `.fz-badge` / `.fz-badge-anchor` | [Badges](badges.md) |
+| `callouts.css` | `fz-callout` / `.fz-callout` / `.fz-notification-container` | [Callouts & Notify](callouts.md) |
+| `dialogs.css` | `fz-dialog` / `dialog.fz-dialog` | [Dialogs](dialogs.md) |
+| `drawers.css` | `fz-drawer` / `dialog.fz-drawer` | [Drawers](drawers.md) |
+| `tooltips.css` | `fz-tooltip` / `.fz-tooltip` | [Tooltips](tooltips.md) |
+| `popovers.css` | `fz-popover` / `.fz-popover` | [Popovers](popovers.md) |
+| `spinners.css` | `fz-spinner` / `.fz-spinner` | [Spinners](spinners.md) |
+| `progress.css` | `fz-progress` / `.fz-progress` | [Progress](progress.md) |
+| `skeletons.css` | `fz-skeleton` / `.fz-skeleton` | [Skeletons](skeletons.md) |
+
+## Custom Events & Programmatic Helpers
+
+| Component / Helper | Events / Signatures | Cancelable? |
+| --- | --- | --- |
+| `fzui.notify()` | `(msgOrOpts, opts?) → CalloutComponent`; shorthands: `.notification`, `.info`, `.error`, `.warning`, `.success` | — |
+| `fzui.dialog()` | `(msgOrOpts, opts?) → Promise<string>`; `.alert() → Promise<void>`; `.confirm() → Promise<boolean>` | — |
+| `fz-tabs` | `before-tab-change`, `tab-change`, `tab-close` | `before-tab-change`, `tab-close` |
+| `fz-pagination` | `before-page-change`, `page-change`, `page-size-change` | `before-page-change` |
+| `fz-callout` / `fz-badge` | `dismiss`, `dismissed` | `dismiss` |
+| `fz-dialog` / `fz-drawer` | `open`, `cancel`, `before-close`, `close` | `cancel`, `before-close` |
+| `fz-popover` | `open`, `close` | No |
+| `fz-switch` | native `input`, `change` | No |
+| `fz-combobox` | `open`, `close`, native `input`, `change` | No |
+| `fz-file-upload` | `file-add`, `file-remove`, `file-error`, native `change` | No |
+
+## Related Components
+
+- [Architecture & Relations](architecture.md) (`Diagrams`): Visual system overview and composition guide.
+- [Design Foundations](foundations.md) (`Tokens`): Colors, corners, layers, typography, and modifier rules.

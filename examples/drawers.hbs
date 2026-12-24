@@ -1,0 +1,66 @@
+<div class="component-header">
+    <h2>Drawers</h2>
+    <p>Slide-over sheets built on the native <code>&lt;dialog&gt;</code> element, anchored to any edge (<code>right</code>, <code>left</code>, <code>top</code>, <code>bottom</code>) with sizes, accent bars, persistent mode, and pinned headers/footers.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Placements &amp; Options</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <button type="button" class="button blue" onclick="document.getElementById('drawer-right').showModal()">Right Drawer</button>
+            <button type="button" class="button" onclick="document.getElementById('drawer-left').showModal()">Left Drawer</button>
+            <button type="button" class="button" onclick="document.getElementById('drawer-top').showModal()">Top Drawer</button>
+            <button type="button" class="button" onclick="document.getElementById('drawer-bottom').showModal()">Bottom Drawer</button>
+            <button type="button" class="button purple" onclick="document.getElementById('drawer-large').showModal()">Large (Purple)</button>
+            <button type="button" class="button yellow" onclick="document.getElementById('drawer-persistent').showModal()">Persistent</button>
+        </div>
+
+        <fz-drawer id="drawer-right" heading="Filter Results" color="blue">
+            <p>Slide-over panels are ideal for inspectors, filters, and secondary forms without leaving the current page.</p>
+            <div class="form-element">
+                <label>Search</label>
+                <input type="text" placeholder="Filter by name…" />
+            </div>
+            <div slot="footer">
+                <button type="button" class="button" data-drawer-close="cancel">Cancel</button>
+                <button type="button" class="button blue" data-drawer-close="apply">Apply Filters</button>
+            </div>
+        </fz-drawer>
+
+        <fz-drawer id="drawer-left" left heading="Navigation">
+            <p>Anchored to the left viewport edge using the <code>left</code> attribute.</p>
+            <div slot="footer">
+                <button type="button" class="button" data-drawer-close>Close</button>
+            </div>
+        </fz-drawer>
+
+        <fz-drawer id="drawer-top" top size="small" heading="Global Notice">
+            <p>Top-edge sheet suitable for banners, command bars, or quick announcements.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-drawer-close>Dismiss</button>
+            </div>
+        </fz-drawer>
+
+        <fz-drawer id="drawer-bottom" bottom size="small" heading="Quick Actions">
+            <p>Bottom-edge sheet great for mobile menus or contextual toolbars.</p>
+            <div slot="footer">
+                <button type="button" class="button" data-drawer-close>Close</button>
+            </div>
+        </fz-drawer>
+
+        <fz-drawer id="drawer-large" large color="purple" heading="Item Inspector">
+            <p>Wide 560px drawer with purple accent bar and tinted header.</p>
+            <div slot="footer">
+                <button type="button" class="button purple" data-drawer-close="done">Done</button>
+            </div>
+        </fz-drawer>
+
+        <fz-drawer id="drawer-persistent" persistent no-close classification="warning" heading="Confirm Changes">
+            <p>Backdrop clicks and <kbd>Escape</kbd> shake this drawer instead of closing it.</p>
+            <div slot="footer">
+                <button type="button" class="button" data-drawer-close="discard">Discard</button>
+                <button type="button" class="button green" data-drawer-close="save">Save</button>
+            </div>
+        </fz-drawer>
+    </div>
+</section>

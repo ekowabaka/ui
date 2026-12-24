@@ -1,0 +1,339 @@
+@use 'colors';
+
+$layout-gaps: (
+  'none': 0,
+  '0': 0,
+  'xs': 0.25rem,
+  'sm': 0.5rem,
+  'small': 0.5rem,
+  'md': 1rem,
+  'normal': 1rem,
+  'lg': 1.5rem,
+  'large': 1.5rem,
+  'xl': 2.25rem,
+  'mega': 2.25rem,
+);
+
+$stack-aligns: (
+  'start': flex-start,
+  'center': center,
+  'end': flex-end,
+  'stretch': stretch,
+  'baseline': baseline,
+);
+
+$stack-justifies: (
+  'start': flex-start,
+  'center': center,
+  'end': flex-end,
+  'between': space-between,
+  'around': space-around,
+  'evenly': space-evenly,
+);
+
+$grid-min-widths: (
+  'sm': 180px,
+  'md': 260px,
+  'lg': 340px,
+  'xl': 440px,
+);
+
+// ============================================================================
+// Divider (.fz-divider)
+// ============================================================================
+.fz-divider {
+  --fz-divider-color: #{colors.$gray-5};
+  --fz-divider-thickness: 1px;
+  --fz-divider-style: solid;
+  --fz-divider-spacing: 1rem;
+  --fz-divider-label-color: #{colors.$gray-2};
+  --fz-divider-label-size: 0.82rem;
+  --fz-divider-gap: 0.75rem;
+  box-sizing: border-box;
+
+  // Style & thickness modifiers
+  &:is(.fz-divider--dashed, .dashed, [dashed]) {
+    --fz-divider-style: dashed;
+  }
+
+  &:is(.fz-divider--dotted, .dotted, [dotted]) {
+    --fz-divider-style: dotted;
+  }
+
+  &:is(.fz-divider--thick, .thick, [thick]) {
+    --fz-divider-thickness: 2px;
+  }
+
+  // Spacing modifiers
+  &:is(.fz-divider--flush, .fz-divider--no-margin, .flush, .no-margin, [flush]) {
+    --fz-divider-spacing: 0;
+  }
+
+  &:is(.fz-divider--compact, .fz-divider--small, .compact, .small, [compact], [small]) {
+    --fz-divider-spacing: 0.5rem;
+  }
+
+  &:is(.fz-divider--spacious, .fz-divider--large, .spacious, .large, [spacious], [large]) {
+    --fz-divider-spacing: 1.75rem;
+  }
+
+  // Color modifiers
+  @each $color-name, $color-val in colors.$all-colors {
+    &:is(.fz-divider--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+      --fz-divider-color: #{$color-val};
+      @if $color-name != 'white' {
+        --fz-divider-label-color: #{$color-val};
+      }
+    }
+  }
+}
+
+hr.fz-divider {
+  display: block;
+  width: 100%;
+  height: 0;
+  border: none;
+  border-top: var(--fz-divider-thickness) var(--fz-divider-style) var(--fz-divider-color);
+  margin: var(--fz-divider-spacing) 0;
+
+  &:is(.fz-divider--vertical, .vertical, [vertical]) {
+    display: inline-block;
+    width: 0;
+    height: auto;
+    min-height: 1em;
+    align-self: stretch;
+    border-top: none;
+    border-left: var(--fz-divider-thickness) var(--fz-divider-style) var(--fz-divider-color);
+    margin: 0 var(--fz-divider-spacing);
+  }
+}
+
+:not(hr).fz-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--fz-divider-gap);
+  width: 100%;
+  margin: var(--fz-divider-spacing) 0;
+  color: var(--fz-divider-label-color);
+  font-size: var(--fz-divider-label-size);
+  font-weight: 500;
+  line-height: 1;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 auto;
+    border-top: var(--fz-divider-thickness) var(--fz-divider-style) var(--fz-divider-color);
+  }
+
+  &:empty {
+    gap: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &:is(.fz-divider--start, .fz-divider--left, .start, .left, [align="start"], [align="left"])::before {
+    flex: 0 0 1.25rem;
+  }
+
+  &:is(.fz-divider--end, .fz-divider--right, .end, .right, [align="end"], [align="right"])::after {
+    flex: 0 0 1.25rem;
+  }
+
+  &:is(.fz-divider--vertical, .vertical, [vertical]) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    width: auto;
+    min-height: 1em;
+    margin: 0 var(--fz-divider-spacing);
+
+    &::before,
+    &::after {
+      border-top: none;
+      border-left: var(--fz-divider-thickness) var(--fz-divider-style) var(--fz-divider-color);
+      width: 0;
+      min-height: 0.5em;
+    }
+  }
+}
+
+// ============================================================================
+// Stack (.fz-stack)
+// ============================================================================
+.fz-stack {
+  --fz-stack-gap: 1rem;
+  --fz-stack-direction: column;
+  --fz-stack-align: stretch;
+  --fz-stack-justify: flex-start;
+  --fz-stack-wrap: nowrap;
+  --fz-stack-divider-color: #{colors.$gray-5};
+
+  display: flex;
+  flex-direction: var(--fz-stack-direction);
+  align-items: var(--fz-stack-align);
+  justify-content: var(--fz-stack-justify);
+  flex-wrap: var(--fz-stack-wrap);
+  gap: var(--fz-stack-gap);
+  box-sizing: border-box;
+
+  // Direction modifiers
+  &:is(.fz-stack--row, .fz-stack--horizontal, .row, .horizontal, [row], [horizontal], [direction="row"]) {
+    --fz-stack-direction: row;
+    --fz-stack-align: center;
+  }
+
+  &:is(.fz-stack--reverse, .reverse, [reverse]) {
+    --fz-stack-direction: column-reverse;
+  }
+
+  &:is(.fz-stack--row, .fz-stack--horizontal, .row, .horizontal, [row], [horizontal], [direction="row"]):is(.fz-stack--reverse, .reverse, [reverse]) {
+    --fz-stack-direction: row-reverse;
+  }
+
+  &:is(.fz-stack--wrap, .wrap, [wrap]) {
+    --fz-stack-wrap: wrap;
+  }
+
+  &:is(.fz-stack--inline, .inline, [inline]) {
+    display: inline-flex;
+  }
+
+  // Gap modifiers
+  @each $name, $val in $layout-gaps {
+    &:is(.fz-stack--gap-#{$name}, .gap-#{$name}, [gap="#{$name}"]) {
+      --fz-stack-gap: #{$val};
+    }
+  }
+
+  // Alignment modifiers
+  @each $name, $val in $stack-aligns {
+    &:is(.fz-stack--align-#{$name}, [align="#{$name}"]) {
+      --fz-stack-align: #{$val};
+    }
+  }
+
+  // Justify modifiers
+  @each $name, $val in $stack-justifies {
+    &:is(.fz-stack--justify-#{$name}, [justify="#{$name}"]) {
+      --fz-stack-justify: #{$val};
+    }
+  }
+
+  // Divided children modifier
+  &:is(.fz-stack--divided, .divided, [divided]) {
+    > * + * {
+      border-top: 1px solid var(--fz-stack-divider-color);
+      padding-top: var(--fz-stack-gap);
+    }
+
+    &:is(.fz-stack--row, .fz-stack--horizontal, .row, .horizontal, [row], [horizontal], [direction="row"]) > * + * {
+      border-top: none;
+      padding-top: 0;
+      border-left: 1px solid var(--fz-stack-divider-color);
+      padding-left: var(--fz-stack-gap);
+    }
+  }
+}
+
+.fz-stack__spacer {
+  flex: 1 1 auto;
+}
+
+// ============================================================================
+// Grid (.fz-grid)
+// ============================================================================
+.fz-grid {
+  --fz-grid-gap: 1rem;
+  --fz-grid-min-width: 260px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--fz-grid-min-width), 100%), 1fr));
+  gap: var(--fz-grid-gap);
+  width: 100%;
+  box-sizing: border-box;
+
+  // Auto-fit min-width presets
+  @each $name, $val in $grid-min-widths {
+    &:is(.fz-grid--min-#{$name}, [min="#{$name}"]) {
+      --fz-grid-min-width: #{$val};
+    }
+  }
+
+  // Explicit column counts
+  @each $n in (1, 2, 3, 4, 5, 6, 12) {
+    &:is(.fz-grid--cols-#{$n}, .cols-#{$n}, [cols="#{$n}"]) {
+      grid-template-columns: repeat(#{$n}, minmax(0, 1fr));
+    }
+  }
+
+  // Gap modifiers
+  @each $name, $val in $layout-gaps {
+    &:is(.fz-grid--gap-#{$name}, .gap-#{$name}, [gap="#{$name}"]) {
+      --fz-grid-gap: #{$val};
+    }
+  }
+
+  // Alignment modifiers
+  @each $name, $val in (
+    'start': start,
+    'center': center,
+    'end': end,
+    'stretch': stretch,
+  ) {
+    &:is(.fz-grid--align-#{$name}, [align="#{$name}"]) {
+      align-items: #{$val};
+    }
+  }
+}
+
+// Grid item column spans
+@each $n in (2, 3, 4, 5, 6) {
+  .fz-col-span-#{$n},
+  [col-span="#{$n}"] {
+    grid-column: span #{$n};
+  }
+}
+
+.fz-col-span-full,
+[col-span="full"] {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .fz-grid:not(.fz-grid--fixed):not([fixed]) {
+    &:is(
+      .fz-grid--cols-3, .cols-3, [cols="3"],
+      .fz-grid--cols-4, .cols-4, [cols="4"],
+      .fz-grid--cols-5, .cols-5, [cols="5"],
+      .fz-grid--cols-6, .cols-6, [cols="6"],
+      .fz-grid--cols-12, .cols-12, [cols="12"]
+    ) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .fz-grid:not(.fz-grid--fixed):not([fixed]) {
+    &:is(
+      .fz-grid--cols-2, .cols-2, [cols="2"],
+      .fz-grid--cols-3, .cols-3, [cols="3"],
+      .fz-grid--cols-4, .cols-4, [cols="4"],
+      .fz-grid--cols-5, .cols-5, [cols="5"],
+      .fz-grid--cols-6, .cols-6, [cols="6"],
+      .fz-grid--cols-12, .cols-12, [cols="12"]
+    ) {
+      grid-template-columns: 1fr;
+    }
+
+    @each $n in (2, 3, 4, 5, 6) {
+      > :is(.fz-col-span-#{$n}, [col-span="#{$n}"]) {
+        grid-column: span 1;
+      }
+    }
+  }
+}

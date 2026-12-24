@@ -1,0 +1,178 @@
+:host {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@keyframes fz-switch-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fz-switch-gap, 0.6em);
+    cursor: pointer;
+    user-select: none;
+    font-size: var(--fz-switch-font-size, 14px);
+    color: var(--fz-switch-label-color, #242424);
+    line-height: 1.4;
+}
+
+:host(:is([label-left], [label-position="left"])) .switch {
+    flex-direction: row-reverse;
+}
+
+:host([disabled]) .switch {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+:host([readonly]) .switch {
+    cursor: default;
+}
+
+.switch__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0 calc(var(--fz-switch-inset, 2px) + 4px);
+    width: var(--fz-switch-width, 42px);
+    height: var(--fz-switch-height, 24px);
+    border: 1px solid var(--fz-switch-off-border, #cbd5e1);
+    border-radius: var(--fz-switch-radius, 999px);
+    background-color: var(--fz-switch-off-bg, #cbd5e1);
+    box-shadow: var(--fz-switch-box-shadow, none);
+    cursor: inherit;
+    flex-shrink: 0;
+    font-family: inherit;
+    color: var(--fz-switch-off-text, #475569);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+    &:focus-visible {
+        outline: 2px solid var(--fz-switch-focus-color, #21add3);
+        outline-offset: 2px;
+    }
+
+    &[aria-checked="true"] {
+        background-color: var(--fz-switch-on-bg, #21add3);
+        border-color: var(--fz-switch-on-bg, #21add3);
+        color: var(--fz-switch-on-text, #ffffff);
+
+        .switch__thumb {
+            transform: translateX(calc(var(--fz-switch-width, 42px) - var(--fz-switch-height, 24px)));
+        }
+
+        .switch__track-on {
+            opacity: 1;
+        }
+
+        .switch__track-off {
+            opacity: 0;
+        }
+    }
+}
+
+.switch__track-on,
+.switch__track-off {
+    font-size: 0.65em;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.switch__track-on {
+    opacity: 0;
+}
+
+.switch__track-off {
+    opacity: 1;
+    margin-left: auto;
+}
+
+.switch__thumb {
+    position: absolute;
+    top: var(--fz-switch-inset, 2px);
+    left: var(--fz-switch-inset, 2px);
+    width: calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px) * 2 - 2px);
+    height: calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px) * 2 - 2px);
+    border-radius: var(--fz-switch-thumb-radius, 999px);
+    background-color: var(--fz-switch-thumb-bg, #ffffff);
+    box-shadow: var(--fz-switch-thumb-shadow, 0 1px 3px rgba(0, 0, 0, 0.25));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease;
+    pointer-events: none;
+}
+
+.switch__spinner {
+    display: none;
+    width: 65%;
+    height: 65%;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    border-top-color: var(--fz-switch-on-bg, #21add3);
+    animation: fz-switch-spin 0.7s linear infinite;
+}
+
+:host([loading]) {
+    .switch {
+        cursor: wait;
+    }
+
+    .switch__spinner {
+        display: block;
+    }
+}
+
+.switch__label {
+    display: inline-flex;
+    align-items: center;
+
+    &--empty {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switch__control,
+    .switch__thumb,
+    .switch__track-on,
+    .switch__track-off {
+        transition: none;
+    }
+
+    .switch__spinner {
+        animation-duration: 1.5s;
+    }
+}
+
+@media (forced-colors: active) {
+    .switch__control {
+        border: 1px solid ButtonText;
+    }
+
+    .switch__control[aria-checked="true"] {
+        background-color: Highlight;
+        border-color: Highlight;
+    }
+
+    .switch__thumb {
+        background-color: ButtonFace;
+        border: 1px solid ButtonText;
+    }
+}

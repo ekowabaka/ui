@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cards — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/cards.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" aria-current="page" class="doc-nav-link is-active"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Content &amp; Data Display</div>
+          <h1 class="doc-h1">Cards</h1>
+          <p class="doc-summary">Flexible content containers supporting auto-contrasting palette colors, 4 elevation layers, 4 corner radii, and padded or flush image layouts on any side.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-card&gt;</span><span class="doc-chip doc-chip--css">.fz-card</span><span class="doc-chip doc-chip--css">dist/css/cards.css</span><a class="doc-chip doc-chip-link" href="llms/cards.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="colors-layers">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#colors-layers" aria-label="Link to section">#</a>Colors, Layers &amp; Corners</h2>
+  
+        <p>When a background color is applied, <code>sass/_cards.scss</code> checks <code>luminance($color) &lt; 0.65</code> and automatically switches title and body text to crisp light or dark ink.</p>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Palette Colors</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--cards"><fz-card>
+  <span slot="title">Default Card</span>
+  <div>Light background with dark title and muted body text.</div>
+</fz-card>
+<fz-card color="blue">
+  <span slot="title">Blue</span>
+  <div>Darker background automatically selects white text.</div>
+</fz-card>
+<fz-card color="yellow">
+  <span slot="title">Yellow</span>
+  <div>Bright background retains dark charcoal text.</div>
+</fz-card>
+<fz-card green>
+  <span slot="title">Green (bool attr)</span>
+  <div>Applied via boolean <code>[green]</code> attribute.</div>
+</fz-card>
+<fz-card purple>
+  <span slot="title">Purple</span>
+  <div>Works with all 26 palette colors including shades and grays.</div>
+</fz-card>
+<fz-card red>
+  <span slot="title">Red</span>
+  <div>High-contrast alert or feature card.</div>
+</fz-card></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-card&gt;
+  &lt;span slot=&quot;title&quot;&gt;Default Card&lt;/span&gt;
+  &lt;div&gt;Light background with dark title and muted body text.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card color=&quot;blue&quot;&gt;
+  &lt;span slot=&quot;title&quot;&gt;Blue&lt;/span&gt;
+  &lt;div&gt;Darker background automatically selects white text.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card color=&quot;yellow&quot;&gt;
+  &lt;span slot=&quot;title&quot;&gt;Yellow&lt;/span&gt;
+  &lt;div&gt;Bright background retains dark charcoal text.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card green&gt;
+  &lt;span slot=&quot;title&quot;&gt;Green (bool attr)&lt;/span&gt;
+  &lt;div&gt;Applied via boolean &lt;code&gt;[green]&lt;/code&gt; attribute.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card purple&gt;
+  &lt;span slot=&quot;title&quot;&gt;Purple&lt;/span&gt;
+  &lt;div&gt;Works with all 26 palette colors including shades and grays.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card red&gt;
+  &lt;span slot=&quot;title&quot;&gt;Red&lt;/span&gt;
+  &lt;div&gt;High-contrast alert or feature card.&lt;/div&gt;
+&lt;/fz-card&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Elevation Layers &amp; Corner Radii</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--cards"><fz-card layer="0" sharp><span slot="title">Layer 0 · Sharp</span><div>No shadow, 0px radius.</div></fz-card>
+<fz-card layer="1" corner="subtle"><span slot="title">Layer 1 · Subtle</span><div>Default 3px radius.</div></fz-card>
+<fz-card layer="2" curved><span slot="title">Layer 2 · Curved</span><div>Raised shadow, 10px radius.</div></fz-card>
+<fz-card layer="3" curved><span slot="title">Layer 3 · Floating</span><div>Strongest elevation shadow.</div></fz-card></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-card layer=&quot;0&quot; sharp&gt;&lt;span slot=&quot;title&quot;&gt;Layer 0 · Sharp&lt;/span&gt;&lt;div&gt;No shadow, 0px radius.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card layer=&quot;1&quot; corner=&quot;subtle&quot;&gt;&lt;span slot=&quot;title&quot;&gt;Layer 1 · Subtle&lt;/span&gt;&lt;div&gt;Default 3px radius.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card layer=&quot;2&quot; curved&gt;&lt;span slot=&quot;title&quot;&gt;Layer 2 · Curved&lt;/span&gt;&lt;div&gt;Raised shadow, 10px radius.&lt;/div&gt;&lt;/fz-card&gt;
+&lt;fz-card layer=&quot;3&quot; curved&gt;&lt;span slot=&quot;title&quot;&gt;Layer 3 · Floating&lt;/span&gt;&lt;div&gt;Strongest elevation shadow.&lt;/div&gt;&lt;/fz-card&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="images">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#images" aria-label="Link to section">#</a>Image Positioning (Padded &amp; Flush)</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Top, Bottom, Left &amp; Right (Flush)</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--cards"><fz-card flush>
+  <span slot="title">Top (default)</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Edge-to-edge header image.</div>
+</fz-card>
+<fz-card image-position="bottom" flush>
+  <span slot="title">Bottom</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Image placed below the body.</div>
+</fz-card>
+<fz-card image-position="left" flush>
+  <span slot="title">Left</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Horizontal split layout (40% default image width).</div>
+</fz-card>
+<fz-card image-position="right" flush>
+  <span slot="title">Right</span>
+  <img slot="image" src="assets/img/landscape.jpg" alt="Landscape" />
+  <div>Media anchored on the trailing edge.</div>
+</fz-card></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-card flush&gt;
+  &lt;span slot=&quot;title&quot;&gt;Top (default)&lt;/span&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/landscape.jpg&quot; alt=&quot;Landscape&quot; /&gt;
+  &lt;div&gt;Edge-to-edge header image.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card image-position=&quot;bottom&quot; flush&gt;
+  &lt;span slot=&quot;title&quot;&gt;Bottom&lt;/span&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/landscape.jpg&quot; alt=&quot;Landscape&quot; /&gt;
+  &lt;div&gt;Image placed below the body.&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card image-position=&quot;left&quot; flush&gt;
+  &lt;span slot=&quot;title&quot;&gt;Left&lt;/span&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/landscape.jpg&quot; alt=&quot;Landscape&quot; /&gt;
+  &lt;div&gt;Horizontal split layout (40% default image width).&lt;/div&gt;
+&lt;/fz-card&gt;
+&lt;fz-card image-position=&quot;right&quot; flush&gt;
+  &lt;span slot=&quot;title&quot;&gt;Right&lt;/span&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/landscape.jpg&quot; alt=&quot;Landscape&quot; /&gt;
+  &lt;div&gt;Media anchored on the trailing edge.&lt;/div&gt;
+&lt;/fz-card&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Pure-CSS Equivalent (.fz-card)</h3>
+      
+    </div>
+  <div class="doc-preview"><div class="fz-card fz-card--curved fz-card--layer-1" style="max-width: 320px;">
+  <div class="fz-card__body">
+    <div style="font-weight:700;margin-bottom:0.3em;">Pure CSS Card</div>
+    <div>Rendered without JavaScript using <code>.fz-card</code> and <code>.fz-card__body</code>.</div>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-card fz-card--curved fz-card--layer-1&quot; style=&quot;max-width: 320px;&quot;&gt;
+  &lt;div class=&quot;fz-card__body&quot;&gt;
+    &lt;div style=&quot;font-weight:700;margin-bottom:0.3em;&quot;&gt;Pure CSS Card&lt;/div&gt;
+    &lt;div&gt;Rendered without JavaScript using &lt;code&gt;.fz-card&lt;/code&gt; and &lt;code&gt;.fz-card__body&lt;/code&gt;.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Option</th><th>Attributes / Classes</th><th>Default / Notes</th></tr></thead><tbody><tr><td>Image position</td><td><code>image-position="top|bottom|left|right"</code>, <code>[image-top|bottom|left|right]</code>, <code>[top|bottom|left|right]</code></td><td><code>top</code>. Also matched on child <code>[slot="image"]</code> via <code>:has()</code>.</td></tr><tr><td>Image fit</td><td><code>[flush]</code> / <code>[image-flush]</code> vs <code>[padded]</code> / <code>[image-padded]</code> / <code>[inset]</code></td><td>Default is padded.</td></tr><tr><td>Corners</td><td><code>sharp</code> (0px), <code>subtle</code> (3px), <code>curved</code> (10px), <code>circle</code> (50%)</td><td>Via <code>[corner]</code>, <code>[radius]</code>, boolean attr, or <code>.fz-card--*</code>.</td></tr><tr><td>Layers</td><td><code>layer="0..3"</code> / <code>[layer-0..3]</code> / <code>.fz-card--layer-*</code></td><td>Default <code>1</code>.</td></tr><tr><td>Colors</td><td>All 26 palette colors (including <code>white</code>)</td><td>Auto-computes contrasting title &amp; body ink.</td></tr></tbody></table></div>
+        <p><strong>Slots:</strong> <code>image</code> (media), <code>title</code> (heading; hidden when empty), default (body).</p>
+        <p><strong>CSS custom properties (<code>--card-*</code> prefix, NOT <code>--fz-card-*</code>):</strong> <code>padding</code> (<code>1.25em</code>), <code>image-padding</code>, <code>image-side-width</code> (<code>40%</code>), <code>border</code>, <code>border-color</code>, <code>box-shadow</code>, <code>border-radius</code>, <code>background-color</code>, <code>title-color</code>, <code>title-font-size</code>, <code>title-font-weight</code>, <code>title-margin-bottom</code>, <code>body-color</code>, <code>body-font-size</code>, <code>body-font-weight</code>, <code>flex-direction</code>, <code>image-order</code>, <code>image-width</code>, <code>image-height</code>, <code>image-object-fit</code>, <code>image-border-radius</code>.</p>
+        <p><strong>Exports:</strong> <code>CardComponent</code> is registered by <code>fzui.initialize()</code> and exported from <code>js/components/cards/cards.js</code> (not re-exported from root <code>js/fzui.js</code>). Pure CSS: <code>.fz-card</code>, <code>.fz-card__body</code>, <code>.fz-card__image</code>. No JS props, methods, or events.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="layout-utilities.html">
+    <div class="doc-rel-title">Layout Utilities</div>
+    <div class="doc-rel-tag">.fz-grid</div>
+    <div class="doc-rel-reason">Arrange cards in auto-fit responsive grids.</div>
+  </a>
+  <a class="doc-rel-card" href="skeletons.html">
+    <div class="doc-rel-title">Skeletons</div>
+    <div class="doc-rel-tag">fz-skeleton</div>
+    <div class="doc-rel-reason">Wrap or mimic cards during loading.</div>
+  </a>
+  <a class="doc-rel-card" href="callouts.html">
+    <div class="doc-rel-title">Callouts &amp; Notify</div>
+    <div class="doc-rel-tag">fz-callout</div>
+    <div class="doc-rel-reason">Sibling surface pattern tailored for alerts and notifications.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="file-upload.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">File Upload</span></a>
+  <a class="doc-pager-link doc-pager-next" href="tables.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Tables</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#colors-layers">Colors, Layers &amp;amp; Corners</a>
+          <a class="doc-toc-link" href="#images">Image Positioning (Padded &amp;amp; Flush)</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

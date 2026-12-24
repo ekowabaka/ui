@@ -23,11 +23,6 @@
     --dropdown-arrow-display: none;
 }
 
-@mixin after ($text){
-    content: $text;
-    padding-left: 10px;
-}
-
 ::slotted([slot="button"]) {
     cursor: pointer;
 }

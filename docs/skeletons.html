@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skeletons — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/skeletons.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" aria-current="page" class="doc-nav-link is-active"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Loading States</div>
+          <h1 class="doc-h1">Skeletons</h1>
+          <p class="doc-summary">Animated loading placeholders (<code>text</code>, <code>rect</code>, <code>circle</code>/<code>avatar</code>, <code>button</code>) that also work in <strong>wrapper mode</strong> to toggle between placeholder bones and real content.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-skeleton&gt;</span><span class="doc-chip doc-chip--css">.fz-skeleton</span><span class="doc-chip doc-chip--css">dist/css/skeletons.css</span><a class="doc-chip doc-chip-link" href="llms/skeletons.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Variants, Effects &amp; Wrapper Mode</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Composed Card Placeholder (Avatar + Lines + Button)</h3>
+      
+    </div>
+  <div class="doc-preview"><div style="max-width: 360px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.1rem;">
+  <div class="fz-stack fz-stack--gap-md">
+    <div class="fz-stack fz-stack--row fz-stack--gap-sm">
+      <fz-skeleton avatar size="small"></fz-skeleton>
+      <div style="flex:1;" class="fz-stack fz-stack--gap-xs">
+        <fz-skeleton width="60%"></fz-skeleton>
+        <fz-skeleton size="mini" width="40%"></fz-skeleton>
+      </div>
+    </div>
+    <fz-skeleton rect height="120px" curved></fz-skeleton>
+    <fz-skeleton lines="3" last-line-width="55%"></fz-skeleton>
+    <fz-skeleton button width="110px"></fz-skeleton>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div style=&quot;max-width: 360px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.1rem;&quot;&gt;
+  &lt;div class=&quot;fz-stack fz-stack--gap-md&quot;&gt;
+    &lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm&quot;&gt;
+      &lt;fz-skeleton avatar size=&quot;small&quot;&gt;&lt;/fz-skeleton&gt;
+      &lt;div style=&quot;flex:1;&quot; class=&quot;fz-stack fz-stack--gap-xs&quot;&gt;
+        &lt;fz-skeleton width=&quot;60%&quot;&gt;&lt;/fz-skeleton&gt;
+        &lt;fz-skeleton size=&quot;mini&quot; width=&quot;40%&quot;&gt;&lt;/fz-skeleton&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;fz-skeleton rect height=&quot;120px&quot; curved&gt;&lt;/fz-skeleton&gt;
+    &lt;fz-skeleton lines=&quot;3&quot; last-line-width=&quot;55%&quot;&gt;&lt;/fz-skeleton&gt;
+    &lt;fz-skeleton button width=&quot;110px&quot;&gt;&lt;/fz-skeleton&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Animation Effects &amp; Wrapper Mode Toggle</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><div class="fz-grid fz-grid--cols-3 fz-grid--gap-md">
+  <div><small>shimmer (default)</small><fz-skeleton lines="2"></fz-skeleton></div>
+  <div><small>pulse</small><fz-skeleton lines="2" pulse blue></fz-skeleton></div>
+  <div><small>static / none</small><fz-skeleton lines="2" static></fz-skeleton></div>
+</div>
+<div class="fz-stack fz-stack--gap-sm" style="max-width: 420px;">
+  <fz-skeleton id="docs-skel-wrap" loading lines="2" label="Loading profile">
+    <fz-card><span slot="title">Ama Mensah</span><div>Loaded content replaces the skeleton when <code>loading</code> is false.</div></fz-card>
+  </fz-skeleton>
+  <div><button type="button" size="small" color="blue" id="docs-skel-btn">Toggle Loading</button></div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-grid fz-grid--cols-3 fz-grid--gap-md&quot;&gt;
+  &lt;div&gt;&lt;small&gt;shimmer (default)&lt;/small&gt;&lt;fz-skeleton lines=&quot;2&quot;&gt;&lt;/fz-skeleton&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;small&gt;pulse&lt;/small&gt;&lt;fz-skeleton lines=&quot;2&quot; pulse blue&gt;&lt;/fz-skeleton&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;small&gt;static / none&lt;/small&gt;&lt;fz-skeleton lines=&quot;2&quot; static&gt;&lt;/fz-skeleton&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;fz-stack fz-stack--gap-sm&quot; style=&quot;max-width: 420px;&quot;&gt;
+  &lt;fz-skeleton id=&quot;docs-skel-wrap&quot; loading lines=&quot;2&quot; label=&quot;Loading profile&quot;&gt;
+    &lt;fz-card&gt;&lt;span slot=&quot;title&quot;&gt;Ama Mensah&lt;/span&gt;&lt;div&gt;Loaded content replaces the skeleton when &lt;code&gt;loading&lt;/code&gt; is false.&lt;/div&gt;&lt;/fz-card&gt;
+  &lt;/fz-skeleton&gt;
+  &lt;div&gt;&lt;button type=&quot;button&quot; size=&quot;small&quot; color=&quot;blue&quot; id=&quot;docs-skel-btn&quot;&gt;Toggle Loading&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Values / Default</th><th>Description</th></tr></thead><tbody><tr><td><code>variant</code></td><td><code>text</code> (def), <code>rect</code>/<code>block</code>, <code>circle</code>/<code>avatar</code>, <code>button</code></td><td>Also boolean shorthands.</td></tr><tr><td><code>lines</code></td><td>int <code>1..50</code> (def <code>1</code>)</td><td>Multi-line stack for <code>text</code> variant.</td></tr><tr><td><code>width</code>, <code>height</code>, <code>gap</code>, <code>last-line-width</code>, <code>aspect-ratio</code></td><td>CSS lengths / ratios</td><td>Mapped directly to inline <code>--fz-skeleton-*</code> vars.</td></tr><tr><td><code>effect</code></td><td><code>shimmer</code> (def), <code>pulse</code>, <code>none</code>/<code>static</code></td><td>Shorthands: <code>[shimmer]</code>, <code>[pulse]</code>, <code>[static]</code>, <code>[no-animation]</code>.</td></tr><tr><td><code>loading</code></td><td>boolean (attr &amp; prop)</td><td>Wrapper mode switch when default slot has content (sets <code>aria-busy="true"</code>).</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string</td><td>Optional <code>role="status"</code> announcement while visible.</td></tr><tr><td>Modifiers</td><td><code>dark</code>; sizes <code>mini..mega</code>; corners <code>sharp|subtle|curved|circle|pill</code>; colors except <code>white</code></td><td>Soft 16% tinted palette variants.</td></tr></tbody></table></div>
+        <p><strong>Slots &amp; Parts:</strong> default slot (wrapped real content). Parts: <code>base</code>, <code>bones</code>, <code>bone</code>, <code>content</code>. <strong>CSS vars (<code>--fz-skeleton-*</code>):</strong> <code>host-width</code>, <code>bg</code>, <code>sheen</code>, <code>border-radius</code>, <code>line-height</code>, <code>avatar-size</code>, <code>button-height</code>, <code>gap</code>, <code>speed</code>, <code>width</code>, <code>height</code>, <code>last-line-width</code>, <code>aspect-ratio</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>SkeletonComponent</code> (from <code>js/fzui.js</code>); <code>.fz-skeleton</code> + variant/effect/size/corner/color modifiers. No custom events.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="cards.html">
+    <div class="doc-rel-title">Cards</div>
+    <div class="doc-rel-tag">fz-card</div>
+    <div class="doc-rel-reason">Wrap cards inside <fz-skeleton loading> during async fetch.</div>
+  </a>
+  <a class="doc-rel-card" href="avatars.html">
+    <div class="doc-rel-title">Avatars</div>
+    <div class="doc-rel-tag">fz-avatar</div>
+    <div class="doc-rel-reason">Pair circle/avatar skeletons with text lines.</div>
+  </a>
+  <a class="doc-rel-card" href="spinners.html">
+    <div class="doc-rel-title">Spinners</div>
+    <div class="doc-rel-tag">fz-spinner</div>
+    <div class="doc-rel-reason">Compact inline loading alternative.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="progress.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Progress</span></a>
+  <a class="doc-pager-link doc-pager-next" href="reference.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Master Reference Index</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Variants, Effects &amp;amp; Wrapper Mode</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  var btn = document.getElementById('docs-skel-btn');
+  var wrap = document.getElementById('docs-skel-wrap');
+  if (btn && wrap) btn.addEventListener('click', function () { wrap.loading = !wrap.loading; });
+})();
+</script>
+</body>
+</html>

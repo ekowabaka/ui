@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagination — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/pagination.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" aria-current="page" class="doc-nav-link is-active"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Shell &amp; Navigation</div>
+          <h1 class="doc-h1">Pagination</h1>
+          <p class="doc-summary">Accessible page navigation with smart ellipsis truncation, item-range summary, page-size selector, joined/pills/minimal visual variants, and cancelable page-change events.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-pagination&gt;</span><span class="doc-chip doc-chip--css">.fz-pagination</span><span class="doc-chip doc-chip--css">dist/css/pagination.css</span><a class="doc-chip doc-chip-link" href="llms/pagination.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Variants &amp; Features</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Full Controls: Summary, Edges &amp; Page-Size Selector</h3>
+      
+    </div>
+  <div class="doc-preview"><fz-pagination
+  id="docs-pager-full"
+  total-items="247"
+  page-size="10"
+  page-sizes="10,25,50,100"
+  page="4"
+  show-edges
+  show-summary
+  between
+  blue
+></fz-pagination>
+<div class="doc-log" id="docs-pager-log">Change page or page size to inspect event.detail…</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-pagination
+  id=&quot;docs-pager-full&quot;
+  total-items=&quot;247&quot;
+  page-size=&quot;10&quot;
+  page-sizes=&quot;10,25,50,100&quot;
+  page=&quot;4&quot;
+  show-edges
+  show-summary
+  between
+  blue
+&gt;&lt;/fz-pagination&gt;
+&lt;div class=&quot;doc-log&quot; id=&quot;docs-pager-log&quot;&gt;Change page or page size to inspect event.detail…&lt;/div&gt;</code></pre>
+</div>
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">JavaScript</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-js">const pager = document.getElementById(&#39;docs-pager-full&#39;);
+pager.addEventListener(&#39;page-change&#39;, (e) =&gt; {
+  console.log(e.detail); // { page, previousPage, totalPages, pageSize, offset, startItem, endItem }
+});
+pager.addEventListener(&#39;page-size-change&#39;, (e) =&gt; {
+  console.log(e.detail); // { pageSize, previousPageSize, page, totalPages }
+});</code></pre>
+</div>
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Visual Variants: Joined, Pills, Minimal &amp; Compact</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><fz-pagination total-pages="12" page="5" joined purple></fz-pagination>
+<fz-pagination total-pages="12" page="5" pills green></fz-pagination>
+<fz-pagination total-pages="12" page="5" minimal red></fz-pagination>
+<fz-pagination total-pages="12" page="5" compact show-edges></fz-pagination></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-pagination total-pages=&quot;12&quot; page=&quot;5&quot; joined purple&gt;&lt;/fz-pagination&gt;
+&lt;fz-pagination total-pages=&quot;12&quot; page=&quot;5&quot; pills green&gt;&lt;/fz-pagination&gt;
+&lt;fz-pagination total-pages=&quot;12&quot; page=&quot;5&quot; minimal red&gt;&lt;/fz-pagination&gt;
+&lt;fz-pagination total-pages=&quot;12&quot; page=&quot;5&quot; compact show-edges&gt;&lt;/fz-pagination&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Sizes &amp; Disabled State</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><fz-pagination total-pages="8" page="3" size="mini"></fz-pagination>
+<fz-pagination total-pages="8" page="3" size="small"></fz-pagination>
+<fz-pagination total-pages="8" page="3" size="large" disabled></fz-pagination></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-pagination total-pages=&quot;8&quot; page=&quot;3&quot; size=&quot;mini&quot;&gt;&lt;/fz-pagination&gt;
+&lt;fz-pagination total-pages=&quot;8&quot; page=&quot;3&quot; size=&quot;small&quot;&gt;&lt;/fz-pagination&gt;
+&lt;fz-pagination total-pages=&quot;8&quot; page=&quot;3&quot; size=&quot;large&quot; disabled&gt;&lt;/fz-pagination&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Type / Values</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>page</code></td><td>int &ge; 1 (attr &amp; prop)</td><td><code>1</code></td><td>Current 1-based page (clamped). Prop setter emits <code>false</code>.</td></tr><tr><td><code>total-pages</code> / <code>total</code></td><td>int &ge; 1 (<code>totalPages</code>)</td><td><code>1</code></td><td>Total pages (ignored when <code>total-items</code> is set).</td></tr><tr><td><code>total-items</code></td><td>int &ge; 0 (<code>totalItems</code>)</td><td><code>null</code></td><td>Computes pages via <code>ceil(totalItems / pageSize)</code>.</td></tr><tr><td><code>page-size</code></td><td>int &ge; 1 (<code>pageSize</code>)</td><td><code>10</code></td><td>Items per page.</td></tr><tr><td><code>page-sizes</code></td><td>CSV ints (e.g. <code>"10,25,50"</code>)</td><td>none</td><td>Renders "Per page" <code>&lt;select&gt;</code>.</td></tr><tr><td><code>siblings</code></td><td>int &ge; 0</td><td><code>1</code></td><td>Sibling buttons each side of current page.</td></tr><tr><td><code>boundaries</code></td><td>int &ge; 1</td><td><code>1</code></td><td>Buttons pinned at start and end.</td></tr><tr><td><code>show-edges</code> / <code>edges</code></td><td>boolean</td><td><code>false</code></td><td>Shows First (&laquo;) and Last (&raquo;) buttons.</td></tr><tr><td><code>compact</code> / <code>simple</code></td><td>boolean</td><td><code>false</code></td><td>Shows <code>Page X of Y</code> instead of numbers.</td></tr><tr><td><code>show-summary</code> / <code>summary</code></td><td>boolean</td><td><code>false</code></td><td>Displays range or page summary.</td></tr><tr><td><code>disabled</code></td><td>boolean</td><td><code>false</code></td><td>Disables controls and <code>goTo()</code>.</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string</td><td><code>"Pagination"</code></td><td>Accessible label on shadow <code>&lt;nav&gt;</code>.</td></tr><tr><td>Variants</td><td><code>joined</code>/<code>bar</code>, <code>pills</code>, <code>minimal</code>/<code>ghost</code></td><td>default</td><td>Also via <code>variant="…"</code> and BEM classes.</td></tr><tr><td>Alignment</td><td><code>centered</code>, <code>end</code>, <code>between</code></td><td><code>start</code></td><td>Also via <code>align="center|end|between"</code>.</td></tr><tr><td>Sizes, Corners, Layers, Colors</td><td><code>mini..mega</code>; <code>sharp|subtle|curved|circle|pill</code>; <code>layer="0..3"</code>; all except <code>white</code></td><td>—</td><td>Standard modifier syntax.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Public Methods</caption><thead><tr><th>Method</th><th>Signature</th><th>Notes</th></tr></thead><tbody><tr><td><code>goTo()</code></td><td><code>goTo(targetPage, { emit = true }) → boolean</code></td><td>Clamps to <code>[1, totalPages]</code>; fires cancelable <code>before-page-change</code>.</td></tr><tr><td><code>next()</code> / <code>prev()</code></td><td><code>() → boolean</code></td><td>Delegates to <code>goTo(page ± 1)</code>.</td></tr><tr><td><code>first()</code> / <code>last()</code></td><td><code>() → boolean</code></td><td>Delegates to <code>goTo(1)</code> / <code>goTo(totalPages)</code>.</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Custom Events (bubbles: true, composed: true)</caption><thead><tr><th>Event</th><th>Cancelable</th><th>Detail</th></tr></thead><tbody><tr><td><code>before-page-change</code></td><td>Yes</td><td><code>{ page, previousPage, totalPages, pageSize }</code></td></tr><tr><td><code>page-change</code></td><td>No</td><td><code>{ page, previousPage, totalPages, pageSize, offset, startItem, endItem }</code></td></tr><tr><td><code>page-size-change</code></td><td>No</td><td><code>{ pageSize, previousPageSize, page, totalPages }</code> (also emits <code>page-change</code>)</td></tr></tbody></table></div>
+        <p><strong>Shadow parts:</strong> <code>base</code>, <code>summary</code>, <code>list</code>, <code>button</code>, <code>button active</code>, <code>select</code>. <strong>Slots:</strong> none.</p>
+        <p><strong>CSS custom properties:</strong> <code>--fz-pagination-justify</code>, <code>font-size</code>, <code>btn-size</code>, <code>btn-padding</code>, <code>gap</code>, <code>summary-size</code>, <code>color</code>, <code>muted-color</code>, <code>bg</code>, <code>border-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>hover-bg</code>, <code>hover-color</code>, <code>hover-border</code>, <code>active-bg</code>, <code>active-color</code>, <code>active-border</code>, <code>focus-color</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>PaginationComponent</code> (from <code>js/fzui.js</code>); <code>.fz-pagination</code>, <code>.fz-pagination__list</code>, <code>.fz-pagination__btn</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="tables.html">
+    <div class="doc-rel-title">Tables</div>
+    <div class="doc-rel-tag">.fz-table</div>
+    <div class="doc-rel-reason">Place pagination directly below data tables.</div>
+  </a>
+  <a class="doc-rel-card" href="skeletons.html">
+    <div class="doc-rel-title">Skeletons</div>
+    <div class="doc-rel-tag">fz-skeleton</div>
+    <div class="doc-rel-reason">Show table skeleton rows while fetching the next page.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="tabs.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Tabs</span></a>
+  <a class="doc-pager-link doc-pager-next" href="dropdown-menu.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Dropdown &amp; Menu</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Variants &amp;amp; Features</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  var pager = document.getElementById('docs-pager-full');
+  var log = document.getElementById('docs-pager-log');
+  if (!pager || !log) return;
+  pager.addEventListener('page-change', function (e) {
+    log.textContent = 'page-change → ' + JSON.stringify(e.detail);
+  });
+  pager.addEventListener('page-size-change', function (e) {
+    log.textContent = 'page-size-change → ' + JSON.stringify(e.detail);
+  });
+})();
+</script>
+</body>
+</html>

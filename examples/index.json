@@ -7,14 +7,6 @@
         {"name": "brown"}, 
         {"name": "purple"}
     ],
-    "form-layouts" : [
-        {"title": "Default (Normal) Layout", "class": "", "id": "default"},
-        {"title": "Grid Layout", "class": "form-grid", "id": "grid"},
-        {"title": "Large Layout", "class": "form--large", "id": "large"},
-        {"title": "Large Grid Layout", "class": "form-grid form-grid--large", "id": "grid-large"},
-        {"title": "Mega Layout", "class": "form--mega", "id": "mega"},
-        {"title": "Mega Grid Layout", "class": "form-grid form-grid--mega", "id": "grid-mega"}
-    ],
     "form-groups": [
         {
             "group-title": "Standard Form Layouts",
@@ -32,11 +24,5 @@
                 {"title": "Mega Grid Layout", "class": "form-grid form-grid--mega", "id": "grid-mega"}
             ]
         }
-    ],
-    "drops" : [
-        {"type": "dropdown", "container": "body"},
-        {"type": "dropup", "container": "body"},
-        {"type": "dropdown", "container": ""},
-        {"type": "dropup", "container": ""}
     ]
 }

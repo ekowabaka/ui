@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popovers — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/popovers.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" aria-current="page" class="doc-nav-link is-active"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overlays &amp; Feedback</div>
+          <h1 class="doc-h1">Popovers</h1>
+          <p class="doc-summary">Rich interactive anchored overlays (<code>role="dialog"</code>) with 8 placements, header/title/close button/footer slots, Escape focus restoration, and declarative <code>[data-popover-close]</code> triggers.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-popover&gt;</span><span class="doc-chip doc-chip--css">.fz-popover</span><span class="doc-chip doc-chip--css">dist/css/popovers.css</span><a class="doc-chip doc-chip-link" href="llms/popovers.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Interactive Popovers &amp; Placements</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Rich Content with Title, Closable &amp; Footer</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row doc-preview--tall"><fz-popover heading="Share Link" closable curved blue placement="bottom-start">
+  <button slot="trigger" type="button" color="blue">Share</button>
+  <div class="fz-stack fz-stack--gap-sm">
+    <input type="text" value="https://example.com/ui" readonly style="width:100%;padding:6px 8px;border:1px solid #dbdbdb;border-radius:4px;" />
+    <small style="color:#64748b;">Anyone with the link can view.</small>
+  </div>
+  <div slot="footer" style="display:flex;justify-content:flex-end;gap:0.5rem;">
+    <button type="button" size="mini" outline data-popover-close>Close</button>
+    <button type="button" size="mini" color="blue" data-popover-close>Copy Link</button>
+  </div>
+</fz-popover>
+
+<fz-popover heading="Quick Note" placement="top" size="small" warning>
+  <button slot="trigger" type="button" outline color="yellow">Top</button>
+  <div>Press <code>Escape</code> to close and return focus to this button.</div>
+</fz-popover>
+
+<fz-popover placement="right" size="small" trigger="hover">
+  <button slot="trigger" type="button" outline>Hover Right</button>
+  <div>Triggered on hover with no header bar.</div>
+</fz-popover></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-popover heading=&quot;Share Link&quot; closable curved blue placement=&quot;bottom-start&quot;&gt;
+  &lt;button slot=&quot;trigger&quot; type=&quot;button&quot; color=&quot;blue&quot;&gt;Share&lt;/button&gt;
+  &lt;div class=&quot;fz-stack fz-stack--gap-sm&quot;&gt;
+    &lt;input type=&quot;text&quot; value=&quot;https://example.com/ui&quot; readonly style=&quot;width:100%;padding:6px 8px;border:1px solid #dbdbdb;border-radius:4px;&quot; /&gt;
+    &lt;small style=&quot;color:#64748b;&quot;&gt;Anyone with the link can view.&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;div slot=&quot;footer&quot; style=&quot;display:flex;justify-content:flex-end;gap:0.5rem;&quot;&gt;
+    &lt;button type=&quot;button&quot; size=&quot;mini&quot; outline data-popover-close&gt;Close&lt;/button&gt;
+    &lt;button type=&quot;button&quot; size=&quot;mini&quot; color=&quot;blue&quot; data-popover-close&gt;Copy Link&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/fz-popover&gt;
+
+&lt;fz-popover heading=&quot;Quick Note&quot; placement=&quot;top&quot; size=&quot;small&quot; warning&gt;
+  &lt;button slot=&quot;trigger&quot; type=&quot;button&quot; outline color=&quot;yellow&quot;&gt;Top&lt;/button&gt;
+  &lt;div&gt;Press &lt;code&gt;Escape&lt;/code&gt; to close and return focus to this button.&lt;/div&gt;
+&lt;/fz-popover&gt;
+
+&lt;fz-popover placement=&quot;right&quot; size=&quot;small&quot; trigger=&quot;hover&quot;&gt;
+  &lt;button slot=&quot;trigger&quot; type=&quot;button&quot; outline&gt;Hover Right&lt;/button&gt;
+  &lt;div&gt;Triggered on hover with no header bar.&lt;/div&gt;
+&lt;/fz-popover&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Values / Default</th><th>Description</th></tr></thead><tbody><tr><td><code>open</code> / <code>disabled</code></td><td>boolean (attr &amp; prop)</td><td>Controls visibility / disables trigger.</td></tr><tr><td><code>placement</code></td><td><code>bottom</code> (def), <code>bottom-start</code>, <code>bottom-end</code>, <code>top</code>, <code>top-start</code>, <code>top-end</code>, <code>left</code>, <code>right</code></td><td>Attr/prop only (no boolean placement shortcuts).</td></tr><tr><td><code>trigger</code></td><td><code>"click"</code> (def)</td><td>Space-separated: <code>click</code>, <code>hover</code>, <code>focus</code>, <code>manual</code>.</td></tr><tr><td><code>heading</code> / <code>label</code> / <code>aria-label</code></td><td>string</td><td>Fallback title &amp; dialog <code>aria-label</code>.</td></tr><tr><td><code>closable</code> / <code>no-arrow</code></td><td>boolean</td><td>Shows header close button / hides arrow.</td></tr><tr><td>Sizes / Corners / Layers / Classifications / Colors</td><td><code>small</code> (220px), <code>normal</code> (300px), <code>large</code> (400px), <code>mega</code> (520px); <code>sharp|subtle|curved</code>; <code>0..3</code> (def <code>2</code>); <code>info|success|warning|error|danger</code>; all except <code>white</code></td><td>Adds 3px top accent bar for classification/color.</td></tr></tbody></table></div>
+        <p><strong>Methods:</strong> <code>show()</code>, <code>hide()</code>, <code>close()</code>, <code>toggle()</code>. <strong>Declarative close:</strong> <code>[data-popover-close]</code> or <code>[popover-close]</code> inside the popover.</p>
+        <p><strong>Slots:</strong> <code>trigger</code>, <code>title</code>, default (body), <code>footer</code>. <strong>Parts:</strong> <code>base</code>, <code>trigger</code>, <code>panel</code>, <code>header</code>, <code>title</code>, <code>close</code>, <code>body</code>, <code>footer</code>.</p>
+        <p><strong>Events:</strong> <code>open</code> and <code>close</code> (<code>bubbles: true, composed: true</code>). <strong>Keyboard &amp; A11y:</strong> Syncs <code>aria-expanded</code> on trigger; <code>Escape</code> closes and restores focus to trigger; outside click closes unless <code>trigger="manual"</code>.</p>
+        <p><strong>CSS custom properties (<code>--fz-popover-*</code>):</strong> <code>z-index</code> (<code>1050</code>), <code>width</code>, <code>bg</code>, <code>border-color</code>, <code>divider-color</code>, <code>accent-bar</code>, <code>header-bg</code>, <code>footer-bg</code>, <code>title-color</code>, <code>body-color</code>, <code>close-color</code>, <code>focus-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>font-size</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>PopoverComponent</code> (from <code>js/fzui.js</code>); static <code>.fz-popover</code>, <code>.fz-popover__header</code>, <code>.fz-popover__body</code>, <code>.fz-popover__footer</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="tooltips.html">
+    <div class="doc-rel-title">Tooltips</div>
+    <div class="doc-rel-tag">fz-tooltip</div>
+    <div class="doc-rel-reason">Lighter micro-hint for plain non-interactive labels.</div>
+  </a>
+  <a class="doc-rel-card" href="dropdown-menu.html">
+    <div class="doc-rel-title">Dropdown &amp; Menu</div>
+    <div class="doc-rel-tag">fz-dropdown</div>
+    <div class="doc-rel-reason">Simpler trigger container tailored for action menus.</div>
+  </a>
+  <a class="doc-rel-card" href="dialogs.html">
+    <div class="doc-rel-title">Dialogs</div>
+    <div class="doc-rel-tag">fz-dialog</div>
+    <div class="doc-rel-reason">Use dialogs when interaction should block the page.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="tooltips.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Tooltips</span></a>
+  <a class="doc-pager-link doc-pager-next" href="spinners.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Spinners</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Interactive Popovers &amp;amp; Placements</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

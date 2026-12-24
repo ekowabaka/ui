@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahodzi UI — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/getting-started.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" aria-current="page" class="doc-nav-link is-active"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overview</div>
+          <h1 class="doc-h1">Fahodzi UI</h1>
+          <p class="doc-summary">A lightweight, framework-agnostic UI library combining modular SCSS styles and 28 Shadow-DOM Web Components for fast, accessible web interfaces.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">@ekowabaka/ui v0.2.0</span><span class="doc-chip doc-chip--tag">28 Custom Elements</span><span class="doc-chip doc-chip--css">24 CSS Bundles</span><span class="doc-chip doc-chip--js">MIT License</span><a class="doc-chip doc-chip-link" href="llms/getting-started.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="installation">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#installation" aria-label="Link to section">#</a>Installation</h2>
+  
+        <p>Fahodzi UI (<code>fzui</code>) ships prebuilt JS/CSS bundles in <code>dist/</code>, modular component stylesheets in <code>dist/css/</code>, and raw SCSS/JS sources in <code>sass/</code> and <code>js/</code>.</p>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">npm</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-bash">npm install @ekowabaka/ui</code></pre>
+</div>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">Composer</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-bash">composer require ekowabaka/ui</code></pre>
+</div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Bundle / Export</th><th>Path</th><th>Use Case</th></tr></thead><tbody><tr><td>Full stylesheet</td><td><code>dist/fzui.css</code> / <code>dist/fzui.min.css</code></td><td>All global styles, tokens, utilities, and component modifier rules</td></tr><tr><td>Full JS (UMD)</td><td><code>dist/fzui.js</code> / <code>dist/fzui.min.js</code></td><td>Exposes global <code>fzui</code> with <code>initialize()</code>, classes, <code>notify()</code>, and <code>dialog()</code></td></tr><tr><td>Individual CSS</td><td><code>dist/css/&lt;name&gt;.css</code> (24 modules)</td><td>Import only needed modules (<code>@ekowabaka/ui/css/buttons.css</code>, etc.)</td></tr><tr><td>SCSS sources</td><td><code>sass/fzui.scss</code> &amp; <code>sass/_*.scss</code></td><td>Compile inside your own Sass pipeline for deep theming</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="quick-start">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#quick-start" aria-label="Link to section">#</a>Quick Start</h2>
+  
+        <h3>Option 1: Direct Script &amp; Stylesheet</h3>
+        <p>Include the compiled bundles and call <code>fzui.initialize()</code> once to register all 28 custom elements.</p>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;dist/fzui.css&quot; /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;script src=&quot;dist/fzui.js&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;fzui.initialize();&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;fz-app-frame&gt;
+    &lt;fz-sidebar slot=&quot;sidebar&quot;&gt;
+      &lt;fz-sidebar-item selected&gt;
+        &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;dashboard&lt;/span&gt;
+        Dashboard
+      &lt;/fz-sidebar-item&gt;
+      &lt;fz-sidebar-item&gt;
+        &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot;&gt;settings&lt;/span&gt;
+        Settings
+      &lt;/fz-sidebar-item&gt;
+    &lt;/fz-sidebar&gt;
+    &lt;main&gt;
+      &lt;h1&gt;Welcome&lt;/h1&gt;
+      &lt;button color=&quot;blue&quot;&gt;Get Started&lt;/button&gt;
+    &lt;/main&gt;
+  &lt;/fz-app-frame&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+        <h3>Option 2: ES Module Import</h3>
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">JavaScript</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-js">import &#39;@ekowabaka/ui/css&#39;;
+import { initialize, notify, dialog } from &#39;@ekowabaka/ui&#39;;
+
+initialize();
+
+notify.success(&#39;Workspace ready&#39;, { title: &#39;Loaded&#39; });
+const confirmed = await dialog.confirm(&#39;Deploy latest changes?&#39;);</code></pre>
+</div>
+        <aside class="doc-note doc-note--info" role="note">
+  <div class="doc-note-title">Icons</div>
+  <div class="doc-note-body"><p>Several examples use <a href="https://fonts.google.com/icons">Google Material Symbols Outlined</a> inside <code>slot="icon"</code>, or inline SVGs. Fahodzi UI does not bundle an icon font, so you can plug in any icon library or SVG markup.</p></div>
+</aside>
+      
+</section>
+
+<section class="doc-section" id="how-it-works">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#how-it-works" aria-label="Link to section">#</a>How the Library Fits Together</h2>
+  
+        <p>Every component follows a consistent two-layer design: <strong>global SCSS</strong> in <code>sass/</code> establishes design tokens, CSS custom properties, and host modifiers, while <strong>Shadow-DOM Web Components</strong> in <code>js/components/</code> encapsulate markup, slots, keyboard handling, and ARIA semantics.</p>
+        <ul>
+          <li><strong>Design Tokens</strong> (<code>sass/_colors.scss</code>, <code>_sizes.scss</code>, <code>_modifiers.scss</code>, <code>_typography.scss</code>): 26 palette colors, 5 size scales, 4 corner radii, and 4 elevation layers.</li>
+          <li><strong>Pure-CSS Primitives</strong>: Buttons, forms, tables, dividers, stacks, and grids work with zero JavaScript required.</li>
+          <li><strong>Custom Elements</strong>: 28 tags registered by <code>fzui.initialize()</code>, including 3 form-associated controls (<code>fz-switch</code>, <code>fz-combobox</code>, <code>fz-file-upload</code>).</li>
+          <li><strong>Programmatic Helpers</strong>: <code>fzui.notify()</code> creates <code>&lt;fz-callout&gt;</code> toasts and <code>fzui.dialog()</code> creates Promise-based <code>&lt;fz-dialog&gt;</code> modals.</li>
+        </ul>
+        <p>Explore the visual diagrams and a full composed workspace example in <a href="architecture.html">Architecture &amp; Relations</a>.</p>
+      
+</section>
+
+<section class="doc-section" id="component-map">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#component-map" aria-label="Link to section">#</a>Explore by Category</h2>
+  
+        <div class="doc-card-grid">
+          <a class="doc-nav-card" href="architecture.html">
+            <div class="doc-nav-card-cat">Overview</div>
+            <div class="doc-nav-card-title">Architecture &amp; Relations</div>
+            <p class="doc-nav-card-desc">Visual diagrams, z-index stack, and a live composed dashboard demo.</p>
+          </a>
+          <a class="doc-nav-card" href="foundations.html">
+            <div class="doc-nav-card-cat">Overview</div>
+            <div class="doc-nav-card-title">Design Foundations</div>
+            <p class="doc-nav-card-desc">Color palette, typography scale, sizes, corners, elevation layers, and modifier syntax.</p>
+          </a>
+          <a class="doc-nav-card" href="layout-utilities.html">
+            <div class="doc-nav-card-cat">Overview</div>
+            <div class="doc-nav-card-title">Layout Utilities</div>
+            <p class="doc-nav-card-desc">CSS primitives for dividers, flex stacks/toolbars, and responsive grids.</p>
+          </a>
+          <a class="doc-nav-card" href="app-frame.html">
+            <div class="doc-nav-card-cat">Shell &amp; Navigation</div>
+            <div class="doc-nav-card-title">App Frame &amp; Sidebar</div>
+            <p class="doc-nav-card-desc">Responsive app shell, collapsible icon rail, nested sidebars, and breadcrumbs/tabs/pagination.</p>
+          </a>
+          <a class="doc-nav-card" href="forms.html">
+            <div class="doc-nav-card-cat">Actions &amp; Forms</div>
+            <div class="doc-nav-card-title">Buttons &amp; Forms</div>
+            <p class="doc-nav-card-desc">Styled buttons, standard/grid forms, switches, searchable comboboxes, and file uploads.</p>
+          </a>
+          <a class="doc-nav-card" href="cards.html">
+            <div class="doc-nav-card-cat">Content &amp; Data</div>
+            <div class="doc-nav-card-title">Cards, Tables &amp; Badges</div>
+            <p class="doc-nav-card-desc">Media cards, dotted-column data tables, user avatars, and status badges.</p>
+          </a>
+          <a class="doc-nav-card" href="dialogs.html">
+            <div class="doc-nav-card-cat">Overlays &amp; Feedback</div>
+            <div class="doc-nav-card-title">Callouts, Dialogs &amp; Overlays</div>
+            <p class="doc-nav-card-desc">Inline alerts, toast notifications, native top-layer dialogs/drawers, tooltips, and popovers.</p>
+          </a>
+          <a class="doc-nav-card" href="spinners.html">
+            <div class="doc-nav-card-cat">Loading States</div>
+            <div class="doc-nav-card-title">Spinners, Progress &amp; Skeletons</div>
+            <p class="doc-nav-card-desc">Indeterminate spinners, determinate progress bars, and shimmering placeholders.</p>
+          </a>
+        </div>
+      
+</section>
+
+<section class="doc-section" id="development">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#development" aria-label="Link to section">#</a>Building from Source</h2>
+  
+        <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">Shell</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-bash"># Build production bundles (dist/fzui.{js,min.js,css,min.css} + dist/css/*.css)
+npm run build
+
+# Build Handlebars example pages (demo/*.html)
+npm run build:examples
+
+# Build both bundles and demo pages
+npm run build:all
+
+# Watch mode
+npm run watch
+npm run watch:examples</code></pre>
+</div>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="architecture.html">
+    <div class="doc-rel-title">Architecture &amp; Relations</div>
+    <div class="doc-rel-tag">System Map</div>
+    <div class="doc-rel-reason">See how tokens, SCSS modules, Web Components, and helpers connect.</div>
+  </a>
+  <a class="doc-rel-card" href="foundations.html">
+    <div class="doc-rel-title">Design Foundations</div>
+    <div class="doc-rel-tag">Tokens</div>
+    <div class="doc-rel-reason">Inspect all 26 colors, corners, elevation layers, and modifier rules.</div>
+  </a>
+  <a class="doc-rel-card" href="reference.html">
+    <div class="doc-rel-title">Master Reference Index</div>
+    <div class="doc-rel-tag">28 Tags / 24 CSS</div>
+    <div class="doc-rel-reason">Look up every element, export, CSS bundle, event, and prefix in one table.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <span></span>
+  <a class="doc-pager-link doc-pager-next" href="architecture.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Architecture &amp; Relations</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#installation">Installation</a>
+          <a class="doc-toc-link" href="#quick-start">Quick Start</a>
+          <a class="doc-toc-link" href="#how-it-works">How the Library Fits Together</a>
+          <a class="doc-toc-link" href="#component-map">Explore by Category</a>
+          <a class="doc-toc-link" href="#development">Building from Source</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

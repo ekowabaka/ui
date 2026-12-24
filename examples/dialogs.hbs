@@ -1,0 +1,259 @@
+<div class="component-header">
+    <h2>Dialogs</h2>
+    <p>Accessible modal and non-modal dialogs built on the native <code>&lt;dialog&gt;</code> element, with support for sizes, corners, elevation layers, colors, semantic classifications, declarative close triggers, <code>&lt;form method="dialog"&gt;</code>, and programmatic <code>fzui.dialog</code> helpers.</p>
+</div>
+<section class="component">
+    <div class="variant">
+        <h3>Basic Dialog</h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button blue" onclick="document.getElementById('dialog-basic').showModal()">Open Basic Dialog</button>
+        </div>
+
+        <fz-dialog id="dialog-basic" heading="Account Overview">
+            <p>Dialogs support a header, scrollable body, and footer actions. Use <code>data-dialog-close</code> on any button or link inside to close the dialog with a return value.</p>
+            <p>Press <kbd>Escape</kbd> or click the backdrop to dismiss this dialog.</p>
+            <div slot="footer">
+                <button type="button" class="button" data-dialog-close="cancel">Cancel</button>
+                <button type="button" class="button blue" data-dialog-close="save">Save Changes</button>
+            </div>
+        </fz-dialog>
+    </div>
+
+    <div class="variant">
+        <h3>Sizes</h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button" onclick="document.getElementById('dialog-size-small').showModal()">Small</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-size-normal').showModal()">Normal</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-size-large').showModal()">Large</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-size-mega').showModal()">Mega</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-size-full').showModal()">Fullscreen</button>
+        </div>
+
+        <fz-dialog id="dialog-size-small" size="small" heading="Small Dialog">
+            <p>Compact 360px dialog ideal for confirmations and short prompts.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="ok">Got it</button>
+            </div>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-size-normal" size="normal" heading="Normal Dialog">
+            <p>Default 520px dialog balanced for forms and general content.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="ok">Close</button>
+            </div>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-size-large" size="large" heading="Large Dialog">
+            <p>Roomy 720px dialog suited for multi-column forms, previews, or rich details.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="ok">Close</button>
+            </div>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-size-mega" size="mega" heading="Mega Dialog">
+            <p>Wide 960px dialog for data tables, dashboards, or complex workflows.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="ok">Close</button>
+            </div>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-size-full" fullscreen heading="Fullscreen Dialog">
+            <p>Expands to fill the viewport (minus outer spacing) while keeping the header and footer pinned.</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="ok">Close</button>
+            </div>
+        </fz-dialog>
+    </div>
+
+    <div class="variant">
+        <h3>Corners &amp; Elevation Layers</h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button" onclick="document.getElementById('dialog-corner-sharp').showModal()">Sharp Corner</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-corner-subtle').showModal()">Subtle Corner</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-corner-curved').showModal()">Curved Corner</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-layer-0').showModal()">Layer 0</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-layer-1').showModal()">Layer 1</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-layer-2').showModal()">Layer 2</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-layer-3').showModal()">Layer 3</button>
+        </div>
+
+        <fz-dialog id="dialog-corner-sharp" corner="sharp" heading="Sharp Corners">
+            <p>Crisp 0px corners (<code>corner="sharp"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-corner-subtle" corner="subtle" heading="Subtle Corners">
+            <p>Default 3px subtle corners (<code>corner="subtle"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-corner-curved" corner="curved" heading="Curved Corners">
+            <p>Soft 10px curved corners (<code>corner="curved"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-layer-0" layer="0" heading="Layer 0 (Flat)">
+            <p>No box-shadow elevation (<code>layer="0"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-layer-1" layer="1" heading="Layer 1">
+            <p>Subtle shadow elevation (<code>layer="1"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-layer-2" layer="2" heading="Layer 2">
+            <p>Medium shadow elevation (<code>layer="2"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-layer-3" layer="3" heading="Layer 3 (Default)">
+            <p>High modal shadow elevation (<code>layer="3"</code>).</p>
+            <div slot="footer"><button type="button" class="button" data-dialog-close="close">Close</button></div>
+        </fz-dialog>
+    </div>
+
+    <div class="variant">
+        <h3>Colors &amp; Classifications</h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button blue" onclick="document.getElementById('dialog-color-blue').showModal()">Blue</button>
+            <button type="button" class="button red" onclick="document.getElementById('dialog-color-red').showModal()">Red</button>
+            <button type="button" class="button green" onclick="document.getElementById('dialog-color-green').showModal()">Green</button>
+            <button type="button" class="button yellow" onclick="document.getElementById('dialog-color-yellow').showModal()">Yellow</button>
+            <button type="button" class="button purple" onclick="document.getElementById('dialog-color-purple').showModal()">Purple</button>
+            <button type="button" class="button yellow" onclick="document.getElementById('dialog-class-warning').showModal()">Warning</button>
+            <button type="button" class="button red" onclick="document.getElementById('dialog-class-error').showModal()">Error</button>
+            <button type="button" class="button green" onclick="document.getElementById('dialog-class-success').showModal()">Success</button>
+        </div>
+
+        <fz-dialog id="dialog-color-blue" color="blue" heading="Blue Dialog">
+            <p>Accent bar and tinted header driven by <code>color="blue"</code>.</p>
+            <div slot="footer"><button type="button" class="button blue" data-dialog-close="ok">Done</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-color-red" color="red" heading="Red Dialog">
+            <p>Accent bar and tinted header driven by <code>color="red"</code>.</p>
+            <div slot="footer"><button type="button" class="button red" data-dialog-close="ok">Done</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-color-green" color="green" heading="Green Dialog">
+            <p>Accent bar and tinted header driven by <code>color="green"</code>.</p>
+            <div slot="footer"><button type="button" class="button green" data-dialog-close="ok">Done</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-color-yellow" color="yellow" heading="Yellow Dialog">
+            <p>Accent bar and tinted header driven by <code>color="yellow"</code>.</p>
+            <div slot="footer"><button type="button" class="button yellow" data-dialog-close="ok">Done</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-color-purple" color="purple" heading="Purple Dialog">
+            <p>Accent bar and tinted header driven by <code>color="purple"</code>.</p>
+            <div slot="footer"><button type="button" class="button purple" data-dialog-close="ok">Done</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-class-warning" classification="warning" heading="Storage Almost Full">
+            <p>You have used 92% of your available workspace storage.</p>
+            <div slot="footer"><button type="button" class="button yellow" data-dialog-close="ok">Acknowledge</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-class-error" classification="error" heading="Operation Failed">
+            <p>Could not complete the request. Please verify your permissions and try again.</p>
+            <div slot="footer"><button type="button" class="button red" data-dialog-close="ok">Close</button></div>
+        </fz-dialog>
+        <fz-dialog id="dialog-class-success" classification="success" heading="Changes Published">
+            <p>Your updates are now live for all team members.</p>
+            <div slot="footer"><button type="button" class="button green" data-dialog-close="ok">Great</button></div>
+        </fz-dialog>
+    </div>
+
+    <div class="variant">
+        <h3>Forms, Persistent &amp; Scrollable Content</h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button blue" onclick="document.getElementById('dialog-form').showModal()">Form Dialog</button>
+            <button type="button" class="button yellow" onclick="document.getElementById('dialog-persistent').showModal()">Persistent Dialog</button>
+            <button type="button" class="button" onclick="document.getElementById('dialog-scroll').showModal()">Scrollable Content</button>
+        </div>
+
+        <fz-dialog id="dialog-form" heading="Create Project">
+            <form method="dialog" id="demo-project-form">
+                <div class="form-element">
+                    <label for="demo-proj-name">Project Name</label>
+                    <input type="text" id="demo-proj-name" placeholder="e.g. Fahodzi Docs" />
+                </div>
+                <div class="form-element">
+                    <label for="demo-proj-desc">Description</label>
+                    <textarea id="demo-proj-desc" placeholder="Short project summary..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem;">
+                    <button type="submit" value="cancel" class="button">Cancel</button>
+                    <button type="submit" value="create" class="button blue">Create</button>
+                </div>
+            </form>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-persistent" persistent no-close heading="Action Required">
+            <p>Clicking the backdrop or pressing <kbd>Escape</kbd> will shake this dialog instead of closing it. You must choose an explicit action below.</p>
+            <div slot="footer">
+                <button type="button" class="button" data-dialog-close="decline">Decline</button>
+                <button type="button" class="button green" data-dialog-close="accept">Accept &amp; Continue</button>
+            </div>
+        </fz-dialog>
+
+        <fz-dialog id="dialog-scroll" heading="Terms &amp; Release Notes">
+            <p>When body content exceeds the viewport height, only the body scrolls while the header and footer remain pinned.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto.</p>
+            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+            <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat.</p>
+            <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?</p>
+            <p>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?</p>
+            <div slot="footer">
+                <button type="button" class="button blue" data-dialog-close="understood">Understood</button>
+            </div>
+        </fz-dialog>
+    </div>
+
+    <div class="variant">
+        <h3>Programmatic Helpers (<code>fzui.dialog</code>)</h3>
+        <p>Promise-based helpers that create, open, resolve, and clean up a dialog automatically:</p>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button blue" onclick="fzui.dialog.alert('Your profile has been updated.', { title: 'Profile Saved', classification: 'success' }).then(() => fzui.notify.info('Alert dismissed'))">
+                fzui.dialog.alert()
+            </button>
+            <button type="button" class="button red" onclick="fzui.dialog.confirm('This action cannot be undone. Delete this record?', { title: 'Delete Record', classification: 'danger', confirmText: 'Delete' }).then((ok) => fzui.notify(ok ? 'Record deleted' : 'Deletion cancelled', { classification: ok ? 'error' : 'neutral' }))">
+                fzui.dialog.confirm()
+            </button>
+            <button type="button" class="button purple" onclick="fzui.dialog({ title: 'Save Draft?', message: 'You have unsaved changes. What would you like to do?', corner: 'curved', color: 'purple', actions: [{ label: 'Discard', value: 'discard', color: 'red' }, { label: 'Cancel', value: 'cancel' }, { label: 'Save Draft', value: 'save', color: 'green', autofocus: true }] }).then((val) => fzui.notify.info('Dialog resolved with: ' + val))">
+                fzui.dialog() (Custom)
+            </button>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Pure CSS <code>&lt;dialog class="fz-dialog"&gt;</code></h3>
+        <div class="dialog-demo-actions" style="display: flex; gap: 0.75em; flex-wrap: wrap; margin-bottom: 1.5em;">
+            <button type="button" class="button" onclick="document.getElementById('dialog-pure-css').showModal()">Open Pure CSS Dialog</button>
+        </div>
+
+        <dialog id="dialog-pure-css" class="fz-dialog curved">
+            <header class="fz-dialog__header">
+                <h3 class="fz-dialog__title">Pure CSS Dialog</h3>
+                <form method="dialog" style="margin: 0;">
+                    <button type="submit" class="fz-dialog__close" aria-label="Close dialog">&times;</button>
+                </form>
+            </header>
+            <div class="fz-dialog__body">
+                <p>This native <code>&lt;dialog class="fz-dialog"&gt;</code> uses only the compiled SCSS styles — no custom element JavaScript required.</p>
+            </div>
+            <footer class="fz-dialog__footer">
+                <form method="dialog" style="display: flex; gap: 0.5rem;">
+                    <button type="submit" value="cancel" class="button">Close</button>
+                    <button type="submit" value="ok" class="button blue">OK</button>
+                </form>
+            </footer>
+        </dialog>
+    </div>
+
+    <script>
+        document.getElementById('dialog-basic')?.addEventListener('close', (e) => {
+            if (window.fzui?.notify) {
+                fzui.notify.info('Basic dialog closed: ' + (e.detail.returnValue || '(empty)') + ' (' + e.detail.reason + ')');
+            }
+        });
+        document.getElementById('dialog-form')?.addEventListener('close', (e) => {
+            if (window.fzui?.notify && e.detail.returnValue === 'create') {
+                const name = document.getElementById('demo-proj-name')?.value || 'Untitled';
+                fzui.notify.success('Created project: ' + name);
+            }
+        });
+    </script>
+</section>

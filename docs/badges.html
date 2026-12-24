@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badges — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/badges.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" aria-current="page" class="doc-nav-link is-active"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Content &amp; Data Display</div>
+          <h1 class="doc-h1">Badges</h1>
+          <p class="doc-summary">Compact status labels, numeric counters with <code>max</code> capping, pulsing status dots, dismissible chips, and anchored overlays for buttons and avatars.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-badge&gt;</span><span class="doc-chip doc-chip--css">.fz-badge</span><span class="doc-chip doc-chip--css">.fz-badge-anchor</span><span class="doc-chip doc-chip--css">dist/css/badges.css</span><a class="doc-chip doc-chip-link" href="llms/badges.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="variants">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#variants" aria-label="Link to section">#</a>Classifications, Fill Variants &amp; Status Dots</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Solid, Soft &amp; Outline Classifications</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <fz-badge notification>Notification</fz-badge>
+  <fz-badge info>Info</fz-badge>
+  <fz-badge success>Success</fz-badge>
+  <fz-badge warning>Warning</fz-badge>
+  <fz-badge error>Error</fz-badge>
+  <fz-badge neutral>Neutral</fz-badge>
+</div>
+<div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+  <fz-badge soft info>Soft Info</fz-badge>
+  <fz-badge soft success>Soft Success</fz-badge>
+  <fz-badge soft warning>Soft Warning</fz-badge>
+  <fz-badge soft error>Soft Error</fz-badge>
+  <fz-badge outline blue>Outline Blue</fz-badge>
+  <fz-badge outline purple>Outline Purple</fz-badge>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+  &lt;fz-badge notification&gt;Notification&lt;/fz-badge&gt;
+  &lt;fz-badge info&gt;Info&lt;/fz-badge&gt;
+  &lt;fz-badge success&gt;Success&lt;/fz-badge&gt;
+  &lt;fz-badge warning&gt;Warning&lt;/fz-badge&gt;
+  &lt;fz-badge error&gt;Error&lt;/fz-badge&gt;
+  &lt;fz-badge neutral&gt;Neutral&lt;/fz-badge&gt;
+&lt;/div&gt;
+&lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+  &lt;fz-badge soft info&gt;Soft Info&lt;/fz-badge&gt;
+  &lt;fz-badge soft success&gt;Soft Success&lt;/fz-badge&gt;
+  &lt;fz-badge soft warning&gt;Soft Warning&lt;/fz-badge&gt;
+  &lt;fz-badge soft error&gt;Soft Error&lt;/fz-badge&gt;
+  &lt;fz-badge outline blue&gt;Outline Blue&lt;/fz-badge&gt;
+  &lt;fz-badge outline purple&gt;Outline Purple&lt;/fz-badge&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Counters, Status Dots, Pulse, Closable Chips &amp; Overlays</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><fz-badge value="42" blue></fz-badge>
+<fz-badge value="128" max="99" error></fz-badge>
+<fz-badge dot success pulse>Online</fz-badge>
+<fz-badge dot warning pulse label="Warning status"></fz-badge>
+<fz-badge closable soft purple id="docs-chip-demo">Design System</fz-badge>
+<span class="fz-badge-anchor">
+  <button type="button" outline color="blue" size="small">Notifications</button>
+  <fz-badge overlay error value="5"></fz-badge>
+</span>
+<span class="fz-badge-anchor">
+  <fz-avatar size="small">
+    <img slot="image" src="assets/img/avatar.jpg" alt="User" />
+  </fz-avatar>
+  <fz-badge overlay position="bottom-right" dot success pulse label="Online"></fz-badge>
+</span></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-badge value=&quot;42&quot; blue&gt;&lt;/fz-badge&gt;
+&lt;fz-badge value=&quot;128&quot; max=&quot;99&quot; error&gt;&lt;/fz-badge&gt;
+&lt;fz-badge dot success pulse&gt;Online&lt;/fz-badge&gt;
+&lt;fz-badge dot warning pulse label=&quot;Warning status&quot;&gt;&lt;/fz-badge&gt;
+&lt;fz-badge closable soft purple id=&quot;docs-chip-demo&quot;&gt;Design System&lt;/fz-badge&gt;
+&lt;span class=&quot;fz-badge-anchor&quot;&gt;
+  &lt;button type=&quot;button&quot; outline color=&quot;blue&quot; size=&quot;small&quot;&gt;Notifications&lt;/button&gt;
+  &lt;fz-badge overlay error value=&quot;5&quot;&gt;&lt;/fz-badge&gt;
+&lt;/span&gt;
+&lt;span class=&quot;fz-badge-anchor&quot;&gt;
+  &lt;fz-avatar size=&quot;small&quot;&gt;
+    &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;User&quot; /&gt;
+  &lt;/fz-avatar&gt;
+  &lt;fz-badge overlay position=&quot;bottom-right&quot; dot success pulse label=&quot;Online&quot;&gt;&lt;/fz-badge&gt;
+&lt;/span&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Sizes &amp; Corners</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><fz-badge size="mini" blue>Mini</fz-badge>
+<fz-badge size="small" blue>Small</fz-badge>
+<fz-badge size="normal" blue>Normal</fz-badge>
+<fz-badge size="large" blue>Large</fz-badge>
+<fz-badge size="mega" blue corner="sharp">Mega Sharp</fz-badge>
+<fz-badge green corner="subtle">Subtle</fz-badge>
+<fz-badge purple corner="curved">Curved</fz-badge></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-badge size=&quot;mini&quot; blue&gt;Mini&lt;/fz-badge&gt;
+&lt;fz-badge size=&quot;small&quot; blue&gt;Small&lt;/fz-badge&gt;
+&lt;fz-badge size=&quot;normal&quot; blue&gt;Normal&lt;/fz-badge&gt;
+&lt;fz-badge size=&quot;large&quot; blue&gt;Large&lt;/fz-badge&gt;
+&lt;fz-badge size=&quot;mega&quot; blue corner=&quot;sharp&quot;&gt;Mega Sharp&lt;/fz-badge&gt;
+&lt;fz-badge green corner=&quot;subtle&quot;&gt;Subtle&lt;/fz-badge&gt;
+&lt;fz-badge purple corner=&quot;curved&quot;&gt;Curved&lt;/fz-badge&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Type / Values</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code> / <code>count</code></td><td>string/number (<code>value</code> prop)</td><td>Displays formatted value; hides default slot when non-empty.</td></tr><tr><td><code>max</code></td><td>number (attr &amp; prop)</td><td>Caps numeric value as <code>&lt;max&gt;+</code> when exceeded.</td></tr><tr><td><code>dot</code></td><td>boolean (attr &amp; prop)</td><td>Shows dot; renders standalone dot if no label/value/icon.</td></tr><tr><td><code>pulse</code></td><td>boolean / class</td><td>Animated ring pulse on dots.</td></tr><tr><td><code>hide-zero</code> / <code>show-zero="false"</code></td><td>boolean / string</td><td>Sets <code>data-hidden</code> to hide host when value is <code>&lt;= 0</code>.</td></tr><tr><td><code>closable</code> / <code>removable</code> / <code>dismissible</code></td><td>boolean (<code>closable</code> prop)</td><td>Shows remove (<code>×</code>) button.</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string</td><td>Accessible label; adds <code>role="status"</code> on dot-only badges.</td></tr><tr><td><code>soft</code> / <code>tinted</code>, <code>outline</code> / <code>outlined</code></td><td>CSS variant</td><td>Also via <code>variant="soft|outline"</code>.</td></tr><tr><td><code>interactive</code> / <code>clickable</code></td><td>CSS modifier</td><td>Enables hover/focus pointer styles.</td></tr><tr><td><code>overlay</code> + <code>position</code></td><td><code>top-right</code> (def), <code>top-left</code>, <code>bottom-right</code>, <code>bottom-left</code></td><td>Position relative to <code>.fz-badge-anchor</code>.</td></tr><tr><td>Sizes / Corners / Layers / Colors</td><td><code>mini..mega</code>; <code>sharp|subtle|curved|circle|pill</code>; <code>0..3</code>; all 26 colors</td><td>Standard modifier syntax.</td></tr></tbody></table></div>
+        <p><strong>Methods:</strong> <code>dismiss()</code> / <code>close()</code> (dispatches cancelable <code>dismiss</code>, animates 150ms, removes element, dispatches <code>dismissed</code>).</p>
+        <p><strong>Slots &amp; Parts:</strong> default (label), <code>icon</code>. Shadow parts: <code>badge</code>, <code>dot</code>, <code>icon</code>, <code>label</code>, <code>value</code>, <code>close</code>.</p>
+        <p><strong>CSS custom properties (<code>--fz-badge-*</code>):</strong> <code>accent</code>, <code>bg</code>, <code>color</code>, <code>border-width</code>, <code>border-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>font-size</code>, <code>font-weight</code>, <code>padding</code>, <code>line-height</code>, <code>min-width</code>, <code>dot-size</code>, <code>dot-color</code>, <code>dot-bg</code>, <code>dot-border</code>, <code>standalone-dot-size</code>, <code>pulse-color</code>, <code>soft-bg</code>, <code>soft-border</code>, <code>soft-color</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>BadgeComponent</code> (from <code>js/fzui.js</code>); <code>.fz-badge</code>, <code>.fz-badge__dot</code>, <code>.fz-badge__close</code>, <code>.fz-badge-anchor</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="buttons.html">
+    <div class="doc-rel-title">Buttons</div>
+    <div class="doc-rel-tag">.button</div>
+    <div class="doc-rel-reason">Wrap inside .fz-badge-anchor for unread counters.</div>
+  </a>
+  <a class="doc-rel-card" href="avatars.html">
+    <div class="doc-rel-title">Avatars</div>
+    <div class="doc-rel-tag">fz-avatar</div>
+    <div class="doc-rel-reason">Overlay presence indicator dots onto avatars.</div>
+  </a>
+  <a class="doc-rel-card" href="tables.html">
+    <div class="doc-rel-title">Tables</div>
+    <div class="doc-rel-tag">.fz-table</div>
+    <div class="doc-rel-reason">Ideal for status columns inside data tables.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="avatars.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Avatars</span></a>
+  <a class="doc-pager-link doc-pager-next" href="callouts.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Callouts &amp; Notify</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#variants">Classifications, Fill Variants &amp;amp; Status Dots</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

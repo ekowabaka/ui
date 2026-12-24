@@ -1,0 +1,145 @@
+:host {
+    display: inline-flex;
+    position: relative;
+    vertical-align: middle;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tooltip__trigger {
+    display: inline-flex;
+    align-items: center;
+}
+
+.tooltip__bubble {
+    position: absolute;
+    z-index: var(--fz-tooltip-z-index, 1100);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    width: max-content;
+    max-width: var(--fz-tooltip-max-width, 240px);
+    padding: var(--fz-tooltip-padding, 0.4em 0.7em);
+    font-size: var(--fz-tooltip-font-size, 12px);
+    font-weight: var(--fz-tooltip-font-weight, 500);
+    line-height: 1.35;
+    text-align: center;
+    background-color: var(--fz-tooltip-bg, #1e293b);
+    color: var(--fz-tooltip-color, #ffffff);
+    border: 1px solid var(--fz-tooltip-border-color, transparent);
+    border-radius: var(--fz-tooltip-border-radius, 4px);
+    box-shadow: var(--fz-tooltip-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.2));
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+.tooltip__arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--fz-tooltip-bg, #1e293b);
+    border: 1px solid var(--fz-tooltip-border-color, transparent);
+    transform: rotate(45deg);
+}
+
+:host([no-arrow]) .tooltip__arrow {
+    display: none;
+}
+
+// Top (default)
+.tooltip__bubble[data-placement="top"] {
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+
+    .tooltip__arrow {
+        bottom: -5px;
+        left: calc(50% - 4px);
+        border-top: none;
+        border-left: none;
+    }
+}
+
+.tooltip--open .tooltip__bubble[data-placement="top"] {
+    transform: translateX(-50%) translateY(0);
+}
+
+// Bottom
+.tooltip__bubble[data-placement="bottom"] {
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+
+    .tooltip__arrow {
+        top: -5px;
+        left: calc(50% - 4px);
+        border-bottom: none;
+        border-right: none;
+    }
+}
+
+.tooltip--open .tooltip__bubble[data-placement="bottom"] {
+    transform: translateX(-50%) translateY(0);
+}
+
+// Left
+.tooltip__bubble[data-placement="left"] {
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+
+    .tooltip__arrow {
+        right: -5px;
+        top: calc(50% - 4px);
+        border-bottom: none;
+        border-left: none;
+    }
+}
+
+.tooltip--open .tooltip__bubble[data-placement="left"] {
+    transform: translateY(-50%) translateX(0);
+}
+
+// Right
+.tooltip__bubble[data-placement="right"] {
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+
+    .tooltip__arrow {
+        left: -5px;
+        top: calc(50% - 4px);
+        border-top: none;
+        border-right: none;
+    }
+}
+
+.tooltip--open .tooltip__bubble[data-placement="right"] {
+    transform: translateY(-50%) translateX(0);
+}
+
+.tooltip--open .tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tooltip__bubble {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .tooltip__bubble {
+        border: 1px solid CanvasText;
+    }
+}

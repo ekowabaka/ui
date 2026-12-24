@@ -1,0 +1,96 @@
+@use 'colors';
+
+:is(fz-spinner, .fz-spinner) {
+  box-sizing: border-box;
+  --fz-spinner-size: 24px;
+  --fz-spinner-color: #{colors.$blue};
+  --fz-spinner-speed: 0.75s;
+  --fz-spinner-gap: 0.5em;
+  --fz-spinner-label-size: 0.9em;
+  --fz-spinner-label-color: #{colors.$gray-1};
+
+  // Size modifiers
+  &:is(.fz-spinner--mini, .mini, [mini], [size="mini"]) {
+    --fz-spinner-size: 14px;
+    --fz-spinner-label-size: 0.8em;
+  }
+
+  &:is(.fz-spinner--small, .small, [small], [size="small"]) {
+    --fz-spinner-size: 18px;
+    --fz-spinner-label-size: 0.85em;
+  }
+
+  &:is(.fz-spinner--normal, .normal, [normal], [size="normal"]) {
+    --fz-spinner-size: 24px;
+    --fz-spinner-label-size: 0.9em;
+  }
+
+  &:is(.fz-spinner--large, .large, [large], [size="large"]) {
+    --fz-spinner-size: 36px;
+    --fz-spinner-label-size: 1em;
+  }
+
+  &:is(.fz-spinner--mega, .mega, [mega], [size="mega"]) {
+    --fz-spinner-size: 48px;
+    --fz-spinner-label-size: 1.1em;
+  }
+
+  // Speed modifiers
+  &:is(.fz-spinner--slow, .slow, [speed="slow"]) {
+    --fz-spinner-speed: 1.4s;
+  }
+
+  &:is(.fz-spinner--fast, .fast, [speed="fast"]) {
+    --fz-spinner-speed: 0.45s;
+  }
+
+  // Color modifiers (including white + current)
+  @each $color-name, $color-val in colors.$all-colors {
+    &:is(.fz-spinner--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+      --fz-spinner-color: #{$color-val};
+    }
+  }
+
+  &:is(.fz-spinner--current, .current, [current], [color="current"]) {
+    --fz-spinner-color: currentColor;
+  }
+}
+
+fz-spinner {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+@keyframes fz-css-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Pure CSS .fz-spinner (border ring)
+.fz-spinner {
+  display: inline-block;
+  width: var(--fz-spinner-size);
+  height: var(--fz-spinner-size);
+  border: max(2px, calc(var(--fz-spinner-size) * 0.12)) solid rgba(0, 0, 0, 0.12);
+  border-top-color: var(--fz-spinner-color);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: fz-css-spinner-rotate var(--fz-spinner-speed) linear infinite;
+
+  &:is(.fz-spinner--white, .white, [white], [color="white"]) {
+    border-color: rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+  }
+
+  &:is(.fz-spinner--current, .current, [current], [color="current"]) {
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+    border-top-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-spinner {
+    animation-duration: 2s;
+  }
+}

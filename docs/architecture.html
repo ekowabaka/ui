@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &amp; Component Relations — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/architecture.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" aria-current="page" class="doc-nav-link is-active"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overview</div>
+          <h1 class="doc-h1">Architecture &amp; Component Relations</h1>
+          <p class="doc-summary">Understand how Fahodzi UI layers design tokens, CSS utilities, Shadow-DOM Web Components, form-associated controls, and programmatic overlay helpers into one coherent system.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">4-Layer Stack</span><span class="doc-chip doc-chip--css">Composition Maps</span><span class="doc-chip doc-chip--js">Live Mini-App</span><a class="doc-chip doc-chip-link" href="llms/architecture.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="layer-stack">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#layer-stack" aria-label="Link to section">#</a>1. Four-Layer Architecture</h2>
+  
+        <p>Every visual and interactive primitive in <code>fzui</code> flows upward from shared Sass tokens through global CSS and Shadow-DOM custom elements:</p>
+        <div class="doc-diagram">
+          <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fahodzi UI four-layer architecture diagram">
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#64748b" />
+              </marker>
+            </defs>
+            <!-- Layer 4 -->
+            <rect x="20" y="16" width="780" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="38" y="38" font-size="11" font-weight="700" fill="#92400e" font-family="system-ui,sans-serif">LAYER 4 · PROGRAMMATIC HELPERS (js/fzui.js)</text>
+            <text x="38" y="58" font-size="13" font-weight="600" fill="#0f172a" font-family="ui-monospace,monospace">fzui.notify() → &lt;fz-callout&gt;   ·   fzui.dialog() / .alert() / .confirm() → &lt;fz-dialog&gt;   ·   fzui.initialize()</text>
+
+            <line x1="410" y1="92" x2="410" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <!-- Layer 3 -->
+            <rect x="20" y="96" width="780" height="78" rx="10" fill="#e0f5fb" stroke="#21add3" stroke-width="1.5" />
+            <text x="38" y="118" font-size="11" font-weight="700" fill="#0e6f8c" font-family="system-ui,sans-serif">LAYER 3 · SHADOW-DOM WEB COMPONENTS (js/components/* · 28 Custom Elements)</text>
+            <text x="38" y="140" font-size="12" fill="#0f172a" font-family="ui-monospace,monospace">Shell/Nav: fz-app-frame · fz-sidebar · fz-sidebar-item · fz-breadcrumb · fz-tabs · fz-pagination · fz-dropdown · fz-menu</text>
+            <text x="38" y="160" font-size="12" fill="#0f172a" font-family="ui-monospace,monospace">Forms/UI:  fz-switch · fz-combobox · fz-file-upload · fz-card · fz-avatar · fz-badge · fz-callout · fz-dialog · fz-drawer · fz-tooltip · fz-popover · fz-spinner · fz-progress · fz-skeleton</text>
+
+            <line x1="410" y1="192" x2="410" y2="176" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <!-- Layer 2 -->
+            <rect x="20" y="196" width="780" height="58" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="38" y="218" font-size="11" font-weight="700" fill="#5b21b6" font-family="system-ui,sans-serif">LAYER 2 · PURE-CSS PRIMITIVES &amp; HOST MODIFIERS (sass/_*.scss · 24 Bundles)</text>
+            <text x="38" y="238" font-size="12" fill="#0f172a" font-family="ui-monospace,monospace">.fz-divider · .fz-stack · .fz-grid · button/.button · .form-grid · .form-element · .fz-table · .fz-badge-anchor · host CSS var theming</text>
+
+            <line x1="410" y1="272" x2="410" y2="256" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)" />
+
+            <!-- Layer 1 -->
+            <rect x="20" y="276" width="780" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+            <text x="38" y="302" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace,monospace">LAYER 1 · TOKENS:  _colors.scss (26 colors)  ·  _sizes.scss (5 scales)  ·  _modifiers.scss (4 corners, 4 layers)  ·  _typography.scss</text>
+          </svg>
+          <div class="doc-diagram-caption">Host modifiers in Layer 2 set CSS custom properties that penetrate Shadow DOM boundaries in Layer 3, enabling uniform theming without breaking encapsulation.</div>
+        </div>
+      
+</section>
+
+<section class="doc-section" id="app-shell-composition">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#app-shell-composition" aria-label="Link to section">#</a>2. App Shell &amp; Navigation Composition</h2>
+  
+        <p>Application layouts compose the structural shell (<code>&lt;fz-app-frame&gt;</code>) with named slots holding navigation, branding, search, and account controls:</p>
+        <div class="doc-diagram">
+          <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="App shell and navigation composition diagram">
+            <rect x="16" y="16" width="788" height="288" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+            <text x="32" y="38" font-size="12" font-weight="700" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-app-frame&gt;</text>
+
+            <!-- Header -->
+            <rect x="32" y="50" width="756" height="54" rx="8" fill="#e0f5fb" stroke="#21add3" stroke-width="1.5" />
+            <rect x="46" y="62" width="120" height="30" rx="6" fill="#fff" stroke="#21add3" />
+            <text x="106" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6f8c" font-family="ui-monospace,monospace">slot="logo"</text>
+
+            <rect x="180" y="62" width="320" height="30" rx="6" fill="#fff" stroke="#21add3" />
+            <text x="340" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6f8c" font-family="ui-monospace,monospace">slot="search" (&lt;input&gt;)</text>
+
+            <rect x="514" y="62" width="260" height="30" rx="6" fill="#fff" stroke="#21add3" />
+            <text x="644" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="#0e6f8c" font-family="ui-monospace,monospace">slot="topnav": fz-dropdown + fz-avatar + fz-menu</text>
+
+            <!-- Sidebar -->
+            <rect x="32" y="118" width="220" height="136" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="46" y="138" font-size="11" font-weight="700" fill="#5b21b6" font-family="ui-monospace,monospace">slot="sidebar": &lt;fz-sidebar&gt;</text>
+            <rect x="46" y="148" width="192" height="26" rx="5" fill="#fff" stroke="#8b5cf6" />
+            <text x="58" y="165" font-size="11" fill="#334155" font-family="ui-monospace,monospace">&lt;fz-sidebar-item selected&gt;</text>
+            <rect x="46" y="182" width="192" height="58" rx="5" fill="#fff" stroke="#8b5cf6" />
+            <text x="58" y="199" font-size="11" fill="#334155" font-family="ui-monospace,monospace">&lt;fz-sidebar-item expanded&gt;</text>
+            <rect x="64" y="207" width="162" height="24" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-dasharray="3,2" />
+            <text x="74" y="223" font-size="10.5" fill="#5b21b6" font-family="ui-monospace,monospace">nested &lt;fz-sidebar&gt; (subitems)</text>
+
+            <!-- Main -->
+            <rect x="266" y="118" width="522" height="136" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="282" y="138" font-size="11" font-weight="700" fill="#334155" font-family="ui-monospace,monospace">default slot (&lt;main&gt;)</text>
+            <rect x="282" y="148" width="490" height="26" rx="5" fill="#fff" stroke="#cbd5e1" />
+            <text x="294" y="165" font-size="11" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-breadcrumb&gt; → &lt;fz-breadcrumb-item&gt; (auto-marks last current)</text>
+            <rect x="282" y="182" width="490" height="26" rx="5" fill="#fff" stroke="#cbd5e1" />
+            <text x="294" y="199" font-size="11" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-tabs&gt; → &lt;fz-tab&gt; (slot="tab") + &lt;fz-tab-panel&gt;</text>
+            <rect x="282" y="216" width="490" height="26" rx="5" fill="#fff" stroke="#cbd5e1" />
+            <text x="294" y="233" font-size="11" fill="#0f172a" font-family="ui-monospace,monospace">.fz-table / &lt;fz-card&gt; / &lt;fz-callout&gt; + &lt;fz-pagination&gt;</text>
+
+            <!-- Footer -->
+            <rect x="32" y="266" width="756" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+            <text x="410" y="283" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" font-family="ui-monospace,monospace">slot="footer" (&lt;footer&gt;)</text>
+          </svg>
+          <div class="doc-diagram-caption">Click-through pages: <a href="app-frame.html">App Frame</a> · <a href="breadcrumbs.html">Breadcrumbs</a> · <a href="tabs.html">Tabs</a> · <a href="dropdown-menu.html">Dropdown &amp; Menu</a> · <a href="pagination.html">Pagination</a></div>
+        </div>
+      
+</section>
+
+<section class="doc-section" id="form-architecture">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#form-architecture" aria-label="Link to section">#</a>3. Form &amp; Validation Architecture</h2>
+  
+        <p>Standard HTML controls and 3 custom <strong>form-associated Web Components</strong> share identical control heights (<code>34px</code> / <code>42px</code> / <code>48px</code>), validation classes (<code>.form-error</code>, <code>.form-warning</code>, <code>.form-success</code>), and native <code>FormData</code> submission.</p>
+        <div class="doc-diagram">
+          <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Form and validation architecture diagram">
+            <rect x="16" y="14" width="788" height="202" rx="12" fill="#f0fdf6" stroke="#3bbf7e" stroke-width="1.8" />
+            <text x="34" y="38" font-size="12" font-weight="700" fill="#166534" font-family="ui-monospace,monospace">&lt;form&gt;  or  &lt;form class="form-grid"&gt;  [size: normal | large | mega]</text>
+
+            <rect x="34" y="54" width="240" height="142" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+            <text x="48" y="75" font-size="11" font-weight="700" fill="#166534" font-family="system-ui,sans-serif">NATIVE CONTROLS (CSS)</text>
+            <text x="48" y="98" font-size="11.5" fill="#1e293b" font-family="ui-monospace,monospace">&lt;input type="text|password"&gt;</text>
+            <text x="48" y="118" font-size="11.5" fill="#1e293b" font-family="ui-monospace,monospace">&lt;select&gt; · &lt;textarea&gt;</text>
+            <text x="48" y="138" font-size="11.5" fill="#1e293b" font-family="ui-monospace,monospace">&lt;input type="checkbox|radio"&gt;</text>
+            <text x="48" y="158" font-size="11.5" fill="#1e293b" font-family="ui-monospace,monospace">&lt;fieldset&gt; + &lt;legend&gt;</text>
+            <text x="48" y="178" font-size="11.5" fill="#1e293b" font-family="ui-monospace,monospace">.form-submit-area + button</text>
+
+            <rect x="290" y="54" width="276" height="142" rx="8" fill="#ffffff" stroke="#21add3" stroke-width="1.5" />
+            <text x="304" y="75" font-size="11" font-weight="700" fill="#0e6f8c" font-family="system-ui,sans-serif">FORM-ASSOCIATED ELEMENTS (ElementInternals)</text>
+            <text x="304" y="98" font-size="11.5" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-switch name="…" value="on"&gt;</text>
+            <text x="304" y="115" font-size="10.5" fill="#64748b" font-family="system-ui,sans-serif">FormData · required · reset · disabled</text>
+            <text x="304" y="138" font-size="11.5" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-combobox name="…" multiple&gt;</text>
+            <text x="304" y="155" font-size="10.5" fill="#64748b" font-family="system-ui,sans-serif">Wraps &lt;option&gt;/&lt;optgroup&gt; · FormData</text>
+            <text x="304" y="178" font-size="11.5" fill="#0f172a" font-family="ui-monospace,monospace">&lt;fz-file-upload name="…" accept="…"&gt;</text>
+            <text x="304" y="192" font-size="10.5" fill="#64748b" font-family="system-ui,sans-serif">File/FormData · max-size · max-files</text>
+
+            <rect x="582" y="54" width="204" height="142" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="596" y="75" font-size="11" font-weight="700" fill="#92400e" font-family="system-ui,sans-serif">STATE &amp; FEEDBACK</text>
+            <rect x="596" y="89" width="176" height="24" rx="4" fill="#fef2f2" stroke="#fc4e4e" />
+            <text x="684" y="105" text-anchor="middle" font-size="11" font-weight="600" fill="#991b1b" font-family="ui-monospace,monospace">.form-error</text>
+            <rect x="596" y="121" width="176" height="24" rx="4" fill="#fffbeb" stroke="#ffb724" />
+            <text x="684" y="137" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e" font-family="ui-monospace,monospace">.form-warning</text>
+            <rect x="596" y="153" width="176" height="24" rx="4" fill="#f0fdf4" stroke="#3bbf7e" />
+            <text x="684" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#166534" font-family="ui-monospace,monospace">.form-success</text>
+          </svg>
+        </div>
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Component</th><th><code>formAssociated</code></th><th><code>FormData</code> Output</th><th><code>checkValidity()</code> / <code>reportValidity()</code></th><th><code>formResetCallback()</code></th></tr></thead><tbody><tr><td><code>&lt;fz-switch&gt;</code></td><td>Yes</td><td><code>value</code> (default <code>"on"</code>) if checked; else <code>null</code></td><td>Yes (both methods exposed)</td><td>Restores initial <code>checked</code> state</td></tr><tr><td><code>&lt;fz-combobox&gt;</code></td><td>Yes</td><td>Single string or multi-entry <code>FormData</code></td><td>Yes (both methods exposed)</td><td>Restores initial selection &amp; clears query</td></tr><tr><td><code>&lt;fz-file-upload&gt;</code></td><td>Yes</td><td><code>File</code> or multi-entry <code>FormData</code></td><td>Via parent <code>form.checkValidity()</code> (no wrapper methods)</td><td>Calls <code>clear()</code> &amp; revokes object URLs</td></tr></tbody></table></div>
+      
+</section>
+
+<section class="doc-section" id="overlay-zindex">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#overlay-zindex" aria-label="Link to section">#</a>4. Overlay &amp; Feedback Stacking Order</h2>
+  
+        <p>Floating overlays use a deliberate <code>z-index</code> ladder so transient hints never hide behind panels, while modal dialogs and slide-over drawers occupy the browser's native <strong>top layer</strong> (<code>&lt;dialog&gt;</code>).</p>
+        <div class="doc-diagram">
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlay z-index stacking order diagram">
+            <rect x="24" y="16" width="772" height="36" rx="7" fill="#0f172a" />
+            <text x="44" y="39" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace,monospace">TOP LAYER  ·  &lt;fz-dialog&gt; &amp; &lt;fz-drawer&gt;  (native &lt;dialog&gt;::backdrop + focus trap + scroll lock)</text>
+
+            <rect x="24" y="60" width="772" height="34" rx="7" fill="#fee2e2" stroke="#fc4e4e" stroke-width="1.5" />
+            <text x="44" y="81" font-size="12" font-weight="700" fill="#991b1b" font-family="ui-monospace,monospace">z-index: 9999  ·  .fz-notification-container  (toast stack created by fzui.notify())</text>
+
+            <rect x="24" y="102" width="772" height="34" rx="7" fill="#e0f5fb" stroke="#21add3" stroke-width="1.5" />
+            <text x="44" y="123" font-size="12" font-weight="700" fill="#0e6f8c" font-family="ui-monospace,monospace">z-index: 1100  ·  &lt;fz-tooltip&gt;  (--fz-tooltip-z-index · hover/focus/click micro-hints)</text>
+
+            <rect x="24" y="144" width="772" height="34" rx="7" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="44" y="165" font-size="12" font-weight="700" fill="#5b21b6" font-family="ui-monospace,monospace">z-index: 1050  ·  &lt;fz-popover&gt;  (--fz-popover-z-index · rich anchored dialog panels)</text>
+
+            <rect x="24" y="186" width="772" height="34" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="44" y="207" font-size="12" font-weight="700" fill="#92400e" font-family="ui-monospace,monospace">z-index: 1000  ·  &lt;fz-callout&gt; (--callout-z-index)  &amp;  &lt;fz-combobox&gt; listbox (--fz-combobox-z-index)</text>
+
+            <rect x="24" y="228" width="772" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1" />
+            <text x="44" y="246" font-size="11.5" font-weight="600" fill="#475569" font-family="ui-monospace,monospace">DOCUMENT FLOW  ·  &lt;fz-dropdown&gt; · &lt;fz-card&gt; · .fz-table · .fz-badge-anchor</text>
+          </svg>
+        </div>
+        <p>Use <a href="callouts.html">Callouts</a> for inline feedback, <a href="tooltips.html">Tooltips</a> for brief labels, <a href="popovers.html">Popovers</a> for anchored mini-forms/details, <a href="drawers.html">Drawers</a> for side panels and editors, and <a href="dialogs.html">Dialogs</a> for focused confirmations or tasks.</p>
+      
+</section>
+
+<section class="doc-section" id="composed-workspace">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#composed-workspace" aria-label="Link to section">#</a>5. Live Composed Mini-App Example</h2>
+  
+        <p>This interactive workspace demonstrates how 10+ fzui primitives collaborate cleanly in real code: <code>.fz-stack</code>, <code>.fz-grid</code>, <code>&lt;fz-tabs&gt;</code>, <code>.fz-table</code>, <code>&lt;fz-badge&gt;</code>, <code>&lt;fz-pagination&gt;</code>, <code>&lt;fz-dropdown&gt;</code> + <code>&lt;fz-menu&gt;</code>, <code>&lt;fz-drawer&gt;</code>, <code>&lt;fz-dialog&gt;</code>, and <code>fzui.notify()</code>.</p>
+        <div class="doc-example" id="mini-app-demo">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Team Directory Workspace</h3>
+      <p class="doc-example-desc">Switch tabs, inspect a member in the slide-over drawer, open the row action menu, paginate, or trigger a confirmation dialog.</p>
+    </div>
+  <div class="doc-preview"><div class="fz-stack fz-stack--gap-md">
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+    <strong style="font-size: 1.05rem;">Team Members</strong>
+    <fz-badge soft blue value="18"></fz-badge>
+    <span class="fz-stack__spacer"></span>
+    <button type="button" size="small" outline id="arch-refresh-btn">Refresh</button>
+    <button type="button" size="small" color="blue" id="arch-invite-btn">Invite Member</button>
+  </div>
+
+  <fz-tabs pills id="arch-tabs">
+    <fz-tab panel="directory" active>Directory <span slot="badge">18</span></fz-tab>
+    <fz-tab panel="roles">Roles</fz-tab>
+
+    <fz-tab-panel name="directory">
+      <div class="fz-stack fz-stack--gap-md">
+        <table class="fz-table subtle hover">
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th style="width: 120px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <fz-avatar size="mini">
+                  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+                  <span slot="name">Ama Mensah</span>
+                </fz-avatar>
+              </td>
+              <td>Lead Designer</td>
+              <td><fz-badge soft success dot>Active</fz-badge></td>
+              <td>
+                <fz-dropdown right no-arrow id="arch-row-dd">
+                  <button slot="button" size="mini" outline>Actions</button>
+                  <fz-menu>
+                    <fz-menu-item id="arch-view-btn">Inspect in Drawer</fz-menu-item>
+                    <fz-menu-separator></fz-menu-separator>
+                    <fz-menu-item id="arch-remove-btn">Remove Member</fz-menu-item>
+                  </fz-menu>
+                </fz-dropdown>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <fz-avatar size="mini">
+                  <img slot="image" src="assets/img/avatar.jpg" alt="Kofi Boateng" />
+                  <span slot="name">Kofi Boateng</span>
+                </fz-avatar>
+              </td>
+              <td>Frontend Engineer</td>
+              <td><fz-badge soft warning dot>Away</fz-badge></td>
+              <td><button type="button" size="mini" outline id="arch-view-kofi">Inspect</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <fz-pagination id="arch-pager" total-items="18" page-size="5" page="1" show-summary end></fz-pagination>
+      </div>
+    </fz-tab-panel>
+
+    <fz-tab-panel name="roles">
+      <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+        <fz-card layer="1">
+          <span slot="title">Admins</span>
+          <div>Full access to billing, members, and deployment keys.</div>
+        </fz-card>
+        <fz-card layer="1">
+          <span slot="title">Editors</span>
+          <div>Can edit content, review PRs, and publish releases.</div>
+        </fz-card>
+      </div>
+    </fz-tab-panel>
+  </fz-tabs>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-stack fz-stack--gap-md&quot;&gt;
+  &lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap&quot;&gt;
+    &lt;strong style=&quot;font-size: 1.05rem;&quot;&gt;Team Members&lt;/strong&gt;
+    &lt;fz-badge soft blue value=&quot;18&quot;&gt;&lt;/fz-badge&gt;
+    &lt;span class=&quot;fz-stack__spacer&quot;&gt;&lt;/span&gt;
+    &lt;button type=&quot;button&quot; size=&quot;small&quot; outline id=&quot;arch-refresh-btn&quot;&gt;Refresh&lt;/button&gt;
+    &lt;button type=&quot;button&quot; size=&quot;small&quot; color=&quot;blue&quot; id=&quot;arch-invite-btn&quot;&gt;Invite Member&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;fz-tabs pills id=&quot;arch-tabs&quot;&gt;
+    &lt;fz-tab panel=&quot;directory&quot; active&gt;Directory &lt;span slot=&quot;badge&quot;&gt;18&lt;/span&gt;&lt;/fz-tab&gt;
+    &lt;fz-tab panel=&quot;roles&quot;&gt;Roles&lt;/fz-tab&gt;
+
+    &lt;fz-tab-panel name=&quot;directory&quot;&gt;
+      &lt;div class=&quot;fz-stack fz-stack--gap-md&quot;&gt;
+        &lt;table class=&quot;fz-table subtle hover&quot;&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Member&lt;/th&gt;
+              &lt;th&gt;Role&lt;/th&gt;
+              &lt;th&gt;Status&lt;/th&gt;
+              &lt;th style=&quot;width: 120px;&quot;&gt;Actions&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;td&gt;
+                &lt;fz-avatar size=&quot;mini&quot;&gt;
+                  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+                  &lt;span slot=&quot;name&quot;&gt;Ama Mensah&lt;/span&gt;
+                &lt;/fz-avatar&gt;
+              &lt;/td&gt;
+              &lt;td&gt;Lead Designer&lt;/td&gt;
+              &lt;td&gt;&lt;fz-badge soft success dot&gt;Active&lt;/fz-badge&gt;&lt;/td&gt;
+              &lt;td&gt;
+                &lt;fz-dropdown right no-arrow id=&quot;arch-row-dd&quot;&gt;
+                  &lt;button slot=&quot;button&quot; size=&quot;mini&quot; outline&gt;Actions&lt;/button&gt;
+                  &lt;fz-menu&gt;
+                    &lt;fz-menu-item id=&quot;arch-view-btn&quot;&gt;Inspect in Drawer&lt;/fz-menu-item&gt;
+                    &lt;fz-menu-separator&gt;&lt;/fz-menu-separator&gt;
+                    &lt;fz-menu-item id=&quot;arch-remove-btn&quot;&gt;Remove Member&lt;/fz-menu-item&gt;
+                  &lt;/fz-menu&gt;
+                &lt;/fz-dropdown&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td&gt;
+                &lt;fz-avatar size=&quot;mini&quot;&gt;
+                  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Kofi Boateng&quot; /&gt;
+                  &lt;span slot=&quot;name&quot;&gt;Kofi Boateng&lt;/span&gt;
+                &lt;/fz-avatar&gt;
+              &lt;/td&gt;
+              &lt;td&gt;Frontend Engineer&lt;/td&gt;
+              &lt;td&gt;&lt;fz-badge soft warning dot&gt;Away&lt;/fz-badge&gt;&lt;/td&gt;
+              &lt;td&gt;&lt;button type=&quot;button&quot; size=&quot;mini&quot; outline id=&quot;arch-view-kofi&quot;&gt;Inspect&lt;/button&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;fz-pagination id=&quot;arch-pager&quot; total-items=&quot;18&quot; page-size=&quot;5&quot; page=&quot;1&quot; show-summary end&gt;&lt;/fz-pagination&gt;
+      &lt;/div&gt;
+    &lt;/fz-tab-panel&gt;
+
+    &lt;fz-tab-panel name=&quot;roles&quot;&gt;
+      &lt;div class=&quot;fz-grid fz-grid--min-sm fz-grid--gap-md&quot;&gt;
+        &lt;fz-card layer=&quot;1&quot;&gt;
+          &lt;span slot=&quot;title&quot;&gt;Admins&lt;/span&gt;
+          &lt;div&gt;Full access to billing, members, and deployment keys.&lt;/div&gt;
+        &lt;/fz-card&gt;
+        &lt;fz-card layer=&quot;1&quot;&gt;
+          &lt;span slot=&quot;title&quot;&gt;Editors&lt;/span&gt;
+          &lt;div&gt;Can edit content, review PRs, and publish releases.&lt;/div&gt;
+        &lt;/fz-card&gt;
+      &lt;/div&gt;
+    &lt;/fz-tab-panel&gt;
+  &lt;/fz-tabs&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">JavaScript</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-js">document.getElementById(&#39;arch-refresh-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  fzui.notify.info(&#39;Directory synced from server.&#39;, { title: &#39;Refreshed&#39; });
+});
+
+document.getElementById(&#39;arch-invite-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  document.getElementById(&#39;arch-invite-dialog&#39;).showModal();
+});
+
+document.getElementById(&#39;arch-view-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  document.getElementById(&#39;arch-row-dd&#39;).close();
+  document.getElementById(&#39;arch-member-drawer&#39;).showModal();
+});
+
+document.getElementById(&#39;arch-view-kofi&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  document.getElementById(&#39;arch-member-drawer&#39;).showModal();
+});
+
+document.getElementById(&#39;arch-remove-btn&#39;).addEventListener(&#39;click&#39;, async () =&gt; {
+  document.getElementById(&#39;arch-row-dd&#39;).close();
+  const ok = await fzui.dialog.confirm(&#39;Remove Ama Mensah from the workspace?&#39;, {
+    title: &#39;Remove Member&#39;,
+    classification: &#39;danger&#39;,
+    confirmText: &#39;Remove&#39;,
+  });
+  if (ok) fzui.notify.success(&#39;Member removed.&#39;);
+});
+
+document.getElementById(&#39;arch-pager&#39;).addEventListener(&#39;page-change&#39;, (e) =&gt; {
+  fzui.notify(&#39;Showing page &#39; + e.detail.page + &#39; of &#39; + e.detail.totalPages, { duration: 2200 });
+});</code></pre>
+</div>
+</div>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="app-frame.html">
+    <div class="doc-rel-title">App Frame &amp; Sidebar</div>
+    <div class="doc-rel-tag">fz-app-frame</div>
+    <div class="doc-rel-reason">Responsive outer shell that wraps composed pages.</div>
+  </a>
+  <a class="doc-rel-card" href="layout-utilities.html">
+    <div class="doc-rel-title">Layout Utilities</div>
+    <div class="doc-rel-tag">.fz-stack / .fz-grid</div>
+    <div class="doc-rel-reason">Zero-JS flex and grid composition helpers.</div>
+  </a>
+  <a class="doc-rel-card" href="reference.html">
+    <div class="doc-rel-title">Master Reference Index</div>
+    <div class="doc-rel-tag">API Matrix</div>
+    <div class="doc-rel-reason">Complete table of all 28 elements, exports, and CSS bundles.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="index.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Getting Started</span></a>
+  <a class="doc-pager-link doc-pager-next" href="foundations.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Design Foundations</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#layer-stack">1. Four-Layer Architecture</a>
+          <a class="doc-toc-link" href="#app-shell-composition">2. App Shell &amp;amp; Navigation Composition</a>
+          <a class="doc-toc-link" href="#form-architecture">3. Form &amp;amp; Validation Architecture</a>
+          <a class="doc-toc-link" href="#overlay-zindex">4. Overlay &amp;amp; Feedback Stacking Order</a>
+          <a class="doc-toc-link" href="#composed-workspace">5. Live Composed Mini-App Example</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+    <fz-drawer id="arch-member-drawer" placement="right" size="small" heading="Member Details" blue>
+      <div class="fz-stack fz-stack--gap-md">
+        <fz-avatar size="small">
+          <img slot="image" src="assets/img/avatar.jpg" alt="Member Avatar" />
+          <span slot="name">Ama Mensah</span>
+        </fz-avatar>
+        <hr class="fz-divider fz-divider--compact" />
+        <p style="margin:0;">Role: <strong>Lead Designer</strong></p>
+        <p style="margin:0;">Status: <fz-badge soft success dot>Active</fz-badge></p>
+        <fz-callout info>
+          <span slot="title">Workspace Access</span>
+          <div>Has edit permissions for all UI libraries and design tokens.</div>
+        </fz-callout>
+      </div>
+      <div slot="footer">
+        <button type="button" outline data-drawer-close="done">Close</button>
+      </div>
+    </fz-drawer>
+
+    <fz-dialog id="arch-invite-dialog" size="small" heading="Invite Member" blue>
+      <form method="dialog" id="arch-invite-form">
+        <div class="form-element">
+          <label for="arch-invite-email">Email Address</label>
+          <input id="arch-invite-email" type="email" placeholder="teammate@example.com" required />
+        </div>
+        <div class="form-element">
+          <label for="arch-invite-role">Role</label>
+          <select id="arch-invite-role">
+            <option>Editor</option>
+            <option>Viewer</option>
+            <option>Admin</option>
+          </select>
+        </div>
+      </form>
+      <div slot="footer">
+        <button type="button" outline data-dialog-close="cancel">Cancel</button>
+        <button type="submit" form="arch-invite-form" color="blue" value="send">Send Invite</button>
+      </div>
+    </fz-dialog>
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  var refreshBtn = document.getElementById('arch-refresh-btn');
+  var inviteBtn = document.getElementById('arch-invite-btn');
+  var viewBtn = document.getElementById('arch-view-btn');
+  var viewKofi = document.getElementById('arch-view-kofi');
+  var removeBtn = document.getElementById('arch-remove-btn');
+  var rowDd = document.getElementById('arch-row-dd');
+  var drawer = document.getElementById('arch-member-drawer');
+  var dlg = document.getElementById('arch-invite-dialog');
+  var pager = document.getElementById('arch-pager');
+
+  if (refreshBtn) refreshBtn.addEventListener('click', function () {
+    fzui.notify.info('Directory synced from server.', { title: 'Refreshed' });
+  });
+  if (inviteBtn && dlg) inviteBtn.addEventListener('click', function () {
+    dlg.showModal();
+  });
+  if (dlg) dlg.addEventListener('close', function (e) {
+    if (e.detail.returnValue === 'send') {
+      fzui.notify.success('Invitation sent!', { title: 'Invited' });
+    }
+  });
+  if (viewBtn && rowDd && drawer) viewBtn.addEventListener('click', function () {
+    rowDd.close();
+    drawer.showModal();
+  });
+  if (viewKofi && drawer) viewKofi.addEventListener('click', function () {
+    drawer.showModal();
+  });
+  if (removeBtn && rowDd) removeBtn.addEventListener('click', async function () {
+    rowDd.close();
+    var ok = await fzui.dialog.confirm('Remove Ama Mensah from the workspace?', {
+      title: 'Remove Member',
+      classification: 'danger',
+      confirmText: 'Remove',
+    });
+    if (ok) fzui.notify.success('Member removed.');
+  });
+  if (pager) pager.addEventListener('page-change', function (e) {
+    fzui.notify('Showing page ' + e.detail.page + ' of ' + e.detail.totalPages, { duration: 2200 });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<div class="component-header">
+    <h2>Spinners &amp; Progress</h2>
+    <p>Accessible loading indicators with ring, dots, and bars spinners alongside determinate, indeterminate, buffered, and striped progress bars.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Spinners (<code>&lt;fz-spinner&gt;</code>)</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;">
+                <fz-spinner>Loading…</fz-spinner>
+                <fz-spinner dots>Fetching data…</fz-spinner>
+                <fz-spinner bars>Processing…</fz-spinner>
+                <fz-spinner stacked large color="purple">Please wait</fz-spinner>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+                <fz-spinner mini></fz-spinner>
+                <fz-spinner small></fz-spinner>
+                <fz-spinner normal></fz-spinner>
+                <fz-spinner large></fz-spinner>
+                <fz-spinner mega></fz-spinner>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+                <fz-spinner blue></fz-spinner>
+                <fz-spinner green></fz-spinner>
+                <fz-spinner yellow></fz-spinner>
+                <fz-spinner red></fz-spinner>
+                <fz-spinner purple></fz-spinner>
+                <fz-spinner brown></fz-spinner>
+                <button type="button" class="button blue" disabled style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <fz-spinner small current></fz-spinner>
+                    Saving…
+                </button>
+                <span class="fz-spinner fz-spinner--green" role="status" aria-label="Loading"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Progress Bars (<code>&lt;fz-progress&gt;</code>)</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.15rem; width: 100%; max-width: 720px;">
+            <fz-progress id="demo-progress-interactive" value="45" show-value label="Upload progress"></fz-progress>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="button small" id="demo-progress-dec">-15%</button>
+                <button type="button" class="button small blue" id="demo-progress-inc">+15%</button>
+                <button type="button" class="button small" id="demo-progress-reset">Reset</button>
+            </div>
+
+            <fz-progress value="38" buffer="72" show-value label="Buffered download"></fz-progress>
+
+            <fz-progress value="65" large show-value value-position="inside" color="green" label="Inside value label"></fz-progress>
+
+            <fz-progress value="75" large striped animated color="purple" label="Striped &amp; animated"></fz-progress>
+
+            <fz-progress indeterminate label="Syncing workspace…" color="blue"></fz-progress>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                <fz-progress mini value="50" color="blue"></fz-progress>
+                <fz-progress small value="60" color="green"></fz-progress>
+                <fz-progress normal value="70" color="yellow"></fz-progress>
+                <fz-progress large value="80" color="red" sharp></fz-progress>
+                <fz-progress mega value="90" show-value value-position="inside" color="purple" curved></fz-progress>
+            </div>
+
+            <div>
+                <h4 style="margin: 0 0 0.4rem;">Pure CSS <code>.fz-progress</code></h4>
+                <div class="fz-progress fz-progress--striped fz-progress--animated fz-progress--green">
+                    <div class="fz-progress__track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                        <div class="fz-progress__bar" style="width: 55%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const bar = document.getElementById('demo-progress-interactive');
+            document.getElementById('demo-progress-inc')?.addEventListener('click', () => {
+                if (bar) bar.value = Math.min(100, (bar.value ?? 0) + 15);
+            });
+            document.getElementById('demo-progress-dec')?.addEventListener('click', () => {
+                if (bar) bar.value = Math.max(0, (bar.value ?? 0) - 15);
+            });
+            document.getElementById('demo-progress-reset')?.addEventListener('click', () => {
+                if (bar) bar.value = 45;
+            });
+        })();
+    </script>
+</section>

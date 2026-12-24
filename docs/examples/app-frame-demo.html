@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fz-app-frame Live Demo</title>
+  <link rel="stylesheet" href="../assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="../assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    .demo-search {
+      width: 100%;
+      max-width: 360px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid #dbdbdb;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .demo-main { padding: 1.5rem; }
+  </style>
+</head>
+<body>
+  <fz-app-frame>
+    <img slot="logo" src="../assets/img/logo.png" alt="Fahodzi UI" />
+    <input slot="search" class="demo-search" type="search" placeholder="Search workspace…" aria-label="Search" />
+    <fz-dropdown slot="topnav" right no-arrow>
+      <fz-avatar slot="button" size="mini">
+        <img slot="image" src="../assets/img/avatar.jpg" alt="Ama Mensah" />
+        <span slot="name">Ama</span>
+      </fz-avatar>
+      <fz-menu>
+        <fz-menu-item>Profile</fz-menu-item>
+        <fz-menu-item>Preferences</fz-menu-item>
+        <fz-menu-separator></fz-menu-separator>
+        <fz-menu-item>Sign out</fz-menu-item>
+      </fz-menu>
+    </fz-dropdown>
+
+    <fz-sidebar slot="sidebar" color="blue">
+      <fz-sidebar-item selected>
+        <span slot="icon" class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </fz-sidebar-item>
+      <fz-sidebar-item expanded>
+        <span slot="icon" class="material-symbols-outlined">inventory_2</span>
+        Projects
+        <fz-sidebar>
+          <fz-sidebar-item>
+            <span slot="icon" class="material-symbols-outlined">folder</span>
+            Active
+          </fz-sidebar-item>
+          <fz-sidebar-item>
+            <span slot="icon" class="material-symbols-outlined">archive</span>
+            Archived
+          </fz-sidebar-item>
+        </fz-sidebar>
+      </fz-sidebar-item>
+      <fz-sidebar-item>
+        <span slot="icon" class="material-symbols-outlined">settings</span>
+        Settings
+      </fz-sidebar-item>
+    </fz-sidebar>
+
+    <div class="demo-main fz-stack fz-stack--gap-md">
+      <fz-breadcrumb chevron size="small">
+        <fz-breadcrumb-item href="#home">Home</fz-breadcrumb-item>
+        <fz-breadcrumb-item href="#projects">Projects</fz-breadcrumb-item>
+        <fz-breadcrumb-item>Dashboard</fz-breadcrumb-item>
+      </fz-breadcrumb>
+      <fz-callout info>
+        <span slot="title">Responsive Shell</span>
+        <div>Resize this window: collapses to an icon rail at <strong>&le; 1024px</strong> and an off-canvas drawer at <strong>&le; 600px</strong>.</div>
+      </fz-callout>
+      <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+        <fz-card><span slot="title">Active Users</span><div>1,284 online now</div></fz-card>
+        <fz-card><span slot="title">Deployments</span><div>12 succeeded today</div></fz-card>
+      </div>
+    </div>
+
+    <div slot="footer" style="padding: 0.65rem 1.25rem; font-size: 0.85rem; color: #6d6d6d;">
+      Fahodzi UI Demo Shell
+    </div>
+  </fz-app-frame>
+</body>
+</html>

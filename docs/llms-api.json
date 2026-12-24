@@ -1,0 +1,2089 @@
+{
+  "$schema": "https://fahodzi-ui.local/schemas/llms-api-v1.json",
+  "library": {
+    "name": "@ekowabaka/ui",
+    "composer": "ekowabaka/ui",
+    "displayName": "Fahodzi UI",
+    "shortName": "fzui",
+    "version": "0.2.0",
+    "license": "MIT",
+    "initCall": "fzui.initialize()",
+    "totalCustomElements": 28,
+    "totalCssBundles": 24,
+    "bundles": {
+      "css": "dist/fzui.css",
+      "cssMin": "dist/fzui.min.css",
+      "js": "dist/fzui.js",
+      "jsMin": "dist/fzui.min.js",
+      "individualCssDir": "dist/css/",
+      "sassEntry": "sass/fzui.scss"
+    }
+  },
+  "criticalRules": [
+    "Call `fzui.initialize()` once before using any `<fz-*>` custom element. It registers all 28 elements.",
+    "Mind the non-`--fz-` CSS custom property prefixes: `<fz-card>` uses `--card-*`, `<fz-callout>`/`<fz-notification>` use `--callout-*`, `<fz-dropdown>` uses `--dropdown-*`, and `<fz-file-upload>` uses `--fz-upload-*`. All other components use `--fz-<name>-*`.",
+    "Root `js/fzui.js` exports `initialize`, `notify`, `dialog`, and 19 component classes. It does NOT re-export `AppFrameComponent`, `SidebarComponent`, `SidebarItemComponent`, `DropdownComponent`, `MenuComponent`, `MenuItemComponent`, `MenuSeparatorComponent`, `CardComponent`, or `AvatarComponent` — those are registered by `initialize()` and exported from their own `js/components/*` files.",
+    "`<fz-avatar>` uses slots (`slot=\"image\"`, `slot=\"name\"`, `slot=\"subname\"`), NOT `src` or `name` attributes. Valid sizes are `mini` (24px), `small` (40px), `default`/`normal` (64px), `large` (96px), and `mega` (128px) — there is no `size=\"medium\"` and no `dist/css/avatars.css`.",
+    "Clicking `<fz-menu-item>` inside `<fz-dropdown>` does NOT auto-close the dropdown. Attach a click listener and call `dropdown.close()`. `<fz-menu-item>` and `<fz-menu-separator>` warn in the console if placed outside `<fz-menu>`.",
+    "`<fz-tooltip>` defaults `open-delay` and `close-delay` to `0ms` when omitted (because `Number(null) === 0`); pass explicit positive integers if delay is desired. Tooltips emit no custom events.",
+    "`white` is excluded from color modifiers on: breadcrumbs, tabs, pagination, dialogs, drawers, popovers, switches, comboboxes, file-upload, progress, and skeletons. It is included on: cards, callouts, badges, tooltips, spinners, buttons, tables, dropdowns, menus, dividers, and sidebars.",
+    "Form-associated elements (`static formAssociated = true`, `ElementInternals`): `<fz-switch>`, `<fz-combobox>`, and `<fz-file-upload>`. `<fz-switch>` and `<fz-combobox>` expose `checkValidity()`/`reportValidity()`; `<fz-file-upload>` validates via its parent `<form>`.",
+    "`<fz-dialog>` and `<fz-drawer>` both wrap native `<dialog>` (browser top-layer, scroll lock, `showModal()`/`show()`/`close()`/`toggle()`, `<form method=\"dialog\">`). `<fz-drawer>` has no `alert` boolean, no corner-radius modifiers, and no programmatic helper; it accepts `[data-drawer-close]`, `[drawer-close]`, and `[data-dialog-close]`.",
+    "Standard modifier syntax works interchangeably in most components: boolean attribute (`blue curved layer-2`), key-value attribute (`color=\"blue\" corner=\"curved\" layer=\"2\"`), bare class (`.blue .curved .layer-2`), or BEM class (`.fz-card--blue .fz-card--curved .fz-card--layer-2`)."
+  ],
+  "tokens": {
+    "colors": {
+      "base": {
+        "red": "#fc4e4e",
+        "blue": "#21add3",
+        "yellow": "#ffb724",
+        "green": "#3bbf7e",
+        "purple": "#c36ad1",
+        "brown": "#d06f06"
+      },
+      "shadesNote": "Each base color has light-<name> (+20% lightness) and dark-<name> (-20% lightness).",
+      "neutrals": {
+        "black": "#000000",
+        "gray-0": "#242424",
+        "gray-1": "#494949",
+        "gray-2": "#6d6d6d",
+        "gray-3": "#929292",
+        "gray-4": "#b6b6b6",
+        "gray-5": "#dbdbdb",
+        "white": "#ffffff"
+      },
+      "allKeys": [
+        "red",
+        "light-red",
+        "dark-red",
+        "blue",
+        "light-blue",
+        "dark-blue",
+        "yellow",
+        "light-yellow",
+        "dark-yellow",
+        "green",
+        "light-green",
+        "dark-green",
+        "purple",
+        "light-purple",
+        "dark-purple",
+        "brown",
+        "light-brown",
+        "dark-brown",
+        "black",
+        "gray-0",
+        "gray-1",
+        "gray-2",
+        "gray-3",
+        "gray-4",
+        "gray-5",
+        "white"
+      ],
+      "cssVarPattern": "--fz-color-<name>",
+      "utilityClasses": [
+        ".bg-<name>",
+        ".fg-<name>"
+      ]
+    },
+    "sizes": {
+      "mini": {
+        "fontSize": "12px",
+        "buttonPadding": "3px 6px"
+      },
+      "small": {
+        "fontSize": "14px",
+        "buttonPadding": "5px 12px",
+        "comboboxHeight": "30px"
+      },
+      "normal": {
+        "fontSize": "14px",
+        "buttonPadding": "7px 15px",
+        "formControlHeight": "34px"
+      },
+      "large": {
+        "fontSize": "16px",
+        "buttonPadding": "10px 18px",
+        "formControlHeight": "42px"
+      },
+      "mega": {
+        "fontSize": "18px",
+        "buttonPadding": "12px 24px",
+        "formControlHeight": "48px"
+      }
+    },
+    "corners": {
+      "sharp": "0px",
+      "subtle": "3px",
+      "curved": "10px",
+      "circle": "50% (999px in pill-style controls)",
+      "pill": "999px"
+    },
+    "layers": {
+      "0": "0 0 0 rgba(0, 0, 0, 0.2)",
+      "1": "1.2px 1.2px 4px rgba(0, 0, 0, 0.2)",
+      "2": "3.6px 3.6px 12px rgba(0, 0, 0, 0.2)",
+      "3": "10.8px 10.8px 36px rgba(0, 0, 0, 0.2)"
+    },
+    "zIndexStack": {
+      "fz-callout": 1000,
+      "fz-combobox": 1000,
+      "fz-popover": 1050,
+      "fz-tooltip": 1100,
+      ".fz-notification-container": 9999,
+      "fz-dialog": "top-layer (native <dialog>)",
+      "fz-drawer": "top-layer (native <dialog>)"
+    },
+    "modifierSyntaxes": [
+      "Boolean attribute: <fz-card blue curved layer-2>",
+      "Key-value attribute: <fz-card color=\"blue\" corner=\"curved\" layer=\"2\">",
+      "Bare utility class: <fz-card class=\"blue curved layer-2\">",
+      "BEM modifier class: <fz-card class=\"fz-card--blue fz-card--curved fz-card--layer-2\">"
+    ]
+  },
+  "cssBundles": [
+    {
+      "file": "core.css",
+      "path": "dist/css/core.css",
+      "covers": "Color tokens, typography, .bg-*/.fg-*"
+    },
+    {
+      "file": "layout.css",
+      "path": "dist/css/layout.css",
+      "covers": ".fz-divider, .fz-stack, .fz-grid"
+    },
+    {
+      "file": "sidebar.css",
+      "path": "dist/css/sidebar.css",
+      "covers": "fz-sidebar / fz-sidebar-item color themes"
+    },
+    {
+      "file": "breadcrumbs.css",
+      "path": "dist/css/breadcrumbs.css",
+      "covers": "fz-breadcrumb / .fz-breadcrumb"
+    },
+    {
+      "file": "tabs.css",
+      "path": "dist/css/tabs.css",
+      "covers": "fz-tabs / .fz-tabs"
+    },
+    {
+      "file": "pagination.css",
+      "path": "dist/css/pagination.css",
+      "covers": "fz-pagination / .fz-pagination"
+    },
+    {
+      "file": "dropdowns.css",
+      "path": "dist/css/dropdowns.css",
+      "covers": "fz-dropdown / .fz-dropdown"
+    },
+    {
+      "file": "menus.css",
+      "path": "dist/css/menus.css",
+      "covers": "fz-menu / .fz-menu"
+    },
+    {
+      "file": "buttons.css",
+      "path": "dist/css/buttons.css",
+      "covers": "button, .button, .button-group"
+    },
+    {
+      "file": "forms.css",
+      "path": "dist/css/forms.css",
+      "covers": "form, .form-grid, .form-element, validation states"
+    },
+    {
+      "file": "switches.css",
+      "path": "dist/css/switches.css",
+      "covers": "fz-switch / .fz-switch"
+    },
+    {
+      "file": "comboboxes.css",
+      "path": "dist/css/comboboxes.css",
+      "covers": "fz-combobox tokens & modifiers"
+    },
+    {
+      "file": "file-upload.css",
+      "path": "dist/css/file-upload.css",
+      "covers": "fz-file-upload / .fz-file-upload"
+    },
+    {
+      "file": "cards.css",
+      "path": "dist/css/cards.css",
+      "covers": "fz-card / .fz-card"
+    },
+    {
+      "file": "tables.css",
+      "path": "dist/css/tables.css",
+      "covers": ".fz-table"
+    },
+    {
+      "file": "badges.css",
+      "path": "dist/css/badges.css",
+      "covers": "fz-badge / .fz-badge / .fz-badge-anchor"
+    },
+    {
+      "file": "callouts.css",
+      "path": "dist/css/callouts.css",
+      "covers": "fz-callout / .fz-callout / .fz-notification-container"
+    },
+    {
+      "file": "dialogs.css",
+      "path": "dist/css/dialogs.css",
+      "covers": "fz-dialog / dialog.fz-dialog"
+    },
+    {
+      "file": "drawers.css",
+      "path": "dist/css/drawers.css",
+      "covers": "fz-drawer / dialog.fz-drawer"
+    },
+    {
+      "file": "tooltips.css",
+      "path": "dist/css/tooltips.css",
+      "covers": "fz-tooltip / .fz-tooltip"
+    },
+    {
+      "file": "popovers.css",
+      "path": "dist/css/popovers.css",
+      "covers": "fz-popover / .fz-popover"
+    },
+    {
+      "file": "spinners.css",
+      "path": "dist/css/spinners.css",
+      "covers": "fz-spinner / .fz-spinner"
+    },
+    {
+      "file": "progress.css",
+      "path": "dist/css/progress.css",
+      "covers": "fz-progress / .fz-progress"
+    },
+    {
+      "file": "skeletons.css",
+      "path": "dist/css/skeletons.css",
+      "covers": "fz-skeleton / .fz-skeleton"
+    }
+  ],
+  "cssPrimitives": [
+    {
+      "name": "layout-utilities",
+      "cssBundle": "dist/css/layout.css",
+      "classes": [
+        ".fz-divider",
+        ".fz-stack",
+        ".fz-stack__spacer",
+        ".fz-grid",
+        ".fz-col-span-2..6",
+        ".fz-col-span-full"
+      ],
+      "docPage": "llms/layout-utilities.md",
+      "cssVarPrefixes": [
+        "--fz-divider-*",
+        "--fz-stack-*",
+        "--fz-grid-*"
+      ]
+    },
+    {
+      "name": "buttons",
+      "cssBundle": "dist/css/buttons.css",
+      "classes": [
+        "button",
+        ".button",
+        ".button-group",
+        ".outline",
+        ".layer-0"
+      ],
+      "docPage": "llms/buttons.md",
+      "cssVarPrefixes": [
+        "--fz-btn-*"
+      ]
+    },
+    {
+      "name": "forms",
+      "cssBundle": "dist/css/forms.css",
+      "classes": [
+        "form",
+        ".form",
+        ".form-grid",
+        ".form-element",
+        ".form-error",
+        ".form-warning",
+        ".form-success",
+        ".elements-inline",
+        ".check-group",
+        ".input-wrapper",
+        ".form-submit-area"
+      ],
+      "docPage": "llms/forms.md",
+      "cssVarPrefixes": [
+        "--fz-form-*"
+      ]
+    },
+    {
+      "name": "tables",
+      "cssBundle": "dist/css/tables.css",
+      "classes": [
+        ".fz-table",
+        ".striped",
+        ".hover",
+        ".sharp",
+        ".subtle",
+        ".curved"
+      ],
+      "docPage": "llms/tables.md",
+      "cssVarPrefixes": [
+        "--fz-table-*"
+      ]
+    }
+  ],
+  "helpers": [
+    {
+      "name": "fzui.initialize",
+      "signature": "initialize(): void",
+      "description": "Registers all 28 fzui custom elements in window.customElements.",
+      "exportedFromRoot": true
+    },
+    {
+      "name": "fzui.notify",
+      "signature": "notify(optionsOrMessage: string | NotifyOptions, maybeOptions?: NotifyOptions): CalloutComponent",
+      "shorthands": [
+        "notify.notification",
+        "notify.info",
+        "notify.error",
+        "notify.warning",
+        "notify.success"
+      ],
+      "exportedFromRoot": true,
+      "options": {
+        "message": {
+          "type": "string | Node",
+          "default": ""
+        },
+        "title": {
+          "type": "string",
+          "default": ""
+        },
+        "classification": {
+          "type": "string",
+          "default": "notification"
+        },
+        "layer": {
+          "type": "string | number",
+          "default": "2"
+        },
+        "corner": {
+          "type": "string",
+          "default": "subtle"
+        },
+        "duration": {
+          "type": "number (ms)",
+          "default": 4500
+        },
+        "closable": {
+          "type": "boolean",
+          "default": true
+        },
+        "icon": {
+          "type": "string | Node | null",
+          "default": null
+        },
+        "position": {
+          "type": "top-right|top-left|top-center|bottom-right|bottom-left|bottom-center",
+          "default": "top-right"
+        },
+        "container": {
+          "type": "Element | null",
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "fzui.dialog",
+      "signature": "dialog(optionsOrMessage: string | DialogOptions, maybeOptions?: DialogOptions): Promise<string>",
+      "shorthands": [
+        "dialog.alert(msgOrOpts, opts?): Promise<undefined>",
+        "dialog.confirm(msgOrOpts, opts?): Promise<boolean>"
+      ],
+      "exportedFromRoot": true,
+      "options": {
+        "title": {
+          "type": "string",
+          "default": ""
+        },
+        "message": {
+          "type": "string | Node",
+          "default": ""
+        },
+        "size": {
+          "type": "string",
+          "default": ""
+        },
+        "corner": {
+          "type": "string",
+          "default": "subtle"
+        },
+        "layer": {
+          "type": "string | number",
+          "default": "3"
+        },
+        "color": {
+          "type": "string",
+          "default": ""
+        },
+        "classification": {
+          "type": "string",
+          "default": ""
+        },
+        "icon": {
+          "type": "string | Node | null",
+          "default": null
+        },
+        "persistent": {
+          "type": "boolean",
+          "default": false
+        },
+        "closable": {
+          "type": "boolean",
+          "default": true
+        },
+        "role": {
+          "type": "string",
+          "default": ""
+        },
+        "actions": {
+          "type": "Array<{ label, value?, color?, className?, autofocus? }>",
+          "default": []
+        }
+      }
+    }
+  ],
+  "components": [
+    {
+      "tag": "fz-app-frame",
+      "className": "AppFrameComponent",
+      "sourceModule": "js/components/layouts/layouts.js",
+      "exportedFromRoot": false,
+      "cssBundle": null,
+      "pureCssClass": null,
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-app-frame-*",
+      "attributes": [
+        "open"
+      ],
+      "properties": [
+        "open"
+      ],
+      "methods": [],
+      "slots": [
+        "logo",
+        "search",
+        "topnav",
+        "sidebar",
+        "(default)",
+        "footer"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-app-frame-sidebar-width",
+        "--fz-app-frame-sidebar-collapsed-width",
+        "--fz-app-frame-drawer-width",
+        "--fz-app-frame-drawer-bg"
+      ],
+      "related": [
+        "fz-sidebar",
+        "fz-dropdown",
+        "fz-avatar",
+        "fz-breadcrumb"
+      ],
+      "gotchas": [
+        "Collapses sidebar to 64px icon rail at <=1024px and drawer at <=600px."
+      ]
+    },
+    {
+      "tag": "fz-sidebar",
+      "className": "SidebarComponent",
+      "sourceModule": "js/components/layouts/layouts.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/sidebar.css",
+      "pureCssClass": ".fz-sidebar",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-sidebar-item-*",
+      "attributes": [
+        "color",
+        "<all-colors>"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-sidebar-item-selected-bg",
+        "--fz-sidebar-item-selected-color",
+        "--fz-sidebar-item-hover-bg",
+        "--fz-sidebar-item-hover-color"
+      ],
+      "related": [
+        "fz-app-frame",
+        "fz-sidebar-item"
+      ],
+      "gotchas": [
+        "Color modifiers cascade via CSS variables into nested sidebars and items."
+      ]
+    },
+    {
+      "tag": "fz-sidebar-item",
+      "className": "SidebarItemComponent",
+      "sourceModule": "js/components/layouts/layouts.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/sidebar.css",
+      "pureCssClass": ".fz-sidebar-item",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-sidebar-item-*",
+      "attributes": [
+        "selected",
+        "expanded",
+        "has-children",
+        "color",
+        "<all-colors>"
+      ],
+      "properties": [
+        "selected",
+        "expanded",
+        "hasChildren (getter)"
+      ],
+      "methods": [],
+      "slots": [
+        "icon",
+        "(default)",
+        "subitems"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-sidebar-item-selected-radius",
+        "--fz-sidebar-item-selected-font-weight",
+        "--fz-sidebar-item-children-indent",
+        "--fz-sidebar-item-margin",
+        "--fz-sidebar-item-padding",
+        "--fz-sidebar-item-label-padding",
+        "--fz-sidebar-item-compact-icon-size"
+      ],
+      "related": [
+        "fz-sidebar",
+        "fz-app-frame"
+      ],
+      "gotchas": [
+        "Direct child <fz-sidebar> or .sidebar without slot attribute auto-assigns to slot=\"subitems\"."
+      ]
+    },
+    {
+      "tag": "fz-breadcrumb",
+      "className": "BreadcrumbComponent",
+      "sourceModule": "js/components/breadcrumbs/breadcrumbs.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/breadcrumbs.css",
+      "pureCssClass": ".fz-breadcrumb",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-breadcrumb-*",
+      "attributes": [
+        "label",
+        "aria-label",
+        "separator",
+        "chevron",
+        "variant",
+        "bar",
+        "pills",
+        "size",
+        "corner",
+        "radius",
+        "layer",
+        "color"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-breadcrumb-font-size",
+        "--fz-breadcrumb-separator",
+        "--fz-breadcrumb-link-color",
+        "--fz-breadcrumb-current-color",
+        "--fz-breadcrumb-bar-bg",
+        "--fz-breadcrumb-pill-current-bg"
+      ],
+      "related": [
+        "fz-breadcrumb-item",
+        "fz-app-frame",
+        "fz-tabs"
+      ],
+      "gotchas": [
+        "Auto-marks the last <fz-breadcrumb-item> with data-auto-current if no item has explicit current attribute."
+      ]
+    },
+    {
+      "tag": "fz-breadcrumb-item",
+      "className": "BreadcrumbItemComponent",
+      "sourceModule": "js/components/breadcrumbs/breadcrumbs.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/breadcrumbs.css",
+      "pureCssClass": null,
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-breadcrumb-*",
+      "attributes": [
+        "href",
+        "target",
+        "rel",
+        "current"
+      ],
+      "properties": [
+        "current"
+      ],
+      "methods": [],
+      "slots": [
+        "icon",
+        "(default)"
+      ],
+      "parts": [
+        "link"
+      ],
+      "events": [],
+      "cssVars": [
+        "--fz-breadcrumb-item-padding",
+        "--fz-breadcrumb-item-radius",
+        "--fz-breadcrumb-link-decoration"
+      ],
+      "related": [
+        "fz-breadcrumb"
+      ],
+      "gotchas": [
+        "If a direct <a> child is slotted, the internal shadow <a> is detached to avoid nested anchors."
+      ]
+    },
+    {
+      "tag": "fz-tabs",
+      "className": "TabsComponent",
+      "sourceModule": "js/components/tabs/tabs.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/tabs.css",
+      "pureCssClass": ".fz-tabs",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-tabs-*",
+      "attributes": [
+        "active",
+        "variant",
+        "pills",
+        "boxed",
+        "orientation",
+        "vertical",
+        "activation",
+        "manual",
+        "stretch",
+        "justified",
+        "full-width",
+        "centered",
+        "end",
+        "label",
+        "aria-label",
+        "size",
+        "corner",
+        "layer",
+        "color"
+      ],
+      "properties": [
+        "active",
+        "orientation (getter)",
+        "activation (getter)",
+        "variant (getter)",
+        "stretch (getter)"
+      ],
+      "methods": [
+        "select(target, options?)",
+        "next(options?)",
+        "prev(options?)"
+      ],
+      "slots": [
+        "tab",
+        "(default)"
+      ],
+      "parts": [
+        "base",
+        "tablist",
+        "panels"
+      ],
+      "events": [
+        "before-tab-change (cancelable)",
+        "tab-change",
+        "tab-close (cancelable)"
+      ],
+      "cssVars": [
+        "--fz-tabs-font-size",
+        "--fz-tabs-tab-padding",
+        "--fz-tabs-active-color",
+        "--fz-tabs-pill-active-bg",
+        "--fz-tabs-pill-active-color",
+        "--fz-tabs-panel-padding"
+      ],
+      "related": [
+        "fz-tab",
+        "fz-tab-panel",
+        "fz-badge"
+      ],
+      "gotchas": [
+        "Direct <fz-tab> children auto-assign slot=\"tab\"."
+      ]
+    },
+    {
+      "tag": "fz-tab",
+      "className": "TabComponent",
+      "sourceModule": "js/components/tabs/tabs.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/tabs.css",
+      "pureCssClass": ".fz-tabs__tab",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-tabs-*",
+      "attributes": [
+        "active",
+        "disabled",
+        "closable",
+        "panel",
+        "name",
+        "for"
+      ],
+      "properties": [
+        "active",
+        "disabled",
+        "closable",
+        "panel"
+      ],
+      "methods": [],
+      "slots": [
+        "icon",
+        "(default)",
+        "badge"
+      ],
+      "parts": [
+        "tab",
+        "icon",
+        "label",
+        "badge",
+        "close"
+      ],
+      "events": [
+        "fz-tab-close-request (internal; re-emitted as tab-close by fz-tabs)"
+      ],
+      "cssVars": [
+        "--fz-tabs-badge-bg"
+      ],
+      "related": [
+        "fz-tabs",
+        "fz-tab-panel"
+      ],
+      "gotchas": []
+    },
+    {
+      "tag": "fz-tab-panel",
+      "className": "TabPanelComponent",
+      "sourceModule": "js/components/tabs/tabs.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/tabs.css",
+      "pureCssClass": ".fz-tabs__panel",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-tabs-*",
+      "attributes": [
+        "active",
+        "name"
+      ],
+      "properties": [
+        "active",
+        "name"
+      ],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-tabs-panel-bg",
+        "--fz-tabs-panel-padding"
+      ],
+      "related": [
+        "fz-tabs",
+        "fz-tab"
+      ],
+      "gotchas": []
+    },
+    {
+      "tag": "fz-pagination",
+      "className": "PaginationComponent",
+      "sourceModule": "js/components/pagination/pagination.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/pagination.css",
+      "pureCssClass": ".fz-pagination",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-pagination-*",
+      "attributes": [
+        "page",
+        "total-pages",
+        "total",
+        "total-items",
+        "page-size",
+        "page-sizes",
+        "siblings",
+        "boundaries",
+        "show-edges",
+        "edges",
+        "compact",
+        "simple",
+        "show-summary",
+        "summary",
+        "disabled",
+        "label",
+        "aria-label",
+        "variant",
+        "joined",
+        "bar",
+        "pills",
+        "minimal",
+        "ghost",
+        "centered",
+        "end",
+        "between",
+        "size",
+        "corner",
+        "pill",
+        "layer",
+        "color"
+      ],
+      "properties": [
+        "page",
+        "totalPages",
+        "totalItems",
+        "pageSize",
+        "siblings",
+        "boundaries",
+        "disabled"
+      ],
+      "methods": [
+        "goTo(targetPage, options?)",
+        "next()",
+        "prev()",
+        "first()",
+        "last()"
+      ],
+      "slots": [],
+      "parts": [
+        "base",
+        "summary",
+        "list",
+        "button",
+        "button active",
+        "select"
+      ],
+      "events": [
+        "before-page-change (cancelable)",
+        "page-change",
+        "page-size-change"
+      ],
+      "cssVars": [
+        "--fz-pagination-justify",
+        "--fz-pagination-btn-size",
+        "--fz-pagination-active-bg",
+        "--fz-pagination-hover-bg",
+        "--fz-pagination-border-radius"
+      ],
+      "related": [
+        "tables",
+        "fz-skeleton"
+      ],
+      "gotchas": [
+        "page-size-change also emits page-change. Property setter for page calls goTo(val, { emit: false })."
+      ]
+    },
+    {
+      "tag": "fz-dropdown",
+      "className": "DropdownComponent",
+      "sourceModule": "js/components/dropdown/dropdown.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/dropdowns.css",
+      "pureCssClass": ".fz-dropdown",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--dropdown-*",
+      "attributes": [
+        "right",
+        "dropup",
+        "up",
+        "no-arrow",
+        "without-arrow",
+        "no-caret",
+        "arrow",
+        "corner",
+        "radius",
+        "layer",
+        "color"
+      ],
+      "properties": [
+        "noArrow",
+        "arrow"
+      ],
+      "methods": [
+        "open()",
+        "close()",
+        "toggle()"
+      ],
+      "slots": [
+        "button",
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--dropdown-arrow",
+        "--dropdown-arrow-padding",
+        "--dropdown-contents-background-color",
+        "--dropdown-contents-border-color",
+        "--dropdown-contents-box-shadow",
+        "--dropdown-contents-border-radius"
+      ],
+      "related": [
+        "fz-menu",
+        "fz-avatar",
+        "buttons",
+        "fz-popover"
+      ],
+      "gotchas": [
+        "Uses --dropdown-* prefix (NOT --fz-dropdown-*). Clicking <fz-menu-item> does NOT auto-close; call dropdown.close(). No Escape/arrow-key handling."
+      ]
+    },
+    {
+      "tag": "fz-menu",
+      "className": "MenuComponent",
+      "sourceModule": "js/components/menu/menu.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/menus.css",
+      "pureCssClass": ".fz-menu",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-menu-*",
+      "attributes": [
+        "size",
+        "corner",
+        "radius",
+        "layer",
+        "color"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-menu-padding",
+        "--fz-menu-bg",
+        "--fz-menu-border-radius",
+        "--fz-menu-box-shadow",
+        "--fz-menu-min-width"
+      ],
+      "related": [
+        "fz-dropdown",
+        "fz-menu-item",
+        "fz-menu-separator"
+      ],
+      "gotchas": []
+    },
+    {
+      "tag": "fz-menu-item",
+      "className": "MenuItemComponent",
+      "sourceModule": "js/components/menu/menu.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/menus.css",
+      "pureCssClass": ".fz-menu__item",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-menu-item-*",
+      "attributes": [
+        "disabled",
+        "hidden"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-menu-item-padding",
+        "--fz-menu-item-font-size",
+        "--fz-menu-item-color",
+        "--fz-menu-item-hover-bg",
+        "--fz-menu-item-hover-color",
+        "--fz-menu-item-disabled-color"
+      ],
+      "related": [
+        "fz-menu",
+        "fz-dropdown"
+      ],
+      "gotchas": [
+        "disabled is read once in connectedCallback() (not observed). Logs console.warn if not nested inside <fz-menu>."
+      ]
+    },
+    {
+      "tag": "fz-menu-separator",
+      "className": "MenuSeparatorComponent",
+      "sourceModule": "js/components/menu/menu.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/menus.css",
+      "pureCssClass": ".fz-menu__separator",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-menu-separator-*",
+      "attributes": [],
+      "properties": [],
+      "methods": [],
+      "slots": [],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-menu-separator-margin",
+        "--fz-menu-separator-color"
+      ],
+      "related": [
+        "fz-menu",
+        "fz-menu-item"
+      ],
+      "gotchas": [
+        "Logs console.warn if not nested inside <fz-menu>."
+      ]
+    },
+    {
+      "tag": "fz-switch",
+      "className": "SwitchComponent",
+      "sourceModule": "js/components/switch/switch.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/switches.css",
+      "pureCssClass": ".fz-switch",
+      "formAssociated": true,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-switch-*",
+      "attributes": [
+        "checked",
+        "disabled",
+        "readonly",
+        "required",
+        "loading",
+        "name",
+        "value",
+        "on-label",
+        "off-label",
+        "label",
+        "aria-label",
+        "label-left",
+        "label-position",
+        "size",
+        "corner",
+        "pill",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "form (getter)",
+        "checked",
+        "disabled",
+        "readonly",
+        "required",
+        "loading",
+        "name",
+        "value"
+      ],
+      "methods": [
+        "toggle()",
+        "focus(options?)",
+        "checkValidity()",
+        "reportValidity()"
+      ],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [
+        "base",
+        "control",
+        "thumb",
+        "label"
+      ],
+      "events": [
+        "input (native)",
+        "change (native)"
+      ],
+      "cssVars": [
+        "--fz-switch-width",
+        "--fz-switch-height",
+        "--fz-switch-on-bg",
+        "--fz-switch-off-bg",
+        "--fz-switch-thumb-bg",
+        "--fz-switch-radius"
+      ],
+      "related": [
+        "forms"
+      ],
+      "gotchas": [
+        "toggle() does not check loading and does not emit input/change."
+      ]
+    },
+    {
+      "tag": "fz-combobox",
+      "className": "ComboboxComponent",
+      "sourceModule": "js/components/combobox/combobox.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/comboboxes.css",
+      "pureCssClass": null,
+      "formAssociated": true,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-combobox-*",
+      "attributes": [
+        "value",
+        "name",
+        "placeholder",
+        "multiple",
+        "clearable",
+        "disabled",
+        "readonly",
+        "required",
+        "open",
+        "no-results-text",
+        "label",
+        "aria-label",
+        "size",
+        "corner",
+        "layer",
+        "color"
+      ],
+      "properties": [
+        "form (getter)",
+        "multiple",
+        "clearable",
+        "disabled",
+        "readonly",
+        "required",
+        "name",
+        "value",
+        "selectedValues",
+        "options"
+      ],
+      "methods": [
+        "open()",
+        "close()",
+        "toggle()",
+        "checkValidity()",
+        "reportValidity()"
+      ],
+      "slots": [
+        "(default: <option> and <optgroup>)"
+      ],
+      "parts": [
+        "base",
+        "control",
+        "values",
+        "input",
+        "clear",
+        "caret",
+        "listbox"
+      ],
+      "events": [
+        "open",
+        "close",
+        "input (native)",
+        "change (native)"
+      ],
+      "cssVars": [
+        "--fz-combobox-height",
+        "--fz-combobox-font-size",
+        "--fz-combobox-focus-color",
+        "--fz-combobox-chip-bg",
+        "--fz-combobox-z-index",
+        "--fz-combobox-max-height"
+      ],
+      "related": [
+        "forms",
+        "fz-badge"
+      ],
+      "gotchas": [
+        "sass/_comboboxes.scss only styles modifier tokens; there is no standalone pure-CSS combobox widget markup."
+      ]
+    },
+    {
+      "tag": "fz-file-upload",
+      "className": "FileUploadComponent",
+      "sourceModule": "js/components/file-upload/file-upload.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/file-upload.css",
+      "pureCssClass": ".fz-file-upload",
+      "formAssociated": true,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-upload-*",
+      "attributes": [
+        "name",
+        "accept",
+        "multiple",
+        "disabled",
+        "required",
+        "max-size",
+        "max-files",
+        "label",
+        "hint",
+        "compact",
+        "size",
+        "corner",
+        "layer",
+        "color"
+      ],
+      "properties": [
+        "form (getter)",
+        "files (getter)",
+        "disabled",
+        "multiple",
+        "required",
+        "name"
+      ],
+      "methods": [
+        "openPicker()",
+        "clear()",
+        "removeFile(index)"
+      ],
+      "slots": [
+        "(default)",
+        "icon"
+      ],
+      "parts": [
+        "base",
+        "dropzone",
+        "icon",
+        "label",
+        "hint",
+        "errors",
+        "list"
+      ],
+      "events": [
+        "file-add",
+        "file-remove",
+        "file-error",
+        "change (native)"
+      ],
+      "cssVars": [
+        "--fz-upload-bg",
+        "--fz-upload-border-color",
+        "--fz-upload-border-radius",
+        "--fz-upload-accent",
+        "--fz-upload-padding",
+        "--fz-upload-font-size"
+      ],
+      "related": [
+        "forms",
+        "fz-progress"
+      ],
+      "gotchas": [
+        "Uses --fz-upload-* prefix (NOT --fz-file-upload-*). No wrapper checkValidity()/reportValidity() methods; validate via parent form."
+      ]
+    },
+    {
+      "tag": "fz-card",
+      "className": "CardComponent",
+      "sourceModule": "js/components/cards/cards.js",
+      "exportedFromRoot": false,
+      "cssBundle": "dist/css/cards.css",
+      "pureCssClass": ".fz-card",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--card-*",
+      "attributes": [
+        "image-position",
+        "image-top",
+        "image-bottom",
+        "image-left",
+        "image-right",
+        "flush",
+        "image-flush",
+        "padded",
+        "inset",
+        "corner",
+        "radius",
+        "layer",
+        "color"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "image",
+        "title",
+        "(default)"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--card-padding",
+        "--card-image-side-width",
+        "--card-background-color",
+        "--card-title-color",
+        "--card-body-color",
+        "--card-border-radius",
+        "--card-box-shadow"
+      ],
+      "related": [
+        "layout-utilities",
+        "fz-skeleton",
+        "fz-callout"
+      ],
+      "gotchas": [
+        "Uses --card-* prefix (NOT --fz-card-*). Text ink auto-contrasts via luminance < 0.65."
+      ]
+    },
+    {
+      "tag": "fz-avatar",
+      "className": "AvatarComponent",
+      "sourceModule": "js/components/avatars/avatars.js",
+      "exportedFromRoot": false,
+      "cssBundle": null,
+      "pureCssClass": null,
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-avatar-*",
+      "attributes": [
+        "size (mini|small|default|normal|large|mega)",
+        "mini",
+        "small",
+        "default",
+        "normal",
+        "large",
+        "mega"
+      ],
+      "properties": [],
+      "methods": [],
+      "slots": [
+        "image",
+        "name",
+        "subname"
+      ],
+      "parts": [],
+      "events": [],
+      "cssVars": [
+        "--fz-avatar-size",
+        "--fz-avatar-pad",
+        "--fz-avatar-name-font-size",
+        "--fz-avatar-sub-display"
+      ],
+      "related": [
+        "fz-badge",
+        "fz-dropdown",
+        "fz-skeleton"
+      ],
+      "gotchas": [
+        "NO src/name attributes and NO size=\"medium\". Use slot=\"image\", slot=\"name\", slot=\"subname\". subname is forced hidden in mini and small. No dist/css/avatars.css file exists."
+      ]
+    },
+    {
+      "tag": "fz-badge",
+      "className": "BadgeComponent",
+      "sourceModule": "js/components/badge/badge.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/badges.css",
+      "pureCssClass": ".fz-badge",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-badge-*",
+      "attributes": [
+        "value",
+        "count",
+        "max",
+        "dot",
+        "pulse",
+        "hide-zero",
+        "show-zero",
+        "closable",
+        "removable",
+        "dismissible",
+        "label",
+        "aria-label",
+        "soft",
+        "outline",
+        "interactive",
+        "overlay",
+        "position",
+        "size",
+        "corner",
+        "pill",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "value",
+        "max",
+        "dot",
+        "closable"
+      ],
+      "methods": [
+        "dismiss()",
+        "close()"
+      ],
+      "slots": [
+        "(default)",
+        "icon"
+      ],
+      "parts": [
+        "badge",
+        "dot",
+        "icon",
+        "label",
+        "value",
+        "close"
+      ],
+      "events": [
+        "dismiss (cancelable)",
+        "dismissed"
+      ],
+      "cssVars": [
+        "--fz-badge-accent",
+        "--fz-badge-bg",
+        "--fz-badge-color",
+        "--fz-badge-dot-size",
+        "--fz-badge-pulse-color",
+        "--fz-badge-soft-bg"
+      ],
+      "related": [
+        "buttons",
+        "fz-avatar",
+        "tables"
+      ],
+      "gotchas": [
+        "Use <span class=\"fz-badge-anchor\"> to anchor overlay badges on buttons or avatars."
+      ]
+    },
+    {
+      "tag": "fz-callout",
+      "className": "CalloutComponent",
+      "sourceModule": "js/components/callout/callout.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/callouts.css",
+      "pureCssClass": ".fz-callout",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--callout-*",
+      "attributes": [
+        "classification",
+        "type",
+        "notification",
+        "info",
+        "error",
+        "danger",
+        "warning",
+        "success",
+        "neutral",
+        "closable",
+        "dismissible",
+        "filled",
+        "no-icon",
+        "corner",
+        "radius",
+        "layer",
+        "color"
+      ],
+      "properties": [],
+      "methods": [
+        "getClassification()",
+        "dismiss()",
+        "close()"
+      ],
+      "slots": [
+        "icon",
+        "title",
+        "(default)",
+        "action"
+      ],
+      "parts": [],
+      "events": [
+        "dismiss (cancelable)",
+        "dismissed"
+      ],
+      "cssVars": [
+        "--callout-padding",
+        "--callout-accent-color",
+        "--callout-bg-color",
+        "--callout-title-color",
+        "--callout-body-color",
+        "--callout-z-index"
+      ],
+      "related": [
+        "fz-notification",
+        "fz-dialog",
+        "fz-badge"
+      ],
+      "gotchas": [
+        "Uses --callout-* prefix (NOT --fz-callout-*). fzui.notify() creates <fz-callout> inside .fz-notification-container."
+      ]
+    },
+    {
+      "tag": "fz-notification",
+      "className": "NotificationComponent",
+      "sourceModule": "js/components/callout/callout.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/callouts.css",
+      "pureCssClass": ".fz-callout",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--callout-*",
+      "attributes": [
+        "(inherits all <fz-callout> attributes; defaults classification=\"notification\")"
+      ],
+      "properties": [],
+      "methods": [
+        "getClassification()",
+        "dismiss()",
+        "close()"
+      ],
+      "slots": [
+        "icon",
+        "title",
+        "(default)",
+        "action"
+      ],
+      "parts": [],
+      "events": [
+        "dismiss (cancelable)",
+        "dismissed"
+      ],
+      "cssVars": [
+        "--callout-padding",
+        "--callout-accent-color",
+        "--callout-bg-color",
+        "--callout-z-index"
+      ],
+      "related": [
+        "fz-callout"
+      ],
+      "gotchas": [
+        "Direct subclass of CalloutComponent."
+      ]
+    },
+    {
+      "tag": "fz-dialog",
+      "className": "DialogComponent",
+      "sourceModule": "js/components/dialog/dialog.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/dialogs.css",
+      "pureCssClass": "dialog.fz-dialog",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-dialog-*",
+      "attributes": [
+        "open",
+        "heading",
+        "label",
+        "aria-label",
+        "role",
+        "alert",
+        "non-modal",
+        "modal",
+        "persistent",
+        "static",
+        "no-close",
+        "non-closable",
+        "closable",
+        "no-backdrop-close",
+        "no-escape",
+        "size",
+        "top",
+        "placement",
+        "corner",
+        "radius",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "open",
+        "returnValue",
+        "persistent",
+        "closable",
+        "nonModal"
+      ],
+      "methods": [
+        "showModal()",
+        "show()",
+        "close(returnValue?, reason?)",
+        "toggle()"
+      ],
+      "slots": [
+        "icon",
+        "title",
+        "(default)",
+        "footer"
+      ],
+      "parts": [
+        "dialog",
+        "surface",
+        "header",
+        "icon",
+        "title",
+        "close",
+        "body",
+        "footer"
+      ],
+      "events": [
+        "open",
+        "cancel (cancelable)",
+        "before-close (cancelable)",
+        "close"
+      ],
+      "cssVars": [
+        "--fz-dialog-width",
+        "--fz-dialog-top-offset",
+        "--fz-dialog-bg",
+        "--fz-dialog-accent-bar",
+        "--fz-dialog-backdrop",
+        "--fz-dialog-box-shadow"
+      ],
+      "related": [
+        "fz-drawer",
+        "fz-callout"
+      ],
+      "gotchas": [
+        "Supports <form method=\"dialog\"> and [data-dialog-close=\"value\"] / [dialog-close]."
+      ]
+    },
+    {
+      "tag": "fz-drawer",
+      "className": "DrawerComponent",
+      "sourceModule": "js/components/drawer/drawer.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/drawers.css",
+      "pureCssClass": "dialog.fz-drawer",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-drawer-*",
+      "attributes": [
+        "open",
+        "placement",
+        "right",
+        "left",
+        "top",
+        "bottom",
+        "heading",
+        "label",
+        "aria-label",
+        "role",
+        "non-modal",
+        "modal",
+        "persistent",
+        "static",
+        "no-close",
+        "non-closable",
+        "closable",
+        "no-backdrop-close",
+        "no-escape",
+        "size",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "open",
+        "returnValue",
+        "placement",
+        "persistent",
+        "closable",
+        "nonModal"
+      ],
+      "methods": [
+        "showModal()",
+        "show()",
+        "close(returnValue?, reason?)",
+        "toggle()"
+      ],
+      "slots": [
+        "icon",
+        "title",
+        "(default)",
+        "footer"
+      ],
+      "parts": [
+        "dialog",
+        "surface",
+        "header",
+        "icon",
+        "title",
+        "close",
+        "body",
+        "footer"
+      ],
+      "events": [
+        "open",
+        "cancel (cancelable)",
+        "before-close (cancelable)",
+        "close"
+      ],
+      "cssVars": [
+        "--fz-drawer-size",
+        "--fz-drawer-bg",
+        "--fz-drawer-accent-bar",
+        "--fz-drawer-backdrop",
+        "--fz-drawer-box-shadow"
+      ],
+      "related": [
+        "fz-dialog",
+        "fz-app-frame"
+      ],
+      "gotchas": [
+        "No corner-radius modifiers, no alert boolean, no programmatic helper. Accepts [data-drawer-close], [drawer-close], and [data-dialog-close]."
+      ]
+    },
+    {
+      "tag": "fz-tooltip",
+      "className": "TooltipComponent",
+      "sourceModule": "js/components/tooltip/tooltip.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/tooltips.css",
+      "pureCssClass": ".fz-tooltip",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-tooltip-*",
+      "attributes": [
+        "content",
+        "text",
+        "placement",
+        "top",
+        "bottom",
+        "left",
+        "right",
+        "trigger",
+        "open",
+        "disabled",
+        "open-delay",
+        "close-delay",
+        "no-arrow",
+        "light",
+        "variant",
+        "size",
+        "corner",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "open",
+        "disabled",
+        "placement"
+      ],
+      "methods": [
+        "show()",
+        "hide()",
+        "toggle()"
+      ],
+      "slots": [
+        "(default)",
+        "content"
+      ],
+      "parts": [
+        "base",
+        "trigger",
+        "bubble"
+      ],
+      "events": [],
+      "cssVars": [
+        "--fz-tooltip-z-index",
+        "--fz-tooltip-bg",
+        "--fz-tooltip-color",
+        "--fz-tooltip-border-radius",
+        "--fz-tooltip-max-width"
+      ],
+      "related": [
+        "fz-popover",
+        "fz-badge"
+      ],
+      "gotchas": [
+        "Omitted open-delay/close-delay evaluate to 0ms (Number(null) === 0). Emits no custom events. Pure-CSS .fz-tooltip[data-tooltip] supports top/bottom only."
+      ]
+    },
+    {
+      "tag": "fz-popover",
+      "className": "PopoverComponent",
+      "sourceModule": "js/components/popover/popover.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/popovers.css",
+      "pureCssClass": ".fz-popover",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-popover-*",
+      "attributes": [
+        "open",
+        "placement",
+        "trigger",
+        "heading",
+        "closable",
+        "no-arrow",
+        "disabled",
+        "label",
+        "aria-label",
+        "size",
+        "corner",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "open",
+        "disabled",
+        "placement"
+      ],
+      "methods": [
+        "show()",
+        "hide()",
+        "close()",
+        "toggle()"
+      ],
+      "slots": [
+        "trigger",
+        "title",
+        "(default)",
+        "footer"
+      ],
+      "parts": [
+        "base",
+        "trigger",
+        "panel",
+        "header",
+        "title",
+        "close",
+        "body",
+        "footer"
+      ],
+      "events": [
+        "open",
+        "close"
+      ],
+      "cssVars": [
+        "--fz-popover-z-index",
+        "--fz-popover-width",
+        "--fz-popover-bg",
+        "--fz-popover-accent-bar",
+        "--fz-popover-border-radius"
+      ],
+      "related": [
+        "fz-tooltip",
+        "fz-dropdown",
+        "fz-dialog"
+      ],
+      "gotchas": [
+        "8 placements (bottom/bottom-start/bottom-end/top/top-start/top-end/left/right) via placement attr/prop only (no boolean shortcuts). Supports [data-popover-close]."
+      ]
+    },
+    {
+      "tag": "fz-spinner",
+      "className": "SpinnerComponent",
+      "sourceModule": "js/components/spinner/spinner.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/spinners.css",
+      "pureCssClass": ".fz-spinner",
+      "formAssociated": false,
+      "excludesWhiteColor": false,
+      "cssVarPrefix": "--fz-spinner-*",
+      "attributes": [
+        "variant",
+        "dots",
+        "bars",
+        "speed",
+        "stacked",
+        "label-position",
+        "label",
+        "aria-label",
+        "size",
+        "color"
+      ],
+      "properties": [
+        "variant"
+      ],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [
+        "base",
+        "visual",
+        "label"
+      ],
+      "events": [],
+      "cssVars": [
+        "--fz-spinner-size",
+        "--fz-spinner-color",
+        "--fz-spinner-speed",
+        "--fz-spinner-gap",
+        "--fz-spinner-label-size",
+        "--fz-spinner-label-color"
+      ],
+      "related": [
+        "fz-progress",
+        "fz-skeleton",
+        "buttons"
+      ],
+      "gotchas": [
+        "Supports color=\"current\" (currentColor) for embedding inside buttons."
+      ]
+    },
+    {
+      "tag": "fz-progress",
+      "className": "ProgressComponent",
+      "sourceModule": "js/components/progress/progress.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/progress.css",
+      "pureCssClass": ".fz-progress",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-progress-*",
+      "attributes": [
+        "value",
+        "min",
+        "max",
+        "buffer",
+        "indeterminate",
+        "label",
+        "aria-label",
+        "show-value",
+        "value-position",
+        "value-text",
+        "striped",
+        "animated",
+        "size",
+        "corner",
+        "pill",
+        "layer",
+        "classification",
+        "color"
+      ],
+      "properties": [
+        "min",
+        "max",
+        "value",
+        "buffer",
+        "indeterminate"
+      ],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [
+        "base",
+        "header",
+        "label",
+        "value",
+        "track",
+        "buffer",
+        "bar"
+      ],
+      "events": [],
+      "cssVars": [
+        "--fz-progress-height",
+        "--fz-progress-border-radius",
+        "--fz-progress-track-bg",
+        "--fz-progress-bar-bg",
+        "--fz-progress-buffer-bg"
+      ],
+      "related": [
+        "fz-file-upload",
+        "fz-spinner"
+      ],
+      "gotchas": [
+        "Omitting value switches bar into indeterminate mode."
+      ]
+    },
+    {
+      "tag": "fz-skeleton",
+      "className": "SkeletonComponent",
+      "sourceModule": "js/components/skeleton/skeleton.js",
+      "exportedFromRoot": true,
+      "cssBundle": "dist/css/skeletons.css",
+      "pureCssClass": ".fz-skeleton",
+      "formAssociated": false,
+      "excludesWhiteColor": true,
+      "cssVarPrefix": "--fz-skeleton-*",
+      "attributes": [
+        "variant",
+        "text",
+        "rect",
+        "block",
+        "circle",
+        "avatar",
+        "button",
+        "lines",
+        "width",
+        "height",
+        "gap",
+        "last-line-width",
+        "aspect-ratio",
+        "effect",
+        "shimmer",
+        "pulse",
+        "static",
+        "no-animation",
+        "loading",
+        "label",
+        "aria-label",
+        "dark",
+        "size",
+        "corner",
+        "pill",
+        "color"
+      ],
+      "properties": [
+        "loading",
+        "variant",
+        "effect",
+        "lines"
+      ],
+      "methods": [],
+      "slots": [
+        "(default)"
+      ],
+      "parts": [
+        "base",
+        "bones",
+        "bone",
+        "content"
+      ],
+      "events": [],
+      "cssVars": [
+        "--fz-skeleton-bg",
+        "--fz-skeleton-sheen",
+        "--fz-skeleton-border-radius",
+        "--fz-skeleton-line-height",
+        "--fz-skeleton-avatar-size",
+        "--fz-skeleton-button-height"
+      ],
+      "related": [
+        "fz-card",
+        "fz-avatar",
+        "fz-spinner"
+      ],
+      "gotchas": [
+        "Wrapper mode toggles between skeleton bones and slotted content using the loading boolean attribute/property."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabs — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/tabs.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" aria-current="page" class="doc-nav-link is-active"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Shell &amp; Navigation</div>
+          <h1 class="doc-h1">Tabs</h1>
+          <p class="doc-summary">WAI-ARIA tab containers supporting boxed (default), pills, and vertical layouts with roving tabindex, automatic/manual keyboard activation, icons, badges, closable tabs, and cancelable switch events.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-tabs&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-tab&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-tab-panel&gt;</span><span class="doc-chip doc-chip--css">.fz-tabs</span><span class="doc-chip doc-chip--css">dist/css/tabs.css</span><a class="doc-chip doc-chip-link" href="llms/tabs.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Variants &amp; Interactive Features</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Boxed (Default) with Icons &amp; Badges</h3>
+      
+    </div>
+  <div class="doc-preview"><fz-tabs blue active="overview">
+  <fz-tab panel="overview">
+    <span slot="icon" class="material-symbols-outlined" style="font-size:16px;">info</span>
+    Overview
+  </fz-tab>
+  <fz-tab panel="issues">
+    Issues <span slot="badge">7</span>
+  </fz-tab>
+  <fz-tab panel="settings" disabled>Settings (disabled)</fz-tab>
+
+  <fz-tab-panel name="overview">Overview panel content with automatic keyboard navigation (Arrow keys, Home, End).</fz-tab-panel>
+  <fz-tab-panel name="issues">Seven open issues awaiting triage.</fz-tab-panel>
+  <fz-tab-panel name="settings">Settings are locked for this role.</fz-tab-panel>
+</fz-tabs></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-tabs blue active=&quot;overview&quot;&gt;
+  &lt;fz-tab panel=&quot;overview&quot;&gt;
+    &lt;span slot=&quot;icon&quot; class=&quot;material-symbols-outlined&quot; style=&quot;font-size:16px;&quot;&gt;info&lt;/span&gt;
+    Overview
+  &lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;issues&quot;&gt;
+    Issues &lt;span slot=&quot;badge&quot;&gt;7&lt;/span&gt;
+  &lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;settings&quot; disabled&gt;Settings (disabled)&lt;/fz-tab&gt;
+
+  &lt;fz-tab-panel name=&quot;overview&quot;&gt;Overview panel content with automatic keyboard navigation (Arrow keys, Home, End).&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;issues&quot;&gt;Seven open issues awaiting triage.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;settings&quot;&gt;Settings are locked for this role.&lt;/fz-tab-panel&gt;
+&lt;/fz-tabs&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Pills, Stretched &amp; Closable Tabs</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><fz-tabs pills stretch green>
+  <fz-tab panel="a" active>Day</fz-tab>
+  <fz-tab panel="b">Week</fz-tab>
+  <fz-tab panel="c">Month</fz-tab>
+  <fz-tab-panel name="a">Daily metrics view.</fz-tab-panel>
+  <fz-tab-panel name="b">Weekly metrics view.</fz-tab-panel>
+  <fz-tab-panel name="c">Monthly metrics view.</fz-tab-panel>
+</fz-tabs>
+
+<fz-tabs purple id="docs-closable-tabs">
+  <fz-tab panel="t1" closable active>index.js</fz-tab>
+  <fz-tab panel="t2" closable>styles.scss</fz-tab>
+  <fz-tab panel="t3" closable>README.md</fz-tab>
+  <fz-tab-panel name="t1">Contents of <code>index.js</code>.</fz-tab-panel>
+  <fz-tab-panel name="t2">Contents of <code>styles.scss</code>.</fz-tab-panel>
+  <fz-tab-panel name="t3">Contents of <code>README.md</code>.</fz-tab-panel>
+</fz-tabs></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-tabs pills stretch green&gt;
+  &lt;fz-tab panel=&quot;a&quot; active&gt;Day&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;b&quot;&gt;Week&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;c&quot;&gt;Month&lt;/fz-tab&gt;
+  &lt;fz-tab-panel name=&quot;a&quot;&gt;Daily metrics view.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;b&quot;&gt;Weekly metrics view.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;c&quot;&gt;Monthly metrics view.&lt;/fz-tab-panel&gt;
+&lt;/fz-tabs&gt;
+
+&lt;fz-tabs purple id=&quot;docs-closable-tabs&quot;&gt;
+  &lt;fz-tab panel=&quot;t1&quot; closable active&gt;index.js&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;t2&quot; closable&gt;styles.scss&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;t3&quot; closable&gt;README.md&lt;/fz-tab&gt;
+  &lt;fz-tab-panel name=&quot;t1&quot;&gt;Contents of &lt;code&gt;index.js&lt;/code&gt;.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;t2&quot;&gt;Contents of &lt;code&gt;styles.scss&lt;/code&gt;.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;t3&quot;&gt;Contents of &lt;code&gt;README.md&lt;/code&gt;.&lt;/fz-tab-panel&gt;
+&lt;/fz-tabs&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Vertical Layout with Manual Activation</h3>
+      
+    </div>
+  <div class="doc-preview"><fz-tabs vertical manual>
+  <fz-tab panel="profile" active>Profile</fz-tab>
+  <fz-tab panel="billing">Billing</fz-tab>
+  <fz-tab panel="tokens">API Tokens</fz-tab>
+  <fz-tab-panel name="profile">With <code>manual</code> activation, arrow keys move focus and <code>Enter</code>/<code>Space</code> activates the tab.</fz-tab-panel>
+  <fz-tab-panel name="billing">Invoice history and payment methods.</fz-tab-panel>
+  <fz-tab-panel name="tokens">Personal access tokens and webhooks.</fz-tab-panel>
+</fz-tabs></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-tabs vertical manual&gt;
+  &lt;fz-tab panel=&quot;profile&quot; active&gt;Profile&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;billing&quot;&gt;Billing&lt;/fz-tab&gt;
+  &lt;fz-tab panel=&quot;tokens&quot;&gt;API Tokens&lt;/fz-tab&gt;
+  &lt;fz-tab-panel name=&quot;profile&quot;&gt;With &lt;code&gt;manual&lt;/code&gt; activation, arrow keys move focus and &lt;code&gt;Enter&lt;/code&gt;/&lt;code&gt;Space&lt;/code&gt; activates the tab.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;billing&quot;&gt;Invoice history and payment methods.&lt;/fz-tab-panel&gt;
+  &lt;fz-tab-panel name=&quot;tokens&quot;&gt;Personal access tokens and webhooks.&lt;/fz-tab-panel&gt;
+&lt;/fz-tabs&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Element</th><th>Attribute / Modifier</th><th>Values / Default</th></tr></thead><tbody><tr><td><code>fz-tabs</code></td><td><code>active</code> (attr &amp; prop)</td><td>Tab name, <code>id</code>, or 0-based index; reflected back as name</td></tr><tr><td><code>fz-tabs</code></td><td><code>variant</code> / shorthands</td><td><code>boxed</code> (default) | <code>pills</code> (<code>[pills]</code>, <code>[boxed]</code>)</td></tr><tr><td><code>fz-tabs</code></td><td><code>orientation</code> / <code>vertical</code></td><td><code>horizontal</code> (default) | <code>vertical</code></td></tr><tr><td><code>fz-tabs</code></td><td><code>activation</code> / <code>manual</code></td><td><code>automatic</code> (default) | <code>manual</code></td></tr><tr><td><code>fz-tabs</code></td><td><code>stretch</code> / <code>justified</code> / <code>full-width</code></td><td>Equal-width tabs</td></tr><tr><td><code>fz-tabs</code></td><td>Alignment</td><td><code>centered</code> / <code>[align="center"]</code>, <code>end</code> / <code>[align="end"]</code></td></tr><tr><td><code>fz-tabs</code></td><td><code>label</code> / <code>aria-label</code></td><td>Accessible label on <code>[role="tablist"]</code></td></tr><tr><td><code>fz-tabs</code></td><td>Sizes, Corners, Layers, Colors</td><td><code>mini..mega</code>; <code>sharp|subtle|curved|circle</code>; <code>layer="0..3"</code>; all colors except <code>white</code></td></tr><tr><td><code>fz-tab</code></td><td><code>panel</code> / <code>name</code> / <code>for</code></td><td>Matches <code>&lt;fz-tab-panel name="…"&gt;</code> or <code>#id</code></td></tr><tr><td><code>fz-tab</code></td><td><code>active</code>, <code>disabled</code>, <code>closable</code></td><td>Boolean attributes &amp; JS properties</td></tr><tr><td><code>fz-tab-panel</code></td><td><code>name</code>, <code>active</code></td><td><code>name</code> string; <code>active</code> boolean (triggers 0.15s fade-in)</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Public Methods</caption><thead><tr><th>Method on &lt;fz-tabs&gt;</th><th>Signature</th><th>Behavior</th></tr></thead><tbody><tr><td><code>select()</code></td><td><code>select(target, { focus = false, emit = true }) → boolean</code></td><td>Select by element, index, name, or id. Returns <code>false</code> if missing, disabled, or canceled.</td></tr><tr><td><code>next()</code></td><td><code>next({ focus = true }) → boolean</code></td><td>Selects next enabled tab (wraps).</td></tr><tr><td><code>prev()</code></td><td><code>prev({ focus = true }) → boolean</code></td><td>Selects previous enabled tab (wraps).</td></tr></tbody></table></div>
+        <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">Custom Events (bubbles: true, composed: true)</caption><thead><tr><th>Event</th><th>Cancelable</th><th>Detail</th></tr></thead><tbody><tr><td><code>before-tab-change</code></td><td>Yes</td><td><code>{ name, index, tab, panel, previousName, previousIndex }</code></td></tr><tr><td><code>tab-change</code></td><td>No</td><td><code>{ name, index, tab, panel, previousName, previousIndex }</code></td></tr><tr><td><code>tab-close</code></td><td>Yes</td><td><code>{ name, index, tab, panel }</code> — preventing cancels removal</td></tr></tbody></table></div>
+        <p><strong>Slots:</strong> <code>fz-tabs</code> has <code>tab</code> (auto-assigned by direct child <code>&lt;fz-tab&gt;</code>) and default (panels). <code>fz-tab</code> has <code>icon</code>, default (label), and <code>badge</code>.</p>
+        <p><strong>Shadow parts:</strong> <code>fz-tabs</code>: <code>base</code>, <code>tablist</code>, <code>panels</code>. <code>fz-tab</code>: <code>tab</code>, <code>icon</code>, <code>label</code>, <code>badge</code>, <code>close</code>.</p>
+        <p><strong>CSS custom properties:</strong> <code>--fz-tabs-font-size</code>, <code>font-weight</code>, <code>active-weight</code>, <code>line-height</code>, <code>tab-padding</code>, <code>gap</code>, <code>border-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>panel-bg</code>, <code>panel-padding</code>, <code>pills-panel-padding</code>, <code>vertical-list-width</code>, <code>vertical-gap</code>, <code>vertical-panel-padding</code>, <code>tab-color</code>, <code>tab-hover-color</code>, <code>tab-hover-bg</code>, <code>tab-disabled-color</code>, <code>active-color</code>, <code>focus-color</code>, <code>pill-active-bg</code>, <code>pill-active-color</code>, <code>pill-radius</code>, <code>badge-bg</code>.</p>
+        <p><strong>Exports:</strong> <code>TabsComponent</code>, <code>TabComponent</code>, <code>TabPanelComponent</code> (from <code>js/fzui.js</code>). Pure CSS: <code>.fz-tabs</code>, <code>.fz-tabs__list</code>, <code>.fz-tabs__tab</code>, <code>.fz-tabs__panel</code>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="breadcrumbs.html">
+    <div class="doc-rel-title">Breadcrumbs</div>
+    <div class="doc-rel-tag">fz-breadcrumb</div>
+    <div class="doc-rel-reason">Often sits directly above tabbed content views.</div>
+  </a>
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Use slot="badge" on <fz-tab> for numeric counts.</div>
+  </a>
+  <a class="doc-rel-card" href="cards.html">
+    <div class="doc-rel-title">Cards</div>
+    <div class="doc-rel-tag">fz-card</div>
+    <div class="doc-rel-reason">Organize panel contents into responsive card grids.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="breadcrumbs.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Breadcrumbs</span></a>
+  <a class="doc-pager-link doc-pager-next" href="pagination.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Pagination</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Variants &amp;amp; Interactive Features</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

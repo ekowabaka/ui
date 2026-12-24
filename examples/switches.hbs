@@ -1,0 +1,89 @@
+<div class="component-header">
+    <h2>Switches</h2>
+    <p>Form-associated accessible toggle switches with support for sizes, corners, colors, classifications, loading/readonly/disabled states, inline track labels, and pure CSS classes.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>States &amp; Labels</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+            <fz-switch>Notifications</fz-switch>
+            <fz-switch checked>Email alerts</fz-switch>
+            <fz-switch label-left checked>Label on left</fz-switch>
+            <fz-switch on-label="On" off-label="Off" checked>Track labels</fz-switch>
+            <fz-switch loading checked>Saving…</fz-switch>
+            <fz-switch readonly checked>Readonly</fz-switch>
+            <fz-switch disabled>Disabled off</fz-switch>
+            <fz-switch disabled checked>Disabled on</fz-switch>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Sizes, Corners &amp; Colors</h3>
+        <div style="display: flex; flex-direction: column; gap: 1.1rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;">
+                <fz-switch mini checked>Mini</fz-switch>
+                <fz-switch small checked>Small</fz-switch>
+                <fz-switch normal checked>Normal</fz-switch>
+                <fz-switch large checked>Large</fz-switch>
+                <fz-switch mega checked>Mega</fz-switch>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;">
+                <fz-switch sharp checked color="purple">Sharp</fz-switch>
+                <fz-switch corner="subtle" checked color="purple">Subtle</fz-switch>
+                <fz-switch curved checked color="purple">Curved</fz-switch>
+                <fz-switch pill checked color="purple">Pill</fz-switch>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;">
+                <fz-switch checked blue>Blue</fz-switch>
+                <fz-switch checked green>Green</fz-switch>
+                <fz-switch checked yellow>Yellow</fz-switch>
+                <fz-switch checked red>Red</fz-switch>
+                <fz-switch checked purple>Purple</fz-switch>
+                <fz-switch checked brown>Brown</fz-switch>
+                <fz-switch checked gray-0>Dark</fz-switch>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Native Form Integration (<code>FormData</code>)</h3>
+        <form id="demo-switch-form" style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem;">
+            <fz-switch name="marketing" value="yes">Marketing emails</fz-switch>
+            <fz-switch name="security" value="enabled" checked>Security alerts</fz-switch>
+            <fz-switch name="dark_mode" value="on" color="purple">Dark mode</fz-switch>
+            <button type="submit" class="button blue small">Submit</button>
+            <button type="reset" class="button small">Reset</button>
+        </form>
+    </div>
+
+    <div class="variant">
+        <h3>Pure CSS <code>.fz-switch</code></h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+            <label class="fz-switch">
+                <input type="checkbox" role="switch" checked />
+                <span class="fz-switch__track"></span>
+                <span class="fz-switch__label">Pure CSS Toggle</span>
+            </label>
+            <label class="fz-switch fz-switch--green">
+                <input type="checkbox" role="switch" checked />
+                <span class="fz-switch__track"></span>
+                <span class="fz-switch__label">Green Toggle</span>
+            </label>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            document.getElementById('demo-switch-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(e.target).entries());
+                if (window.fzui?.notify) {
+                    fzui.notify.info('FormData: ' + JSON.stringify(data));
+                }
+            });
+        })();
+    </script>
+</section>

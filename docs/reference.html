@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Reference Index — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/reference.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" aria-current="page" class="doc-nav-link is-active"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Reference</div>
+          <h1 class="doc-h1">Master Reference Index</h1>
+          <p class="doc-summary">One-page index of all 28 registered custom elements, all 24 modular CSS bundles, JS root exports vs module-only exports, CSS variable prefixes, and custom events.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">28 Custom Elements</span><span class="doc-chip doc-chip--css">24 CSS Bundles</span><span class="doc-chip doc-chip--js">2 Programmatic Helpers</span><a class="doc-chip doc-chip-link" href="llms/reference.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="all-elements">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#all-elements" aria-label="Link to section">#</a>All 28 Registered Custom Elements</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><caption class="doc-table-caption">*Registered by fzui.initialize(); exported from individual js/components/* modules rather than root js/fzui.js.</caption><thead><tr><th>Tag</th><th>Class</th><th>Root Export?</th><th>CSS Var Prefix</th><th>Form-Assoc.</th><th>Doc Page</th></tr></thead><tbody><tr><td><code>&lt;fz-app-frame&gt;</code></td><td><code>AppFrameComponent</code></td><td>No*</td><td><code>--fz-app-frame-*</code></td><td>No</td><td><a href="app-frame.html">App Frame</a></td></tr><tr><td><code>&lt;fz-sidebar&gt;</code></td><td><code>SidebarComponent</code></td><td>No*</td><td><code>--fz-sidebar-item-*</code></td><td>No</td><td><a href="app-frame.html">App Frame</a></td></tr><tr><td><code>&lt;fz-sidebar-item&gt;</code></td><td><code>SidebarItemComponent</code></td><td>No*</td><td><code>--fz-sidebar-item-*</code></td><td>No</td><td><a href="app-frame.html">App Frame</a></td></tr><tr><td><code>&lt;fz-breadcrumb&gt;</code></td><td><code>BreadcrumbComponent</code></td><td>Yes</td><td><code>--fz-breadcrumb-*</code></td><td>No</td><td><a href="breadcrumbs.html">Breadcrumbs</a></td></tr><tr><td><code>&lt;fz-breadcrumb-item&gt;</code></td><td><code>BreadcrumbItemComponent</code></td><td>Yes</td><td><code>--fz-breadcrumb-*</code></td><td>No</td><td><a href="breadcrumbs.html">Breadcrumbs</a></td></tr><tr><td><code>&lt;fz-tabs&gt;</code></td><td><code>TabsComponent</code></td><td>Yes</td><td><code>--fz-tabs-*</code></td><td>No</td><td><a href="tabs.html">Tabs</a></td></tr><tr><td><code>&lt;fz-tab&gt;</code></td><td><code>TabComponent</code></td><td>Yes</td><td><code>--fz-tabs-*</code></td><td>No</td><td><a href="tabs.html">Tabs</a></td></tr><tr><td><code>&lt;fz-tab-panel&gt;</code></td><td><code>TabPanelComponent</code></td><td>Yes</td><td><code>--fz-tabs-*</code></td><td>No</td><td><a href="tabs.html">Tabs</a></td></tr><tr><td><code>&lt;fz-pagination&gt;</code></td><td><code>PaginationComponent</code></td><td>Yes</td><td><code>--fz-pagination-*</code></td><td>No</td><td><a href="pagination.html">Pagination</a></td></tr><tr><td><code>&lt;fz-dropdown&gt;</code></td><td><code>DropdownComponent</code></td><td>No*</td><td><code>--dropdown-*</code></td><td>No</td><td><a href="dropdown-menu.html">Dropdown</a></td></tr><tr><td><code>&lt;fz-menu&gt;</code></td><td><code>MenuComponent</code></td><td>No*</td><td><code>--fz-menu-*</code></td><td>No</td><td><a href="dropdown-menu.html">Dropdown</a></td></tr><tr><td><code>&lt;fz-menu-item&gt;</code></td><td><code>MenuItemComponent</code></td><td>No*</td><td><code>--fz-menu-item-*</code></td><td>No</td><td><a href="dropdown-menu.html">Dropdown</a></td></tr><tr><td><code>&lt;fz-menu-separator&gt;</code></td><td><code>MenuSeparatorComponent</code></td><td>No*</td><td><code>--fz-menu-separator-*</code></td><td>No</td><td><a href="dropdown-menu.html">Dropdown</a></td></tr><tr><td><code>&lt;fz-switch&gt;</code></td><td><code>SwitchComponent</code></td><td>Yes</td><td><code>--fz-switch-*</code></td><td>Yes</td><td><a href="switch.html">Switch</a></td></tr><tr><td><code>&lt;fz-combobox&gt;</code></td><td><code>ComboboxComponent</code></td><td>Yes</td><td><code>--fz-combobox-*</code></td><td>Yes</td><td><a href="combobox.html">Combobox</a></td></tr><tr><td><code>&lt;fz-file-upload&gt;</code></td><td><code>FileUploadComponent</code></td><td>Yes</td><td><code>--fz-upload-*</code></td><td>Yes</td><td><a href="file-upload.html">File Upload</a></td></tr><tr><td><code>&lt;fz-card&gt;</code></td><td><code>CardComponent</code></td><td>No*</td><td><code>--card-*</code></td><td>No</td><td><a href="cards.html">Cards</a></td></tr><tr><td><code>&lt;fz-avatar&gt;</code></td><td><code>AvatarComponent</code></td><td>No*</td><td><code>--fz-avatar-*</code></td><td>No</td><td><a href="avatars.html">Avatars</a></td></tr><tr><td><code>&lt;fz-badge&gt;</code></td><td><code>BadgeComponent</code></td><td>Yes</td><td><code>--fz-badge-*</code></td><td>No</td><td><a href="badges.html">Badges</a></td></tr><tr><td><code>&lt;fz-callout&gt;</code></td><td><code>CalloutComponent</code></td><td>Yes</td><td><code>--callout-*</code></td><td>No</td><td><a href="callouts.html">Callouts</a></td></tr><tr><td><code>&lt;fz-notification&gt;</code></td><td><code>NotificationComponent</code></td><td>Yes</td><td><code>--callout-*</code></td><td>No</td><td><a href="callouts.html">Callouts</a></td></tr><tr><td><code>&lt;fz-dialog&gt;</code></td><td><code>DialogComponent</code></td><td>Yes</td><td><code>--fz-dialog-*</code></td><td>No</td><td><a href="dialogs.html">Dialogs</a></td></tr><tr><td><code>&lt;fz-drawer&gt;</code></td><td><code>DrawerComponent</code></td><td>Yes</td><td><code>--fz-drawer-*</code></td><td>No</td><td><a href="drawers.html">Drawers</a></td></tr><tr><td><code>&lt;fz-tooltip&gt;</code></td><td><code>TooltipComponent</code></td><td>Yes</td><td><code>--fz-tooltip-*</code></td><td>No</td><td><a href="tooltips.html">Tooltips</a></td></tr><tr><td><code>&lt;fz-popover&gt;</code></td><td><code>PopoverComponent</code></td><td>Yes</td><td><code>--fz-popover-*</code></td><td>No</td><td><a href="popovers.html">Popovers</a></td></tr><tr><td><code>&lt;fz-spinner&gt;</code></td><td><code>SpinnerComponent</code></td><td>Yes</td><td><code>--fz-spinner-*</code></td><td>No</td><td><a href="spinners.html">Spinners</a></td></tr><tr><td><code>&lt;fz-progress&gt;</code></td><td><code>ProgressComponent</code></td><td>Yes</td><td><code>--fz-progress-*</code></td><td>No</td><td><a href="progress.html">Progress</a></td></tr><tr><td><code>&lt;fz-skeleton&gt;</code></td><td><code>SkeletonComponent</code></td><td>Yes</td><td><code>--fz-skeleton-*</code></td><td>No</td><td><a href="skeletons.html">Skeletons</a></td></tr></tbody></table></div>
+</section>
+
+<section class="doc-section" id="css-bundles">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#css-bundles" aria-label="Link to section">#</a>All 24 Modular CSS Bundles (dist/css/)</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Bundle File</th><th>Covers</th><th>Doc Page</th></tr></thead><tbody><tr><td><code>core.css</code></td><td>Color tokens, typography, <code>.bg-*</code>/<code>.fg-*</code></td><td><a href="foundations.html">Foundations</a></td></tr><tr><td><code>layout.css</code></td><td><code>.fz-divider</code>, <code>.fz-stack</code>, <code>.fz-grid</code></td><td><a href="layout-utilities.html">Layout Utilities</a></td></tr><tr><td><code>sidebar.css</code></td><td><code>fz-sidebar</code> / <code>fz-sidebar-item</code> color themes</td><td><a href="app-frame.html">App Frame &amp; Sidebar</a></td></tr><tr><td><code>breadcrumbs.css</code></td><td><code>fz-breadcrumb</code> / <code>.fz-breadcrumb</code></td><td><a href="breadcrumbs.html">Breadcrumbs</a></td></tr><tr><td><code>tabs.css</code></td><td><code>fz-tabs</code> / <code>.fz-tabs</code></td><td><a href="tabs.html">Tabs</a></td></tr><tr><td><code>pagination.css</code></td><td><code>fz-pagination</code> / <code>.fz-pagination</code></td><td><a href="pagination.html">Pagination</a></td></tr><tr><td><code>dropdowns.css</code></td><td><code>fz-dropdown</code> / <code>.fz-dropdown</code></td><td><a href="dropdown-menu.html">Dropdown &amp; Menu</a></td></tr><tr><td><code>menus.css</code></td><td><code>fz-menu</code> / <code>.fz-menu</code></td><td><a href="dropdown-menu.html">Dropdown &amp; Menu</a></td></tr><tr><td><code>buttons.css</code></td><td><code>button</code>, <code>.button</code>, <code>.button-group</code></td><td><a href="buttons.html">Buttons</a></td></tr><tr><td><code>forms.css</code></td><td><code>form</code>, <code>.form-grid</code>, <code>.form-element</code>, states</td><td><a href="forms.html">Forms</a></td></tr><tr><td><code>switches.css</code></td><td><code>fz-switch</code> / <code>.fz-switch</code></td><td><a href="switch.html">Switch</a></td></tr><tr><td><code>comboboxes.css</code></td><td><code>fz-combobox</code> tokens &amp; modifiers</td><td><a href="combobox.html">Combobox</a></td></tr><tr><td><code>file-upload.css</code></td><td><code>fz-file-upload</code> / <code>.fz-file-upload</code></td><td><a href="file-upload.html">File Upload</a></td></tr><tr><td><code>cards.css</code></td><td><code>fz-card</code> / <code>.fz-card</code></td><td><a href="cards.html">Cards</a></td></tr><tr><td><code>tables.css</code></td><td><code>.fz-table</code></td><td><a href="tables.html">Tables</a></td></tr><tr><td><code>badges.css</code></td><td><code>fz-badge</code> / <code>.fz-badge</code> / <code>.fz-badge-anchor</code></td><td><a href="badges.html">Badges</a></td></tr><tr><td><code>callouts.css</code></td><td><code>fz-callout</code> / <code>.fz-callout</code> / <code>.fz-notification-container</code></td><td><a href="callouts.html">Callouts &amp; Notify</a></td></tr><tr><td><code>dialogs.css</code></td><td><code>fz-dialog</code> / <code>dialog.fz-dialog</code></td><td><a href="dialogs.html">Dialogs</a></td></tr><tr><td><code>drawers.css</code></td><td><code>fz-drawer</code> / <code>dialog.fz-drawer</code></td><td><a href="drawers.html">Drawers</a></td></tr><tr><td><code>tooltips.css</code></td><td><code>fz-tooltip</code> / <code>.fz-tooltip</code></td><td><a href="tooltips.html">Tooltips</a></td></tr><tr><td><code>popovers.css</code></td><td><code>fz-popover</code> / <code>.fz-popover</code></td><td><a href="popovers.html">Popovers</a></td></tr><tr><td><code>spinners.css</code></td><td><code>fz-spinner</code> / <code>.fz-spinner</code></td><td><a href="spinners.html">Spinners</a></td></tr><tr><td><code>progress.css</code></td><td><code>fz-progress</code> / <code>.fz-progress</code></td><td><a href="progress.html">Progress</a></td></tr><tr><td><code>skeletons.css</code></td><td><code>fz-skeleton</code> / <code>.fz-skeleton</code></td><td><a href="skeletons.html">Skeletons</a></td></tr></tbody></table></div>
+</section>
+
+<section class="doc-section" id="events-matrix">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#events-matrix" aria-label="Link to section">#</a>Custom Events &amp; Programmatic Helpers</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Component / Helper</th><th>Events / Signatures</th><th>Cancelable?</th></tr></thead><tbody><tr><td><code>fzui.notify()</code></td><td><code>(msgOrOpts, opts?) → CalloutComponent</code>; shorthands: <code>.notification</code>, <code>.info</code>, <code>.error</code>, <code>.warning</code>, <code>.success</code></td><td>—</td></tr><tr><td><code>fzui.dialog()</code></td><td><code>(msgOrOpts, opts?) → Promise&lt;string&gt;</code>; <code>.alert() → Promise&lt;void&gt;</code>; <code>.confirm() → Promise&lt;boolean&gt;</code></td><td>—</td></tr><tr><td><code>fz-tabs</code></td><td><code>before-tab-change</code>, <code>tab-change</code>, <code>tab-close</code></td><td><code>before-tab-change</code>, <code>tab-close</code></td></tr><tr><td><code>fz-pagination</code></td><td><code>before-page-change</code>, <code>page-change</code>, <code>page-size-change</code></td><td><code>before-page-change</code></td></tr><tr><td><code>fz-callout</code> / <code>fz-badge</code></td><td><code>dismiss</code>, <code>dismissed</code></td><td><code>dismiss</code></td></tr><tr><td><code>fz-dialog</code> / <code>fz-drawer</code></td><td><code>open</code>, <code>cancel</code>, <code>before-close</code>, <code>close</code></td><td><code>cancel</code>, <code>before-close</code></td></tr><tr><td><code>fz-popover</code></td><td><code>open</code>, <code>close</code></td><td>No</td></tr><tr><td><code>fz-switch</code></td><td>native <code>input</code>, <code>change</code></td><td>No</td></tr><tr><td><code>fz-combobox</code></td><td><code>open</code>, <code>close</code>, native <code>input</code>, <code>change</code></td><td>No</td></tr><tr><td><code>fz-file-upload</code></td><td><code>file-add</code>, <code>file-remove</code>, <code>file-error</code>, native <code>change</code></td><td>No</td></tr></tbody></table></div>
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="architecture.html">
+    <div class="doc-rel-title">Architecture &amp; Relations</div>
+    <div class="doc-rel-tag">Diagrams</div>
+    <div class="doc-rel-reason">Visual system overview and composition guide.</div>
+  </a>
+  <a class="doc-rel-card" href="foundations.html">
+    <div class="doc-rel-title">Design Foundations</div>
+    <div class="doc-rel-tag">Tokens</div>
+    <div class="doc-rel-reason">Colors, corners, layers, typography, and modifier rules.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="skeletons.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Skeletons</span></a>
+  <a class="doc-pager-link doc-pager-next" href="llms.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">LLM / AI Docs</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#all-elements">All 28 Registered Custom Elements</a>
+          <a class="doc-toc-link" href="#css-bundles">All 24 Modular CSS Bundles (dist/css/)</a>
+          <a class="doc-toc-link" href="#events-matrix">Custom Events &amp;amp; Programmatic Helpers</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

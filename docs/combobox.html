@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combobox — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/combobox.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" aria-current="page" class="doc-nav-link is-active"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Actions &amp; Forms</div>
+          <h1 class="doc-h1">Combobox</h1>
+          <p class="doc-summary">A form-associated searchable select supporting declarative <code>&lt;option&gt;</code>/<code>&lt;optgroup&gt;</code> markup, single or multi-select chips, clearable button, keyboard navigation, and dynamic JS <code>.options</code> binding.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-combobox&gt;</span><span class="doc-chip doc-chip--form">formAssociated</span><span class="doc-chip doc-chip--css">dist/css/comboboxes.css</span><a class="doc-chip doc-chip-link" href="llms/combobox.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Single, Multi-Select &amp; Validation States</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Single Select with Option Groups &amp; Clearable</h3>
+      
+    </div>
+  <div class="doc-preview"><div style="max-width: 380px;">
+  <fz-combobox name="country" placeholder="Search countries…" clearable blue>
+    <optgroup label="West Africa">
+      <option value="gh">Ghana</option>
+      <option value="ng">Nigeria</option>
+      <option value="sn">Senegal</option>
+    </optgroup>
+    <optgroup label="East Africa">
+      <option value="ke">Kenya</option>
+      <option value="tz">Tanzania</option>
+      <option value="rw" disabled>Rwanda (unavailable)</option>
+    </optgroup>
+  </fz-combobox>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div style=&quot;max-width: 380px;&quot;&gt;
+  &lt;fz-combobox name=&quot;country&quot; placeholder=&quot;Search countries…&quot; clearable blue&gt;
+    &lt;optgroup label=&quot;West Africa&quot;&gt;
+      &lt;option value=&quot;gh&quot;&gt;Ghana&lt;/option&gt;
+      &lt;option value=&quot;ng&quot;&gt;Nigeria&lt;/option&gt;
+      &lt;option value=&quot;sn&quot;&gt;Senegal&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label=&quot;East Africa&quot;&gt;
+      &lt;option value=&quot;ke&quot;&gt;Kenya&lt;/option&gt;
+      &lt;option value=&quot;tz&quot;&gt;Tanzania&lt;/option&gt;
+      &lt;option value=&quot;rw&quot; disabled&gt;Rwanda (unavailable)&lt;/option&gt;
+    &lt;/optgroup&gt;
+  &lt;/fz-combobox&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Multi-Select Chips &amp; Sizes</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><div style="max-width: 460px;">
+  <fz-combobox multiple clearable name="tags" placeholder="Add frameworks…" purple value="js,css">
+    <option value="js" selected>JavaScript</option>
+    <option value="css" selected>SCSS / CSS</option>
+    <option value="html">Web Components</option>
+    <option value="a11y">Accessibility</option>
+    <option value="wp">Webpack</option>
+  </fz-combobox>
+</div>
+<div class="fz-grid fz-grid--cols-2 fz-grid--gap-md" style="max-width: 640px;">
+  <fz-combobox size="small" placeholder="Small (30px)" class="form-success" value="ok">
+    <option value="ok" selected>Verified</option>
+  </fz-combobox>
+  <fz-combobox size="large" placeholder="Large (42px)" class="form-error">
+    <option value="a">Option A</option>
+  </fz-combobox>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div style=&quot;max-width: 460px;&quot;&gt;
+  &lt;fz-combobox multiple clearable name=&quot;tags&quot; placeholder=&quot;Add frameworks…&quot; purple value=&quot;js,css&quot;&gt;
+    &lt;option value=&quot;js&quot; selected&gt;JavaScript&lt;/option&gt;
+    &lt;option value=&quot;css&quot; selected&gt;SCSS / CSS&lt;/option&gt;
+    &lt;option value=&quot;html&quot;&gt;Web Components&lt;/option&gt;
+    &lt;option value=&quot;a11y&quot;&gt;Accessibility&lt;/option&gt;
+    &lt;option value=&quot;wp&quot;&gt;Webpack&lt;/option&gt;
+  &lt;/fz-combobox&gt;
+&lt;/div&gt;
+&lt;div class=&quot;fz-grid fz-grid--cols-2 fz-grid--gap-md&quot; style=&quot;max-width: 640px;&quot;&gt;
+  &lt;fz-combobox size=&quot;small&quot; placeholder=&quot;Small (30px)&quot; class=&quot;form-success&quot; value=&quot;ok&quot;&gt;
+    &lt;option value=&quot;ok&quot; selected&gt;Verified&lt;/option&gt;
+  &lt;/fz-combobox&gt;
+  &lt;fz-combobox size=&quot;large&quot; placeholder=&quot;Large (42px)&quot; class=&quot;form-error&quot;&gt;
+    &lt;option value=&quot;a&quot;&gt;Option A&lt;/option&gt;
+  &lt;/fz-combobox&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Type / Default</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td>string (attr &amp; prop)</td><td>Single value or comma-separated in <code>multiple</code> mode. Setter also accepts <code>string[]</code>.</td></tr><tr><td><code>selectedValues</code></td><td><code>string[]</code> (JS prop only)</td><td>Array getter/setter copy of selected values.</td></tr><tr><td><code>options</code></td><td>Array (JS prop only)</td><td>Get/set <code>Array&lt;string | { value?, label?, group?, disabled? }&gt;</code>.</td></tr><tr><td><code>name</code></td><td>string (<code>""</code>)</td><td>Submitted in <code>FormData</code> (multi-entry in <code>multiple</code> mode).</td></tr><tr><td><code>placeholder</code></td><td>string (<code>"Select…"</code>)</td><td>Input placeholder text.</td></tr><tr><td><code>multiple</code></td><td>boolean</td><td>Enables removable chips and keeps listbox open on select.</td></tr><tr><td><code>clearable</code></td><td>boolean</td><td>Shows clear button when selection is non-empty.</td></tr><tr><td><code>disabled</code> / <code>readonly</code> / <code>required</code></td><td>boolean</td><td>Full form-associated state &amp; constraint validation.</td></tr><tr><td><code>open</code></td><td>boolean (reflected)</td><td>Controls listbox visibility.</td></tr><tr><td><code>no-results-text</code></td><td>string (<code>"No matching options"</code>)</td><td>Empty filter message.</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string</td><td>Forwarded to internal <code>&lt;input&gt;</code>.</td></tr><tr><td>Modifiers</td><td>Sizes: <code>small|normal|large|mega</code>; Corners: <code>sharp|subtle|curved</code>; Layers: <code>0..3</code>; Colors: all except <code>white</code></td><td>Also supports <code>.form-error</code>, <code>.form-warning</code>, <code>.form-success</code>.</td></tr></tbody></table></div>
+        <p><strong>Methods:</strong> <code>open()</code>, <code>close()</code>, <code>toggle()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>. Property getter: <code>form</code>.</p>
+        <p><strong>Events:</strong> CustomEvent <code>open</code> and <code>close</code> (<code>bubbles: true, composed: true</code>); native <code>input</code> (typing/filtering) and <code>change</code> (selection changed).</p>
+        <p><strong>Keyboard:</strong> <code>ArrowDown</code>/<code>ArrowUp</code> (open or move), <code>Home</code>/<code>End</code>, <code>Enter</code> (select), <code>Escape</code>/<code>Tab</code> (close), <code>Backspace</code> (removes last chip in <code>multiple</code> mode when input empty).</p>
+        <p><strong>Shadow parts:</strong> <code>base</code>, <code>control</code>, <code>values</code>, <code>input</code>, <code>clear</code>, <code>caret</code>, <code>listbox</code>. <strong>Slots:</strong> default slot accepts live-synced <code>&lt;option&gt;</code> and <code>&lt;optgroup&gt;</code> (via <code>MutationObserver</code>).</p>
+        <p><strong>CSS custom properties (<code>--fz-combobox-*</code>):</strong> <code>height</code>, <code>font-size</code>, <code>bg</code>, <code>border-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>text-color</code>, <code>focus-color</code>, <code>focus-ring</code>, <code>hover-bg</code>, <code>hover-color</code>, <code>active-color</code>, <code>chip-bg</code>, <code>chip-color</code>, <code>z-index</code> (<code>1000</code>), <code>max-height</code> (<code>240px</code>).</p>
+        <aside class="doc-note doc-note--info" role="note">
+  <div class="doc-note-title">Exports &amp; Pure CSS</div>
+  <div class="doc-note-body"><p>Exported as <code>ComboboxComponent</code> from <code>js/fzui.js</code>. Note that <code>sass/_comboboxes.scss</code> defines token/modifier rules on <code>:is(fz-combobox, .fz-combobox)</code> but does not ship standalone pure-CSS dropdown markup.</p></div>
+</aside>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="forms.html">
+    <div class="doc-rel-title">Forms</div>
+    <div class="doc-rel-tag">.form-grid</div>
+    <div class="doc-rel-reason">Shares control heights and .form-error/.form-warning/.form-success classes.</div>
+  </a>
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Complements selected chip UIs with status labels.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="switch.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Switch</span></a>
+  <a class="doc-pager-link doc-pager-next" href="file-upload.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">File Upload</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Single, Multi-Select &amp;amp; Validation States</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

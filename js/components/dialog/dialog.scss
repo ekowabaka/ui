@@ -1,0 +1,270 @@
+:host {
+    display: contents;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@keyframes fz-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fz-backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fz-dialog-shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20%, 60% {
+        transform: translateX(-6px);
+    }
+    40%, 80% {
+        transform: translateX(6px);
+    }
+}
+
+dialog.dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    width: var(--fz-dialog-width, 520px);
+    margin: auto;
+    font-family: inherit;
+
+    &:focus {
+        outline: none;
+    }
+
+    &[open] {
+        animation: fz-dialog-in 0.18s ease-out;
+
+        &::backdrop {
+            animation: fz-backdrop-in 0.18s ease-out;
+        }
+    }
+
+    &::backdrop {
+        background: var(--fz-dialog-backdrop, rgba(15, 23, 42, 0.55));
+        backdrop-filter: var(--fz-dialog-backdrop-filter, blur(2px));
+    }
+}
+
+:host(:is([top], .top, .fz-dialog--top, [placement="top"])) dialog.dialog {
+    margin-top: var(--fz-dialog-top-offset, 5vh);
+    margin-bottom: auto;
+}
+
+:host(:is([full], [fullscreen], .full, .fullscreen, .fz-dialog--full, .fz-dialog--fullscreen, [size="full"], [size="fullscreen"])) {
+    dialog.dialog {
+        width: calc(100vw - 2rem);
+        max-width: none;
+        height: calc(100dvh - 2rem);
+    }
+
+    .dialog__surface {
+        height: 100%;
+    }
+}
+
+.dialog__surface {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+    background-color: var(--fz-dialog-bg, #ffffff);
+    color: var(--fz-dialog-body-color, #1e293b);
+    border: var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, #dbdbdb);
+    border-top: var(--fz-dialog-accent-bar, var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, #dbdbdb));
+    border-radius: var(--fz-dialog-border-radius, 3px);
+    box-shadow: var(--fz-dialog-box-shadow, 10.8px 10.8px 36px rgba(0, 0, 0, 0.2));
+    font-family: inherit;
+    font-size: var(--fz-dialog-font-size, 0.95rem);
+    line-height: var(--fz-dialog-line-height, 1.5);
+
+    &.dialog--shake {
+        animation: fz-dialog-shake 0.3s ease;
+    }
+}
+
+.dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: var(--fz-dialog-header-padding, 1rem 1.25rem);
+    background-color: var(--fz-dialog-header-bg, transparent);
+    border-bottom: 1px solid var(--fz-dialog-divider-color, #e5e7eb);
+    flex-shrink: 0;
+
+    &--hidden {
+        display: none;
+    }
+}
+
+.dialog__header-content {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.dialog__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, #21add3));
+    line-height: 1;
+
+    svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+
+    &--empty {
+        display: none;
+    }
+}
+
+.dialog__title {
+    font-size: var(--fz-dialog-title-font-size, 1.125rem);
+    font-weight: var(--fz-dialog-title-font-weight, 700);
+    color: var(--fz-dialog-title-color, #1a1a1a);
+    line-height: 1.3;
+    min-width: 0;
+}
+
+.dialog__title-fallback {
+    display: inline;
+}
+
+::slotted([slot="title"]) {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+}
+
+::slotted([slot="icon"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, #21add3));
+}
+
+.dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 0.35em;
+    border-radius: 3px;
+    cursor: pointer;
+    color: var(--fz-dialog-close-color, #6d6d6d);
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.06);
+        color: var(--fz-dialog-title-color, #1a1a1a);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--fz-dialog-focus-color, #21add3);
+        outline-offset: 2px;
+    }
+
+    svg {
+        display: block;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+:host(:is([no-close], [non-closable], [closable="false"])) .dialog__close {
+    display: none;
+}
+
+.dialog__body {
+    padding: var(--fz-dialog-body-padding, 1.25rem);
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    line-height: var(--fz-dialog-line-height, 1.5);
+}
+
+.dialog__body ::slotted(*:first-child) {
+    margin-top: 0;
+}
+
+.dialog__body ::slotted(*:last-child) {
+    margin-bottom: 0;
+}
+
+.dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: var(--fz-dialog-footer-padding, 0.85rem 1.25rem);
+    background-color: var(--fz-dialog-footer-bg, #f8fafc);
+    border-top: 1px solid var(--fz-dialog-divider-color, #e5e7eb);
+    flex-shrink: 0;
+
+    &--empty {
+        display: none;
+    }
+}
+
+::slotted([slot="footer"]) {
+    margin: 0;
+}
+
+::slotted(div[slot="footer"]) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog.dialog[open],
+    dialog.dialog[open]::backdrop,
+    .dialog__surface.dialog--shake {
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .dialog__surface {
+        border: 1px solid CanvasText;
+    }
+}

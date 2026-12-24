@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/progress.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" aria-current="page" class="doc-nav-link is-active"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Loading States</div>
+          <h1 class="doc-h1">Progress</h1>
+          <p class="doc-summary">Determinate and indeterminate progress bars (<code>role="progressbar"</code>) with buffer tracks, striped/animated styles, header or inside value labels, custom <code>value-text</code>, and semantic classifications.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-progress&gt;</span><span class="doc-chip doc-chip--css">.fz-progress</span><span class="doc-chip doc-chip--css">dist/css/progress.css</span><a class="doc-chip doc-chip-link" href="llms/progress.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Determinate, Buffer, Striped &amp; Indeterminate</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Common Progress Bar Configurations</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--stack"><fz-progress label="Uploading assets…" value="64" show-value blue></fz-progress>
+<fz-progress label="Streaming buffer" value="42" buffer="76" show-value purple></fz-progress>
+<fz-progress label="Deployment" value="80" striped animated success show-value size="large" value-position="inside"></fz-progress>
+<fz-progress label="Disk usage" value="92" error show-value value-text="92 GB / 100 GB"></fz-progress>
+<fz-progress label="Waiting for worker…" indeterminate warning></fz-progress></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-progress label=&quot;Uploading assets…&quot; value=&quot;64&quot; show-value blue&gt;&lt;/fz-progress&gt;
+&lt;fz-progress label=&quot;Streaming buffer&quot; value=&quot;42&quot; buffer=&quot;76&quot; show-value purple&gt;&lt;/fz-progress&gt;
+&lt;fz-progress label=&quot;Deployment&quot; value=&quot;80&quot; striped animated success show-value size=&quot;large&quot; value-position=&quot;inside&quot;&gt;&lt;/fz-progress&gt;
+&lt;fz-progress label=&quot;Disk usage&quot; value=&quot;92&quot; error show-value value-text=&quot;92 GB / 100 GB&quot;&gt;&lt;/fz-progress&gt;
+&lt;fz-progress label=&quot;Waiting for worker…&quot; indeterminate warning&gt;&lt;/fz-progress&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Interactive Control Demo</h3>
+      
+    </div>
+  <div class="doc-preview"><div class="fz-stack fz-stack--gap-sm">
+  <fz-progress id="docs-prog-live" label="Sync progress" value="35" show-value blue size="large" value-position="inside"></fz-progress>
+  <div class="fz-stack fz-stack--row fz-stack--gap-sm">
+    <button type="button" size="small" outline id="docs-prog-dec">-15%</button>
+    <button type="button" size="small" color="blue" id="docs-prog-inc">+15%</button>
+    <button type="button" size="small" outline id="docs-prog-toggle">Toggle Indeterminate</button>
+  </div>
+</div></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;div class=&quot;fz-stack fz-stack--gap-sm&quot;&gt;
+  &lt;fz-progress id=&quot;docs-prog-live&quot; label=&quot;Sync progress&quot; value=&quot;35&quot; show-value blue size=&quot;large&quot; value-position=&quot;inside&quot;&gt;&lt;/fz-progress&gt;
+  &lt;div class=&quot;fz-stack fz-stack--row fz-stack--gap-sm&quot;&gt;
+    &lt;button type=&quot;button&quot; size=&quot;small&quot; outline id=&quot;docs-prog-dec&quot;&gt;-15%&lt;/button&gt;
+    &lt;button type=&quot;button&quot; size=&quot;small&quot; color=&quot;blue&quot; id=&quot;docs-prog-inc&quot;&gt;+15%&lt;/button&gt;
+    &lt;button type=&quot;button&quot; size=&quot;small&quot; outline id=&quot;docs-prog-toggle&quot;&gt;Toggle Indeterminate&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+  
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Type / Default</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td>number | null</td><td>Omitting puts bar in indeterminate mode.</td></tr><tr><td><code>min</code> / <code>max</code></td><td>number (<code>0</code> / <code>100</code>)</td><td>Range bounds for ARIA and bar width.</td></tr><tr><td><code>buffer</code></td><td>number | null</td><td>Secondary buffered bar width (hidden when indeterminate).</td></tr><tr><td><code>indeterminate</code></td><td>boolean (attr &amp; prop)</td><td>Continuous sliding bar animation.</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string</td><td>Visible header label (overridden by default slot) / fallback <code>"Progress"</code>.</td></tr><tr><td><code>show-value</code></td><td>boolean</td><td>Shows percentage (or <code>value-text</code>).</td></tr><tr><td><code>value-position</code></td><td><code>"header"</code> (def) | <code>"inside"</code></td><td>Places value text above or inside track.</td></tr><tr><td><code>value-text</code></td><td>string</td><td>Custom formatted readout &amp; <code>aria-valuetext</code>.</td></tr><tr><td><code>striped</code> / <code>animated</code></td><td>boolean</td><td>Diagonal stripe fill &amp; motion.</td></tr><tr><td>Sizes / Corners / Layers / Classifications / Colors</td><td><code>mini</code> (4px) .. <code>mega</code> (24px); <code>sharp|subtle|curved|circle|pill</code>; <code>0..3</code>; <code>info|success|warning|error|danger|neutral</code>; all except <code>white</code></td><td>Standard modifier syntax.</td></tr></tbody></table></div>
+        <p><strong>Slots &amp; Parts:</strong> default slot (header label). Parts: <code>base</code>, <code>header</code>, <code>label</code>, <code>value</code>, <code>track</code>, <code>buffer</code>, <code>bar</code>. <strong>CSS vars (<code>--fz-progress-*</code>):</strong> <code>height</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>track-bg</code>, <code>bar-bg</code>, <code>bar-text</code>, <code>buffer-bg</code>, <code>label-size</code>, <code>label-color</code>, <code>value-color</code>, <code>inside-font-size</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>ProgressComponent</code> (from <code>js/fzui.js</code>); <code>.fz-progress</code>, <code>.fz-progress__header</code>, <code>.fz-progress__track</code>, <code>.fz-progress__bar</code>. No custom events.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="file-upload.html">
+    <div class="doc-rel-title">File Upload</div>
+    <div class="doc-rel-tag">fz-file-upload</div>
+    <div class="doc-rel-reason">Show transfer progress beneath queued files.</div>
+  </a>
+  <a class="doc-rel-card" href="spinners.html">
+    <div class="doc-rel-title">Spinners</div>
+    <div class="doc-rel-tag">fz-spinner</div>
+    <div class="doc-rel-reason">Use for compact or unknown-duration tasks.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="spinners.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Spinners</span></a>
+  <a class="doc-pager-link doc-pager-next" href="skeletons.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Skeletons</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Determinate, Buffer, Striped &amp;amp; Indeterminate</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  var bar = document.getElementById('docs-prog-live');
+  if (!bar) return;
+  var dec = document.getElementById('docs-prog-dec');
+  var inc = document.getElementById('docs-prog-inc');
+  var tog = document.getElementById('docs-prog-toggle');
+  if (dec) dec.addEventListener('click', function () { bar.indeterminate = false; bar.value = Math.max(0, (bar.value ?? 0) - 15); });
+  if (inc) inc.addEventListener('click', function () { bar.indeterminate = false; bar.value = Math.min(100, (bar.value ?? 0) + 15); });
+  if (tog) tog.addEventListener('click', function () { bar.indeterminate = !bar.indeterminate; });
+})();
+</script>
+</body>
+</html>

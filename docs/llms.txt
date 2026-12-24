@@ -1,0 +1,69 @@
+# Fahodzi UI (fzui)
+
+> Lightweight, framework-agnostic UI library (`@ekowabaka/ui` v0.2.0) providing modular SCSS styles (24 CSS bundles) and 28 Shadow-DOM Web Components. Call `fzui.initialize()` once to register all custom elements.
+
+## Critical Rules for LLMs
+
+- Call `fzui.initialize()` once before using any `<fz-*>` custom element. It registers all 28 elements.
+- Mind the non-`--fz-` CSS custom property prefixes: `<fz-card>` uses `--card-*`, `<fz-callout>`/`<fz-notification>` use `--callout-*`, `<fz-dropdown>` uses `--dropdown-*`, and `<fz-file-upload>` uses `--fz-upload-*`. All other components use `--fz-<name>-*`.
+- Root `js/fzui.js` exports `initialize`, `notify`, `dialog`, and 19 component classes. It does NOT re-export `AppFrameComponent`, `SidebarComponent`, `SidebarItemComponent`, `DropdownComponent`, `MenuComponent`, `MenuItemComponent`, `MenuSeparatorComponent`, `CardComponent`, or `AvatarComponent` — those are registered by `initialize()` and exported from their own `js/components/*` files.
+- `<fz-avatar>` uses slots (`slot="image"`, `slot="name"`, `slot="subname"`), NOT `src` or `name` attributes. Valid sizes are `mini` (24px), `small` (40px), `default`/`normal` (64px), `large` (96px), and `mega` (128px) — there is no `size="medium"` and no `dist/css/avatars.css`.
+- Clicking `<fz-menu-item>` inside `<fz-dropdown>` does NOT auto-close the dropdown. Attach a click listener and call `dropdown.close()`. `<fz-menu-item>` and `<fz-menu-separator>` warn in the console if placed outside `<fz-menu>`.
+- `<fz-tooltip>` defaults `open-delay` and `close-delay` to `0ms` when omitted (because `Number(null) === 0`); pass explicit positive integers if delay is desired. Tooltips emit no custom events.
+- `white` is excluded from color modifiers on: breadcrumbs, tabs, pagination, dialogs, drawers, popovers, switches, comboboxes, file-upload, progress, and skeletons. It is included on: cards, callouts, badges, tooltips, spinners, buttons, tables, dropdowns, menus, dividers, and sidebars.
+- Form-associated elements (`static formAssociated = true`, `ElementInternals`): `<fz-switch>`, `<fz-combobox>`, and `<fz-file-upload>`. `<fz-switch>` and `<fz-combobox>` expose `checkValidity()`/`reportValidity()`; `<fz-file-upload>` validates via its parent `<form>`.
+- `<fz-dialog>` and `<fz-drawer>` both wrap native `<dialog>` (browser top-layer, scroll lock, `showModal()`/`show()`/`close()`/`toggle()`, `<form method="dialog">`). `<fz-drawer>` has no `alert` boolean, no corner-radius modifiers, and no programmatic helper; it accepts `[data-drawer-close]`, `[drawer-close]`, and `[data-dialog-close]`.
+- Standard modifier syntax works interchangeably in most components: boolean attribute (`blue curved layer-2`), key-value attribute (`color="blue" corner="curved" layer="2"`), bare class (`.blue .curved .layer-2`), or BEM class (`.fz-card--blue .fz-card--curved .fz-card--layer-2`).
+
+## Complete & Machine-Readable Bundles
+
+- [Complete Single-File Reference (llms-full.txt)](llms-full.txt): All tokens, architecture, cheat sheets, 28 custom elements, 24 CSS bundles, helpers, and code examples in one Markdown file.
+- [Machine-Readable API Catalog (llms-api.json)](llms-api.json): Structured JSON schema of tokens, colors, sizes, corners, layers, z-index stack, CSS bundles, primitives, helpers, and all 28 custom elements.
+
+## Overview
+
+- [Fahodzi UI](llms/getting-started.md): A lightweight, framework-agnostic UI library combining modular SCSS styles and 28 Shadow-DOM Web Components for fast, accessible web interfaces.
+- [Architecture & Component Relations](llms/architecture.md): Understand how Fahodzi UI layers design tokens, CSS utilities, Shadow-DOM Web Components, form-associated controls, and programmatic overlay helpers into one coherent system.
+- [Design Foundations](llms/foundations.md): Shared visual tokens from sass/_colors.scss, _sizes.scss, _modifiers.scss, and _typography.scss that power consistent modifiers across every fzui component.
+- [Layout Utilities](llms/layout-utilities.md): Lightweight pure-CSS primitives for horizontal/vertical dividers, flex stacks/toolbars with spacers, and responsive auto-fit or explicit grids.
+
+## Shell & Navigation
+
+- [App Frame & Sidebar](llms/app-frame.md): A responsive application shell (`<fz-app-frame>`) paired with a themable, nestable navigation sidebar (`<fz-sidebar>` and `<fz-sidebar-item>`).
+- [Breadcrumbs](llms/breadcrumbs.md): Semantic navigation trails with preset or custom separators, plain/bar/pills variants, icon slots, pure-CSS support, and automatic current-page marking.
+- [Tabs](llms/tabs.md): WAI-ARIA tab containers supporting boxed (default), pills, and vertical layouts with roving tabindex, automatic/manual keyboard activation, icons, badges, closable tabs, and cancelable switch events.
+- [Pagination](llms/pagination.md): Accessible page navigation with smart ellipsis truncation, item-range summary, page-size selector, joined/pills/minimal visual variants, and cancelable page-change events.
+- [Dropdown & Menu](llms/dropdown-menu.md): Contextual popup triggers (`<fz-dropdown>`) composed with action menus (`<fz-menu>`, `<fz-menu-item>`, and `<fz-menu-separator>`).
+
+## Actions & Forms
+
+- [Buttons](llms/buttons.md): Pure-CSS styled buttons and button groups supporting all 26 palette colors, outline mode, 5 sizes, 2 elevation layers, and automatic submit button integration.
+- [Forms](llms/forms.md): Pure-CSS form layouts (standard stacked and 30/70 horizontal `.form-grid`) with size modifiers, fieldsets, inline rows, and validation state classes shared by custom form-associated Web Components.
+- [Switch](llms/switch.md): A form-associated, accessible toggle switch (`role="switch"`) supporting loading spinners, readonly/disabled states, inline track labels, sizes, corners, layers, and colors.
+- [Combobox](llms/combobox.md): A form-associated searchable select supporting declarative `<option>`/`<optgroup>` markup, single or multi-select chips, clearable button, keyboard navigation, and dynamic JS `.options` binding.
+- [File Upload](llms/file-upload.md): A form-associated drag-and-drop file uploader with MIME/extension validation, max-size and max-files limits, automatic image thumbnails, compact layout, and event hooks.
+
+## Content & Data Display
+
+- [Cards](llms/cards.md): Flexible content containers supporting auto-contrasting palette colors, 4 elevation layers, 4 corner radii, and padded or flush image layouts on any side.
+- [Tables](llms/tables.md): Pure-CSS data tables with solid row dividers, sparse dotted column guides, rounded corner clipping, striping, hover states, 5 sizes, 4 elevation layers, and 26 color themes.
+- [Avatars](llms/avatars.md): Displays circular user profile images paired with name and optional subname in 5 responsive layout sizes from compact inline rows (`mini`, `small`) to stacked profile headers (`large`, `mega`).
+- [Badges](llms/badges.md): Compact status labels, numeric counters with `max` capping, pulsing status dots, dismissible chips, and anchored overlays for buttons and avatars.
+
+## Overlays & Feedback
+
+- [Callouts & Notifications](llms/callouts.md): Semantic alert banners (`<fz-callout>` and its subclass `<fz-notification>`) plus the programmatic toast manager `fzui.notify()`.
+- [Dialogs](llms/dialogs.md): Accessible modal and non-modal dialogs built on the native `<dialog>` element, featuring top-layer focus trapping, scroll lock, `<form method="dialog">`, declarative close triggers, and Promise-based `fzui.dialog()` helpers.
+- [Drawers](llms/drawers.md): Edge-anchored slide-over sheets (`right`, `left`, `top`, `bottom`) built on native `<dialog>`, mirroring `<fz-dialog>`’s lifecycle, scroll lock, and event API.
+- [Tooltips](llms/tooltips.md): Accessible hover, focus, or click micro-hints (`role="tooltip"`) with directional placement, optional arrows, light/dark themes, rich `content` slots, and a zero-JS pure-CSS variant.
+- [Popovers](llms/popovers.md): Rich interactive anchored overlays (`role="dialog"`) with 8 placements, header/title/close button/footer slots, Escape focus restoration, and declarative `[data-popover-close]` triggers.
+
+## Loading States
+
+- [Spinners](llms/spinners.md): Accessible indeterminate loading indicators with `ring`, `dots`, and `bars` variants, 5 sizes, speed controls, inline or stacked labels, and `currentColor` inheritance for buttons.
+- [Progress](llms/progress.md): Determinate and indeterminate progress bars (`role="progressbar"`) with buffer tracks, striped/animated styles, header or inside value labels, custom `value-text`, and semantic classifications.
+- [Skeletons](llms/skeletons.md): Animated loading placeholders (`text`, `rect`, `circle`/`avatar`, `button`) that also work in **wrapper mode** to toggle between placeholder bones and real content.
+
+## Reference
+
+- [Master Reference Index](llms/reference.md): One-page index of all 28 registered custom elements, all 24 modular CSS bundles, JS root exports vs module-only exports, CSS variable prefixes, and custom events.

@@ -1,11 +1,25 @@
 @use "core.scss";
+@use "_layout.scss";
 @use "_menus.scss";
 @use "_forms.scss";
 @use "_buttons.scss";
+@use "_badges.scss";
 @use "_cards.scss";
 @use "_callouts.scss";
+@use "_dialogs.scss";
+@use "_drawers.scss";
 @use "_dropdowns.scss";
+@use "_tooltips.scss";
+@use "_popovers.scss";
+@use "_comboboxes.scss";
+@use "_file-upload.scss";
 @use "_tables.scss";
+@use "_pagination.scss";
+@use "_switches.scss";
+@use "_spinners.scss";
+@use "_progress.scss";
+@use "_skeletons.scss";
+@use "_tabs.scss";
 @use "_breadcrumbs.scss";
 @use "_sidebar.scss";
 

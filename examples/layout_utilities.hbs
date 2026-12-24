@@ -1,0 +1,73 @@
+<div class="component-header">
+    <h2>Layout Utilities</h2>
+    <p>Lightweight CSS primitives for composing dividers, flex stacks/toolbars, and responsive grids without repetitive custom CSS.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Dividers (<code>.fz-divider</code>)</h3>
+        <div style="width: 100%; max-width: 720px;">
+            <hr class="fz-divider" />
+            <div class="fz-divider">OR</div>
+            <div class="fz-divider fz-divider--start fz-divider--dashed">Section Start</div>
+            <div class="fz-divider fz-divider--end fz-divider--dotted fz-divider--blue">Section End</div>
+            <hr class="fz-divider fz-divider--thick fz-divider--purple" />
+            <div class="fz-stack fz-stack--row fz-stack--gap-sm" style="height: 36px;">
+                <span>Item A</span>
+                <hr class="fz-divider fz-divider--vertical" />
+                <span>Item B</span>
+                <div class="fz-divider fz-divider--vertical fz-divider--dashed"></div>
+                <span>Item C</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Stacks (<code>.fz-stack</code>)</h3>
+        <div class="fz-grid fz-grid--cols-2 fz-grid--gap-lg">
+            <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem;">
+                <h4 style="margin: 0 0 0.75rem;">Vertical Divided Stack</h4>
+                <div class="fz-stack fz-stack--gap-sm fz-stack--divided">
+                    <div>Profile settings</div>
+                    <div>Notification preferences</div>
+                    <div>API tokens &amp; webhooks</div>
+                </div>
+            </div>
+
+            <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 1rem;">
+                <h4 style="margin: 0 0 0.75rem;">Horizontal Toolbar with Spacer</h4>
+                <div class="fz-stack fz-stack--row fz-stack--gap-sm fz-stack--wrap">
+                    <strong>Users</strong>
+                    <fz-badge soft blue value="24"></fz-badge>
+                    <span class="fz-stack__spacer"></span>
+                    <button type="button" class="button small">Export</button>
+                    <button type="button" class="button small blue">Invite</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Responsive Grids (<code>.fz-grid</code>)</h3>
+        <div class="fz-stack fz-stack--gap-lg">
+            <div>
+                <h4 style="margin: 0 0 0.5rem;">Auto-fit (<code>.fz-grid</code>)</h4>
+                <div class="fz-grid fz-grid--min-sm fz-grid--gap-md">
+                    <div style="background: #f1f5f9; padding: 1rem; border-radius: 4px;">Auto 1</div>
+                    <div style="background: #f1f5f9; padding: 1rem; border-radius: 4px;">Auto 2</div>
+                    <div style="background: #f1f5f9; padding: 1rem; border-radius: 4px;">Auto 3</div>
+                    <div style="background: #f1f5f9; padding: 1rem; border-radius: 4px;">Auto 4</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="margin: 0 0 0.5rem;">Explicit 3-Column Grid with Spans (<code>.fz-grid--cols-3</code>)</h4>
+                <div class="fz-grid fz-grid--cols-3 fz-grid--gap-sm">
+                    <div class="fz-col-span-full" style="background: #e0f2fe; padding: 0.85rem; border-radius: 4px;"><code>.fz-col-span-full</code></div>
+                    <div class="fz-col-span-2" style="background: #f1f5f9; padding: 0.85rem; border-radius: 4px;"><code>.fz-col-span-2</code></div>
+                    <div style="background: #f1f5f9; padding: 0.85rem; border-radius: 4px;">Col 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,219 @@
+@use 'sass:color';
+@use 'sass:map';
+@use 'colors';
+@use 'modifiers';
+@use 'sizes';
+
+@function progress-luminance($c) {
+  $r: color.channel($c, 'red', $space: rgb);
+  $g: color.channel($c, 'green', $space: rgb);
+  $b: color.channel($c, 'blue', $space: rgb);
+  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
+}
+
+@function progress-text-color($val) {
+  @if progress-luminance($val) < 0.65 {
+    @return #ffffff;
+  } @else {
+    @return #1a1a1a;
+  }
+}
+
+$progress-classifications: (
+  'info': colors.$blue,
+  'success': colors.$green,
+  'warning': colors.$yellow,
+  'error': colors.$red,
+  'danger': colors.$red,
+  'neutral': colors.$gray-2,
+);
+
+:is(fz-progress, .fz-progress) {
+  box-sizing: border-box;
+  --fz-progress-height: 10px;
+  --fz-progress-border-radius: 999px;
+  --fz-progress-box-shadow: none;
+  --fz-progress-track-bg: #e5e7eb;
+  --fz-progress-bar-bg: #{colors.$blue};
+  --fz-progress-bar-text: #{progress-text-color(colors.$blue)};
+  --fz-progress-buffer-bg: #{rgba(colors.$blue, 0.28)};
+  --fz-progress-label-size: 0.875rem;
+  --fz-progress-label-color: #{colors.$gray-0};
+  --fz-progress-value-color: #{colors.$gray-2};
+  --fz-progress-inside-font-size: 0.72rem;
+
+  // Size modifiers
+  &:is(.fz-progress--mini, .mini, [mini], [size="mini"]) {
+    --fz-progress-height: 4px;
+    --fz-progress-inside-font-size: 0;
+  }
+
+  &:is(.fz-progress--small, .small, [small], [size="small"]) {
+    --fz-progress-height: 6px;
+    --fz-progress-inside-font-size: 0;
+  }
+
+  &:is(.fz-progress--normal, .normal, [normal], [size="normal"]) {
+    --fz-progress-height: 10px;
+    --fz-progress-inside-font-size: 0.65rem;
+  }
+
+  &:is(.fz-progress--large, .large, [large], [size="large"]) {
+    --fz-progress-height: 16px;
+    --fz-progress-inside-font-size: 0.7rem;
+  }
+
+  &:is(.fz-progress--mega, .mega, [mega], [size="mega"]) {
+    --fz-progress-height: 24px;
+    --fz-progress-inside-font-size: 0.8rem;
+  }
+
+  // Corner modifiers
+  @each $modifier, $radius in modifiers.$corner-radii {
+    &:is(.fz-progress--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+      @if $modifier == 'circle' {
+        --fz-progress-border-radius: 999px;
+      } @else {
+        --fz-progress-border-radius: #{$radius};
+      }
+    }
+  }
+
+  &:is(.fz-progress--pill, .pill, [pill]) {
+    --fz-progress-border-radius: 999px;
+  }
+
+  // Layer modifiers
+  @each $layer, $offset in modifiers.$layers {
+    &:is(.fz-progress--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+      --fz-progress-box-shadow: #{modifiers.layer($layer)};
+    }
+  }
+
+  // Classification modifiers
+  @each $name, $color-val in $progress-classifications {
+    &:is(.fz-progress--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+      --fz-progress-bar-bg: #{$color-val};
+      --fz-progress-bar-text: #{progress-text-color($color-val)};
+      --fz-progress-buffer-bg: #{rgba($color-val, 0.28)};
+    }
+  }
+
+  // Color modifiers (excluding white)
+  @each $color-name, $color-val in colors.$all-colors {
+    @if $color-name != 'white' {
+      &:is(.fz-progress--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        --fz-progress-bar-bg: #{$color-val};
+        --fz-progress-bar-text: #{progress-text-color($color-val)};
+        --fz-progress-buffer-bg: #{rgba($color-val, 0.28)};
+      }
+    }
+  }
+}
+
+fz-progress {
+  display: block;
+  width: 100%;
+}
+
+@keyframes fz-css-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes fz-css-progress-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+// Pure CSS .fz-progress styles
+.fz-progress {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    font-size: var(--fz-progress-label-size);
+    color: var(--fz-progress-label-color);
+  }
+
+  &__track {
+    position: relative;
+    width: 100%;
+    height: var(--fz-progress-height);
+    background-color: var(--fz-progress-track-bg);
+    border-radius: var(--fz-progress-border-radius);
+    overflow: hidden;
+    box-shadow: var(--fz-progress-box-shadow);
+  }
+
+  &__bar {
+    height: 100%;
+    background-color: var(--fz-progress-bar-bg);
+    color: var(--fz-progress-bar-text);
+    border-radius: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fz-progress-inside-font-size);
+    font-weight: 600;
+    line-height: 1;
+    transition: width 0.25s ease;
+  }
+
+  &:is(.fz-progress--striped, .striped, [striped]) .fz-progress__bar {
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.22) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.22) 50%,
+      rgba(255, 255, 255, 0.22) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 1rem 1rem;
+  }
+
+  &:is(.fz-progress--animated, .animated, [animated]) .fz-progress__bar {
+    animation: fz-css-progress-stripes 0.9s linear infinite;
+  }
+
+  &:is(.fz-progress--indeterminate, .indeterminate, [indeterminate]) .fz-progress__bar {
+    width: 35% !important;
+    animation: fz-css-progress-indeterminate 1.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-progress__bar {
+    transition: none;
+  }
+
+  .fz-progress--animated .fz-progress__bar {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fz-progress__track {
+    border: 1px solid CanvasText;
+  }
+
+  .fz-progress__bar {
+    background-color: Highlight;
+  }
+}

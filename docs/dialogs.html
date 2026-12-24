@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dialogs — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/dialogs.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" aria-current="page" class="doc-nav-link is-active"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Overlays &amp; Feedback</div>
+          <h1 class="doc-h1">Dialogs</h1>
+          <p class="doc-summary">Accessible modal and non-modal dialogs built on the native <code>&lt;dialog&gt;</code> element, featuring top-layer focus trapping, scroll lock, <code>&lt;form method="dialog"&gt;</code>, declarative close triggers, and Promise-based <code>fzui.dialog()</code> helpers.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-dialog&gt;</span><span class="doc-chip doc-chip--js">fzui.dialog()</span><span class="doc-chip doc-chip--js">dialog.alert / .confirm</span><span class="doc-chip doc-chip--css">.fz-dialog</span><span class="doc-chip doc-chip--css">dist/css/dialogs.css</span><a class="doc-chip doc-chip-link" href="llms/dialogs.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Declarative &amp; Programmatic Dialogs</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Launch Live Dialog Demos</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><button type="button" color="blue" id="dlg-open-basic">Open Basic Dialog</button>
+<button type="button" outline color="blue" id="dlg-open-form">Open Form Dialog</button>
+<button type="button" outline color="purple" id="dlg-open-persist">Persistent Dialog</button>
+<button type="button" color="green" id="dlg-prog-alert">dialog.alert()</button>
+<button type="button" color="red" id="dlg-prog-confirm">dialog.confirm()</button>
+<button type="button" outline id="dlg-prog-custom">dialog({ actions })</button></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-dialog id=&quot;my-dialog&quot; size=&quot;normal&quot; curved heading=&quot;Edit Profile&quot; blue&gt;
+  &lt;form method=&quot;dialog&quot; id=&quot;profile-form&quot;&gt;
+    &lt;div class=&quot;form-element&quot;&gt;
+      &lt;label for=&quot;pf-name&quot;&gt;Display Name&lt;/label&gt;
+      &lt;input id=&quot;pf-name&quot; type=&quot;text&quot; value=&quot;Ama Mensah&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+  &lt;div slot=&quot;footer&quot;&gt;
+    &lt;button type=&quot;button&quot; outline data-dialog-close=&quot;cancel&quot;&gt;Cancel&lt;/button&gt;
+    &lt;button type=&quot;submit&quot; form=&quot;profile-form&quot; color=&quot;blue&quot; value=&quot;save&quot;&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/fz-dialog&gt;</code></pre>
+</div>
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">JavaScript</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-js">// Declarative
+document.getElementById(&#39;my-dialog&#39;).showModal();
+
+// Programmatic alert
+await fzui.dialog.alert(&#39;Deployment finished cleanly.&#39;, {
+  title: &#39;Success&#39;,
+  classification: &#39;success&#39;,
+});
+
+// Programmatic confirm (returns Promise&lt;boolean&gt;)
+const ok = await fzui.dialog.confirm(&#39;Delete this project permanently?&#39;, {
+  title: &#39;Confirm Delete&#39;,
+  classification: &#39;danger&#39;,
+  confirmText: &#39;Delete&#39;,
+});
+
+// Custom actions (returns Promise&lt;string&gt; returnValue)
+const choice = await fzui.dialog({
+  title: &#39;Unsaved Changes&#39;,
+  message: &#39;Save changes before closing?&#39;,
+  classification: &#39;warning&#39;,
+  actions: [
+    { label: &#39;Discard&#39;, value: &#39;discard&#39;, color: &#39;red&#39; },
+    { label: &#39;Cancel&#39;, value: &#39;cancel&#39; },
+    { label: &#39;Save&#39;, value: &#39;save&#39;, color: &#39;blue&#39;, autofocus: true },
+  ],
+});</code></pre>
+</div>
+</div>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Attribute / Property</th><th>Values / Default</th><th>Notes</th></tr></thead><tbody><tr><td><code>open</code></td><td>boolean (attr &amp; prop)</td><td>Reflects inner <code>&lt;dialog&gt;.open</code>.</td></tr><tr><td><code>heading</code></td><td>string</td><td>Fallback title when <code>slot="title"</code> is empty.</td></tr><tr><td><code>label</code> / <code>aria-label</code></td><td>string (<code>"Dialog"</code>)</td><td>Accessible label when no title exists.</td></tr><tr><td><code>role</code> / <code>alert</code></td><td><code>"alertdialog"</code> / boolean</td><td>Sets <code>role="alertdialog"</code> on inner <code>&lt;dialog&gt;</code>.</td></tr><tr><td><code>non-modal</code> / <code>modal="false"</code></td><td>boolean (<code>nonModal</code> prop)</td><td>Uses <code>.show()</code> instead of <code>.showModal()</code>.</td></tr><tr><td><code>persistent</code> / <code>static</code></td><td>boolean (<code>persistent</code> prop)</td><td>Blocks Escape &amp; backdrop close with shake animation.</td></tr><tr><td><code>no-close</code> / <code>non-closable</code> / <code>closable="false"</code></td><td>boolean (<code>closable</code> prop)</td><td>Hides header close button (default <code>closable = true</code>).</td></tr><tr><td><code>no-backdrop-close</code> / <code>no-escape</code></td><td>boolean</td><td>Individually block backdrop or Escape dismissal.</td></tr><tr><td>Sizes / Placement</td><td><code>small</code> (360px), <code>normal</code> (520px), <code>large</code> (720px), <code>mega</code> (960px), <code>full</code>/<code>fullscreen</code>; <code>top</code></td><td><code>[top]</code> pins near top via <code>--fz-dialog-top-offset: 5vh</code>.</td></tr><tr><td>Corners / Layers / Classifications / Colors</td><td><code>sharp|subtle|curved</code>; <code>0..3</code> (def <code>3</code>); <code>info|error|danger|warning|success</code>; colors except <code>white</code></td><td>Adds 3px top accent bar for classification/color.</td></tr></tbody></table></div>
+        <p><strong>Methods &amp; Props:</strong> <code>showModal()</code>, <code>show()</code>, <code>close(returnValue?, reason = 'api')</code>, <code>toggle()</code>; getter/setter <code>returnValue</code>.</p>
+        <p><strong>Declarative Triggers:</strong> <code>[data-dialog-close="value"]</code> or <code>[dialog-close]</code> inside the dialog (<code>reason: 'trigger'</code>), and <code>&lt;form method="dialog"&gt;</code> (<code>reason: 'form'</code>).</p>
+        <p><strong>Slots &amp; Parts:</strong> Slots: <code>icon</code>, <code>title</code>, default (body), <code>footer</code>. Parts: <code>dialog</code>, <code>surface</code>, <code>header</code>, <code>icon</code>, <code>title</code>, <code>close</code>, <code>body</code>, <code>footer</code>.</p>
+        <p><strong>Events (<code>bubbles: true, composed: true</code>):</strong> <code>open</code>, <code>cancel</code> (cancelable, <code>{ reason }</code>), <code>before-close</code> (cancelable, <code>{ returnValue, reason }</code>), <code>close</code> (<code>{ returnValue, reason }</code> where reason is <code>api|close-button|trigger|form|escape|backdrop</code>).</p>
+        <p><strong>CSS custom properties (<code>--fz-dialog-*</code>):</strong> <code>width</code>, <code>top-offset</code>, <code>bg</code>, <code>border-width</code>, <code>border-color</code>, <code>divider-color</code>, <code>accent-color</code>, <code>accent-bar</code>, <code>header-bg</code>, <code>header-padding</code>, <code>footer-bg</code>, <code>footer-padding</code>, <code>body-padding</code>, <code>title-color</code>, <code>title-font-size</code>, <code>title-font-weight</code>, <code>body-color</code>, <code>close-color</code>, <code>focus-color</code>, <code>icon-color</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>backdrop</code>, <code>backdrop-filter</code>, <code>font-size</code>, <code>line-height</code>.</p>
+        <p><strong>Exports &amp; Pure CSS:</strong> <code>DialogComponent</code>, <code>dialog</code> (from <code>js/fzui.js</code>); <code>dialog.fz-dialog</code> + BEM header/title/close/body/footer.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="drawers.html">
+    <div class="doc-rel-title">Drawers</div>
+    <div class="doc-rel-tag">fz-drawer</div>
+    <div class="doc-rel-reason">Edge-anchored slide-over sibling sharing native <dialog> architecture.</div>
+  </a>
+  <a class="doc-rel-card" href="callouts.html">
+    <div class="doc-rel-title">Callouts &amp; Notify</div>
+    <div class="doc-rel-tag">fz-callout</div>
+    <div class="doc-rel-reason">Non-blocking toast alternative for status confirmations.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="callouts.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Callouts &amp; Notify</span></a>
+  <a class="doc-pager-link doc-pager-next" href="drawers.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Drawers</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Declarative &amp;amp; Programmatic Dialogs</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+    <fz-dialog id="docs-dlg-basic" size="small" curved heading="Basic Dialog" blue>
+      <p style="margin:0;">Built on the native <code>&lt;dialog&gt;</code> element with browser top-layer stacking, scroll lock, and Escape/backdrop handling.</p>
+      <div slot="footer">
+        <button type="button" outline data-dialog-close="cancel">Close</button>
+        <button type="button" color="blue" data-dialog-close="ok">Got it</button>
+      </div>
+    </fz-dialog>
+    <fz-dialog id="docs-dlg-form" size="normal" heading="Edit Profile" blue>
+      <form method="dialog" id="docs-dlg-form-el">
+        <div class="form-element">
+          <label for="df-name">Display Name</label>
+          <input id="df-name" type="text" value="Ama Mensah" />
+        </div>
+        <div class="form-element">
+          <label for="df-role">Role</label>
+          <input id="df-role" type="text" value="Lead Designer" />
+        </div>
+      </form>
+      <div slot="footer">
+        <button type="button" outline data-dialog-close="cancel">Cancel</button>
+        <button type="submit" form="docs-dlg-form-el" color="blue" value="save">Save</button>
+      </div>
+    </fz-dialog>
+    <fz-dialog id="docs-dlg-persist" size="small" persistent warning heading="Action Required">
+      <p style="margin:0;">Clicking the backdrop or pressing Escape triggers a subtle shake instead of closing. Use the button below to dismiss.</p>
+      <div slot="footer">
+        <button type="button" color="blue" data-dialog-close="ack">I Understand</button>
+      </div>
+    </fz-dialog>
+  
+  <script src="assets/docs.js"></script>
+  <script>
+(function () {
+  var on = function (id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+  var basic = document.getElementById('docs-dlg-basic');
+  var formDlg = document.getElementById('docs-dlg-form');
+  var persist = document.getElementById('docs-dlg-persist');
+  on('dlg-open-basic', function () { basic && basic.showModal(); });
+  on('dlg-open-form', function () { formDlg && formDlg.showModal(); });
+  on('dlg-open-persist', function () { persist && persist.showModal(); });
+  if (formDlg) formDlg.addEventListener('close', function (e) {
+    if (e.detail.returnValue === 'save') fzui.notify.success('Profile saved.');
+  });
+  on('dlg-prog-alert', function () {
+    fzui.dialog.alert('Deployment finished cleanly.', { title: 'Success', classification: 'success' });
+  });
+  on('dlg-prog-confirm', async function () {
+    var ok = await fzui.dialog.confirm('Delete this project permanently?', { title: 'Confirm Delete', classification: 'danger', confirmText: 'Delete' });
+    fzui.notify(ok ? 'Confirmed: deleted' : 'Cancelled', { classification: ok ? 'error' : 'neutral' });
+  });
+  on('dlg-prog-custom', async function () {
+    var choice = await fzui.dialog({
+      title: 'Unsaved Changes',
+      message: 'Save changes before closing?',
+      classification: 'warning',
+      actions: [
+        { label: 'Discard', value: 'discard', color: 'red' },
+        { label: 'Cancel', value: 'cancel' },
+        { label: 'Save', value: 'save', color: 'blue', autofocus: true },
+      ],
+    });
+    fzui.notify('Returned: ' + (choice || 'dismissed'));
+  });
+})();
+</script>
+</body>
+</html>

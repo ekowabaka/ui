@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropdown &amp; Menu — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/dropdown-menu.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" aria-current="page" class="doc-nav-link is-active"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Shell &amp; Navigation</div>
+          <h1 class="doc-h1">Dropdown &amp; Menu</h1>
+          <p class="doc-summary">Contextual popup triggers (<code>&lt;fz-dropdown&gt;</code>) composed with action menus (<code>&lt;fz-menu&gt;</code>, <code>&lt;fz-menu-item&gt;</code>, and <code>&lt;fz-menu-separator&gt;</code>).</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-dropdown&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-menu&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-menu-item&gt;</span><span class="doc-chip doc-chip--tag">&lt;fz-menu-separator&gt;</span><span class="doc-chip doc-chip--css">dist/css/dropdowns.css</span><span class="doc-chip doc-chip--css">dist/css/menus.css</span><a class="doc-chip doc-chip-link" href="llms/dropdown-menu.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="examples">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#examples" aria-label="Link to section">#</a>Positioning, Colors &amp; Custom Triggers</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Standard, Right-Aligned &amp; Dropup</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row doc-preview--tall"><fz-dropdown>
+  <button slot="button">Standard</button>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+    <fz-menu-item disabled>Disabled Option</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Logout</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown right>
+  <button slot="button">Right-Aligned</button>
+  <fz-menu>
+    <fz-menu-item>Option 1</fz-menu-item>
+    <fz-menu-item>Option 2</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown dropup>
+  <button slot="button">Dropup</button>
+  <fz-menu>
+    <fz-menu-item>Above 1</fz-menu-item>
+    <fz-menu-item>Above 2</fz-menu-item>
+  </fz-menu>
+</fz-dropdown></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-dropdown&gt;
+  &lt;button slot=&quot;button&quot;&gt;Standard&lt;/button&gt;
+  &lt;fz-menu&gt;
+    &lt;fz-menu-item&gt;Profile&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Settings&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item disabled&gt;Disabled Option&lt;/fz-menu-item&gt;
+    &lt;fz-menu-separator&gt;&lt;/fz-menu-separator&gt;
+    &lt;fz-menu-item&gt;Logout&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;
+
+&lt;fz-dropdown right&gt;
+  &lt;button slot=&quot;button&quot;&gt;Right-Aligned&lt;/button&gt;
+  &lt;fz-menu&gt;
+    &lt;fz-menu-item&gt;Option 1&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Option 2&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;
+
+&lt;fz-dropdown dropup&gt;
+  &lt;button slot=&quot;button&quot;&gt;Dropup&lt;/button&gt;
+  &lt;fz-menu&gt;
+    &lt;fz-menu-item&gt;Above 1&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Above 2&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Colors, Corners, Layers &amp; Avatar Trigger (no-arrow)</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><fz-dropdown color="blue" layer="2" curved>
+  <button slot="button" color="blue">Blue Menu</button>
+  <fz-menu color="blue">
+    <fz-menu-item>Dashboard</fz-menu-item>
+    <fz-menu-item>Analytics</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Reports</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown red>
+  <button slot="button" outline red>Outline Trigger</button>
+  <fz-menu red>
+    <fz-menu-item>Delete Record</fz-menu-item>
+    <fz-menu-item>Revoke Access</fz-menu-item>
+  </fz-menu>
+</fz-dropdown>
+
+<fz-dropdown right no-arrow>
+  <fz-avatar slot="button" size="mini">
+    <img slot="image" src="assets/img/avatar.jpg" alt="User Avatar" />
+    <span slot="name">Ama</span>
+  </fz-avatar>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+    <fz-menu-separator></fz-menu-separator>
+    <fz-menu-item>Logout</fz-menu-item>
+  </fz-menu>
+</fz-dropdown></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-dropdown color=&quot;blue&quot; layer=&quot;2&quot; curved&gt;
+  &lt;button slot=&quot;button&quot; color=&quot;blue&quot;&gt;Blue Menu&lt;/button&gt;
+  &lt;fz-menu color=&quot;blue&quot;&gt;
+    &lt;fz-menu-item&gt;Dashboard&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Analytics&lt;/fz-menu-item&gt;
+    &lt;fz-menu-separator&gt;&lt;/fz-menu-separator&gt;
+    &lt;fz-menu-item&gt;Reports&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;
+
+&lt;fz-dropdown red&gt;
+  &lt;button slot=&quot;button&quot; outline red&gt;Outline Trigger&lt;/button&gt;
+  &lt;fz-menu red&gt;
+    &lt;fz-menu-item&gt;Delete Record&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Revoke Access&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;
+
+&lt;fz-dropdown right no-arrow&gt;
+  &lt;fz-avatar slot=&quot;button&quot; size=&quot;mini&quot;&gt;
+    &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;User Avatar&quot; /&gt;
+    &lt;span slot=&quot;name&quot;&gt;Ama&lt;/span&gt;
+  &lt;/fz-avatar&gt;
+  &lt;fz-menu&gt;
+    &lt;fz-menu-item&gt;Profile&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Settings&lt;/fz-menu-item&gt;
+    &lt;fz-menu-separator&gt;&lt;/fz-menu-separator&gt;
+    &lt;fz-menu-item&gt;Logout&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;</code></pre>
+</div>
+  
+</div>
+        <aside class="doc-note doc-note--caveat" role="note">
+  <div class="doc-note-title">Auto-closing on item click &amp; Menu warnings</div>
+  <div class="doc-note-body"><p>Clicking an <code>&lt;fz-menu-item&gt;</code> does <strong>not</strong> automatically close its parent <code>&lt;fz-dropdown&gt;</code>. Attach a click handler and call <code>dropdown.close()</code> when an action should dismiss the menu. Also, <code>&lt;fz-menu-item&gt;</code> and <code>&lt;fz-menu-separator&gt;</code> log a <code>console.warn</code> if placed outside <code>&lt;fz-menu&gt;</code>.</p></div>
+</aside>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Component</th><th>Option / Method / Slot</th><th>Details</th></tr></thead><tbody><tr><td><code>fz-dropdown</code></td><td>Positioning</td><td><code>[right]</code> / <code>.fz-dropdown--right</code>; <code>[dropup]</code> / <code>[up]</code> / <code>.fz-dropdown--dropup</code></td></tr><tr><td><code>fz-dropdown</code></td><td>Arrow control</td><td><code>no-arrow</code>, <code>without-arrow</code>, <code>no-caret</code>, <code>arrow="false"|"none"</code> (on wrapper or slotted trigger). JS props: <code>noArrow</code>, <code>arrow</code>.</td></tr><tr><td><code>fz-dropdown</code></td><td>Modifiers</td><td>Corners: <code>sharp|subtle|curved|circle</code>; Layers: <code>0..3</code> (default <code>1</code>); Colors: all 26 colors.</td></tr><tr><td><code>fz-dropdown</code></td><td>Methods</td><td><code>open()</code>, <code>close()</code>, <code>toggle()</code> (outside click closes automatically).</td></tr><tr><td><code>fz-dropdown</code></td><td>Slots</td><td><code>button</code> (trigger), default (panel content, typically <code>&lt;fz-menu&gt;</code>).</td></tr><tr><td><code>fz-menu</code></td><td>Modifiers</td><td>Sizes: <code>mini|small|large|mega</code>; Corners: <code>sharp|subtle|curved|circle</code>; Layers: <code>0..3</code>; Colors: all 26.</td></tr><tr><td><code>fz-menu-item</code></td><td><code>disabled</code></td><td>Read once in <code>connectedCallback()</code> to set <code>aria-disabled="true"</code> (not dynamically observed).</td></tr><tr><td><code>fz-menu-separator</code></td><td>ARIA</td><td>Renders <code>&lt;hr role="separator" aria-orientation="horizontal"&gt;</code>.</td></tr></tbody></table></div>
+        <h3>CSS Custom Properties</h3>
+        <ul>
+          <li><strong>Dropdown (<code>--dropdown-*</code> prefix, not <code>--fz-</code>):</strong> <code>--dropdown-arrow</code> (<code>"▼"</code>), <code>--dropdown-arrow-padding</code>, <code>--dropdown-arrow-display</code>, <code>--dropdown-contents-top/bottom/left/right</code>, <code>--dropdown-contents-box-shadow</code>, <code>--dropdown-contents-margin</code>, <code>--dropdown-contents-background-color</code>, <code>--dropdown-contents-color</code>, <code>--dropdown-contents-border-color</code>, <code>--dropdown-contents-border</code>, <code>--dropdown-contents-border-radius</code>.</li>
+          <li><strong>Menu (<code>--fz-menu-*</code>):</strong> <code>padding</code>, <code>bg</code>, <code>border-radius</code>, <code>box-shadow</code>, <code>min-width</code> (140px), <code>item-color</code>, <code>item-hover-bg</code>, <code>item-hover-color</code>, <code>item-disabled-color</code>, <code>item-font-size</code>, <code>item-padding</code>, <code>separator-color</code>, <code>separator-margin</code>.</li>
+        </ul>
+        <p><strong>Exports &amp; A11y:</strong> <code>DropdownComponent</code>, <code>MenuComponent</code>, <code>MenuItemComponent</code>, and <code>MenuSeparatorComponent</code> are registered by <code>fzui.initialize()</code> and exported from their own module files (not re-exported from root <code>js/fzui.js</code>). No custom events or arrow-key/Escape handlers are built into <code>fz-dropdown</code> or <code>fz-menu</code>; for keyboard-accessible rich panels with Escape &amp; <code>aria-expanded</code>, see <a href="popovers.html">Popovers</a>.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="buttons.html">
+    <div class="doc-rel-title">Buttons</div>
+    <div class="doc-rel-tag">.button</div>
+    <div class="doc-rel-reason">Standard trigger inside slot="button" (solid or outline).</div>
+  </a>
+  <a class="doc-rel-card" href="avatars.html">
+    <div class="doc-rel-title">Avatars</div>
+    <div class="doc-rel-tag">fz-avatar</div>
+    <div class="doc-rel-reason">Account menu trigger with no-arrow.</div>
+  </a>
+  <a class="doc-rel-card" href="popovers.html">
+    <div class="doc-rel-title">Popovers</div>
+    <div class="doc-rel-tag">fz-popover</div>
+    <div class="doc-rel-reason">Alternative anchored overlay with Escape handling and header/footer slots.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="pagination.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Pagination</span></a>
+  <a class="doc-pager-link doc-pager-next" href="buttons.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Buttons</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#examples">Positioning, Colors &amp;amp; Custom Triggers</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

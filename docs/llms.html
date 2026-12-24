@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM / AI-Friendly Docs — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="llms.txt (LLM index)" href="llms.txt" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" class="doc-nav-link"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" aria-current="page" class="doc-nav-link is-active"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Reference</div>
+          <h1 class="doc-h1">LLM / AI-Friendly Docs</h1>
+          <p class="doc-summary">Token-efficient Markdown docs, a standard <code>llms.txt</code> index, a single-file <code>llms-full.txt</code> reference, and a machine-readable <code>llms-api.json</code> catalog for AI coding assistants, agents, and IDE tools.</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--form">llms.txt</span><span class="doc-chip doc-chip--form">llms-full.txt</span><span class="doc-chip doc-chip--js">llms-api.json</span><span class="doc-chip doc-chip--css">27 Markdown files</span></div>
+        </div>
+
+        <section class="doc-section" id="artifacts">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#artifacts" aria-label="Link to section">#</a>Primary AI Documentation Artifacts</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>File</th><th>Format</th><th>Size</th><th>Best Used For</th></tr></thead><tbody><tr><td><a href="llms.txt"><code>llms.txt</code></a></td><td><code>llmstxt.org</code> Markdown index</td><td>8.8 KB</td><td>Entry point for AI agents — concise overview, critical codegen gotchas, and links to every <code>.md</code> doc.</td></tr><tr><td><a href="llms-full.txt"><code>llms-full.txt</code></a></td><td>Single-file Markdown</td><td>129.2 KB</td><td>Dropping the entire fzui documentation + 28-element cheat sheet into one long-context prompt.</td></tr><tr><td><a href="llms-api.json"><code>llms-api.json</code></a></td><td>Structured JSON</td><td>50.8 KB</td><td>Tooling, MCP servers, IDE autocomplete, or strict schema validation (tokens, 28 elements, 24 CSS bundles, helpers).</td></tr><tr><td><code>llms/*.md</code> (27 files)</td><td>Markdown + YAML frontmatter</td><td>131.2 KB</td><td>Selective retrieval (RAG) or sharing just one component spec with minimal token usage.</td></tr></tbody></table></div>
+</section>
+
+<section class="doc-section" id="prompt-snippet">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#prompt-snippet" aria-label="Link to section">#</a>Ready-to-Copy Context Snippet</h2>
+  
+          <p>Paste this compact snippet into your system prompt, <code>AGENTS.md</code>, or assistant rules alongside <code>docs/llms.txt</code> or <code>docs/llms-full.txt</code>:</p>
+          <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">System Prompt Snippet</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-text">You are generating UI code with Fahodzi UI (fzui, @ekowabaka/ui v0.2.0).
+Always call fzui.initialize() once to register all 28 custom elements.
+Follow these rules strictly:
+- Use exact CSS variable prefixes: --card-*, --callout-*, --dropdown-*, --fz-upload-*, and --fz-&lt;name&gt;-* elsewhere.
+- &lt;fz-avatar&gt; uses slot=&quot;image&quot;, slot=&quot;name&quot;, slot=&quot;subname&quot; and sizes mini|small|default|normal|large|mega (no src/name attrs, no size=&quot;medium&quot;).
+- Clicking &lt;fz-menu-item&gt; does not auto-close &lt;fz-dropdown&gt;; call dropdown.close().
+- Use fzui.notify() for toasts and fzui.dialog() / .alert() / .confirm() for Promise-based modals.
+- Reference docs/llms.txt (index), docs/llms-full.txt (full docs), or docs/llms-api.json (JSON catalog) for exact attributes, slots, events, and CSS bundles.</code></pre>
+</div>
+          <aside class="doc-note doc-note--tip" role="note">
+  <div class="doc-note-title">Automatic Discovery</div>
+  <div class="doc-note-body"><p>Every HTML page in these docs includes a standard <code>&lt;link rel="alternate" type="text/markdown" href="llms/…md"&gt;</code> tag in <code>&lt;head&gt;</code> and a green <strong>Markdown (.md)</strong> chip in its header for instant human or crawler access.</p></div>
+</aside>
+        
+</section>
+
+<section class="doc-section" id="per-page-markdown">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#per-page-markdown" aria-label="Link to section">#</a>All 27 Per-Page Markdown Files</h2>
+  <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Topic</th><th>Category</th><th>Markdown File</th><th>HTML Page</th></tr></thead><tbody><tr><td>Fahodzi UI</td><td>Overview</td><td><a href="llms/getting-started.md"><code>llms/getting-started.md</code></a></td><td><a href="index.html"><code>index.html</code></a></td></tr><tr><td>Architecture & Component Relations</td><td>Overview</td><td><a href="llms/architecture.md"><code>llms/architecture.md</code></a></td><td><a href="architecture.html"><code>architecture.html</code></a></td></tr><tr><td>Design Foundations</td><td>Overview</td><td><a href="llms/foundations.md"><code>llms/foundations.md</code></a></td><td><a href="foundations.html"><code>foundations.html</code></a></td></tr><tr><td>Layout Utilities</td><td>Overview</td><td><a href="llms/layout-utilities.md"><code>llms/layout-utilities.md</code></a></td><td><a href="layout-utilities.html"><code>layout-utilities.html</code></a></td></tr><tr><td>App Frame & Sidebar</td><td>Shell & Navigation</td><td><a href="llms/app-frame.md"><code>llms/app-frame.md</code></a></td><td><a href="app-frame.html"><code>app-frame.html</code></a></td></tr><tr><td>Breadcrumbs</td><td>Shell & Navigation</td><td><a href="llms/breadcrumbs.md"><code>llms/breadcrumbs.md</code></a></td><td><a href="breadcrumbs.html"><code>breadcrumbs.html</code></a></td></tr><tr><td>Tabs</td><td>Shell & Navigation</td><td><a href="llms/tabs.md"><code>llms/tabs.md</code></a></td><td><a href="tabs.html"><code>tabs.html</code></a></td></tr><tr><td>Pagination</td><td>Shell & Navigation</td><td><a href="llms/pagination.md"><code>llms/pagination.md</code></a></td><td><a href="pagination.html"><code>pagination.html</code></a></td></tr><tr><td>Dropdown & Menu</td><td>Shell & Navigation</td><td><a href="llms/dropdown-menu.md"><code>llms/dropdown-menu.md</code></a></td><td><a href="dropdown-menu.html"><code>dropdown-menu.html</code></a></td></tr><tr><td>Buttons</td><td>Actions & Forms</td><td><a href="llms/buttons.md"><code>llms/buttons.md</code></a></td><td><a href="buttons.html"><code>buttons.html</code></a></td></tr><tr><td>Forms</td><td>Actions & Forms</td><td><a href="llms/forms.md"><code>llms/forms.md</code></a></td><td><a href="forms.html"><code>forms.html</code></a></td></tr><tr><td>Switch</td><td>Actions & Forms</td><td><a href="llms/switch.md"><code>llms/switch.md</code></a></td><td><a href="switch.html"><code>switch.html</code></a></td></tr><tr><td>Combobox</td><td>Actions & Forms</td><td><a href="llms/combobox.md"><code>llms/combobox.md</code></a></td><td><a href="combobox.html"><code>combobox.html</code></a></td></tr><tr><td>File Upload</td><td>Actions & Forms</td><td><a href="llms/file-upload.md"><code>llms/file-upload.md</code></a></td><td><a href="file-upload.html"><code>file-upload.html</code></a></td></tr><tr><td>Cards</td><td>Content & Data Display</td><td><a href="llms/cards.md"><code>llms/cards.md</code></a></td><td><a href="cards.html"><code>cards.html</code></a></td></tr><tr><td>Tables</td><td>Content & Data Display</td><td><a href="llms/tables.md"><code>llms/tables.md</code></a></td><td><a href="tables.html"><code>tables.html</code></a></td></tr><tr><td>Avatars</td><td>Content & Data Display</td><td><a href="llms/avatars.md"><code>llms/avatars.md</code></a></td><td><a href="avatars.html"><code>avatars.html</code></a></td></tr><tr><td>Badges</td><td>Content & Data Display</td><td><a href="llms/badges.md"><code>llms/badges.md</code></a></td><td><a href="badges.html"><code>badges.html</code></a></td></tr><tr><td>Callouts & Notifications</td><td>Overlays & Feedback</td><td><a href="llms/callouts.md"><code>llms/callouts.md</code></a></td><td><a href="callouts.html"><code>callouts.html</code></a></td></tr><tr><td>Dialogs</td><td>Overlays & Feedback</td><td><a href="llms/dialogs.md"><code>llms/dialogs.md</code></a></td><td><a href="dialogs.html"><code>dialogs.html</code></a></td></tr><tr><td>Drawers</td><td>Overlays & Feedback</td><td><a href="llms/drawers.md"><code>llms/drawers.md</code></a></td><td><a href="drawers.html"><code>drawers.html</code></a></td></tr><tr><td>Tooltips</td><td>Overlays & Feedback</td><td><a href="llms/tooltips.md"><code>llms/tooltips.md</code></a></td><td><a href="tooltips.html"><code>tooltips.html</code></a></td></tr><tr><td>Popovers</td><td>Overlays & Feedback</td><td><a href="llms/popovers.md"><code>llms/popovers.md</code></a></td><td><a href="popovers.html"><code>popovers.html</code></a></td></tr><tr><td>Spinners</td><td>Loading States</td><td><a href="llms/spinners.md"><code>llms/spinners.md</code></a></td><td><a href="spinners.html"><code>spinners.html</code></a></td></tr><tr><td>Progress</td><td>Loading States</td><td><a href="llms/progress.md"><code>llms/progress.md</code></a></td><td><a href="progress.html"><code>progress.html</code></a></td></tr><tr><td>Skeletons</td><td>Loading States</td><td><a href="llms/skeletons.md"><code>llms/skeletons.md</code></a></td><td><a href="skeletons.html"><code>skeletons.html</code></a></td></tr><tr><td>Master Reference Index</td><td>Reference</td><td><a href="llms/reference.md"><code>llms/reference.md</code></a></td><td><a href="reference.html"><code>reference.html</code></a></td></tr></tbody></table></div>
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="reference.html">
+    <div class="doc-rel-title">Master Reference Index</div>
+    <div class="doc-rel-tag">28 Tags / 24 CSS</div>
+    <div class="doc-rel-reason">Human-readable matrix view of all elements, CSS bundles, and events.</div>
+  </a>
+  <a class="doc-rel-card" href="architecture.html">
+    <div class="doc-rel-title">Architecture &amp; Relations</div>
+    <div class="doc-rel-tag">Diagrams</div>
+    <div class="doc-rel-reason">Visual SVG diagrams (ASCII equivalents in llms/architecture.md).</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="reference.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Master Reference Index</span></a>
+  <span></span>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#artifacts">Primary AI Documentation Artifacts</a>
+          <a class="doc-toc-link" href="#prompt-snippet">Ready-to-Copy Context Snippet</a>
+          <a class="doc-toc-link" href="#per-page-markdown">All 27 Per-Page Markdown Files</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

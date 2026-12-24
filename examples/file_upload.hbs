@@ -1,0 +1,44 @@
+<div class="component-header">
+    <h2>File Upload</h2>
+    <p>Form-associated drag-and-drop file uploader with MIME/extension filtering, max size/count validation, image thumbnails, compact layout, and pure CSS dropzone styling.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Dropzone Variants</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; width: 100%;">
+            <fz-file-upload
+                name="attachments"
+                multiple
+                max-files="4"
+                max-size="5242880"
+                accept="image/*,.pdf,.txt"
+                label="Drop files here or click to browse"
+                hint="Images, PDF, or TXT · max 5 MB each · up to 4 files">
+            </fz-file-upload>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <fz-file-upload
+                    compact
+                    color="purple"
+                    accept="image/*"
+                    label="Upload cover image"
+                    hint="PNG, JPG, or WebP">
+                </fz-file-upload>
+
+                <fz-file-upload
+                    compact
+                    disabled
+                    label="Uploads disabled"
+                    hint="Read-only mode">
+                </fz-file-upload>
+
+                <label class="fz-file-upload">
+                    <input type="file" hidden />
+                    <strong>Pure CSS Dropzone</strong>
+                    <span style="font-size: 0.82rem; color: #6d6d6d;">Click to select a file</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</section>

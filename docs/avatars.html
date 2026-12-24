@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatars — Fahodzi UI Documentation</title>
+  <link rel="stylesheet" href="assets/fzui/fzui.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+  <link rel="alternate" type="text/markdown" title="View as Markdown (.md)" href="llms/avatars.md" />
+  <script src="assets/fzui/fzui.js"></script>
+  <script>fzui.initialize();</script>
+  
+</head>
+<body class="doc-body">
+  <header class="doc-topbar">
+    <div class="doc-topbar-left">
+      <button type="button" class="doc-menu-btn" id="doc-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="doc-sidebar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="doc-brand" href="index.html">
+        <img class="doc-brand-logo" src="assets/img/logo.png" alt="Fahodzi UI" />
+        <span class="doc-brand-name">Fahodzi UI</span>
+        <span class="doc-brand-version">v0.2.0</span>
+      </a>
+    </div>
+    <div class="doc-search-wrap" role="search">
+      <svg class="doc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="doc-search-input" class="doc-search-input" placeholder="Search components, attributes, APIs… (/)" aria-label="Search documentation" autocomplete="off" />
+      <div id="doc-search-results" class="doc-search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+    <div class="doc-topbar-right">
+      <a class="doc-topbar-link" href="architecture.html">Architecture</a>
+      <a class="doc-topbar-link" href="reference.html">Reference</a>
+      <a class="doc-topbar-link" href="llms.html">LLM Docs</a>
+    </div>
+  </header>
+
+  <div class="doc-sidebar-backdrop" id="doc-sidebar-backdrop" hidden></div>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation navigation">
+      <nav class="doc-nav">
+        <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overview</div>
+      <div class="doc-nav-group-items">
+        <a href="index.html" class="doc-nav-link"><span>Getting Started</span></a>
+        <a href="architecture.html" class="doc-nav-link"><span>Architecture &amp; Relations</span></a>
+        <a href="foundations.html" class="doc-nav-link"><span>Design Foundations</span></a>
+        <a href="layout-utilities.html" class="doc-nav-link"><span>Layout Utilities</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Shell &amp; Navigation</div>
+      <div class="doc-nav-group-items">
+        <a href="app-frame.html" class="doc-nav-link"><span>App Frame &amp; Sidebar</span></a>
+        <a href="breadcrumbs.html" class="doc-nav-link"><span>Breadcrumbs</span></a>
+        <a href="tabs.html" class="doc-nav-link"><span>Tabs</span></a>
+        <a href="pagination.html" class="doc-nav-link"><span>Pagination</span></a>
+        <a href="dropdown-menu.html" class="doc-nav-link"><span>Dropdown &amp; Menu</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Actions &amp; Forms</div>
+      <div class="doc-nav-group-items">
+        <a href="buttons.html" class="doc-nav-link"><span>Buttons</span></a>
+        <a href="forms.html" class="doc-nav-link"><span>Forms</span></a>
+        <a href="switch.html" class="doc-nav-link"><span>Switch</span></a>
+        <a href="combobox.html" class="doc-nav-link"><span>Combobox</span></a>
+        <a href="file-upload.html" class="doc-nav-link"><span>File Upload</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Content &amp; Data Display</div>
+      <div class="doc-nav-group-items">
+        <a href="cards.html" class="doc-nav-link"><span>Cards</span></a>
+        <a href="tables.html" class="doc-nav-link"><span>Tables</span></a>
+        <a href="avatars.html" aria-current="page" class="doc-nav-link is-active"><span>Avatars</span></a>
+        <a href="badges.html" class="doc-nav-link"><span>Badges</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Overlays &amp; Feedback</div>
+      <div class="doc-nav-group-items">
+        <a href="callouts.html" class="doc-nav-link"><span>Callouts &amp; Notify</span></a>
+        <a href="dialogs.html" class="doc-nav-link"><span>Dialogs</span></a>
+        <a href="drawers.html" class="doc-nav-link"><span>Drawers</span></a>
+        <a href="tooltips.html" class="doc-nav-link"><span>Tooltips</span></a>
+        <a href="popovers.html" class="doc-nav-link"><span>Popovers</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Loading States</div>
+      <div class="doc-nav-group-items">
+        <a href="spinners.html" class="doc-nav-link"><span>Spinners</span></a>
+        <a href="progress.html" class="doc-nav-link"><span>Progress</span></a>
+        <a href="skeletons.html" class="doc-nav-link"><span>Skeletons</span></a>
+      </div>
+    </div>
+    <div class="doc-nav-group">
+      <div class="doc-nav-group-title">Reference</div>
+      <div class="doc-nav-group-items">
+        <a href="reference.html" class="doc-nav-link"><span>Master Reference Index</span></a>
+        <a href="llms.html" class="doc-nav-link"><span>LLM / AI Docs</span></a>
+      </div>
+    </div>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <div class="doc-hero">
+          <div class="doc-category">Content &amp; Data Display</div>
+          <h1 class="doc-h1">Avatars</h1>
+          <p class="doc-summary">Displays circular user profile images paired with name and optional subname in 5 responsive layout sizes from compact inline rows (<code>mini</code>, <code>small</code>) to stacked profile headers (<code>large</code>, <code>mega</code>).</p>
+          <div class="doc-chips"><span class="doc-chip doc-chip--tag">&lt;fz-avatar&gt;</span><span class="doc-chip doc-chip--js">Shadow DOM only</span><a class="doc-chip doc-chip-link" href="llms/avatars.md">Markdown (.md)</a></div>
+        </div>
+
+        <section class="doc-section" id="sizes">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#sizes" aria-label="Link to section">#</a>All 5 Sizes</h2>
+  
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">mini (24px), small (40px), default/normal (64px), large (96px), mega (128px)</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><fz-avatar size="mini">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Mini (24px)</span>
+  <span slot="subname">Hidden in mini</span>
+</fz-avatar>
+
+<fz-avatar size="small">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Small (40px)</span>
+  <span slot="subname">Hidden in small</span>
+</fz-avatar>
+
+<fz-avatar>
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Default (64px)</span>
+  <span slot="subname">Lead Designer</span>
+</fz-avatar>
+
+<fz-avatar size="large">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Large (96px)</span>
+  <span slot="subname">Product Design</span>
+</fz-avatar>
+
+<fz-avatar size="mega">
+  <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+  <span slot="name">Mega (128px)</span>
+  <span slot="subname">Fahodzi Core Team</span>
+</fz-avatar></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;fz-avatar size=&quot;mini&quot;&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+  &lt;span slot=&quot;name&quot;&gt;Mini (24px)&lt;/span&gt;
+  &lt;span slot=&quot;subname&quot;&gt;Hidden in mini&lt;/span&gt;
+&lt;/fz-avatar&gt;
+
+&lt;fz-avatar size=&quot;small&quot;&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+  &lt;span slot=&quot;name&quot;&gt;Small (40px)&lt;/span&gt;
+  &lt;span slot=&quot;subname&quot;&gt;Hidden in small&lt;/span&gt;
+&lt;/fz-avatar&gt;
+
+&lt;fz-avatar&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+  &lt;span slot=&quot;name&quot;&gt;Default (64px)&lt;/span&gt;
+  &lt;span slot=&quot;subname&quot;&gt;Lead Designer&lt;/span&gt;
+&lt;/fz-avatar&gt;
+
+&lt;fz-avatar size=&quot;large&quot;&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+  &lt;span slot=&quot;name&quot;&gt;Large (96px)&lt;/span&gt;
+  &lt;span slot=&quot;subname&quot;&gt;Product Design&lt;/span&gt;
+&lt;/fz-avatar&gt;
+
+&lt;fz-avatar size=&quot;mega&quot;&gt;
+  &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+  &lt;span slot=&quot;name&quot;&gt;Mega (128px)&lt;/span&gt;
+  &lt;span slot=&quot;subname&quot;&gt;Fahodzi Core Team&lt;/span&gt;
+&lt;/fz-avatar&gt;</code></pre>
+</div>
+  
+</div>
+        <div class="doc-example">
+  <div class="doc-example-head">
+      <h3 class="doc-example-title">Composed with Badge Overlay &amp; Dropdown Trigger</h3>
+      
+    </div>
+  <div class="doc-preview doc-preview--row"><span class="fz-badge-anchor">
+  <fz-avatar size="small">
+    <img slot="image" src="assets/img/avatar.jpg" alt="Online user" />
+  </fz-avatar>
+  <fz-badge overlay position="bottom-right" dot success pulse label="Online"></fz-badge>
+</span>
+
+<fz-dropdown no-arrow>
+  <fz-avatar slot="button" size="mini">
+    <img slot="image" src="assets/img/avatar.jpg" alt="Ama Mensah" />
+    <span slot="name">Ama Mensah</span>
+  </fz-avatar>
+  <fz-menu>
+    <fz-menu-item>Profile</fz-menu-item>
+    <fz-menu-item>Settings</fz-menu-item>
+  </fz-menu>
+</fz-dropdown></div>
+  
+  <div class="doc-code-wrap">
+  <div class="doc-code-bar">
+    <span class="doc-code-lang">HTML</span>
+    <button type="button" class="doc-copy-btn" aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="doc-pre"><code class="language-html">&lt;span class=&quot;fz-badge-anchor&quot;&gt;
+  &lt;fz-avatar size=&quot;small&quot;&gt;
+    &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Online user&quot; /&gt;
+  &lt;/fz-avatar&gt;
+  &lt;fz-badge overlay position=&quot;bottom-right&quot; dot success pulse label=&quot;Online&quot;&gt;&lt;/fz-badge&gt;
+&lt;/span&gt;
+
+&lt;fz-dropdown no-arrow&gt;
+  &lt;fz-avatar slot=&quot;button&quot; size=&quot;mini&quot;&gt;
+    &lt;img slot=&quot;image&quot; src=&quot;assets/img/avatar.jpg&quot; alt=&quot;Ama Mensah&quot; /&gt;
+    &lt;span slot=&quot;name&quot;&gt;Ama Mensah&lt;/span&gt;
+  &lt;/fz-avatar&gt;
+  &lt;fz-menu&gt;
+    &lt;fz-menu-item&gt;Profile&lt;/fz-menu-item&gt;
+    &lt;fz-menu-item&gt;Settings&lt;/fz-menu-item&gt;
+  &lt;/fz-menu&gt;
+&lt;/fz-dropdown&gt;</code></pre>
+</div>
+  
+</div>
+        <aside class="doc-note doc-note--caveat" role="note">
+  <div class="doc-note-title">Exact Slot &amp; Size Contract</div>
+  <div class="doc-note-body"><p><code>&lt;fz-avatar&gt;</code> uses slots (<code>slot="image"</code>, <code>slot="name"</code>, <code>slot="subname"</code>) — it does <strong>not</strong> accept <code>src</code> or <code>name</code> attributes, and there is no <code>size="medium"</code> (use <code>default</code> or <code>normal</code>). Also, <code>avatars.scss</code> is bundled inside Shadow DOM only; there is no separate <code>dist/css/avatars.css</code> file.</p></div>
+</aside>
+      
+</section>
+
+<section class="doc-section" id="api">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#api" aria-label="Link to section">#</a>API Reference</h2>
+  
+        <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Size</th><th>Image Size</th><th>Layout</th><th>Subname Visible?</th></tr></thead><tbody><tr><td><code>mini</code> (<code>[mini]</code>, <code>[size="mini"]</code>)</td><td><code>24px</code></td><td>Inline horizontal</td><td>No (forced hidden)</td></tr><tr><td><code>small</code> (<code>[small]</code>, <code>[size="small"]</code>)</td><td><code>40px</code></td><td>Inline horizontal</td><td>No (forced hidden)</td></tr><tr><td><code>default</code> / <code>normal</code></td><td><code>64px</code></td><td>2-column grid</td><td>Yes</td></tr><tr><td><code>large</code></td><td><code>96px</code></td><td>Centered vertical stack</td><td>Yes</td></tr><tr><td><code>mega</code></td><td><code>128px</code></td><td>Centered vertical stack</td><td>Yes</td></tr></tbody></table></div>
+        <p><strong>Slots:</strong> <code>image</code> (circular <code>object-fit: cover</code>), <code>name</code> (bold display name), <code>subname</code> (muted secondary line). <strong>CSS custom properties:</strong> <code>--fz-avatar-*</code> are assigned internally inside Shadow DOM by each size mixin. <strong>Exports:</strong> <code>AvatarComponent</code> is registered by <code>fzui.initialize()</code> and exported from <code>js/components/avatars/avatars.js</code> (not re-exported from root <code>js/fzui.js</code>). No JS properties, methods, or custom events.</p>
+      
+</section>
+
+        <section class="doc-section" id="related-components">
+  <h2 class="doc-h2"><a class="doc-anchor" href="#related-components" aria-label="Link to section">#</a>Related Components</h2>
+  <div class="doc-rel-grid">
+  <a class="doc-rel-card" href="badges.html">
+    <div class="doc-rel-title">Badges</div>
+    <div class="doc-rel-tag">fz-badge</div>
+    <div class="doc-rel-reason">Anchor live presence dots onto avatars.</div>
+  </a>
+  <a class="doc-rel-card" href="dropdown-menu.html">
+    <div class="doc-rel-title">Dropdown &amp; Menu</div>
+    <div class="doc-rel-tag">fz-dropdown</div>
+    <div class="doc-rel-reason">Mini avatar makes a clean topnav account trigger.</div>
+  </a>
+  <a class="doc-rel-card" href="skeletons.html">
+    <div class="doc-rel-title">Skeletons</div>
+    <div class="doc-rel-tag">fz-skeleton</div>
+    <div class="doc-rel-reason">Use <fz-skeleton avatar> while user data loads.</div>
+  </a>
+</div>
+</section>
+
+        <nav class="doc-pager" aria-label="Pagination">
+  <a class="doc-pager-link doc-pager-prev" href="tables.html"><span class="doc-pager-label">&larr; Previous</span><span class="doc-pager-title">Tables</span></a>
+  <a class="doc-pager-link doc-pager-next" href="badges.html"><span class="doc-pager-label">Next &rarr;</span><span class="doc-pager-title">Badges</span></a>
+</nav>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc-title">On this page</div>
+        <nav class="doc-toc-nav">
+          <a class="doc-toc-link" href="#sizes">All 5 Sizes</a>
+          <a class="doc-toc-link" href="#api">API Reference</a>
+          <a class="doc-toc-link" href="#related-components">Related Components</a>
+        </nav>
+      </aside>
+  </div>
+
+  
+  <script src="assets/docs.js"></script>
+  
+</body>
+</html>

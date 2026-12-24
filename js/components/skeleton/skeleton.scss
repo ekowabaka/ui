@@ -1,0 +1,135 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+    font-family: inherit;
+    width: var(--fz-skeleton-host-width, auto);
+}
+
+:host(:is([circle], [avatar], [button], [variant="circle"], [variant="avatar"], [variant="button"])) {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+@keyframes fz-skeleton-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes fz-skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.skeleton {
+    display: block;
+    width: 100%;
+
+    &--hidden {
+        display: none;
+    }
+}
+
+.skeleton__bones {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fz-skeleton-gap, 0.55rem);
+    width: 100%;
+}
+
+.skeleton__bone {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--fz-skeleton-bg, #e5e7eb);
+    border-radius: var(--fz-skeleton-border-radius, 4px);
+}
+
+// Effects
+.skeleton[data-effect="shimmer"] .skeleton__bone {
+    background-image: linear-gradient(
+        90deg,
+        var(--fz-skeleton-bg, #e5e7eb) 25%,
+        var(--fz-skeleton-sheen, #f3f4f6) 50%,
+        var(--fz-skeleton-bg, #e5e7eb) 75%
+    );
+    background-size: 200% 100%;
+    animation: fz-skeleton-shimmer var(--fz-skeleton-speed, 1.6s) linear infinite;
+}
+
+.skeleton[data-effect="pulse"] .skeleton__bone {
+    animation: fz-skeleton-pulse var(--fz-skeleton-speed, 1.5s) ease-in-out infinite;
+}
+
+// Variants / Shapes
+.skeleton[data-variant="text"] .skeleton__bone {
+    width: var(--fz-skeleton-width, 100%);
+    height: var(--fz-skeleton-line-height, 0.9rem);
+
+    &:not(:only-child):last-child {
+        width: var(--fz-skeleton-last-line-width, 65%);
+    }
+}
+
+.skeleton[data-variant="rect"] .skeleton__bone {
+    width: var(--fz-skeleton-width, 100%);
+    height: var(--fz-skeleton-height, 120px);
+    aspect-ratio: var(--fz-skeleton-aspect-ratio, auto);
+}
+
+.skeleton[data-variant="circle"] .skeleton__bone {
+    width: var(--fz-skeleton-width, var(--fz-skeleton-avatar-size, 40px));
+    height: var(--fz-skeleton-height, var(--fz-skeleton-avatar-size, 40px));
+    border-radius: 50%;
+}
+
+.skeleton[data-variant="button"] .skeleton__bone {
+    width: var(--fz-skeleton-width, 96px);
+    height: var(--fz-skeleton-height, var(--fz-skeleton-button-height, 34px));
+    border-radius: var(--fz-skeleton-border-radius, 3px);
+}
+
+.skeleton__content {
+    display: block;
+
+    &--hidden {
+        display: none;
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton[data-effect="shimmer"] .skeleton__bone,
+    .skeleton[data-effect="pulse"] .skeleton__bone {
+        animation: none;
+        background-image: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .skeleton__bone {
+        border: 1px solid GrayText;
+    }
+}

@@ -1,0 +1,63 @@
+<div class="component-header">
+    <h2>Tooltips &amp; Popovers</h2>
+    <p>Directional tooltips for concise contextual hints and rich interactive popovers for inline forms, details, and confirmations.</p>
+</div>
+
+<section class="component">
+    <div class="variant">
+        <h3>Tooltips (<code>&lt;fz-tooltip&gt;</code>)</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1rem 0;">
+            <fz-tooltip content="Tooltip on top" top>
+                <button type="button" class="button">Top</button>
+            </fz-tooltip>
+            <fz-tooltip content="Tooltip on bottom" bottom>
+                <button type="button" class="button">Bottom</button>
+            </fz-tooltip>
+            <fz-tooltip content="Tooltip on left" left>
+                <button type="button" class="button">Left</button>
+            </fz-tooltip>
+            <fz-tooltip content="Tooltip on right" right>
+                <button type="button" class="button">Right</button>
+            </fz-tooltip>
+            <fz-tooltip content="Light themed tooltip" light bottom>
+                <button type="button" class="button">Light</button>
+            </fz-tooltip>
+            <fz-tooltip content="Success feedback hint" success>
+                <button type="button" class="button green">Success</button>
+            </fz-tooltip>
+            <fz-tooltip content="Click again or press Esc to close" trigger="click" purple>
+                <button type="button" class="button purple">Click Trigger</button>
+            </fz-tooltip>
+            <span class="fz-tooltip" data-tooltip="Pure CSS tooltip" tabindex="0">
+                <button type="button" class="button small">Pure CSS</button>
+            </span>
+        </div>
+    </div>
+
+    <div class="variant">
+        <h3>Popovers (<code>&lt;fz-popover&gt;</code>)</h3>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding: 1rem 0;">
+            <fz-popover heading="Quick Info" closable placement="bottom-start">
+                <button slot="trigger" type="button" class="button blue">Bottom Start</button>
+                <p>Popovers support rich HTML content, optional headers, close buttons, and footer actions.</p>
+                <div slot="footer">
+                    <button type="button" class="button small blue" data-popover-close>Got it</button>
+                </div>
+            </fz-popover>
+
+            <fz-popover heading="Delete Item?" color="red" placement="top" closable>
+                <button slot="trigger" type="button" class="button red">Top Confirm</button>
+                <p>Are you sure you want to remove this entry?</p>
+                <div slot="footer">
+                    <button type="button" class="button small" data-popover-close>Cancel</button>
+                    <button type="button" class="button small red" data-popover-close onclick="fzui.notify?.error('Item deleted')">Delete</button>
+                </div>
+            </fz-popover>
+
+            <fz-popover heading="Profile Summary" placement="right" color="purple" curved layer="3">
+                <button slot="trigger" type="button" class="button purple">Right Placement</button>
+                <p>Click outside or press <kbd>Escape</kbd> to dismiss this popover and return focus to its trigger.</p>
+            </fz-popover>
+        </div>
+    </div>
+</section>
