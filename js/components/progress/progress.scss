@@ -80,7 +80,7 @@
     width: 0%;
     background-color: var(--fz-progress-buffer-bg, rgba(33, 173, 211, 0.28));
     border-radius: inherit;
-    transition: width 0.25s ease;
+    transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .progress__bar {
@@ -99,7 +99,7 @@
     line-height: 1;
     white-space: nowrap;
     overflow: hidden;
-    transition: width 0.25s ease;
+    transition: width 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .progress__inside-value {

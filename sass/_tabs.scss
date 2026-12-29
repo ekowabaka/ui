@@ -172,6 +172,7 @@ fz-tabs {
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
     &:hover:not(:disabled):not([aria-disabled="true"]) {
       color: var(--fz-tabs-tab-hover-color);
@@ -314,6 +315,12 @@ fz-tabs {
         padding: 0.25rem 0;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-tabs__tab {
+    transition: none;
   }
 }
 

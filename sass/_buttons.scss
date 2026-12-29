@@ -62,6 +62,7 @@
   @include button-shadow($color);
   display: inline-block;
   box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 @mixin button-outline($color) {
@@ -201,5 +202,11 @@
 
   &--mega {
     @include button-size-vars(sizes.$mega-font-size, sizes.$mega-vertical-padding, sizes.$mega-horizontal-padding);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .button, :where(.form-submit-area) input:where([type="submit"])) {
+    transition: none;
   }
 }

@@ -20,17 +20,16 @@
     align-items: center;
     gap: 0.25rem;
     min-height: var(--fz-combobox-height, 34px);
-    padding: 3px 6px;
+    padding: 2px 5px;
     background-color: var(--fz-combobox-bg, #ffffff);
     border: 1px solid var(--fz-combobox-border-color, #dbdbdb);
     border-radius: var(--fz-combobox-border-radius, 3px);
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--fz-combobox-control-shadow, inset 1px 1px 3px rgba(143, 143, 143, 0.2));
     cursor: text;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.15s ease;
 
     &:focus-within {
-        border-color: var(--fz-combobox-focus-color, #21add3);
-        box-shadow: 0 0 0 2px var(--fz-combobox-focus-ring, rgba(33, 173, 211, 0.2));
+        border-color: var(--fz-combobox-focus-border-color, #6cd0ec);
     }
 }
 

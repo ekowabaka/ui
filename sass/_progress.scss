@@ -171,7 +171,7 @@ fz-progress {
     font-size: var(--fz-progress-inside-font-size);
     font-weight: 600;
     line-height: 1;
-    transition: width 0.25s ease;
+    transition: width 0.25s ease, background-color 0.25s ease, color 0.25s ease;
   }
 
   &:is(.fz-progress--striped, .striped, [striped]) .fz-progress__bar {

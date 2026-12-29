@@ -229,6 +229,7 @@
     cursor: pointer;
     color: var(--fz-popover-close-color, #6d6d6d);
     line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
         background-color: rgba(0, 0, 0, 0.06);
@@ -272,7 +273,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .popover__panel {
+    .popover__panel,
+    .popover__close {
         transition: none;
     }
 }

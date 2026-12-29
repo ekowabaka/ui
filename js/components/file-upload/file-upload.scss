@@ -188,10 +188,18 @@
     border-radius: 3px;
     cursor: pointer;
     flex-shrink: 0;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
     &:hover {
         color: #dc2626;
         background-color: #fee2e2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .upload__dropzone,
+    .upload__remove {
+        transition: none;
     }
 }
 

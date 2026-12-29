@@ -134,6 +134,10 @@ $table-radii: map.remove(modifiers.$corner-radii, 'circle');
   }
 
   &:is(.fz-table--hover, .hover, [hover]) {
+    tbody > tr > td {
+      transition: background-color 0.15s ease;
+    }
+
     tbody > tr:hover > td {
       background-color: var(--fz-table-hover-bg);
     }
@@ -170,5 +174,11 @@ $table-radii: map.remove(modifiers.$corner-radii, 'circle');
       --fz-table-hover-bg: #{rgba($color-val, 0.08)};
       --fz-table-stripe-bg: #{rgba($color-val, 0.06)};
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(table.fz-table, .fz-table):is(.fz-table--hover, .hover, [hover]) tbody > tr > td {
+    transition: none;
   }
 }

@@ -115,12 +115,11 @@
 
                 <div class="form-element">
                     <label>Selection</label>
-                    <select>
-                        <option></option>
-                        <option>Option 1</option>
-                        <option>Option 2</option>
-                        <option>Option 3</option>
-                    </select>
+                    <fz-combobox name="selection" clearable placeholder="Select an option...">
+                        <option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>
+                    </fz-combobox>
                 </div>
 
                 <div class="form-element form-error">
@@ -176,7 +175,7 @@
                         </div>
                     </div>
                     <div class="form-element">
-                        <label for="check_1_{{id}}">Take Out?</label><input type="checkbox" name="check_1" id="check_1_{{id}}" />
+                        <label for="check_1_{{id}}">Take Out?</label><fz-switch name="check_1" id="check_1_{{id}}"></fz-switch>
                     </div>
                     <div class="form-element">
                         <label>Custom Input Wrapper</label>
@@ -189,33 +188,33 @@
                     <legend>Multiple Elements</legend>
                     <div class="form-element elements-inline">
                         <label>Bank</label>
-                        <select>
-                            <option>Bank 1</option>
-                            <option>Bank 2</option>
-                            <option>Bank 3</option>
-                        </select>
+                        <fz-combobox name="bank" placeholder="Select bank...">
+                            <option value="bank-1" selected>Bank 1</option>
+                            <option value="bank-2">Bank 2</option>
+                            <option value="bank-3">Bank 3</option>
+                        </fz-combobox>
                         <label>Branch</label>
-                        <select>
-                            <option>Branch 1</option>
-                            <option>Branch 2</option>
-                            <option>Branch 3</option>
-                        </select>
+                        <fz-combobox name="branch" placeholder="Select branch...">
+                            <option value="branch-1" selected>Branch 1</option>
+                            <option value="branch-2">Branch 2</option>
+                            <option value="branch-3">Branch 3</option>
+                        </fz-combobox>
                         <label>Number</label>
                         <input type='text' />
                     </div>
                     <div class="form-element elements-inline form-error">
                         <label>Bank</label>
-                        <select>
-                            <option>Bank 1</option>
-                            <option>Bank 2</option>
-                            <option>Bank 3</option>
-                        </select>
+                        <fz-combobox name="bank_error" placeholder="Select bank...">
+                            <option value="bank-1" selected>Bank 1</option>
+                            <option value="bank-2">Bank 2</option>
+                            <option value="bank-3">Bank 3</option>
+                        </fz-combobox>
                         <label>Branch</label>
-                        <select>
-                            <option>Branch 1</option>
-                            <option>Branch 2</option>
-                            <option>Branch 3</option>
-                        </select>
+                        <fz-combobox name="branch_error" placeholder="Select branch...">
+                            <option value="branch-1" selected>Branch 1</option>
+                            <option value="branch-2">Branch 2</option>
+                            <option value="branch-3">Branch 3</option>
+                        </fz-combobox>
                         <label>Number</label>
                         <input type='text' />
                         <ul>

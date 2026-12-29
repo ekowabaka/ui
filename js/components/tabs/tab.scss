@@ -18,6 +18,7 @@
     border: 1px solid transparent;
     border-radius: var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px) 0 0;
     white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
     &:focus-visible {
         outline: 2px solid var(--fz-tabs-focus-color, #21add3);
@@ -203,6 +204,13 @@
     :host([data-variant="pills"][data-orientation="vertical"]:is([active], [aria-selected="true"])) {
         background-color: var(--fz-tabs-pill-active-bg, #21add3);
         color: var(--fz-tabs-pill-active-color, #ffffff);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host,
+    .tab__close {
+        transition: none;
     }
 }
 

@@ -73,7 +73,6 @@ $drawer-classifications: (
     @if $color-name != 'white' {
       &:is(.fz-drawer--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
         --fz-drawer-accent-color: #{$color-val};
-        --fz-drawer-accent-bar: 3px solid #{$color-val};
         --fz-drawer-focus-color: #{$color-val};
         --fz-drawer-icon-color: #{$color-val};
         --fz-drawer-header-bg: #{rgba($color-val, 0.06)};

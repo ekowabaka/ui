@@ -98,7 +98,6 @@ $dialog-classifications: (
     @if $color-name != 'white' {
       &:is(.fz-dialog--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
         --fz-dialog-accent-color: #{$color-val};
-        --fz-dialog-accent-bar: 3px solid #{$color-val};
         --fz-dialog-focus-color: #{$color-val};
         --fz-dialog-icon-color: #{$color-val};
         --fz-dialog-header-bg: #{rgba($color-val, 0.06)};
@@ -108,26 +107,6 @@ $dialog-classifications: (
 }
 
 // Pure CSS native <dialog class="fz-dialog">
-@keyframes fz-css-dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fz-css-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 dialog.fz-dialog {
   display: flex;
   flex-direction: column;
@@ -147,22 +126,44 @@ dialog.fz-dialog {
   font-size: var(--fz-dialog-font-size);
   line-height: var(--fz-dialog-line-height);
   box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    overlay 0.18s ease allow-discrete,
+    display 0.18s ease allow-discrete;
 
   &:not([open]) {
     display: none;
   }
 
   &[open] {
-    animation: fz-css-dialog-in 0.18s ease-out;
+    opacity: 1;
+    transform: translateY(0) scale(1);
 
     &::backdrop {
-      animation: fz-css-backdrop-in 0.18s ease-out;
+      opacity: 1;
+    }
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+
+      &::backdrop {
+        opacity: 0;
+      }
     }
   }
 
   &::backdrop {
     background: var(--fz-dialog-backdrop);
     backdrop-filter: var(--fz-dialog-backdrop-filter);
+    opacity: 0;
+    transition:
+      opacity 0.18s ease,
+      overlay 0.18s ease allow-discrete,
+      display 0.18s ease allow-discrete;
   }
 
   &:is(.fz-dialog--top, .top, [top], [placement="top"]) {
@@ -256,9 +257,10 @@ html:has(dialog.fz-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  dialog.fz-dialog[open],
-  dialog.fz-dialog[open]::backdrop {
-    animation: none;
+  dialog.fz-dialog,
+  dialog.fz-dialog::backdrop,
+  .fz-dialog__close {
+    transition: none;
   }
 }
 

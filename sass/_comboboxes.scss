@@ -6,15 +6,16 @@
 
 :is(fz-combobox, .fz-combobox) {
   box-sizing: border-box;
-  --fz-combobox-height: #{sizes.$normal-control-height};
-  --fz-combobox-font-size: #{sizes.$normal-font-size};
+  --fz-combobox-height: var(--fz-form-control-height, #{sizes.$normal-control-height});
+  --fz-combobox-font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
   --fz-combobox-bg: #{colors.$white};
   --fz-combobox-border-color: #{colors.$gray-5};
   --fz-combobox-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+  --fz-combobox-control-shadow: inset 1px 1px 3px #{rgba(color.adjust(colors.$gray-5, $lightness: -30%), 0.2)};
   --fz-combobox-box-shadow: #{modifiers.layer('2')};
   --fz-combobox-text-color: #{colors.$gray-0};
-  --fz-combobox-focus-color: #{colors.$blue};
-  --fz-combobox-focus-ring: #{rgba(colors.$blue, 0.2)};
+  --fz-combobox-focus-color: var(--fz-form-control-color, #{colors.$blue});
+  --fz-combobox-focus-border-color: var(--fz-form-focus-border, #{colors.$light-blue});
   --fz-combobox-hover-bg: #{rgba(colors.$blue, 0.12)};
   --fz-combobox-hover-color: #{color.adjust(colors.$blue, $lightness: -25%)};
   --fz-combobox-active-color: #{color.adjust(colors.$blue, $lightness: -25%)};
@@ -60,19 +61,19 @@
   &:is(.form-error, .error, [error]) {
     --fz-combobox-border-color: #{colors.$light-red};
     --fz-combobox-focus-color: #{colors.$red};
-    --fz-combobox-focus-ring: #{rgba(colors.$red, 0.2)};
+    --fz-combobox-focus-border-color: #{colors.$red};
   }
 
   &:is(.form-warning, .warning, [warning]) {
     --fz-combobox-border-color: #{colors.$light-yellow};
     --fz-combobox-focus-color: #{colors.$yellow};
-    --fz-combobox-focus-ring: #{rgba(colors.$yellow, 0.25)};
+    --fz-combobox-focus-border-color: #{colors.$yellow};
   }
 
   &:is(.form-success, .success, [success]) {
     --fz-combobox-border-color: #{colors.$light-green};
     --fz-combobox-focus-color: #{colors.$green};
-    --fz-combobox-focus-ring: #{rgba(colors.$green, 0.2)};
+    --fz-combobox-focus-border-color: #{colors.$green};
   }
 
   // Color modifiers (excluding white)
@@ -80,7 +81,7 @@
     @if $color-name != 'white' {
       &:is(.fz-combobox--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
         --fz-combobox-focus-color: #{$color-val};
-        --fz-combobox-focus-ring: #{rgba($color-val, 0.2)};
+        --fz-combobox-focus-border-color: #{colors.light-shade($color-val)};
         --fz-combobox-hover-bg: #{rgba($color-val, 0.12)};
         --fz-combobox-hover-color: #{$color-val};
         --fz-combobox-active-color: #{$color-val};

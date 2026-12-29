@@ -44,6 +44,9 @@ export class DialogComponent extends HTMLElement {
     #iconSlot;
     #footerSlot;
     #isSyncingOpen = false;
+    #isClosing = false;
+    #closeTimer = null;
+    #pendingCloseReturnValue = undefined;
     #pointerDownOnBackdrop = false;
     #lastCloseReason = 'api';
 
@@ -168,6 +171,7 @@ export class DialogComponent extends HTMLElement {
         });
 
         this.#dialog.addEventListener('close', () => {
+            this.#clearClosingState();
             this.#isSyncingOpen = true;
             this.removeAttribute('open');
             this.#isSyncingOpen = false;
@@ -183,6 +187,12 @@ export class DialogComponent extends HTMLElement {
                     reason
                 }
             }));
+        });
+
+        this.#dialog.addEventListener('animationend', (event) => {
+            if (event.target === this.#dialog && event.animationName === 'fz-dialog-out' && this.#isClosing) {
+                this.#finishClose();
+            }
         });
 
         this.#surface.addEventListener('animationend', (event) => {
@@ -263,6 +273,7 @@ export class DialogComponent extends HTMLElement {
     disconnectedCallback() {
         this.removeEventListener('click', this.#onHostClick);
         this.removeEventListener('submit', this.#onHostSubmit);
+        this.#clearClosingState();
         if (this.#dialog.open) {
             this.#dialog.close();
         }
@@ -287,6 +298,10 @@ export class DialogComponent extends HTMLElement {
     }
 
     showModal() {
+        if (this.#isClosing) {
+            this.#clearClosingState();
+            return;
+        }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
             this.#isSyncingOpen = true;
@@ -305,6 +320,10 @@ export class DialogComponent extends HTMLElement {
     }
 
     show() {
+        if (this.#isClosing) {
+            this.#clearClosingState();
+            return;
+        }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
             this.#isSyncingOpen = true;
@@ -327,7 +346,7 @@ export class DialogComponent extends HTMLElement {
     }
 
     close(returnValue, reason = 'api') {
-        if (!this.#dialog.open) return;
+        if (!this.#dialog.open || this.#isClosing) return;
         const resolvedValue = returnValue !== undefined ? returnValue : this.#dialog.returnValue;
         const beforeCloseEvent = new CustomEvent('before-close', {
             bubbles: true,
@@ -339,7 +358,40 @@ export class DialogComponent extends HTMLElement {
         if (beforeCloseEvent.defaultPrevented) return;
 
         this.#lastCloseReason = reason;
-        this.#dialog.close(returnValue !== undefined ? String(returnValue) : undefined);
+        this.#pendingCloseReturnValue = returnValue !== undefined ? String(returnValue) : undefined;
+
+        const prefersReducedMotion = typeof window !== 'undefined'
+            && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            this.#finishClose();
+            return;
+        }
+
+        this.#isClosing = true;
+        this.#dialog.classList.add('dialog--closing');
+        this.#closeTimer = setTimeout(() => {
+            if (this.#isClosing) {
+                this.#finishClose();
+            }
+        }, 220);
+    }
+
+    #finishClose() {
+        const value = this.#pendingCloseReturnValue;
+        this.#clearClosingState();
+        if (this.#dialog.open) {
+            this.#dialog.close(value);
+        }
+    }
+
+    #clearClosingState() {
+        if (this.#closeTimer !== null) {
+            clearTimeout(this.#closeTimer);
+            this.#closeTimer = null;
+        }
+        this.#isClosing = false;
+        this.#pendingCloseReturnValue = undefined;
+        this.#dialog.classList.remove('dialog--closing');
     }
 
     toggle() {

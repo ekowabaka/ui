@@ -17,12 +17,32 @@
     }
 }
 
+@keyframes fz-dialog-out {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+}
+
 @keyframes fz-backdrop-in {
     from {
         opacity: 0;
     }
     to {
         opacity: 1;
+    }
+}
+
+@keyframes fz-backdrop-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
     }
 }
 
@@ -59,6 +79,15 @@ dialog.dialog {
 
         &::backdrop {
             animation: fz-backdrop-in 0.18s ease-out;
+        }
+    }
+
+    &.dialog--closing {
+        animation: fz-dialog-out 0.16s ease-in forwards;
+        pointer-events: none;
+
+        &::backdrop {
+            animation: fz-backdrop-out 0.16s ease-in forwards;
         }
     }
 
@@ -258,8 +287,14 @@ dialog.dialog {
 @media (prefers-reduced-motion: reduce) {
     dialog.dialog[open],
     dialog.dialog[open]::backdrop,
+    dialog.dialog.dialog--closing,
+    dialog.dialog.dialog--closing::backdrop,
     .dialog__surface.dialog--shake {
         animation: none;
+    }
+
+    .dialog__close {
+        transition: none;
     }
 }
 

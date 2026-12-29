@@ -171,7 +171,7 @@ $classifications: (
   box-sizing: border-box;
   position: relative;
   z-index: var(--callout-z-index, 1000);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
   &__icon {
     flex-shrink: 0;
@@ -179,6 +179,7 @@ $classifications: (
     align-items: center;
     justify-content: center;
     align-self: center;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
     color: var(--callout-icon-color);
     font-size: 1.25em;
     line-height: 1;
@@ -225,6 +226,7 @@ $classifications: (
     align-items: center;
     justify-content: center;
     align-self: center;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
     gap: 0.5em;
     flex-shrink: 0;
     margin-left: auto;
@@ -243,6 +245,7 @@ $classifications: (
     align-items: center;
     justify-content: center;
     align-self: center;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
 
     &:hover {
       opacity: 1;

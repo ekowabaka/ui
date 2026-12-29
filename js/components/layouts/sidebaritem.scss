@@ -119,7 +119,7 @@
 // Label width, opacity and icon size are transitioned so the change from full
 // to compact is gradual rather than a sudden jump.
 .sidebar-item {
-  transition: gap 0.25s ease, padding 0.25s ease;
+  transition: gap 0.25s ease, padding 0.25s ease, background-color 0.15s ease, color 0.15s ease;
 
   slot:not([name]) {
     max-width: 240px;
