@@ -1,12 +1,16 @@
 :host {
   display: block;
-  height: 100%;
+  block-size: 100%;
+}
+
+:host([hidden]) {
+  display: none;
 }
 
 #wrapper {
   box-sizing: border-box;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   display: grid;
   grid-template-columns: var(--fz-app-frame-sidebar-width, 280px) minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -14,17 +18,14 @@
     "header header"
     "sidebar main"
     "footer footer";
-  // Positioned so the off-canvas sidebar can be placed within the grid area.
   position: relative;
   transition: grid-template-columns 0.25s ease;
 
-  // Medium viewports: shrink the sidebar column to fit icon-only items.
-  @media (max-width: 1024px) {
+  @media (width <= 1024px) {
     grid-template-columns: var(--fz-app-frame-sidebar-collapsed-width, 64px) minmax(0, 1fr);
   }
 
-  // Small viewports: a single column with the sidebar as an off-canvas drawer.
-  @media (max-width: 600px) {
+  @media (width <= 600px) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "header"
@@ -37,7 +38,9 @@
   display: none;
   align-items: center;
   justify-content: center;
-  margin: 5px 0;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  margin-block: 5px;
   padding: 4px;
   border: 0;
   border-radius: 5px;
@@ -46,10 +49,15 @@
   cursor: pointer;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.08);
+    background: var(--fz-surface-hover, rgba(0, 0, 0, 0.08));
   }
 
-  @media (max-width: 600px) {
+  &:focus-visible {
+    outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+    outline-offset: 2px;
+  }
+
+  @media (width <= 600px) {
     display: inline-flex;
   }
 }
@@ -64,23 +72,23 @@ header {
   display: flex;
   align-items: center;
   gap: 5px;
-  width: 100%;
-  height: 64px;
-  padding-left: 10px;
-  padding-right: 10px;
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding-inline: 10px;
   position: relative;
   z-index: 10;
 
   slot[name="logo"] {
     display: inline-flex;
     align-items: center;
-    height: 100%;
+    block-size: 100%;
     box-sizing: border-box;
     padding: 8px 5px;
 
     &::slotted(img) {
-      height: 100%;
-      width: auto;
+      block-size: 100%;
+      max-block-size: 48px;
+      inline-size: auto;
       object-fit: contain;
       box-sizing: border-box;
     }
@@ -88,8 +96,8 @@ header {
     &::slotted(*) {
       display: inline-flex;
       align-items: center;
-      height: 100%;
-      max-height: 100%;
+      block-size: 100%;
+      max-block-size: 100%;
       box-sizing: border-box;
     }
   }
@@ -106,31 +114,27 @@ header {
 
 aside {
   grid-area: sidebar;
-  min-width: 0;
+  min-inline-size: 0;
   overflow-y: auto;
   overflow-x: hidden;
 
-  @media (max-width: 600px) {
-    // Placed over the main area; absolutely positioned items use the grid area
-    // as their containing block, so the drawer sits below the header.
+  @media (width <= 600px) {
     grid-area: main;
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    inset-block: 0;
+    inset-inline-start: 0;
     z-index: 2;
-    width: var(--fz-app-frame-drawer-width, 280px);
-    max-width: 85%;
-    background: var(--fz-app-frame-drawer-bg, #fff);
+    inline-size: var(--fz-app-frame-drawer-width, 280px);
+    max-inline-size: 85%;
+    background: var(--fz-app-frame-drawer-bg, var(--fz-surface-elevated, #ffffff));
     transform: translateX(-100%);
     visibility: hidden;
-    // Delay hiding until the slide-out has finished.
     transition: transform 0.25s ease, visibility 0s linear 0.25s, box-shadow 0.25s ease;
   }
 }
 
 :host([open]) aside {
-  @media (max-width: 600px) {
+  @media (width <= 600px) {
     transform: translateX(0);
     visibility: visible;
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.25);
@@ -138,14 +142,14 @@ aside {
   }
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .backdrop {
     display: block;
     grid-area: main;
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--fz-backdrop, rgba(0, 0, 0, 0.35));
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
@@ -161,13 +165,19 @@ aside {
   #wrapper,
   aside,
   .backdrop {
-    transition: none !important;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  aside {
+    border-inline-end: 1px solid CanvasText;
   }
 }
 
 main {
   grid-area: main;
-  min-width: 0;
+  min-inline-size: 0;
   overflow: auto;
 }
 

@@ -3,118 +3,182 @@
 @use 'modifiers';
 
 $drawer-classifications: (
-  'info': colors.$blue,
-  'success': colors.$green,
-  'warning': colors.$yellow,
-  'error': colors.$red,
-  'danger': colors.$red,
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+  'danger': 'red',
 );
 
-:is(fz-drawer, dialog.fz-drawer, .fz-drawer) {
-  --fz-drawer-size: 420px;
-  --fz-drawer-bg: #{colors.$white};
-  --fz-drawer-border-color: #{colors.$gray-5};
-  --fz-drawer-divider-color: #{color.adjust(colors.$gray-5, $lightness: 6%)};
-  --fz-drawer-accent-color: #{colors.$blue};
-  --fz-drawer-accent-bar: 1px solid var(--fz-drawer-border-color);
-  --fz-drawer-header-bg: transparent;
-  --fz-drawer-footer-bg: #f8fafc;
-  --fz-drawer-title-color: #{colors.$gray-0};
-  --fz-drawer-body-color: #{colors.$gray-1};
-  --fz-drawer-close-color: #{colors.$gray-2};
-  --fz-drawer-focus-color: #{colors.$blue};
-  --fz-drawer-icon-color: var(--fz-drawer-accent-color);
-  --fz-drawer-box-shadow: #{modifiers.layer('3')};
-  --fz-drawer-backdrop: rgba(15, 23, 42, 0.55);
-  --fz-drawer-backdrop-filter: blur(2px);
-  --fz-drawer-font-size: 0.95rem;
-  --fz-drawer-title-font-size: 1.125rem;
-
-  // Size modifiers
-  &:is(.fz-drawer--small, .small, [small], [size="small"]) {
-    --fz-drawer-size: 320px;
-  }
-
-  &:is(.fz-drawer--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-drawer, dialog.fz-drawer, .fz-drawer) {
     --fz-drawer-size: 420px;
-  }
+    --fz-drawer-bg: var(--fz-surface-elevated, #{colors.$white});
+    --fz-drawer-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --fz-drawer-divider-color: var(--fz-divider, #e5e7eb);
+    --fz-drawer-accent-color: var(--fz-accent, #{colors.$blue});
+    --fz-drawer-accent-bar: 1px solid var(--fz-drawer-border-color);
+    --fz-drawer-header-bg: transparent;
+    --fz-drawer-footer-bg: var(--fz-surface-subtle, #f8fafc);
+    --fz-drawer-title-color: var(--fz-text, #{colors.$gray-0});
+    --fz-drawer-body-color: var(--fz-text, #{colors.$gray-1});
+    --fz-drawer-close-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-drawer-focus-color: var(--fz-focus-ring, #{colors.$blue});
+    --fz-drawer-icon-color: var(--fz-drawer-accent-color);
+    --fz-drawer-box-shadow: #{modifiers.layer('3')};
+    --fz-drawer-backdrop: var(--fz-backdrop, rgba(15, 23, 42, 0.55));
+    --fz-drawer-backdrop-filter: blur(2px);
+    --fz-drawer-font-size: 0.95rem;
+    --fz-drawer-title-font-size: 1.125rem;
 
-  &:is(.fz-drawer--large, .large, [large], [size="large"]) {
-    --fz-drawer-size: 560px;
-  }
-
-  &:is(.fz-drawer--mega, .mega, [mega], [size="mega"]) {
-    --fz-drawer-size: 720px;
-  }
-
-  &:is(.fz-drawer--full, .fz-drawer--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
-    --fz-drawer-size: 100vw;
-  }
-
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-drawer--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-drawer-box-shadow: #{modifiers.layer($layer)};
+    // Size modifiers
+    &:is(.fz-drawer--small, .small, [small], [size="small"]) {
+      --fz-drawer-size: 320px;
     }
-  }
 
-  // Classifications
-  @each $name, $color-val in $drawer-classifications {
-    &:is(.fz-drawer--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-drawer-accent-color: #{$color-val};
-      --fz-drawer-accent-bar: 3px solid #{$color-val};
-      --fz-drawer-focus-color: #{$color-val};
-      --fz-drawer-icon-color: #{$color-val};
+    &:is(.fz-drawer--normal, .normal, [normal], [size="normal"]) {
+      --fz-drawer-size: 420px;
     }
-  }
 
-  // Colors (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-drawer--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-drawer-accent-color: #{$color-val};
-        --fz-drawer-focus-color: #{$color-val};
-        --fz-drawer-icon-color: #{$color-val};
-        --fz-drawer-header-bg: #{rgba($color-val, 0.06)};
+    &:is(.fz-drawer--large, .large, [large], [size="large"]) {
+      --fz-drawer-size: 560px;
+    }
+
+    &:is(.fz-drawer--mega, .mega, [mega], [size="mega"]) {
+      --fz-drawer-size: 720px;
+    }
+
+    &:is(.fz-drawer--full, .fz-drawer--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
+      --fz-drawer-size: 100dvw;
+    }
+
+    // Layer modifiers
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-drawer--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-drawer-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    // Classifications
+    @each $name, $color-name in $drawer-classifications {
+      &:is(.fz-drawer--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-drawer-accent-color: #{colors.adaptive($color-name)};
+        --fz-drawer-accent-bar: 3px solid #{colors.adaptive($color-name)};
+        --fz-drawer-focus-color: #{colors.adaptive($color-name)};
+        --fz-drawer-icon-color: #{colors.adaptive($color-name)};
+      }
+    }
+
+    // Colors (excluding white)
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-drawer--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-drawer-accent-color: #{colors.adaptive($color-name)};
+          --fz-drawer-focus-color: #{colors.adaptive($color-name)};
+          --fz-drawer-icon-color: #{colors.adaptive($color-name)};
+          --fz-drawer-header-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, transparent);
+        }
       }
     }
   }
-}
 
-// Pure CSS native <dialog class="fz-drawer">
-dialog.fz-drawer {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  margin: 0 0 0 auto;
-  width: var(--fz-drawer-size);
-  max-width: 100vw;
-  height: 100dvh;
-  max-height: 100dvh;
-  border: none;
-  border-left: var(--fz-drawer-accent-bar);
-  background-color: var(--fz-drawer-bg);
-  color: var(--fz-drawer-body-color);
-  box-shadow: var(--fz-drawer-box-shadow);
-  overflow: hidden;
+  // Pure CSS native <dialog class="fz-drawer">
+  dialog.fz-drawer {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0 0 0 auto;
+    inline-size: var(--fz-drawer-size);
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    border: none;
+    border-inline-start: var(--fz-drawer-accent-bar);
+    background-color: var(--fz-drawer-bg);
+    color: var(--fz-drawer-body-color);
+    box-shadow: var(--fz-drawer-box-shadow);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, overlay, display;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
 
-  &:not([open]) {
-    display: none;
+    &:not([open]) {
+      display: none;
+    }
+
+    &:modal {
+      overscroll-behavior: contain;
+    }
+
+    &[open] {
+      opacity: 1;
+
+      &::backdrop {
+        opacity: 1;
+      }
+
+      @starting-style {
+        opacity: 0;
+
+        &::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+
+    &::backdrop {
+      background: var(--fz-drawer-backdrop);
+      backdrop-filter: var(--fz-drawer-backdrop-filter);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      opacity: 0;
+      transition-property: opacity, overlay, display;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    &:is(.fz-drawer--left, .left, [left], [placement="left"]) {
+      margin: 0 auto 0 0;
+      border-inline-start: none;
+      border-inline-end: var(--fz-drawer-accent-bar);
+    }
   }
 
-  &::backdrop {
-    background: var(--fz-drawer-backdrop);
-    backdrop-filter: var(--fz-drawer-backdrop-filter);
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.fz-drawer {
+      transform: translateX(100%);
+
+      &:is(.fz-drawer--left, .left, [left], [placement="left"]) {
+        transform: translateX(-100%);
+      }
+    }
+
+    dialog.fz-drawer[open] {
+      transform: translateX(0);
+
+      @starting-style {
+        transform: translateX(100%);
+
+        &:is(.fz-drawer--left, .left, [left], [placement="left"]) {
+          transform: translateX(-100%);
+        }
+      }
+    }
   }
 
-  &:is(.fz-drawer--left, .left, [left], [placement="left"]) {
-    margin: 0 auto 0 0;
-    border-left: none;
-    border-right: var(--fz-drawer-accent-bar);
+  @media (prefers-reduced-motion: reduce) {
+    dialog.fz-drawer,
+    dialog.fz-drawer::backdrop {
+      transition-duration: 0.08s;
+    }
   }
-}
 
-html:has(fz-drawer[open]:not([non-modal])),
-html:has(dialog.fz-drawer[open]) {
-  overflow: hidden;
+  @media (forced-colors: active) {
+    dialog.fz-drawer {
+      border: 1px solid CanvasText;
+    }
+  }
 }

@@ -1,6 +1,24 @@
 import style from './badge.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
 
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <span class="badge" part="badge">
+        <span class="badge__dot" part="dot" aria-hidden="true"></span>
+        <span class="badge__icon badge__icon--empty" part="icon">
+            <slot name="icon"></slot>
+        </span>
+        <span class="badge__label" part="label">
+            <span class="badge__value" part="value"></span>
+            <slot></slot>
+        </span>
+        <button type="button" class="badge__close" part="close" aria-label="Remove">
+            ${CLOSE_ICON}
+        </button>
+    </span>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -38,30 +56,19 @@ export class BadgeComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <span class="badge" part="badge">
-                <span class="badge__dot" part="dot" aria-hidden="true"></span>
-                <span class="badge__icon badge__icon--empty" part="icon">
-                    <slot name="icon"></slot>
-                </span>
-                <span class="badge__label" part="label">
-                    <span class="badge__value" part="value"></span>
-                    <slot></slot>
-                </span>
-                <button type="button" class="badge__close" part="close" aria-label="Remove">
-                    ${CLOSE_ICON}
-                </button>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#badge = this.shadowRoot.querySelector('.badge');
-        this.#iconWrap = this.shadowRoot.querySelector('.badge__icon');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#labelWrap = this.shadowRoot.querySelector('.badge__label');
-        this.#valueEl = this.shadowRoot.querySelector('.badge__value');
-        this.#defaultSlot = this.shadowRoot.querySelector('slot:not([name])');
-        this.#closeBtn = this.shadowRoot.querySelector('.badge__close');
+        this.#badge = shadow.querySelector('.badge');
+        this.#iconWrap = shadow.querySelector('.badge__icon');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#labelWrap = shadow.querySelector('.badge__label');
+        this.#valueEl = shadow.querySelector('.badge__value');
+        this.#defaultSlot = shadow.querySelector('slot:not([name])');
+        this.#closeBtn = shadow.querySelector('.badge__close');
 
         this.#iconSlot.addEventListener('slotchange', () => this.#sync());
         this.#defaultSlot.addEventListener('slotchange', () => this.#sync());
@@ -130,7 +137,7 @@ export class BadgeComponent extends HTMLElement {
         this.#sync();
     }
 
-    dismiss() {
+    async dismiss() {
         const event = new CustomEvent('dismiss', {
             bubbles: true,
             composed: true,
@@ -142,19 +149,24 @@ export class BadgeComponent extends HTMLElement {
         const reduceMotion = typeof window !== 'undefined' &&
             window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-        if (reduceMotion) {
-            this.remove();
-            this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
-            return;
+        if (!reduceMotion && typeof this.animate === 'function') {
+            try {
+                const anim = this.animate(
+                    [
+                        { opacity: 1, transform: 'scale(1)' },
+                        { opacity: 0, transform: 'scale(0.92)' }
+                    ],
+                    { duration: 150, easing: 'ease-out', fill: 'forwards' }
+                );
+                await anim.finished;
+            } catch {
+                // ignore aborted animation
+            }
         }
 
-        this.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
-        this.style.opacity = '0';
-        this.style.transform = 'scale(0.92)';
-        setTimeout(() => {
-            this.remove();
-            this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
-        }, 150);
+        // Dispatch before removal so bubbling listeners still receive it
+        this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
+        this.remove();
     }
 
     close() {

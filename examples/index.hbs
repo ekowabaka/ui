@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
         <title>Fahodzi UI</title>
         <link rel="stylesheet" href="../dist/fzui.css" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
@@ -13,9 +14,22 @@
     </head>
     <body>
         <article>
-            <header>
+            <header class="demo-header">
                 <h1>Fahodzi UI</h1>
+                <div class="demo-theme-switch" role="group" aria-label="Color theme">
+                    <button type="button" class="button small outline" data-theme-choice="system">System</button>
+                    <button type="button" class="button small outline" data-theme-choice="light">Light</button>
+                    <button type="button" class="button small outline" data-theme-choice="dark">Dark</button>
+                </div>
             </header>
+            <script>
+                document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const choice = btn.dataset.themeChoice;
+                        document.documentElement.style.colorScheme = choice === 'system' ? 'light dark' : choice;
+                    });
+                });
+            </script>
             <p>A simple UI library for web components. See also the <a href="layouts.html">layouts example</a> and the <a href="forms.html">forms example</a>.</p>
             {{> colours }}
             {{> layout_utilities }}

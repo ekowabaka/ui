@@ -20,36 +20,46 @@ import { ComboboxComponent } from "./components/combobox/combobox.js";
 import { FileUploadComponent } from "./components/file-upload/file-upload.js";
 import { DrawerComponent } from "./components/drawer/drawer.js";
 import { SkeletonComponent } from "./components/skeleton/skeleton.js";
+import { ButtonGroupComponent } from "./components/button-group/button-group.js";
+import { enhanceFormValidation } from "./utils/form-validation.js";
+import { setSafeHTML } from "./utils/sanitize.js";
 
-export { CalloutComponent, NotificationComponent, notify, DialogComponent, dialog, BreadcrumbComponent, BreadcrumbItemComponent, TabsComponent, TabComponent, TabPanelComponent, BadgeComponent, PaginationComponent, SwitchComponent, SpinnerComponent, ProgressComponent, TooltipComponent, PopoverComponent, ComboboxComponent, FileUploadComponent, DrawerComponent, SkeletonComponent };
+export { CalloutComponent, NotificationComponent, notify, DialogComponent, dialog, BreadcrumbComponent, BreadcrumbItemComponent, TabsComponent, TabComponent, TabPanelComponent, BadgeComponent, PaginationComponent, SwitchComponent, SpinnerComponent, ProgressComponent, TooltipComponent, PopoverComponent, ComboboxComponent, FileUploadComponent, DrawerComponent, SkeletonComponent, ButtonGroupComponent, enhanceFormValidation, setSafeHTML };
+
+function defineElement(name, constructor) {
+    if (!customElements.get(name)) {
+        customElements.define(name, constructor);
+    }
+}
 
 export function initialize() {
-    customElements.define('fz-callout', CalloutComponent)
-    customElements.define('fz-notification', NotificationComponent)
-    customElements.define('fz-dialog', DialogComponent)
-    customElements.define('fz-drawer', DrawerComponent)
-    customElements.define('fz-badge', BadgeComponent)
-    customElements.define('fz-pagination', PaginationComponent)
-    customElements.define('fz-switch', SwitchComponent)
-    customElements.define('fz-spinner', SpinnerComponent)
-    customElements.define('fz-progress', ProgressComponent)
-    customElements.define('fz-skeleton', SkeletonComponent)
-    customElements.define('fz-tooltip', TooltipComponent)
-    customElements.define('fz-popover', PopoverComponent)
-    customElements.define('fz-combobox', ComboboxComponent)
-    customElements.define('fz-file-upload', FileUploadComponent)
-    customElements.define('fz-card', CardComponent)
-    customElements.define('fz-dropdown', DropdownComponent)
-    customElements.define('fz-menu', MenuComponent)
-    customElements.define('fz-menu-item', MenuItemComponent)
-    customElements.define('fz-menu-separator', MenuSeparatorComponent)
-    customElements.define('fz-app-frame', AppFrameComponent)
-    customElements.define('fz-avatar', AvatarComponent)
-    customElements.define('fz-sidebar', SidebarComponent)
-    customElements.define('fz-sidebar-item', SidebarItemComponent)
-    customElements.define('fz-breadcrumb', BreadcrumbComponent)
-    customElements.define('fz-breadcrumb-item', BreadcrumbItemComponent)
-    customElements.define('fz-tabs', TabsComponent)
-    customElements.define('fz-tab', TabComponent)
-    customElements.define('fz-tab-panel', TabPanelComponent)
+    defineElement('fz-callout', CalloutComponent)
+    defineElement('fz-notification', NotificationComponent)
+    defineElement('fz-dialog', DialogComponent)
+    defineElement('fz-drawer', DrawerComponent)
+    defineElement('fz-badge', BadgeComponent)
+    defineElement('fz-pagination', PaginationComponent)
+    defineElement('fz-switch', SwitchComponent)
+    defineElement('fz-spinner', SpinnerComponent)
+    defineElement('fz-progress', ProgressComponent)
+    defineElement('fz-skeleton', SkeletonComponent)
+    defineElement('fz-tooltip', TooltipComponent)
+    defineElement('fz-popover', PopoverComponent)
+    defineElement('fz-combobox', ComboboxComponent)
+    defineElement('fz-file-upload', FileUploadComponent)
+    defineElement('fz-card', CardComponent)
+    defineElement('fz-dropdown', DropdownComponent)
+    defineElement('fz-menu', MenuComponent)
+    defineElement('fz-menu-item', MenuItemComponent)
+    defineElement('fz-menu-separator', MenuSeparatorComponent)
+    defineElement('fz-app-frame', AppFrameComponent)
+    defineElement('fz-avatar', AvatarComponent)
+    defineElement('fz-sidebar', SidebarComponent)
+    defineElement('fz-sidebar-item', SidebarItemComponent)
+    defineElement('fz-breadcrumb', BreadcrumbComponent)
+    defineElement('fz-breadcrumb-item', BreadcrumbItemComponent)
+    defineElement('fz-tabs', TabsComponent)
+    defineElement('fz-tab', TabComponent)
+    defineElement('fz-tab-panel', TabPanelComponent)
+    defineElement('fz-button-group', ButtonGroupComponent)
 }

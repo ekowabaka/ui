@@ -1,6 +1,37 @@
 import style from './dialog.scss';
+import { attachComponentShadow, canTransitionTopLayer, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+import { setSafeHTML } from '../../utils/sanitize.js';
 
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <dialog class="dialog" part="dialog">
+        <div class="dialog__surface" part="surface">
+            <header class="dialog__header" part="header">
+                <div class="dialog__header-content">
+                    <span class="dialog__icon dialog__icon--empty" part="icon">
+                        <slot name="icon"></slot>
+                    </span>
+                    <div class="dialog__title" id="dialog-title" part="title">
+                        <slot name="title">
+                            <span class="dialog__title-fallback"></span>
+                        </slot>
+                    </div>
+                </div>
+                <button type="button" class="dialog__close" part="close" aria-label="Close dialog">
+                    ${CLOSE_ICON}
+                </button>
+            </header>
+            <div class="dialog__body" part="body">
+                <slot></slot>
+            </div>
+            <footer class="dialog__footer dialog__footer--empty" part="footer">
+                <slot name="footer"></slot>
+            </footer>
+        </div>
+    </dialog>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -45,8 +76,6 @@ export class DialogComponent extends HTMLElement {
     #footerSlot;
     #isSyncingOpen = false;
     #isClosing = false;
-    #closeTimer = null;
-    #pendingCloseReturnValue = undefined;
     #pointerDownOnBackdrop = false;
     #lastCloseReason = 'api';
 
@@ -73,46 +102,23 @@ export class DialogComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <dialog class="dialog" part="dialog">
-                <div class="dialog__surface" part="surface">
-                    <header class="dialog__header" part="header">
-                        <div class="dialog__header-content">
-                            <span class="dialog__icon dialog__icon--empty" part="icon">
-                                <slot name="icon"></slot>
-                            </span>
-                            <div class="dialog__title" id="dialog-title" part="title">
-                                <slot name="title">
-                                    <span class="dialog__title-fallback"></span>
-                                </slot>
-                            </div>
-                        </div>
-                        <button type="button" class="dialog__close" part="close" aria-label="Close dialog">
-                            ${CLOSE_ICON}
-                        </button>
-                    </header>
-                    <div class="dialog__body" part="body">
-                        <slot></slot>
-                    </div>
-                    <footer class="dialog__footer dialog__footer--empty" part="footer">
-                        <slot name="footer"></slot>
-                    </footer>
-                </div>
-            </dialog>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#dialog = this.shadowRoot.querySelector('dialog.dialog');
-        this.#surface = this.shadowRoot.querySelector('.dialog__surface');
-        this.#header = this.shadowRoot.querySelector('.dialog__header');
-        this.#iconWrap = this.shadowRoot.querySelector('.dialog__icon');
-        this.#titleWrap = this.shadowRoot.querySelector('.dialog__title');
-        this.#titleFallback = this.shadowRoot.querySelector('.dialog__title-fallback');
-        this.#closeBtn = this.shadowRoot.querySelector('.dialog__close');
-        this.#footer = this.shadowRoot.querySelector('.dialog__footer');
-        this.#titleSlot = this.shadowRoot.querySelector('slot[name="title"]');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
+        this.#dialog = shadow.querySelector('dialog.dialog');
+        this.#surface = shadow.querySelector('.dialog__surface');
+        this.#header = shadow.querySelector('.dialog__header');
+        this.#iconWrap = shadow.querySelector('.dialog__icon');
+        this.#titleWrap = shadow.querySelector('.dialog__title');
+        this.#titleFallback = shadow.querySelector('.dialog__title-fallback');
+        this.#closeBtn = shadow.querySelector('.dialog__close');
+        this.#footer = shadow.querySelector('.dialog__footer');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
 
         this.#titleSlot.addEventListener('slotchange', () => {
             this.#syncHeader();
@@ -127,8 +133,8 @@ export class DialogComponent extends HTMLElement {
         });
 
         this.#dialog.addEventListener('cancel', (event) => {
-            event.preventDefault();
             if (this.persistent || this.hasAttribute('no-escape')) {
+                event.preventDefault();
                 this.#triggerShake();
                 return;
             }
@@ -139,36 +145,50 @@ export class DialogComponent extends HTMLElement {
                 detail: { reason: 'escape' }
             });
             this.dispatchEvent(cancelEvent);
-            if (!cancelEvent.defaultPrevented) {
+            if (cancelEvent.defaultPrevented) {
+                event.preventDefault();
+                return;
+            }
+            if (!canTransitionTopLayer()) {
+                event.preventDefault();
                 this.close('cancel', 'escape');
+            } else {
+                this.#lastCloseReason = 'escape';
             }
         });
 
-        this.#dialog.addEventListener('pointerdown', (event) => {
-            this.#pointerDownOnBackdrop = event.target === this.#dialog;
-        });
+        // Progressive enhancement fallback for browsers without native <dialog closedby>
+        if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+            this.#dialog.addEventListener('pointerdown', (event) => {
+                this.#pointerDownOnBackdrop = event.target === this.#dialog;
+            });
 
-        this.#dialog.addEventListener('click', (event) => {
-            if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
-                this.#pointerDownOnBackdrop = false;
-                if (this.persistent || this.hasAttribute('no-backdrop-close')) {
-                    this.#triggerShake();
+            this.#dialog.addEventListener('click', (event) => {
+                if (this.nonModal) {
+                    this.#pointerDownOnBackdrop = false;
                     return;
                 }
-                const cancelEvent = new CustomEvent('cancel', {
-                    bubbles: true,
-                    composed: true,
-                    cancelable: true,
-                    detail: { reason: 'backdrop' }
-                });
-                this.dispatchEvent(cancelEvent);
-                if (!cancelEvent.defaultPrevented) {
-                    this.close('cancel', 'backdrop');
+                if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
+                    this.#pointerDownOnBackdrop = false;
+                    if (this.persistent || this.hasAttribute('no-backdrop-close')) {
+                        this.#triggerShake();
+                        return;
+                    }
+                    const cancelEvent = new CustomEvent('cancel', {
+                        bubbles: true,
+                        composed: true,
+                        cancelable: true,
+                        detail: { reason: 'backdrop' }
+                    });
+                    this.dispatchEvent(cancelEvent);
+                    if (!cancelEvent.defaultPrevented) {
+                        this.close('cancel', 'backdrop');
+                    }
+                } else {
+                    this.#pointerDownOnBackdrop = false;
                 }
-            } else {
-                this.#pointerDownOnBackdrop = false;
-            }
-        });
+            });
+        }
 
         this.#dialog.addEventListener('close', () => {
             this.#clearClosingState();
@@ -176,23 +196,18 @@ export class DialogComponent extends HTMLElement {
             this.removeAttribute('open');
             this.#isSyncingOpen = false;
 
+            const returnValue = this.#dialog.returnValue;
+            // Reset stale returnValue so subsequent dismissals without a choice yield ''
+            this.#dialog.returnValue = '';
+
             const reason = this.#lastCloseReason;
             this.#lastCloseReason = 'api';
 
             this.dispatchEvent(new CustomEvent('close', {
                 bubbles: true,
                 composed: true,
-                detail: {
-                    returnValue: this.#dialog.returnValue,
-                    reason
-                }
+                detail: { returnValue, reason }
             }));
-        });
-
-        this.#dialog.addEventListener('animationend', (event) => {
-            if (event.target === this.#dialog && event.animationName === 'fz-dialog-out' && this.#isClosing) {
-                this.#finishClose();
-            }
         });
 
         this.#surface.addEventListener('animationend', (event) => {
@@ -207,11 +222,8 @@ export class DialogComponent extends HTMLElement {
     }
 
     set open(value) {
-        if (value) {
-            this.show();
-        } else {
-            this.close();
-        }
+        if (value) this.show();
+        else this.close();
     }
 
     get returnValue() {
@@ -261,6 +273,7 @@ export class DialogComponent extends HTMLElement {
     connectedCallback() {
         this.addEventListener('click', this.#onHostClick);
         this.addEventListener('submit', this.#onHostSubmit);
+        this.#syncClosedBy();
         this.#syncHeader();
         this.#syncFooter();
         this.#syncAria();
@@ -283,9 +296,7 @@ export class DialogComponent extends HTMLElement {
         if (name === 'open') {
             if (this.#isSyncingOpen) return;
             if (this.hasAttribute('open') && !this.#dialog.open) {
-                if (this.isConnected) {
-                    this.show();
-                }
+                if (this.isConnected) this.show();
             } else if (!this.hasAttribute('open') && this.#dialog.open) {
                 this.close();
             }
@@ -294,13 +305,14 @@ export class DialogComponent extends HTMLElement {
             this.#syncAria();
         } else if (name === 'label' || name === 'aria-label' || name === 'role' || name === 'alert') {
             this.#syncAria();
+        } else if (name === 'non-modal' || name === 'modal' || name === 'persistent' || name === 'static' || name === 'no-backdrop-close') {
+            this.#syncClosedBy();
         }
     }
 
     showModal() {
         if (this.#isClosing) {
             this.#clearClosingState();
-            return;
         }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
@@ -309,6 +321,7 @@ export class DialogComponent extends HTMLElement {
             this.#isSyncingOpen = false;
             return;
         }
+        this.#syncClosedBy();
         this.#syncHeader();
         this.#syncFooter();
         this.#syncAria();
@@ -322,7 +335,6 @@ export class DialogComponent extends HTMLElement {
     show() {
         if (this.#isClosing) {
             this.#clearClosingState();
-            return;
         }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
@@ -332,6 +344,7 @@ export class DialogComponent extends HTMLElement {
             return;
         }
         if (this.nonModal) {
+            this.#syncClosedBy();
             this.#syncHeader();
             this.#syncFooter();
             this.#syncAria();
@@ -345,7 +358,7 @@ export class DialogComponent extends HTMLElement {
         }
     }
 
-    close(returnValue, reason = 'api') {
+    async close(returnValue, reason = 'api') {
         if (!this.#dialog.open || this.#isClosing) return;
         const resolvedValue = returnValue !== undefined ? returnValue : this.#dialog.returnValue;
         const beforeCloseEvent = new CustomEvent('before-close', {
@@ -358,47 +371,54 @@ export class DialogComponent extends HTMLElement {
         if (beforeCloseEvent.defaultPrevented) return;
 
         this.#lastCloseReason = reason;
-        this.#pendingCloseReturnValue = returnValue !== undefined ? String(returnValue) : undefined;
+        const valueArg = returnValue !== undefined ? String(returnValue) : undefined;
 
         const prefersReducedMotion = typeof window !== 'undefined'
             && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-            this.#finishClose();
+
+        if (prefersReducedMotion || canTransitionTopLayer()) {
+            this.#dialog.close(valueArg);
             return;
         }
 
+        // Fallback exit animation for browsers without discrete display + overlay transitions
         this.#isClosing = true;
-        this.#dialog.classList.add('dialog--closing');
-        this.#closeTimer = setTimeout(() => {
-            if (this.#isClosing) {
-                this.#finishClose();
-            }
-        }, 220);
-    }
-
-    #finishClose() {
-        const value = this.#pendingCloseReturnValue;
+        this.#dialog.setAttribute('data-closing', '');
+        const animations = typeof this.#dialog.getAnimations === 'function'
+            ? this.#dialog.getAnimations({ subtree: true })
+            : [];
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((a) => a.finished)),
+                new Promise((resolve) => setTimeout(resolve, 300))
+            ]);
+        }
         this.#clearClosingState();
         if (this.#dialog.open) {
-            this.#dialog.close(value);
+            this.#dialog.close(valueArg);
         }
     }
 
     #clearClosingState() {
-        if (this.#closeTimer !== null) {
-            clearTimeout(this.#closeTimer);
-            this.#closeTimer = null;
-        }
         this.#isClosing = false;
-        this.#pendingCloseReturnValue = undefined;
-        this.#dialog.classList.remove('dialog--closing');
+        this.#dialog.removeAttribute('data-closing');
     }
 
     toggle() {
-        if (this.open) {
-            this.close();
+        if (this.open) this.close();
+        else this.show();
+    }
+
+    #syncClosedBy() {
+        if (!this.#dialog) return;
+        if (this.nonModal) {
+            this.#dialog.removeAttribute('closedby');
+        } else if (this.persistent) {
+            this.#dialog.setAttribute('closedby', 'none');
+        } else if (this.hasAttribute('no-backdrop-close')) {
+            this.#dialog.setAttribute('closedby', 'closerequest');
         } else {
-            this.show();
+            this.#dialog.setAttribute('closedby', 'any');
         }
     }
 
@@ -504,7 +524,7 @@ export function dialog(optionsOrMessage, maybeOptions = {}) {
         const iconEl = document.createElement('span');
         iconEl.slot = 'icon';
         if (typeof icon === 'string') {
-            iconEl.innerHTML = icon;
+            setSafeHTML(iconEl, icon, { allowSvg: true });
         } else if (icon instanceof Node) {
             iconEl.appendChild(icon);
         }
@@ -521,7 +541,7 @@ export function dialog(optionsOrMessage, maybeOptions = {}) {
     if (message) {
         const bodyEl = document.createElement('div');
         if (typeof message === 'string') {
-            bodyEl.innerHTML = message;
+            setSafeHTML(bodyEl, message);
         } else if (message instanceof Node) {
             bodyEl.appendChild(message);
         }

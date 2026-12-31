@@ -4,181 +4,275 @@
 @use "sizes";
 @use "modifiers";
 
-// Tables display lists of items. The outline and row separators are solid,
-// while columns are separated by dotted lines.
-//
-//   <table class="fz-table"> ... </table>
-//   <table class="fz-table curved"> ... </table>
-//   <table class="fz-table" radius="curved"> ... </table>
-//
-// Corner radius modifiers: sharp, subtle, curved (as class, attribute, BEM
-// modifier, [corner="..."] or [radius="..."]).
-
 $table-radii: map.remove(modifiers.$corner-radii, 'circle');
 
-:is(table.fz-table, .fz-table) {
-  --fz-table-border-color: #{colors.$gray-4};
-  --fz-table-column-color: #{colors.$gray-4};
-  --fz-table-dot-gap: 6px;
-  --fz-table-header-bg: #{colors.$gray-5};
-  --fz-table-header-color: #{colors.$gray-0};
-  --fz-table-hover-bg: #{rgba(colors.$gray-5, 0.4)};
-  --fz-table-stripe-bg: #{rgba(colors.$gray-5, 0.25)};
-  --fz-table-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-table-font-size: #{sizes.$normal-font-size};
-  --fz-table-cell-padding: #{sizes.$normal-vertical-padding} #{sizes.$normal-horizontal-padding};
+@layer fzui.components {
+  // Optional scrollable / container-aware table wrapper
+  .fz-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: var(--fz-table-wrapper-max-height, none);
+    container-type: inline-size;
+    scrollbar-gutter: stable;
+    border-radius: var(--fz-table-radius, #{map.get(modifiers.$corner-radii, 'subtle')});
 
-  // Separate borders are required for rounded corners to work reliably.
-  display: table;
-  border-collapse: separate;
-  border-spacing: 0;
-  width: 100%;
-  box-sizing: border-box;
-  font-size: var(--fz-table-font-size);
-  text-align: left;
-  border: 1px solid var(--fz-table-border-color);
-  border-radius: var(--fz-table-radius);
-  background-color: #{colors.$white};
-  color: #{colors.$gray-0};
+    &:focus-visible {
+      outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+      outline-offset: 2px;
+    }
 
-  caption {
-    caption-side: bottom;
-    padding: 8px 0 0;
-    text-align: left;
-    color: #{colors.$gray-2};
-    font-size: 0.9em;
-  }
+    > table.fz-table {
+      thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+      }
 
-  th,
-  td {
-    padding: var(--fz-table-cell-padding);
-    // Solid line below every row ...
-    border-bottom: 1px solid var(--fz-table-border-color);
-    // ... and a sparse dotted line between columns drawn as a 1px-wide
-    // repeating background on the left edge. Using border-image would wipe out
-    // border-bottom on non-first columns because border-image governs all sides.
-    background-image: repeating-linear-gradient(
-      to bottom,
-      var(--fz-table-column-color) 0,
-      var(--fz-table-column-color) 1px,
-      transparent 1px,
-      transparent var(--fz-table-dot-gap)
-    );
-    background-size: 1px 100%;
-    background-repeat: no-repeat;
-    background-position: left top;
-    vertical-align: middle;
-
-    &:first-child {
-      background-image: none;
+      tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+      }
     }
   }
 
-  th {
-    font-weight: 600;
-    background-color: var(--fz-table-header-bg);
-    color: var(--fz-table-header-color);
-  }
+  :is(table.fz-table, .fz-table) {
+    --fz-table-border-color: var(--fz-border-subtle, #{colors.$gray-4});
+    --fz-table-column-color: var(--fz-border-subtle, #{colors.$gray-4});
+    --fz-table-dot-gap: 6px;
+    --fz-table-header-bg: var(--fz-surface-subtle, #{colors.$gray-5});
+    --fz-table-header-color: var(--fz-text, #{colors.$gray-0});
+    --fz-table-row-bg: var(--fz-surface, #{colors.$white});
+    --fz-table-hover-bg: var(--fz-surface-hover, #{rgba(colors.$gray-5, 0.4)});
+    --fz-table-stripe-bg: color-mix(in oklab, var(--fz-surface-subtle, #{colors.$gray-5}) 60%, var(--fz-surface, #{colors.$white}));
+    --fz-table-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-table-font-size: #{sizes.$normal-font-size};
+    --fz-table-cell-padding: #{sizes.$normal-vertical-padding} #{sizes.$normal-horizontal-padding};
 
-  // The last row in the table has no bottom separator, the outer outline closes it.
-  // We scope to the table's last group (:last-child) so a lone header row in thead
-  // still retains its bottom separator before the body.
-  > tr:last-child > :is(th, td),
-  > :last-child > tr:last-child > :is(th, td) {
-    border-bottom: none;
-  }
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0;
+    inline-size: 100%;
+    box-sizing: border-box;
+    font-size: var(--fz-table-font-size);
+    text-align: start;
+    border: 1px solid var(--fz-table-border-color);
+    border-radius: var(--fz-table-radius);
+    background-color: var(--fz-table-row-bg);
+    color: var(--fz-text, #{colors.$gray-0});
 
-  // Round the corner cells so backgrounds follow the table outline.
-  $inner-radius: calc(var(--fz-table-radius) - 1px);
-
-  > :first-child > tr:first-child > :first-child {
-    border-top-left-radius: $inner-radius;
-  }
-  > :first-child > tr:first-child > :last-child {
-    border-top-right-radius: $inner-radius;
-  }
-  > :last-child > tr:last-child > :first-child {
-    border-bottom-left-radius: $inner-radius;
-  }
-  > :last-child > tr:last-child > :last-child {
-    border-bottom-right-radius: $inner-radius;
-  }
-
-  // Captions sit outside of the outline; don't treat them as first/last children.
-  > caption:first-child + :not(caption) > tr:first-child > :first-child {
-    border-top-left-radius: $inner-radius;
-  }
-  > caption:first-child + :not(caption) > tr:first-child > :last-child {
-    border-top-right-radius: $inner-radius;
-  }
-
-  // Corner radius modifiers
-  @each $modifier, $radius in $table-radii {
-    &:is(.fz-table--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-table-radius: #{$radius};
+    caption {
+      caption-side: bottom;
+      padding-block-start: 0.5rem;
+      text-align: start;
+      color: var(--fz-text-muted, #{colors.$gray-2});
+      font-size: 0.9em;
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-table--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      box-shadow: #{modifiers.layer($layer)};
+    th,
+    td {
+      padding: var(--fz-table-cell-padding);
+      border-block-end: 1px solid var(--fz-table-border-color);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--fz-table-column-color) 0,
+        var(--fz-table-column-color) 1px,
+        transparent 1px,
+        transparent var(--fz-table-dot-gap)
+      );
+      background-size: 1px 100%;
+      background-repeat: no-repeat;
+      background-position: left top;
+      vertical-align: middle;
+
+      &:first-child {
+        background-image: none;
+      }
     }
-  }
 
-  // Row modifiers
-  &:is(.fz-table--striped, .striped, [striped]) {
-    tbody > tr:nth-child(even) > td {
-      background-color: var(--fz-table-stripe-bg);
+    &:dir(rtl) :is(th, td) {
+      background-position: right top;
     }
-  }
 
-  &:is(.fz-table--hover, .hover, [hover]) {
+    th {
+      font-weight: 600;
+      background-color: var(--fz-table-header-bg);
+      color: var(--fz-table-header-color);
+      text-wrap: balance;
+    }
+
     tbody > tr > td {
-      transition: background-color 0.15s ease;
+      background-color: var(--fz-table-row-bg);
     }
 
-    tbody > tr:hover > td {
-      background-color: var(--fz-table-hover-bg);
+    > tr:last-child > :is(th, td),
+    > :last-child > tr:last-child > :is(th, td) {
+      border-block-end: none;
+    }
+
+    // Round corner cells logically
+    $inner-radius: calc(var(--fz-table-radius) - 1px);
+
+    > :first-child > tr:first-child > :first-child {
+      border-start-start-radius: $inner-radius;
+    }
+    > :first-child > tr:first-child > :last-child {
+      border-start-end-radius: $inner-radius;
+    }
+    > :last-child > tr:last-child > :first-child {
+      border-end-start-radius: $inner-radius;
+    }
+    > :last-child > tr:last-child > :last-child {
+      border-end-end-radius: $inner-radius;
+    }
+
+    > caption:first-child + :not(caption) > tr:first-child > :first-child {
+      border-start-start-radius: $inner-radius;
+    }
+    > caption:first-child + :not(caption) > tr:first-child > :last-child {
+      border-start-end-radius: $inner-radius;
+    }
+
+    // Corner radius modifiers
+    @each $modifier, $radius in $table-radii {
+      &:is(.fz-table--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-table-radius: #{$radius};
+      }
+    }
+
+    // Layer modifiers
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-table--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    // Row modifiers (include row header th cells as well as td)
+    &:is(.fz-table--striped, .striped, [striped]) {
+      tbody > tr:nth-child(even) > :is(td, th) {
+        background-color: var(--fz-table-stripe-bg);
+      }
+    }
+
+    &:is(.fz-table--hover, .hover, [hover]) {
+      tbody > tr > :is(td, th) {
+        transition: background-color 0.15s ease;
+      }
+
+      tbody > tr:hover > :is(td, th) {
+        background-color: var(--fz-table-hover-bg);
+      }
+    }
+
+    // Size modifiers
+    &:is(.fz-table--mini, .mini, [mini], [size="mini"]) {
+      --fz-table-font-size: #{sizes.$mini-font-size};
+      --fz-table-cell-padding: #{sizes.$mini-vertical-padding} #{sizes.$mini-horizontal-padding};
+    }
+
+    &:is(.fz-table--small, .small, [small], [size="small"]) {
+      --fz-table-font-size: #{sizes.$small-font-size};
+      --fz-table-cell-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
+    }
+
+    &:is(.fz-table--large, .large, [large], [size="large"]) {
+      --fz-table-font-size: #{sizes.$large-font-size};
+      --fz-table-cell-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
+    }
+
+    &:is(.fz-table--mega, .mega, [mega], [size="mega"]) {
+      --fz-table-font-size: #{sizes.$mega-font-size};
+      --fz-table-cell-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
+    }
+
+    // Color modifiers
+    @each $color-name, $color-val in colors.$all-colors {
+      &:is(.fz-table--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        --fz-table-border-color: #{colors.adaptive($color-name)};
+        --fz-table-column-color: color-mix(in oklab, #{colors.adaptive($color-name)} 55%, transparent);
+        --fz-table-header-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 16%, var(--fz-surface, #ffffff));
+        --fz-table-header-color: light-dark(#{color.adjust($color-val, $lightness: -25%)}, #{colors.dark-fg($color-name)});
+        --fz-table-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 12%, transparent);
+        --fz-table-stripe-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 7%, var(--fz-surface, #ffffff));
+      }
     }
   }
 
-  // Size modifiers
-  &:is(.fz-table--mini, .mini, [mini], [size="mini"]) {
-    --fz-table-font-size: #{sizes.$mini-font-size};
-    --fz-table-cell-padding: #{sizes.$mini-vertical-padding} #{sizes.$mini-horizontal-padding};
-  }
+  // Opt-in container-aware stacked card layout for narrow containers
+  @container (inline-size < 36rem) {
+    .fz-table-wrapper:is(.fz-table-wrapper--responsive, [responsive]) {
+      > table.fz-table {
+        display: block;
+        border: none;
+        background: transparent;
 
-  &:is(.fz-table--small, .small, [small], [size="small"]) {
-    --fz-table-font-size: #{sizes.$small-font-size};
-    --fz-table-cell-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
-  }
+        thead {
+          display: none;
+        }
 
-  &:is(.fz-table--large, .large, [large], [size="large"]) {
-    --fz-table-font-size: #{sizes.$large-font-size};
-    --fz-table-cell-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
-  }
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+          inline-size: 100%;
+          box-sizing: border-box;
+        }
 
-  &:is(.fz-table--mega, .mega, [mega], [size="mega"]) {
-    --fz-table-font-size: #{sizes.$mega-font-size};
-    --fz-table-cell-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
-  }
+        tbody > tr {
+          margin-block-end: 0.75rem;
+          border: 1px solid var(--fz-table-border-color);
+          border-radius: var(--fz-table-radius);
+          overflow: hidden;
+          background-color: var(--fz-table-row-bg);
+        }
 
-  // Color modifiers: tint the outline, dotted lines and header
-  @each $color-name, $color-val in colors.$all-colors {
-    &:is(.fz-table--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-      --fz-table-border-color: #{$color-val};
-      --fz-table-column-color: #{rgba($color-val, 0.6)};
-      --fz-table-header-bg: #{rgba($color-val, 0.15)};
-      --fz-table-header-color: #{color.adjust($color-val, $lightness: -20%)};
-      --fz-table-hover-bg: #{rgba($color-val, 0.08)};
-      --fz-table-stripe-bg: #{rgba($color-val, 0.06)};
+        th,
+        td {
+          background-image: none;
+          border-block-end: 1px solid var(--fz-table-border-color);
+          text-align: start;
+        }
+
+        tbody > tr > th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background-color: var(--fz-table-header-bg);
+          color: var(--fz-table-header-color);
+        }
+
+        tbody > tr > td:last-child {
+          border-block-end: none;
+        }
+
+        td[data-label]::before {
+          content: attr(data-label) ": ";
+          font-weight: 600;
+          color: var(--fz-text-muted, #{colors.$gray-2});
+        }
+
+        @for $i from 1 through 10 {
+          td:nth-child(#{$i}):not([data-label])::before {
+            content: var(--label-#{$i}, "");
+            font-weight: 600;
+            color: var(--fz-text-muted, #{colors.$gray-2});
+          }
+        }
+      }
     }
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  :is(table.fz-table, .fz-table):is(.fz-table--hover, .hover, [hover]) tbody > tr > td {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    :is(table.fz-table, .fz-table):is(.fz-table--hover, .hover, [hover]) tbody > tr > :is(td, th) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is(table.fz-table, .fz-table),
+    :is(table.fz-table, .fz-table) :is(th, td) {
+      border-color: CanvasText;
+    }
   }
 }

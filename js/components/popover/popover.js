@@ -1,4 +1,13 @@
 import style from './popover.scss';
+import {
+    attachComponentShadow,
+    clearFloatingFallback,
+    createStyleSheet,
+    createTemplate,
+    positionFloatingFallback,
+    supportsAnchorPositioning,
+    supportsPopover
+} from '../../utils/shadow.js';
 
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
@@ -7,6 +16,36 @@ const VALID_PLACEMENTS = new Set([
     'top', 'top-start', 'top-end',
     'left', 'right'
 ]);
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="popover" part="base">
+        <span class="popover__trigger" part="trigger">
+            <slot name="trigger"></slot>
+        </span>
+        <div class="popover__panel" role="dialog" data-placement="bottom" part="panel">
+            <div class="popover__content">
+                <span class="popover__arrow" aria-hidden="true"></span>
+                <header class="popover__header popover__header--hidden" part="header">
+                    <div class="popover__title" part="title">
+                        <slot name="title">
+                            <span class="popover__title-fallback"></span>
+                        </slot>
+                    </div>
+                    <button type="button" class="popover__close" part="close" aria-label="Close">
+                        ${CLOSE_ICON}
+                    </button>
+                </header>
+                <div class="popover__body" part="body">
+                    <slot></slot>
+                </div>
+                <footer class="popover__footer popover__footer--empty" part="footer">
+                    <slot name="footer"></slot>
+                </footer>
+            </div>
+        </div>
+    </div>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -34,6 +73,8 @@ export class PopoverComponent extends HTMLElement {
     #footer;
     #footerSlot;
     #isSyncing = false;
+    #useNativePopover = false;
+    #isOpenState = false;
 
     #onTriggerClick = () => {
         if (this.disabled) return;
@@ -80,47 +121,61 @@ export class PopoverComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpenState) {
+            positionFloatingFallback(this.#triggerWrap, this.#panel, this.placement, 10);
+        }
+    };
+
+    #onNativeToggle = (event) => {
+        const opened = event.newState === 'open';
+        if (opened === this.#isOpenState) return;
+        this.#isOpenState = opened;
+        this.#root.classList.toggle('popover--open', opened);
+        this.#isSyncing = true;
+        this.toggleAttribute('open', opened);
+        this.#isSyncing = false;
+        this.#syncTriggerExpanded(opened);
+
+        if (opened) {
+            if (!supportsAnchorPositioning()) {
+                positionFloatingFallback(this.#triggerWrap, this.#panel, this.placement, 10);
+                window.addEventListener('scroll', this.#onReposition, true);
+                window.addEventListener('resize', this.#onReposition);
+            }
+            this.dispatchEvent(new CustomEvent('open', { bubbles: true, composed: true }));
+        } else {
+            this.#cleanupRepositionListeners();
+            clearFloatingFallback(this.#panel);
+            this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
+        }
+    };
+
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="popover" part="base">
-                <span class="popover__trigger" part="trigger">
-                    <slot name="trigger"></slot>
-                </span>
-                <div class="popover__panel" role="dialog" data-placement="bottom" part="panel">
-                    <span class="popover__arrow" aria-hidden="true"></span>
-                    <header class="popover__header popover__header--hidden" part="header">
-                        <div class="popover__title" part="title">
-                            <slot name="title">
-                                <span class="popover__title-fallback"></span>
-                            </slot>
-                        </div>
-                        <button type="button" class="popover__close" part="close" aria-label="Close">
-                            ${CLOSE_ICON}
-                        </button>
-                    </header>
-                    <div class="popover__body" part="body">
-                        <slot></slot>
-                    </div>
-                    <footer class="popover__footer popover__footer--empty" part="footer">
-                        <slot name="footer"></slot>
-                    </footer>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#root = this.shadowRoot.querySelector('.popover');
-        this.#triggerSlot = this.shadowRoot.querySelector('slot[name="trigger"]');
-        this.#triggerWrap = this.shadowRoot.querySelector('.popover__trigger');
-        this.#panel = this.shadowRoot.querySelector('.popover__panel');
-        this.#header = this.shadowRoot.querySelector('.popover__header');
-        this.#titleWrap = this.shadowRoot.querySelector('.popover__title');
-        this.#titleFallback = this.shadowRoot.querySelector('.popover__title-fallback');
-        this.#titleSlot = this.shadowRoot.querySelector('slot[name="title"]');
-        this.#closeBtn = this.shadowRoot.querySelector('.popover__close');
-        this.#footer = this.shadowRoot.querySelector('.popover__footer');
-        this.#footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
+        this.#root = shadow.querySelector('.popover');
+        this.#triggerSlot = shadow.querySelector('slot[name="trigger"]');
+        this.#triggerWrap = shadow.querySelector('.popover__trigger');
+        this.#panel = shadow.querySelector('.popover__panel');
+        this.#header = shadow.querySelector('.popover__header');
+        this.#titleWrap = shadow.querySelector('.popover__title');
+        this.#titleFallback = shadow.querySelector('.popover__title-fallback');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#closeBtn = shadow.querySelector('.popover__close');
+        this.#footer = shadow.querySelector('.popover__footer');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#syncPopoverMode();
+            this.#panel.addEventListener('toggle', this.#onNativeToggle);
+        }
 
         this.#titleSlot.addEventListener('slotchange', () => this.#sync());
         this.#footerSlot.addEventListener('slotchange', () => this.#sync());
@@ -132,7 +187,7 @@ export class PopoverComponent extends HTMLElement {
     }
 
     get open() {
-        return this.#root.classList.contains('popover--open');
+        return this.#isOpenState;
     }
 
     set open(value) {
@@ -166,6 +221,7 @@ export class PopoverComponent extends HTMLElement {
         this.addEventListener('focusout', this.#onFocusOut);
         this.addEventListener('keydown', this.#onKeyDown);
         this.addEventListener('click', this.#onHostClick);
+        this.#syncPopoverMode();
         this.#sync();
         if (this.hasAttribute('open')) {
             this.show();
@@ -181,6 +237,10 @@ export class PopoverComponent extends HTMLElement {
         this.removeEventListener('keydown', this.#onKeyDown);
         this.removeEventListener('click', this.#onHostClick);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#panel.matches?.(':popover-open')) {
+            try { this.#panel.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name) {
@@ -189,13 +249,29 @@ export class PopoverComponent extends HTMLElement {
             if (this.hasAttribute('open')) this.show();
             else this.hide();
         } else {
+            if (name === 'trigger') this.#syncPopoverMode();
             this.#sync();
+            this.#onReposition();
         }
     }
 
     show() {
         if (this.disabled || this.open) return;
+        this.#syncPopoverMode();
         this.#sync();
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#panel.matches?.(':popover-open')) {
+                    this.#panel.showPopover();
+                }
+                return;
+            } catch {
+                // Fall back to class-based rendering if showPopover throws
+            }
+        }
+
+        this.#isOpenState = true;
         this.#root.classList.add('popover--open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
@@ -209,12 +285,25 @@ export class PopoverComponent extends HTMLElement {
 
     hide() {
         if (!this.open && !this.hasAttribute('open')) return;
+
+        if (this.#useNativePopover && this.#panel.matches?.(':popover-open')) {
+            try {
+                this.#panel.hidePopover();
+                return;
+            } catch {
+                // Fall through to manual cleanup
+            }
+        }
+
+        this.#isOpenState = false;
         this.#root.classList.remove('popover--open');
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
         this.#syncTriggerExpanded(false);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#panel);
         this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
     }
 
@@ -225,6 +314,21 @@ export class PopoverComponent extends HTMLElement {
     toggle() {
         if (this.open) this.hide();
         else this.show();
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
+    }
+
+    #syncPopoverMode() {
+        if (!this.#useNativePopover || !this.#panel) return;
+        const mode = this.#usesTrigger('manual') || this.#usesTrigger('hover') ? 'manual' : 'auto';
+        if (this.#panel.getAttribute('popover') !== mode) {
+            this.#panel.setAttribute('popover', mode);
+        }
     }
 
     #usesTrigger(mode) {

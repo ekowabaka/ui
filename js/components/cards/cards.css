@@ -1,57 +1,82 @@
 :host {
     display: block;
+    container-type: inline-size;
+}
+
+:host([hidden]) {
+    display: none;
 }
 
 .card {
     display: flex;
     flex-direction: var(--card-flex-direction, column);
-    border: var(--card-border, 1px solid #ccc);
-    border-color: var(--card-border-color, #ccc);
+    border: var(--card-border, 1px solid var(--fz-border-subtle, #dbdbdb));
+    border-color: var(--card-border-color, var(--fz-border-subtle, #dbdbdb));
     box-shadow: var(--card-box-shadow, 2px 2px 4px rgba(0, 0, 0, 0.1));
     border-radius: var(--card-border-radius, 4px);
-    background-color: var(--card-background-color, #fff);
-    color: var(--card-body-color, #4a4a4a);
-    line-height: 1.1em;
+    background-color: var(--card-background-color, var(--fz-surface-elevated, #ffffff));
+    color: var(--card-body-color, var(--fz-text, #242424));
+    line-height: 1.5;
     font-family: inherit;
-    overflow: hidden;
-    height: 100%;
+    overflow: clip;
+    block-size: 100%;
+    box-sizing: border-box;
+}
 
-    slot[name="image"] {
-        display: block;
-        width: var(--card-image-width, 100%);
-        height: var(--card-image-height, auto);
-        order: var(--card-image-order, 0);
-        padding: var(--card-image-calculated-padding, 0);
-        box-sizing: border-box;
-        flex-shrink: 0;
+.card__image {
+    display: block;
+    inline-size: var(--card-image-width, 100%);
+    block-size: var(--card-image-height, auto);
+    order: var(--card-image-order, 0);
+    padding: var(--card-image-calculated-padding, 0);
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.card__image--empty {
+    display: none;
+}
+
+.card__header--empty,
+.card__footer--empty {
+    display: none;
+}
+
+.card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: var(--card-body-calculated-padding, var(--card-padding, 1.25em));
+    order: 1;
+    min-inline-size: 0;
+}
+
+.card__footer {
+    margin-block-start: auto;
+    padding-block-start: 0.75em;
+}
+
+/* Opt-in responsive horizontal layout when media is present */
+@container (inline-size >= 30rem) {
+    :host(:is([responsive], .fz-card--responsive)) .card:has(.card__image:not(.card__image--empty)) {
+        flex-direction: row;
     }
 
-    slot[name="title"] {
-        display: block;
+    :host(:is([responsive], .fz-card--responsive)) .card:has(.card__image:not(.card__image--empty)) .card__image {
+        inline-size: var(--card-image-width, 40%);
     }
+}
 
-    slot:not([name]) {
-        display: block;
-    }
-
-    [slot="title"]:empty {
-        display: none;
-    }
-
-    .card__body {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-        padding: var(--card-body-calculated-padding, var(--card-padding, 1.25em));
-        order: 1;
-    }
+slot[name="title"],
+slot:not([name]) {
+    display: block;
 }
 
 ::slotted([slot="image"]),
 ::slotted(.fz-card__image) {
     display: block;
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: var(--card-image-object-fit, cover);
     border-radius: var(--card-image-border-radius, var(--card-border-radius, 4px));
     box-sizing: border-box;
@@ -59,16 +84,23 @@
 
 ::slotted([slot="title"]) {
     display: block;
-    color: var(--card-title-color, #1a1a1a);
+    color: var(--card-title-color, var(--fz-text, #1a1a1a));
     font-size: var(--card-title-font-size, 1em);
     font-weight: var(--card-title-font-weight, 700);
+    line-height: 1.2;
     letter-spacing: -0.01em;
-    margin-bottom: var(--card-title-margin-bottom, 0.3em);
+    margin-block-end: var(--card-title-margin-bottom, 0.3em);
 }
 
-::slotted(:not([slot="title"]):not([slot="image"])) {
-    color: var(--card-body-color, #4a4a4a);
+::slotted(:not([slot="title"]):not([slot="image"]):not([slot="footer"])) {
+    color: var(--card-body-color, var(--fz-text, #242424));
     font-size: var(--card-body-font-size, 1em);
     font-weight: var(--card-body-font-weight, 400);
     line-height: 1.5;
+}
+
+@media (forced-colors: active) {
+    .card {
+        border: 1px solid CanvasText;
+    }
 }

@@ -1,8 +1,30 @@
 import style from './file-upload.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+import { setSafeHTML } from '../../utils/sanitize.js';
 
 const UPLOAD_ICON = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>`;
 const FILE_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
 const REMOVE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="upload" part="base">
+        <input type="file" class="upload__input" tabindex="-1" aria-hidden="true" />
+        <div class="upload__dropzone" role="button" tabindex="0" part="dropzone">
+            <span class="upload__icon" part="icon">
+                <slot name="icon">${UPLOAD_ICON}</slot>
+            </span>
+            <div class="upload__text">
+                <span class="upload__label" part="label">
+                    <slot><span class="upload__label-fallback"></span></slot>
+                </span>
+                <span class="upload__hint upload__hint--empty" part="hint"></span>
+            </div>
+        </div>
+        <ul class="upload__errors upload__errors--empty" role="alert" part="errors"></ul>
+        <ul class="upload__list upload__list--empty" part="list"></ul>
+    </div>
+`);
 
 function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
@@ -21,12 +43,8 @@ function matchesAccept(file, acceptAttr) {
     const type = (file.type || '').toLowerCase();
 
     return rules.some((rule) => {
-        if (rule.startsWith('.')) {
-            return name.endsWith(rule);
-        }
-        if (rule.endsWith('/*')) {
-            return type.startsWith(rule.slice(0, -1));
-        }
+        if (rule.startsWith('.')) return name.endsWith(rule);
+        if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1));
         return type === rule;
     });
 }
@@ -48,41 +66,37 @@ export class FileUploadComponent extends HTMLElement {
     #files = [];
     #objectUrls = new Map();
     #dragDepth = 0;
+    #formDisabled = false;
 
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="upload" part="base">
-                <input type="file" class="upload__input" tabindex="-1" aria-hidden="true" />
-                <div class="upload__dropzone" role="button" tabindex="0" part="dropzone">
-                    <span class="upload__icon" part="icon">
-                        <slot name="icon">${UPLOAD_ICON}</slot>
-                    </span>
-                    <div class="upload__text">
-                        <span class="upload__label" part="label">
-                            <slot><span class="upload__label-fallback"></span></slot>
-                        </span>
-                        <span class="upload__hint upload__hint--empty" part="hint"></span>
-                    </div>
-                </div>
-                <ul class="upload__errors upload__errors--empty" role="alert" part="errors"></ul>
-                <ul class="upload__list upload__list--empty" part="list"></ul>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style,
+            delegatesFocus: true
+        });
 
-        this.#input = this.shadowRoot.querySelector('.upload__input');
-        this.#dropzone = this.shadowRoot.querySelector('.upload__dropzone');
-        this.#labelEl = this.shadowRoot.querySelector('.upload__label-fallback');
-        this.#hintEl = this.shadowRoot.querySelector('.upload__hint');
-        this.#errorsEl = this.shadowRoot.querySelector('.upload__errors');
-        this.#listEl = this.shadowRoot.querySelector('.upload__list');
+        this.#input = shadow.querySelector('.upload__input');
+        this.#dropzone = shadow.querySelector('.upload__dropzone');
+        this.#labelEl = shadow.querySelector('.upload__label-fallback');
+        this.#hintEl = shadow.querySelector('.upload__hint');
+        this.#errorsEl = shadow.querySelector('.upload__errors');
+        this.#listEl = shadow.querySelector('.upload__list');
 
         this.#dropzone.addEventListener('click', () => this.openPicker());
         this.#dropzone.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this.openPicker();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+        this.#dropzone.addEventListener('keyup', (e) => {
+            if (e.key === ' ') {
                 e.preventDefault();
                 this.openPicker();
             }
@@ -90,7 +104,7 @@ export class FileUploadComponent extends HTMLElement {
 
         this.#dropzone.addEventListener('dragenter', (e) => {
             e.preventDefault();
-            if (this.disabled) return;
+            if (this.#isEffectivelyDisabled()) return;
             this.#dragDepth += 1;
             this.#dropzone.classList.add('upload__dropzone--dragging');
         });
@@ -111,7 +125,7 @@ export class FileUploadComponent extends HTMLElement {
             e.preventDefault();
             this.#dragDepth = 0;
             this.#dropzone.classList.remove('upload__dropzone--dragging');
-            if (this.disabled) return;
+            if (this.#isEffectivelyDisabled()) return;
             const dropped = Array.from(e.dataTransfer?.files || []);
             if (dropped.length > 0) this.#addFiles(dropped);
         });
@@ -125,6 +139,18 @@ export class FileUploadComponent extends HTMLElement {
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get files() {
@@ -181,11 +207,24 @@ export class FileUploadComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        this.#formDisabled = Boolean(disabled);
+        this.#sync();
+    }
+
+    formStateRestoreCallback() {
+        this.#syncFormValue();
+    }
+
+    checkValidity() {
+        return this.#internals ? this.#internals.checkValidity() : !(this.required && this.#files.length === 0);
+    }
+
+    reportValidity() {
+        return this.#internals ? this.#internals.reportValidity() : this.checkValidity();
     }
 
     openPicker() {
-        if (this.disabled) return;
+        if (this.#isEffectivelyDisabled()) return;
         this.#input?.click();
     }
 
@@ -215,6 +254,10 @@ export class FileUploadComponent extends HTMLElement {
             detail: { file: removed, files: this.files }
         }));
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
     }
 
     #revokeAllUrls() {
@@ -314,7 +357,7 @@ export class FileUploadComponent extends HTMLElement {
                 img.alt = '';
                 preview.appendChild(img);
             } else {
-                preview.innerHTML = FILE_ICON;
+                setSafeHTML(preview, FILE_ICON, { allowSvg: true });
             }
 
             const meta = document.createElement('div');
@@ -332,7 +375,7 @@ export class FileUploadComponent extends HTMLElement {
             removeBtn.type = 'button';
             removeBtn.className = 'upload__remove';
             removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
-            removeBtn.innerHTML = REMOVE_ICON;
+            setSafeHTML(removeBtn, REMOVE_ICON, { allowSvg: true });
             removeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 this.removeFile(index);
@@ -346,8 +389,9 @@ export class FileUploadComponent extends HTMLElement {
     }
 
     #syncFormValue() {
+        const isDisabled = this.#isEffectivelyDisabled();
         if (!this.#internals) return;
-        if (this.disabled || this.#files.length === 0) {
+        if (isDisabled || this.#files.length === 0) {
             this.#internals.setFormValue(null);
         } else if (this.multiple && this.name && typeof FormData !== 'undefined') {
             const fd = new FormData();
@@ -357,7 +401,7 @@ export class FileUploadComponent extends HTMLElement {
             this.#internals.setFormValue(this.#files[0] ?? null);
         }
 
-        if (this.required && this.#files.length === 0 && !this.disabled) {
+        if (this.required && this.#files.length === 0 && !isDisabled) {
             this.#internals.setValidity({ valueMissing: true }, 'Please select a file.', this.#dropzone);
         } else {
             this.#internals.setValidity({});
@@ -367,16 +411,21 @@ export class FileUploadComponent extends HTMLElement {
     #sync() {
         if (!this.#input) return;
 
+        const isDisabled = this.#isEffectivelyDisabled();
         const accept = this.getAttribute('accept');
         if (accept) this.#input.setAttribute('accept', accept);
         else this.#input.removeAttribute('accept');
 
         this.#input.multiple = this.multiple;
-        this.#input.disabled = this.disabled;
+        this.#input.disabled = isDisabled;
 
-        this.#dropzone.classList.toggle('upload__dropzone--disabled', this.disabled);
-        this.#dropzone.setAttribute('tabindex', this.disabled ? '-1' : '0');
-        this.#dropzone.setAttribute('aria-disabled', this.disabled ? 'true' : 'false');
+        this.#dropzone.classList.toggle('upload__dropzone--disabled', isDisabled);
+        this.#dropzone.setAttribute('tabindex', isDisabled ? '-1' : '0');
+        this.#dropzone.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+
+        if (this.#internals?.states) {
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+        }
 
         const labelText = this.getAttribute('label') || 'Click to upload or drag and drop';
         this.#labelEl.textContent = labelText;

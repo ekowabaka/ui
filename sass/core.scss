@@ -1,5 +1,67 @@
+@use "_layers.scss";
 @use "_colors.scss" as colors;
 @use "_typography.scss";
 
 @include colors.color-utilities;
 
+@layer fzui.base {
+  // Fail-open FOUC guard scoped to Fahodzi custom elements.
+  // Reveals anyway after 2s so a slow/failed script never hides content permanently.
+  :is(
+    fz-app-frame,
+    fz-sidebar,
+    fz-sidebar-item,
+    fz-card,
+    fz-callout,
+    fz-notification,
+    fz-dialog,
+    fz-drawer,
+    fz-badge,
+    fz-pagination,
+    fz-switch,
+    fz-spinner,
+    fz-progress,
+    fz-skeleton,
+    fz-tooltip,
+    fz-popover,
+    fz-combobox,
+    fz-file-upload,
+    fz-dropdown,
+    fz-menu,
+    fz-menu-item,
+    fz-menu-separator,
+    fz-avatar,
+    fz-breadcrumb,
+    fz-breadcrumb-item,
+    fz-tabs,
+    fz-tab,
+    fz-tab-panel,
+    fz-button-group
+  ):not(:defined) {
+    visibility: hidden;
+    opacity: 0;
+    animation: fz-defined-fallback 0.2s 2s forwards;
+  }
+
+  @keyframes fz-defined-fallback {
+    to {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+@layer fzui.utilities {
+  .fz-visually-hidden:where(:not(:focus-within, :active)),
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}

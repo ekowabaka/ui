@@ -8,125 +8,162 @@
     --dropdown-arrow-display: inline;
 }
 
-:host(.fz-dropdown--no-arrow),
-:host(.dropdown--no-arrow),
-:host(.no-arrow),
-:host(.no-caret),
-:host(.without-arrow),
-:host([no-arrow]),
-:host([no-caret]),
-:host([without-arrow]),
-:host([arrow="none"]),
-:host([arrow="false"]) {
-    --dropdown-arrow: "";
+:host([hidden]) {
+    display: none;
+}
+
+:host(:is(
+    .fz-dropdown--no-arrow,
+    .dropdown--no-arrow,
+    .no-arrow,
+    .no-caret,
+    .without-arrow,
+    [no-arrow],
+    [no-caret],
+    [without-arrow],
+    [arrow="none"],
+    [arrow="false"]
+)) {
+    --dropdown-arrow: none;
     --dropdown-arrow-padding: 0;
     --dropdown-arrow-display: none;
+}
+
+.trigger {
+    display: inline-flex;
+    align-items: stretch;
 }
 
 ::slotted([slot="button"]) {
     cursor: pointer;
 }
 
-::slotted([slot="button"]):after {
-    content: var(--dropdown-arrow, "▼");
-    padding-left: var(--dropdown-arrow-padding, 10px);
+::slotted([slot="button"])::after {
+    content: var(--dropdown-arrow, "▼") / "";
+    padding-inline-start: var(--dropdown-arrow-padding, 10px);
     display: var(--dropdown-arrow-display, inline);
 }
 
-:host(.fz-dropdown--no-arrow) ::slotted([slot="button"]):after,
-:host(.dropdown--no-arrow) ::slotted([slot="button"]):after,
-:host(.no-arrow) ::slotted([slot="button"]):after,
-:host(.no-caret) ::slotted([slot="button"]):after,
-:host(.without-arrow) ::slotted([slot="button"]):after,
-:host([no-arrow]) ::slotted([slot="button"]):after,
-:host([no-caret]) ::slotted([slot="button"]):after,
-:host([without-arrow]) ::slotted([slot="button"]):after,
-:host([arrow="none"]) ::slotted([slot="button"]):after,
-:host([arrow="false"]) ::slotted([slot="button"]):after,
-::slotted([slot="button"][no-arrow]):after,
-::slotted([slot="button"][no-caret]):after,
-::slotted([slot="button"][without-arrow]):after,
-::slotted([slot="button"][arrow="none"]):after,
-::slotted([slot="button"][arrow="false"]):after,
-::slotted([slot="button"].no-arrow):after,
-::slotted([slot="button"].no-caret):after,
-::slotted([slot="button"].without-arrow):after,
-::slotted([slot="button"].button--no-arrow):after,
-::slotted([no-arrow]):after,
-::slotted([no-caret]):after,
-::slotted([without-arrow]):after,
-::slotted(.no-arrow):after,
-::slotted(.no-caret):after,
-::slotted(.without-arrow):after,
-::slotted(.button--no-arrow):after {
-    content: none !important;
-    display: none !important;
-    padding-left: 0 !important;
+::slotted([slot="button"]:empty)::after {
+    padding-inline-start: 0;
+}
+
+::slotted([slot="button"]:is([no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"], .no-arrow, .no-caret, .without-arrow, .button--no-arrow))::after {
+    content: none;
+    display: none;
+    padding-inline-start: 0;
 }
 
 div.contents {
+    box-shadow: var(--dropdown-contents-box-shadow, #{modifiers.layer('1')});
+    background-color: var(--dropdown-contents-background-color, var(--fz-surface-elevated, #ffffff));
+    color: var(--dropdown-contents-color, var(--fz-text, #242424));
+    border-radius: var(--dropdown-contents-border-radius, 3px);
+    border: var(--dropdown-contents-border, 1px solid var(--fz-border-subtle, #dbdbdb));
+    padding: 0.5em;
+    min-inline-size: 140px;
+}
+
+// Legacy non-popover fallback
+div.contents:not([popover]) {
     display: none;
     position: absolute;
-    top: var(--dropdown-contents-top, 100%);
-    bottom: var(--dropdown-contents-bottom, auto);
-    left: var(--dropdown-contents-left, 0);
-    right: var(--dropdown-contents-right, auto);
-    box-shadow: var(--dropdown-contents-box-shadow, #{modifiers.layer('1')});
+    inset-block-start: var(--dropdown-contents-top, 100%);
+    inset-block-end: var(--dropdown-contents-bottom, auto);
+    inset-inline-start: var(--dropdown-contents-left, 0);
+    inset-inline-end: var(--dropdown-contents-right, auto);
     margin: var(--dropdown-contents-margin, 5px 0);
-    background-color: var(--dropdown-contents-background-color, #ffffff);
-    color: var(--dropdown-contents-color, #494949);
-    border-radius: var(--dropdown-contents-border-radius, 3px);
-    border: var(--dropdown-contents-border, 1px solid #dbdbdb);
     z-index: 1000;
-    padding: 0.5em;
 
     &.active {
         display: block;
     }
 }
 
-// Positioning modifiers on :host
-:host(.fz-dropdown--right),
-:host(.dropdown--right),
-:host(.dropdown-right),
-:host([right]) {
+// Native top-layer popover
+div.contents[popover] {
+    display: none;
+    margin: 0;
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+
+    &:popover-open {
+        display: block;
+        opacity: 1;
+
+        @starting-style {
+            opacity: 0;
+        }
+    }
+}
+
+@supports (position-area: block-end) and (anchor-name: --a) {
+    .trigger {
+        anchor-name: --fz-dropdown-anchor;
+    }
+
+    div.contents[popover] {
+        position-anchor: --fz-dropdown-anchor;
+        inset: auto;
+        margin: 0;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+
+        &[data-placement="bottom-start"] {
+            position-area: block-end span-inline-end;
+            margin-block-start: 5px;
+        }
+        &[data-placement="bottom-end"] {
+            position-area: block-end span-inline-start;
+            margin-block-start: 5px;
+        }
+        &[data-placement="top-start"] {
+            position-area: block-start span-inline-end;
+            margin-block-end: 5px;
+        }
+        &[data-placement="top-end"] {
+            position-area: block-start span-inline-start;
+            margin-block-end: 5px;
+        }
+    }
+}
+
+// Positioning modifiers on :host (kept for non-popover fallback)
+:host(:is(.fz-dropdown--right, .dropdown--right, .dropdown-right, [right])) {
     --dropdown-contents-left: auto;
     --dropdown-contents-right: 0;
 }
 
-:host(.fz-dropdown--dropup),
-:host(.dropdown--dropup),
-:host(.fz-dropdown--up),
-:host(.dropdown--up),
-:host(.dropup),
-:host([dropup]),
-:host([up]) {
+:host(:is(.fz-dropdown--dropup, .dropdown--dropup, .fz-dropdown--up, .dropdown--up, .dropup, [dropup], [up])) {
     --dropdown-contents-top: auto;
     --dropdown-contents-bottom: 100%;
     --dropdown-contents-margin: 0 0 5px 0;
 }
 
-// BEM corner modifiers on :host (classes + attributes).
-// These set the same custom properties the global stylesheet sets, so the
-// component still honours them when the global CSS is not loaded.
+// Corner modifiers on :host
 @each $modifier, $radius in modifiers.$corner-radii {
-    :host(.fz-dropdown--#{$modifier}),
-    :host(.dropdown--#{$modifier}),
-    :host(.#{$modifier}),
-    :host([#{$modifier}]),
-    :host([corner="#{$modifier}"]),
-    :host([radius="#{$modifier}"]) {
+    :host(:is(.fz-dropdown--#{$modifier}, .dropdown--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"])) {
         --dropdown-contents-border-radius: #{$radius};
     }
 }
 
-// BEM layer (shadow) modifiers on :host (classes + attributes)
+// Layer (shadow) modifiers on :host
 @each $layer, $offset in modifiers.$layers {
-    :host(.fz-dropdown--layer-#{$layer}),
-    :host(.dropdown--layer-#{$layer}),
-    :host(.layer-#{$layer}),
-    :host([layer="#{$layer}"]),
-    :host([layer-#{$layer}]) {
+    :host(:is(.fz-dropdown--layer-#{$layer}, .dropdown--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}])) {
         --dropdown-contents-box-shadow: #{modifiers.layer($layer)};
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    div.contents[popover] {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    div.contents {
+        border: 1px solid CanvasText;
     }
 }

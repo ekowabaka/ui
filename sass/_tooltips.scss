@@ -1,164 +1,162 @@
-@use 'sass:color';
 @use 'sass:map';
 @use 'colors';
 @use 'modifiers';
 
-@function tooltip-luminance($c) {
-  $r: color.channel($c, 'red', $space: rgb);
-  $g: color.channel($c, 'green', $space: rgb);
-  $b: color.channel($c, 'blue', $space: rgb);
-  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
-}
-
-@function tooltip-text-color($val) {
-  @if tooltip-luminance($val) < 0.65 {
-    @return #ffffff;
-  } @else {
-    @return #1a1a1a;
-  }
-}
-
 $tooltip-classifications: (
-  'info': colors.$blue,
-  'success': colors.$green,
-  'warning': colors.$yellow,
-  'error': colors.$red,
-  'danger': colors.$red,
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+  'danger': 'red',
 );
 
-:is(fz-tooltip, .fz-tooltip) {
-  box-sizing: border-box;
-  --fz-tooltip-bg: #1e293b;
-  --fz-tooltip-color: #ffffff;
-  --fz-tooltip-border-color: transparent;
-  --fz-tooltip-border-radius: 4px;
-  --fz-tooltip-box-shadow: #{modifiers.layer('2')};
-  --fz-tooltip-font-size: 12px;
-  --fz-tooltip-font-weight: 500;
-  --fz-tooltip-padding: 0.4em 0.7em;
-  --fz-tooltip-max-width: 240px;
-
-  // Light variant
-  &:is(.fz-tooltip--light, .light, [light], [variant="light"]) {
-    --fz-tooltip-bg: #{colors.$white};
-    --fz-tooltip-color: #{colors.$gray-0};
-    --fz-tooltip-border-color: #{colors.$gray-5};
-  }
-
-  // Size modifiers
-  &:is(.fz-tooltip--mini, .mini, [mini], [size="mini"]) {
-    --fz-tooltip-font-size: 11px;
-    --fz-tooltip-padding: 0.25em 0.5em;
-  }
-
-  &:is(.fz-tooltip--small, .small, [small], [size="small"]) {
-    --fz-tooltip-font-size: 12px;
-    --fz-tooltip-padding: 0.35em 0.6em;
-  }
-
-  &:is(.fz-tooltip--normal, .normal, [normal], [size="normal"]) {
-    --fz-tooltip-font-size: 12px;
+@layer fzui.components {
+  :is(fz-tooltip, .fz-tooltip) {
+    box-sizing: border-box;
+    --fz-tooltip-bg: light-dark(#242424, #e5e5e5);
+    --fz-tooltip-color: light-dark(#ffffff, #242424);
+    --fz-tooltip-border-color: transparent;
+    --fz-tooltip-border-radius: 4px;
+    --fz-tooltip-box-shadow: #{modifiers.layer('2')};
+    --fz-tooltip-font-size: 0.75rem;
+    --fz-tooltip-font-weight: 500;
     --fz-tooltip-padding: 0.4em 0.7em;
-  }
+    --fz-tooltip-max-width: 240px;
 
-  &:is(.fz-tooltip--large, .large, [large], [size="large"]) {
-    --fz-tooltip-font-size: 14px;
-    --fz-tooltip-padding: 0.55em 0.9em;
-    --fz-tooltip-max-width: 320px;
-  }
-
-  &:is(.fz-tooltip--mega, .mega, [mega], [size="mega"]) {
-    --fz-tooltip-font-size: 15px;
-    --fz-tooltip-padding: 0.7em 1.05em;
-    --fz-tooltip-max-width: 380px;
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
-    &:is(.fz-tooltip--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-tooltip-border-radius: #{$radius};
+    // Light variant
+    &:is(.fz-tooltip--light, .light, [light], [variant="light"]) {
+      --fz-tooltip-bg: var(--fz-surface-elevated, #{colors.$white});
+      --fz-tooltip-color: var(--fz-text, #{colors.$gray-0});
+      --fz-tooltip-border-color: var(--fz-border-subtle, #{colors.$gray-5});
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-tooltip--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-tooltip-box-shadow: #{modifiers.layer($layer)};
+    // Size modifiers
+    &:is(.fz-tooltip--mini, .mini, [mini], [size="mini"]) {
+      --fz-tooltip-font-size: 0.6875rem;
+      --fz-tooltip-padding: 0.25em 0.5em;
     }
-  }
 
-  // Classifications
-  @each $name, $color-val in $tooltip-classifications {
-    &:is(.fz-tooltip--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-tooltip-bg: #{$color-val};
-      --fz-tooltip-color: #{tooltip-text-color($color-val)};
-      --fz-tooltip-border-color: transparent;
+    &:is(.fz-tooltip--small, .small, [small], [size="small"]) {
+      --fz-tooltip-font-size: 0.75rem;
+      --fz-tooltip-padding: 0.35em 0.6em;
     }
-  }
 
-  // Colors
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name == 'white' {
-      &:is(.fz-tooltip--white, .white, [white], [color="white"]) {
-        --fz-tooltip-bg: #{colors.$white};
-        --fz-tooltip-color: #{colors.$gray-0};
-        --fz-tooltip-border-color: #{colors.$gray-5};
+    &:is(.fz-tooltip--normal, .normal, [normal], [size="normal"]) {
+      --fz-tooltip-font-size: 0.75rem;
+      --fz-tooltip-padding: 0.4em 0.7em;
+    }
+
+    &:is(.fz-tooltip--large, .large, [large], [size="large"]) {
+      --fz-tooltip-font-size: 0.875rem;
+      --fz-tooltip-padding: 0.55em 0.9em;
+      --fz-tooltip-max-width: 320px;
+    }
+
+    &:is(.fz-tooltip--mega, .mega, [mega], [size="mega"]) {
+      --fz-tooltip-font-size: 0.9375rem;
+      --fz-tooltip-padding: 0.7em 1.05em;
+      --fz-tooltip-max-width: 380px;
+    }
+
+    // Corner modifiers
+    @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
+      &:is(.fz-tooltip--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-tooltip-border-radius: #{$radius};
       }
-    } @else {
-      &:is(.fz-tooltip--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-tooltip-bg: #{$color-val};
-        --fz-tooltip-color: #{tooltip-text-color($color-val)};
+    }
+
+    // Layer modifiers
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-tooltip--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-tooltip-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    // Classifications
+    @each $name, $color-name in $tooltip-classifications {
+      &:is(.fz-tooltip--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-tooltip-bg: #{colors.adaptive($color-name)};
+        --fz-tooltip-color: #{colors.on-adaptive($color-name)};
         --fz-tooltip-border-color: transparent;
       }
     }
-  }
-}
 
-fz-tooltip {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-// Pure CSS tooltip using data-tooltip attribute
-.fz-tooltip[data-tooltip] {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-
-  &::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    z-index: 1100;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    width: max-content;
-    max-width: var(--fz-tooltip-max-width);
-    padding: var(--fz-tooltip-padding);
-    font-size: var(--fz-tooltip-font-size);
-    font-weight: var(--fz-tooltip-font-weight);
-    line-height: 1.35;
-    background-color: var(--fz-tooltip-bg);
-    color: var(--fz-tooltip-color);
-    border: 1px solid var(--fz-tooltip-border-color);
-    border-radius: var(--fz-tooltip-border-radius);
-    box-shadow: var(--fz-tooltip-box-shadow);
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    // Colors
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name == 'white' {
+        &:is(.fz-tooltip--white, .white, [white], [color="white"]) {
+          --fz-tooltip-bg: var(--fz-surface-elevated, #{colors.$white});
+          --fz-tooltip-color: var(--fz-text, #{colors.$gray-0});
+          --fz-tooltip-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+        }
+      } @else {
+        &:is(.fz-tooltip--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-tooltip-bg: #{colors.adaptive($color-name)};
+          --fz-tooltip-color: #{colors.on-adaptive($color-name)};
+          --fz-tooltip-border-color: transparent;
+        }
+      }
+    }
   }
 
-  &:hover::after,
-  &:focus-visible::after,
-  &:focus-within::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
+  fz-tooltip {
+    display: inline-flex;
+    vertical-align: middle;
   }
 
-  &:is(.fz-tooltip--bottom, [placement="bottom"])::after {
-    bottom: auto;
-    top: calc(100% + 8px);
+  // Pure CSS tooltip using data-tooltip attribute
+  .fz-tooltip[data-tooltip] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      z-index: 1100;
+      inset-block-end: calc(100% + 8px);
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(4px);
+      inline-size: max-content;
+      max-inline-size: var(--fz-tooltip-max-width);
+      padding: var(--fz-tooltip-padding);
+      font-size: var(--fz-tooltip-font-size);
+      font-weight: var(--fz-tooltip-font-weight);
+      line-height: 1.35;
+      background-color: var(--fz-tooltip-bg);
+      color: var(--fz-tooltip-color);
+      border: 1px solid var(--fz-tooltip-border-color);
+      border-radius: var(--fz-tooltip-border-radius);
+      box-shadow: var(--fz-tooltip-box-shadow);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+    }
+
+    &:hover::after,
+    &:focus-visible::after,
+    &:focus-within::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    &:is(.fz-tooltip--bottom, [placement="bottom"])::after {
+      inset-block-end: auto;
+      inset-block-start: calc(100% + 8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fz-tooltip[data-tooltip]::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-tooltip[data-tooltip]::after {
+      border: 1px solid CanvasText;
+    }
   }
 }

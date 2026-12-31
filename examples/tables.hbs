@@ -142,4 +142,21 @@
             </table>
         </section>
     </div>
+
+    <div class="variant">
+        <h3>Responsive Container-Aware Wrapper (<code>.fz-table-wrapper--responsive</code>)</h3>
+        <div class="fz-table-wrapper fz-table-wrapper--responsive" tabindex="0" role="region" aria-labelledby="responsive-table-caption">
+            <table class="fz-table subtle striped hover" style="--label-1: 'Name: '; --label-2: 'Role: '; --label-3: 'Status: ';">
+                <caption id="responsive-table-caption">Team directory (collapses to stacked cards in narrow containers)</caption>
+                <thead>
+                    <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Ama Mensah</th><td data-label="Role">Designer</td><td data-label="Status">Active</td></tr>
+                    <tr><th scope="row">Kofi Boateng</th><td data-label="Role">Engineer</td><td data-label="Status">Away</td></tr>
+                    <tr><th scope="row">Esi Quaye</th><td data-label="Role">Product Manager</td><td data-label="Status">Active</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </section>

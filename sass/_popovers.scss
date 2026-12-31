@@ -4,118 +4,126 @@
 @use 'modifiers';
 
 $popover-classifications: (
-  'info': colors.$blue,
-  'success': colors.$green,
-  'warning': colors.$yellow,
-  'error': colors.$red,
-  'danger': colors.$red,
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+  'danger': 'red',
 );
 
-:is(fz-popover, .fz-popover) {
-  box-sizing: border-box;
-  --fz-popover-width: 300px;
-  --fz-popover-bg: #{colors.$white};
-  --fz-popover-border-color: #{colors.$gray-5};
-  --fz-popover-divider-color: #{color.adjust(colors.$gray-5, $lightness: 6%)};
-  --fz-popover-accent-bar: 1px solid var(--fz-popover-border-color);
-  --fz-popover-header-bg: transparent;
-  --fz-popover-footer-bg: #f8fafc;
-  --fz-popover-title-color: #{colors.$gray-0};
-  --fz-popover-body-color: #{colors.$gray-1};
-  --fz-popover-close-color: #{colors.$gray-2};
-  --fz-popover-focus-color: #{colors.$blue};
-  --fz-popover-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-popover-box-shadow: #{modifiers.layer('2')};
-  --fz-popover-font-size: 0.9rem;
-
-  // Size modifiers
-  &:is(.fz-popover--small, .small, [small], [size="small"]) {
-    --fz-popover-width: 220px;
-  }
-
-  &:is(.fz-popover--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-popover, .fz-popover) {
+    box-sizing: border-box;
     --fz-popover-width: 300px;
-  }
+    --fz-popover-bg: var(--fz-surface-elevated, #{colors.$white});
+    --fz-popover-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --fz-popover-divider-color: var(--fz-divider, #e5e7eb);
+    --fz-popover-accent-bar: 1px solid var(--fz-popover-border-color);
+    --fz-popover-header-bg: transparent;
+    --fz-popover-footer-bg: var(--fz-surface-subtle, #f8fafc);
+    --fz-popover-title-color: var(--fz-text, #{colors.$gray-0});
+    --fz-popover-body-color: var(--fz-text, #{colors.$gray-1});
+    --fz-popover-close-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-popover-focus-color: var(--fz-focus-ring, #{colors.$blue});
+    --fz-popover-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-popover-box-shadow: #{modifiers.layer('2')};
+    --fz-popover-font-size: 0.9rem;
 
-  &:is(.fz-popover--large, .large, [large], [size="large"]) {
-    --fz-popover-width: 400px;
-  }
-
-  &:is(.fz-popover--mega, .mega, [mega], [size="mega"]) {
-    --fz-popover-width: 520px;
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
-    &:is(.fz-popover--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-popover-border-radius: #{$radius};
+    // Size modifiers
+    &:is(.fz-popover--small, .small, [small], [size="small"]) {
+      --fz-popover-width: 220px;
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-popover--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-popover-box-shadow: #{modifiers.layer($layer)};
+    &:is(.fz-popover--normal, .normal, [normal], [size="normal"]) {
+      --fz-popover-width: 300px;
     }
-  }
 
-  // Classifications
-  @each $name, $color-val in $popover-classifications {
-    &:is(.fz-popover--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-popover-accent-bar: 3px solid #{$color-val};
-      --fz-popover-focus-color: #{$color-val};
+    &:is(.fz-popover--large, .large, [large], [size="large"]) {
+      --fz-popover-width: 400px;
     }
-  }
 
-  // Colors (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-popover--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-popover-accent-bar: 3px solid #{$color-val};
-        --fz-popover-focus-color: #{$color-val};
-        --fz-popover-header-bg: #{rgba($color-val, 0.06)};
+    &:is(.fz-popover--mega, .mega, [mega], [size="mega"]) {
+      --fz-popover-width: 520px;
+    }
+
+    // Corner modifiers
+    @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
+      &:is(.fz-popover--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-popover-border-radius: #{$radius};
+      }
+    }
+
+    // Layer modifiers
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-popover--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-popover-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    // Classifications
+    @each $name, $color-name in $popover-classifications {
+      &:is(.fz-popover--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-popover-accent-bar: 3px solid #{colors.adaptive($color-name)};
+        --fz-popover-focus-color: #{colors.adaptive($color-name)};
+      }
+    }
+
+    // Colors (excluding white)
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-popover--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-popover-accent-bar: 3px solid #{colors.adaptive($color-name)};
+          --fz-popover-focus-color: #{colors.adaptive($color-name)};
+          --fz-popover-header-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, transparent);
+        }
       }
     }
   }
-}
 
-fz-popover {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.fz-popover {
-  display: block;
-  width: var(--fz-popover-width);
-  max-width: calc(100vw - 2rem);
-  background-color: var(--fz-popover-bg);
-  color: var(--fz-popover-body-color);
-  border: 1px solid var(--fz-popover-border-color);
-  border-top: var(--fz-popover-accent-bar);
-  border-radius: var(--fz-popover-border-radius);
-  box-shadow: var(--fz-popover-box-shadow);
-  font-size: var(--fz-popover-font-size);
-  line-height: 1.45;
-  overflow: hidden;
-
-  &__header {
-    padding: 0.7rem 0.9rem;
-    font-weight: 700;
-    color: var(--fz-popover-title-color);
-    background-color: var(--fz-popover-header-bg);
-    border-bottom: 1px solid var(--fz-popover-divider-color);
+  fz-popover {
+    display: inline-flex;
+    vertical-align: middle;
   }
 
-  &__body {
-    padding: 0.85rem 0.9rem;
+  .fz-popover {
+    display: block;
+    inline-size: var(--fz-popover-width);
+    max-inline-size: calc(100dvw - 2rem);
+    background-color: var(--fz-popover-bg);
+    color: var(--fz-popover-body-color);
+    border: 1px solid var(--fz-popover-border-color);
+    border-block-start: var(--fz-popover-accent-bar);
+    border-radius: var(--fz-popover-border-radius);
+    box-shadow: var(--fz-popover-box-shadow);
+    font-size: var(--fz-popover-font-size);
+    line-height: 1.45;
+    overflow: hidden;
+
+    &__header {
+      padding: 0.7rem 0.9rem;
+      font-weight: 700;
+      color: var(--fz-popover-title-color);
+      background-color: var(--fz-popover-header-bg);
+      border-block-end: 1px solid var(--fz-popover-divider-color);
+    }
+
+    &__body {
+      padding: 0.85rem 0.9rem;
+    }
+
+    &__footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--fz-popover-footer-bg);
+      border-block-start: 1px solid var(--fz-popover-divider-color);
+    }
   }
 
-  &__footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    padding: 0.65rem 0.9rem;
-    background-color: var(--fz-popover-footer-bg);
-    border-top: 1px solid var(--fz-popover-divider-color);
+  @media (forced-colors: active) {
+    .fz-popover {
+      border: 1px solid CanvasText;
+    }
   }
 }

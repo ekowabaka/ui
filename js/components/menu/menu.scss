@@ -2,6 +2,10 @@
     display: block;
 }
 
+:host([hidden]) {
+    display: none;
+}
+
 .menu {
     display: flex;
     flex-direction: column;
@@ -9,5 +13,5 @@
     margin: 0;
     list-style: none;
     background-color: var(--fz-menu-bg, transparent);
-    min-width: var(--fz-menu-min-width, 140px);
+    min-inline-size: var(--fz-menu-min-width, 140px);
 }

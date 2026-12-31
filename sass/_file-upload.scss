@@ -1,105 +1,117 @@
-@use 'sass:color';
 @use 'sass:map';
 @use 'colors';
 @use 'modifiers';
 
-:is(fz-file-upload, .fz-file-upload) {
-  box-sizing: border-box;
-  --fz-upload-bg: #f8fafc;
-  --fz-upload-border-color: #cbd5e1;
-  --fz-upload-border-radius: 6px;
-  --fz-upload-box-shadow: none;
-  --fz-upload-color: #{colors.$gray-1};
-  --fz-upload-label-color: #{colors.$gray-0};
-  --fz-upload-accent: #{colors.$blue};
-  --fz-upload-hover-bg: #{rgba(colors.$blue, 0.06)};
-  --fz-upload-focus-ring: #{rgba(colors.$blue, 0.2)};
-  --fz-upload-padding: 1.75rem 1.25rem;
-  --fz-upload-font-size: 0.95rem;
+@layer fzui.components {
+  :is(fz-file-upload, .fz-file-upload) {
+    box-sizing: border-box;
+    --fz-upload-bg: var(--fz-surface-subtle, #f8fafc);
+    --fz-upload-border-color: var(--fz-border, #767676);
+    --fz-upload-border-radius: 6px;
+    --fz-upload-box-shadow: none;
+    --fz-upload-color: var(--fz-text-muted, #{colors.$gray-1});
+    --fz-upload-label-color: var(--fz-text, #{colors.$gray-0});
+    --fz-upload-accent: var(--fz-accent, #{colors.$blue});
+    --fz-upload-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 8%, transparent);
+    --fz-upload-focus-ring: var(--fz-focus-ring, #{colors.$blue});
+    --fz-upload-padding: 1.75rem 1.25rem;
+    --fz-upload-font-size: 0.95rem;
 
-  // Size modifiers
-  &:is(.fz-file-upload--small, .small, [small], [size="small"]) {
-    --fz-upload-padding: 1rem;
-    --fz-upload-font-size: 0.85rem;
-  }
-
-  &:is(.fz-file-upload--large, .large, [large], [size="large"]) {
-    --fz-upload-padding: 2.5rem 1.5rem;
-    --fz-upload-font-size: 1.05rem;
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
-    &:is(.fz-file-upload--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-upload-border-radius: #{$radius};
+    &:is(.fz-file-upload--small, .small, [small], [size="small"]) {
+      --fz-upload-padding: 1rem;
+      --fz-upload-font-size: 0.85rem;
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-file-upload--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-upload-box-shadow: #{modifiers.layer($layer)};
+    &:is(.fz-file-upload--large, .large, [large], [size="large"]) {
+      --fz-upload-padding: 2.5rem 1.5rem;
+      --fz-upload-font-size: 1.05rem;
     }
-  }
 
-  // Validation states
-  &:is(.form-error, .error, [error]) {
-    --fz-upload-border-color: #{colors.$light-red};
-    --fz-upload-accent: #{colors.$red};
-    --fz-upload-hover-bg: #{rgba(colors.$red, 0.05)};
-    --fz-upload-focus-ring: #{rgba(colors.$red, 0.2)};
-  }
+    @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
+      &:is(.fz-file-upload--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-upload-border-radius: #{$radius};
+      }
+    }
 
-  &:is(.form-warning, .warning, [warning]) {
-    --fz-upload-border-color: #{colors.$light-yellow};
-    --fz-upload-accent: #{colors.$yellow};
-    --fz-upload-hover-bg: #{rgba(colors.$yellow, 0.06)};
-    --fz-upload-focus-ring: #{rgba(colors.$yellow, 0.25)};
-  }
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-file-upload--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-upload-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
 
-  &:is(.form-success, .success, [success]) {
-    --fz-upload-border-color: #{colors.$light-green};
-    --fz-upload-accent: #{colors.$green};
-    --fz-upload-hover-bg: #{rgba(colors.$green, 0.06)};
-    --fz-upload-focus-ring: #{rgba(colors.$green, 0.2)};
-  }
+    &:is(.form-error, .error, [error]) {
+      --fz-upload-border-color: #{colors.$light-red};
+      --fz-upload-accent: #{colors.$red};
+      --fz-upload-hover-bg: color-mix(in oklab, #{colors.$red} 8%, transparent);
+      --fz-upload-focus-ring: #{colors.$red};
+    }
 
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-file-upload--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-upload-accent: #{$color-val};
-        --fz-upload-hover-bg: #{rgba($color-val, 0.06)};
-        --fz-upload-focus-ring: #{rgba($color-val, 0.2)};
+    &:is(.form-warning, .warning, [warning]) {
+      --fz-upload-border-color: #{colors.$light-yellow};
+      --fz-upload-accent: #{colors.$yellow};
+      --fz-upload-hover-bg: color-mix(in oklab, #{colors.$yellow} 10%, transparent);
+      --fz-upload-focus-ring: #{colors.$yellow};
+    }
+
+    &:is(.form-success, .success, [success]) {
+      --fz-upload-border-color: #{colors.$light-green};
+      --fz-upload-accent: #{colors.$green};
+      --fz-upload-hover-bg: color-mix(in oklab, #{colors.$green} 8%, transparent);
+      --fz-upload-focus-ring: #{colors.$green};
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-file-upload--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-upload-accent: #{colors.adaptive($color-name)};
+          --fz-upload-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, transparent);
+          --fz-upload-focus-ring: #{colors.adaptive($color-name)};
+        }
       }
     }
   }
-}
 
-fz-file-upload {
-  display: block;
-  width: 100%;
-}
+  fz-file-upload {
+    display: block;
+    inline-size: 100%;
+  }
 
-// Pure CSS dropzone
-.fz-file-upload {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: var(--fz-upload-padding);
-  text-align: center;
-  background-color: var(--fz-upload-bg);
-  border: 2px dashed var(--fz-upload-border-color);
-  border-radius: var(--fz-upload-border-radius);
-  color: var(--fz-upload-color);
-  box-shadow: var(--fz-upload-box-shadow);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  .fz-file-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: var(--fz-upload-padding);
+    text-align: center;
+    background-color: var(--fz-upload-bg);
+    border: 2px dashed var(--fz-upload-border-color);
+    border-radius: var(--fz-upload-border-radius);
+    color: var(--fz-upload-color);
+    box-shadow: var(--fz-upload-box-shadow);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 
-  &:hover {
-    border-color: var(--fz-upload-accent);
-    background-color: var(--fz-upload-hover-bg);
+    &:hover {
+      border-color: var(--fz-upload-accent);
+      background-color: var(--fz-upload-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fz-upload-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fz-file-upload {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-file-upload {
+      border-color: CanvasText;
+    }
   }
 }

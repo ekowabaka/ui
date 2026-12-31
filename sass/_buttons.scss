@@ -1,18 +1,36 @@
 @use "sass:color";
+@use "sass:map";
 @use "colors" as colors;
 @use "sizes" as sizes;
 
-// CSS custom properties for a given button color (solid + outline states)
-@mixin button-color-vars($color) {
-  --fz-btn-bg: #{$color};
-  --fz-btn-shadow: 1px 1px 3px #{rgba(color.adjust($color, $lightness: -60%), 0.2)};
-  --fz-btn-hover-bg: #{color.adjust($color, $lightness: 5%)};
-  --fz-btn-hover-shadow: 2px 2px 4px #{rgba(color.adjust($color, $lightness: -70%), 0.2)};
-  --fz-btn-active-bg: #{color.adjust(color.adjust($color, $lightness: -5%), $saturation: -10%)};
-  --fz-btn-active-shadow: inset 1px 1px 4px #{color.adjust($color, $lightness: -30%)};
-  --fz-btn-outline-hover-bg: #{rgba($color, 0.1)};
-  --fz-btn-outline-active-bg: #{rgba(color.adjust($color, $lightness: -20%), 0.1)};
-  --fz-btn-outline-active-shadow: inset 1px 1px 2px #{rgba(color.adjust($color, $lightness: -30%), 0.4)};
+// CSS custom properties for a given button color name (solid + outline states)
+@mixin button-color-vars($color-name) {
+  $color-val: map.get(colors.$all-colors, $color-name);
+  $dark-val: colors.dark-color($color-name);
+  $dark-text: white;
+  @if colors.relative-luminance($dark-val) > 0.45 {
+    $dark-text: #242424;
+  }
+  $outline-light: $color-val;
+  $outline-dark: colors.dark-fg($color-name);
+  @if $color-name == 'gray-4' {
+    $outline-dark: #b6b6b6;
+  }
+  --fz-btn-bg: #{colors.adaptive($color-name)};
+  @if $dark-text != white {
+    --fz-btn-color: light-dark(white, #{$dark-text});
+  } @else {
+    --fz-btn-color: white;
+  }
+  --fz-btn-outline-color: light-dark(#{$outline-light}, #{$outline-dark});
+  --fz-btn-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  --fz-btn-hover-bg: color-mix(in oklab, var(--fz-btn-bg) 90%, #ffffff);
+  --fz-btn-hover-shadow: 2px 2px 4px rgba(0, 0, 0, 0.24);
+  --fz-btn-active-bg: color-mix(in oklab, var(--fz-btn-bg) 88%, #000000);
+  --fz-btn-active-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.35);
+  --fz-btn-outline-hover-bg: color-mix(in oklab, var(--fz-btn-outline-color) 12%, transparent);
+  --fz-btn-outline-active-bg: color-mix(in oklab, var(--fz-btn-outline-color) 20%, transparent);
+  --fz-btn-outline-active-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 @mixin button-size-vars($font-size, $v-pad, $h-pad) {
@@ -21,17 +39,16 @@
   --fz-btn-h-pad: #{$h-pad};
 }
 
-// Shadow for the button
 @mixin button-shadow($color) {
   box-shadow: var(--fz-btn-shadow, 1px 1px 3px #{rgba(color.adjust($color, $lightness: -60%), 0.2)});
 }
 
-// Inversion of the shadow for active engaged button
 @mixin button-active($color) {
   background-color: var(--fz-btn-active-bg, #{color.adjust(color.adjust($color, $lightness: -5%), $saturation: -10%)});
   box-shadow: var(--fz-btn-active-shadow, inset 1px 1px 4px #{color.adjust($color, $lightness: -30%)});
-  top: 1px;
-  left: 1px;
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translate(1px, 1px);
+  }
 }
 
 @mixin button-hover($color) {
@@ -41,18 +58,18 @@
 
 @mixin button-decoration($color) {
   background-color: var(--fz-btn-bg, #{$color});
-  font-family: "Open Sans", Arial, Helvetica, sans-serif;
-  font-weight: bold;
+  font-family: var(--fz-font-sans, inherit);
+  font-weight: 700;
   border-radius: 3px;
-  cursor: default;
-  color: white;
+  cursor: pointer;
+  color: var(--fz-btn-color, white);
   border: none;
-  outline: none;
   vertical-align: bottom;
 }
 
-@mixin button($color) {
-  @include button-color-vars($color);
+@mixin button($color-name) {
+  $color: map.get(colors.$all-colors, $color-name);
+  @include button-color-vars($color-name);
   @include button-size-vars(sizes.$normal-font-size, sizes.$normal-vertical-padding, sizes.$normal-horizontal-padding);
   --fz-btn-border-offset: 0px;
   position: relative;
@@ -62,13 +79,13 @@
   @include button-shadow($color);
   display: inline-block;
   box-sizing: border-box;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
 @mixin button-outline($color) {
   --fz-btn-border-offset: 1px;
-  border-color: var(--fz-btn-bg, #{$color});
-  color: var(--fz-btn-bg, #{$color});
+  border-color: var(--fz-btn-outline-color, var(--fz-btn-bg, #{$color}));
+  color: var(--fz-btn-outline-color, var(--fz-btn-bg, #{$color}));
 }
 
 @mixin button-outline-hover($color) {
@@ -78,135 +95,296 @@
 @mixin button-outline-active($color) {
   background-color: var(--fz-btn-outline-active-bg, #{rgba(color.adjust($color, $lightness: -20%), 0.1)});
   box-shadow: var(--fz-btn-outline-active-shadow, inset 1px 1px 2px #{rgba(color.adjust($color, $lightness: -30%), 0.4)});
-  top: 0px;
-  left: 0px;
+  transform: none;
 }
 
-:is(button, .button, :where(.form-submit-area) input:where([type="submit"])) {
-  @include button(colors.$gray-4);
-
-  &:hover {
-    @include button-hover(colors.$gray-4);
-  }
-
-  &:active {
-    @include button-active(colors.$gray-4);
-  }
-
-  &::-moz-focus-inner {
-    border: none;
-  }
-
-  // Color modifiers (classes + attributes) — sets CSS variables for both solid and outline variants
-  @each $color-name, $color-val in colors.$all-colors {
-    &:is(.button-#{$color-name}, .button--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-      @include button-color-vars($color-val);
-    }
-  }
-
-  // Layer modifiers (classes + attributes): Layer 0 (flat), Layer 1 (default elevation)
-  &:is(.button--layer-0, .layer-0, [layer="0"], [layer-0]) {
-    box-shadow: none;
-
-    &:hover {
-      box-shadow: none;
-    }
-
-    &:active {
-      box-shadow: none;
-      top: 0px;
-      left: 0px;
-    }
-  }
-
-  // Outline modifier (classes + attributes)
-  &:is(.button--outline, .outline, [outline]) {
-    background-color: transparent;
-    box-shadow: none;
-    border-width: 1px;
-    border-style: solid;
-    @include button-outline(colors.$gray-4);
-
-    &:hover {
-      box-shadow: none;
-      @include button-outline-hover(colors.$gray-4);
-    }
-
-    &:active {
-      @include button-outline-active(colors.$gray-4);
-    }
-  }
-
-  // Size modifiers (classes + attributes) — works for both solid and outline buttons via --fz-btn-border-offset
-  &:is(.button-mini, .button--mini, .mini, [mini], [size="mini"]) {
-    @include button-size-vars(sizes.$mini-font-size, sizes.$mini-vertical-padding, sizes.$mini-horizontal-padding);
-  }
-
-  &:is(.button-small, .button--small, .small, [small], [size="small"]) {
-    @include button-size-vars(sizes.$small-font-size, sizes.$small-vertical-padding, sizes.$small-horizontal-padding);
-  }
-
-  &:is(.button-normal, .button--normal, .normal, [normal], [size="normal"]) {
-    @include button-size-vars(sizes.$normal-font-size, sizes.$normal-vertical-padding, sizes.$normal-horizontal-padding);
-  }
-
-  &:is(.button-large, .button--large, .large, [large], [size="large"]) {
-    @include button-size-vars(sizes.$large-font-size, sizes.$large-vertical-padding, sizes.$large-horizontal-padding);
-  }
-
-  &:is(.button-mega, .button--mega, .mega, [mega], [size="mega"]) {
-    @include button-size-vars(sizes.$mega-font-size, sizes.$mega-vertical-padding, sizes.$mega-horizontal-padding);
-  }
-}
-
-// BEM Button Group
-.button-group {
-  font-size: 0;
-
-  button,
-  .button {
-    border-radius: 0px;
-    border-right: none;
-    font-size: var(--fz-btn-font-size, #{sizes.$normal-font-size});
-    padding: calc(var(--fz-btn-v-pad, #{sizes.$normal-vertical-padding}) - var(--fz-btn-border-offset, 0px)) calc(var(--fz-btn-h-pad, #{sizes.$normal-horizontal-padding}) - var(--fz-btn-border-offset, 0px));
-  }
-
-  button:active,
-  .button:active,
-  [class*="button--"]:active {
-    top: 0px;
-    left: 0px;
-  }
-
-  > :is(button, .button, [class*="button--"]):first-child,
-  .dropdown:first-child > :is(button, .button, [class*="button--"]) {
-    border-radius: 3px 0px 0px 3px;
-  }
-
-  > :is(button, .button, [class*="button--"]):last-child,
-  .dropdown:last-child > :is(button, .button, [class*="button--"]) {
-    border-radius: 0px 3px 3px 0px;
-  }
-
-  &--mini {
-    @include button-size-vars(sizes.$mini-font-size, sizes.$mini-vertical-padding, sizes.$mini-horizontal-padding);
-  }
-
-  &--small {
-    @include button-size-vars(sizes.$small-font-size, sizes.$small-vertical-padding, sizes.$small-horizontal-padding);
-  }
-
-  &--large {
-    @include button-size-vars(sizes.$large-font-size, sizes.$large-vertical-padding, sizes.$large-horizontal-padding);
-  }
-
-  &--mega {
-    @include button-size-vars(sizes.$mega-font-size, sizes.$mega-vertical-padding, sizes.$mega-horizontal-padding);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer fzui.components {
   :is(button, .button, :where(.form-submit-area) input:where([type="submit"])) {
-    transition: none;
+    @include button('gray-4');
+
+    &:hover:not(:disabled) {
+      @include button-hover(colors.$gray-4);
+    }
+
+    &:active:not(:disabled) {
+      @include button-active(colors.$gray-4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fz-focus-ring, #{colors.$blue});
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    // Color modifiers (classes + attributes)
+    @each $color-name, $color-val in colors.$all-colors {
+      &:is(.button-#{$color-name}, .button--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        @include button-color-vars($color-name);
+      }
+    }
+
+    // Layer modifiers
+    &:is(.button--layer-0, .layer-0, [layer="0"], [layer-0]) {
+      box-shadow: none;
+
+      &:hover {
+        box-shadow: none;
+      }
+
+      &:active {
+        box-shadow: none;
+        transform: none;
+      }
+    }
+
+    // Outline modifier
+    &:is(.button--outline, .outline, [outline]) {
+      background-color: transparent;
+      box-shadow: none;
+      border-width: 1px;
+      border-style: solid;
+      @include button-outline(colors.$gray-4);
+
+      &:hover:not(:disabled) {
+        box-shadow: none;
+        @include button-outline-hover(colors.$gray-4);
+      }
+
+      &:active:not(:disabled) {
+        @include button-outline-active(colors.$gray-4);
+      }
+    }
+
+    // Size modifiers
+    &:is(.button-mini, .button--mini, .mini, [mini], [size="mini"]) {
+      @include button-size-vars(sizes.$mini-font-size, sizes.$mini-vertical-padding, sizes.$mini-horizontal-padding);
+    }
+
+    &:is(.button-small, .button--small, .small, [small], [size="small"]) {
+      @include button-size-vars(sizes.$small-font-size, sizes.$small-vertical-padding, sizes.$small-horizontal-padding);
+    }
+
+    &:is(.button-normal, .button--normal, .normal, [normal], [size="normal"]) {
+      @include button-size-vars(sizes.$normal-font-size, sizes.$normal-vertical-padding, sizes.$normal-horizontal-padding);
+    }
+
+    &:is(.button-large, .button--large, .large, [large], [size="large"]) {
+      @include button-size-vars(sizes.$large-font-size, sizes.$large-vertical-padding, sizes.$large-horizontal-padding);
+    }
+
+    &:is(.button-mega, .button--mega, .mega, [mega], [size="mega"]) {
+      @include button-size-vars(sizes.$mega-font-size, sizes.$mega-vertical-padding, sizes.$mega-horizontal-padding);
+    }
+  }
+
+  // BEM Button Group & <fz-button-group>
+  :is(.button-group, fz-button-group) {
+    display: inline-flex;
+    vertical-align: middle;
+    --fz-btn-group-radius: 3px;
+
+    > :is(.dropdown, fz-dropdown) {
+      display: inline-flex;
+      align-items: stretch;
+      position: relative;
+
+      &:is(.dropdown--active, .fz-dropdown--active, .active),
+      &:focus-within {
+        z-index: 2;
+      }
+
+      > :is(button, .button, [class*="button--"]) {
+        block-size: 100%;
+      }
+    }
+
+    > :is(button, .button, [class*="button--"]),
+    > :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+      border-radius: 0;
+      font-size: var(--fz-btn-font-size, #{sizes.$normal-font-size});
+      padding: calc(var(--fz-btn-v-pad, #{sizes.$normal-vertical-padding}) - var(--fz-btn-border-offset, 0px)) calc(var(--fz-btn-h-pad, #{sizes.$normal-horizontal-padding}) - var(--fz-btn-border-offset, 0px));
+      position: relative;
+
+      &:hover,
+      &:focus-visible {
+        z-index: 1;
+      }
+
+      &:active {
+        transform: none;
+      }
+    }
+
+    > :is(button, .button, [class*="button--"]) + :is(button, .button, [class*="button--"]),
+    > :is(.dropdown, fz-dropdown) + :is(button, .button, [class*="button--"]),
+    > :is(button, .button, [class*="button--"]) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]),
+    > :is(.dropdown, fz-dropdown) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+      border-inline-start-width: 0;
+    }
+
+    > :is(button, .button, [class*="button--"]):first-child,
+    > :is(.dropdown, fz-dropdown):first-child > :is(button, .button, [class*="button--"]) {
+      border-start-start-radius: var(--fz-btn-group-radius);
+      border-end-start-radius: var(--fz-btn-group-radius);
+    }
+
+    > :is(button, .button, [class*="button--"]):last-child,
+    > :is(.dropdown, fz-dropdown):last-child > :is(button, .button, [class*="button--"]) {
+      border-start-end-radius: var(--fz-btn-group-radius);
+      border-end-end-radius: var(--fz-btn-group-radius);
+    }
+
+    > :is(button, .button, [class*="button--"]):only-child,
+    > :is(.dropdown, fz-dropdown):only-child > :is(button, .button, [class*="button--"]) {
+      border-radius: var(--fz-btn-group-radius);
+    }
+
+    // Vertical orientation
+    &:is(.button-group--vertical, .vertical, [vertical], [orientation="vertical"]) {
+      flex-direction: column;
+
+      > :is(.dropdown, fz-dropdown) {
+        inline-size: 100%;
+
+        > :is(button, .button, [class*="button--"]) {
+          inline-size: 100%;
+        }
+      }
+
+      > :is(button, .button, [class*="button--"]) + :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) + :is(button, .button, [class*="button--"]),
+      > :is(button, .button, [class*="button--"]) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+        border-inline-start-width: 1px;
+        border-block-start-width: 0;
+      }
+
+      > :is(button, .button, [class*="button--"]):first-child,
+      > :is(.dropdown, fz-dropdown):first-child > :is(button, .button, [class*="button--"]) {
+        border-radius: 0;
+        border-start-start-radius: var(--fz-btn-group-radius);
+        border-start-end-radius: var(--fz-btn-group-radius);
+      }
+
+      > :is(button, .button, [class*="button--"]):last-child,
+      > :is(.dropdown, fz-dropdown):last-child > :is(button, .button, [class*="button--"]) {
+        border-radius: 0;
+        border-end-start-radius: var(--fz-btn-group-radius);
+        border-end-end-radius: var(--fz-btn-group-radius);
+      }
+
+      > :is(button, .button, [class*="button--"]):only-child,
+      > :is(.dropdown, fz-dropdown):only-child > :is(button, .button, [class*="button--"]) {
+        border-radius: var(--fz-btn-group-radius);
+      }
+    }
+
+    // Full width modifier
+    &:is(.button-group--full, .full, [full], [full-width], [block]) {
+      display: flex;
+      inline-size: 100%;
+
+      > :is(button, .button, [class*="button--"]) {
+        flex: 1 1 0;
+      }
+    }
+
+    // Outline modifier propagated to child buttons
+    &:is(.button-group--outline, .outline, [outline]) {
+      > :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+        background-color: transparent;
+        box-shadow: none;
+        border-width: 1px;
+        border-style: solid;
+        @include button-outline(colors.$gray-4);
+
+        &:hover:not(:disabled) {
+          box-shadow: none;
+          @include button-outline-hover(colors.$gray-4);
+        }
+
+        &:active:not(:disabled) {
+          @include button-outline-active(colors.$gray-4);
+        }
+      }
+
+      > :is(button, .button, [class*="button--"]) + :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) + :is(button, .button, [class*="button--"]),
+      > :is(button, .button, [class*="button--"]) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+        border-inline-start-width: 0;
+      }
+
+      &:is(.button-group--vertical, .vertical, [vertical], [orientation="vertical"]) {
+        > :is(button, .button, [class*="button--"]) + :is(button, .button, [class*="button--"]),
+        > :is(.dropdown, fz-dropdown) + :is(button, .button, [class*="button--"]),
+        > :is(button, .button, [class*="button--"]) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]),
+        > :is(.dropdown, fz-dropdown) + :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+          border-inline-start-width: 1px;
+          border-block-start-width: 0;
+        }
+      }
+    }
+
+    // Layer 0 (flat) modifier propagated to child buttons
+    &:is(.button-group--layer-0, .layer-0, [layer="0"], [layer-0]) {
+      > :is(button, .button, [class*="button--"]),
+      > :is(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+        box-shadow: none;
+
+        &:hover,
+        &:active {
+          box-shadow: none;
+        }
+      }
+    }
+
+    // Size modifiers
+    &:is(.button-group--mini, .mini, [mini], [size="mini"]) {
+      @include button-size-vars(sizes.$mini-font-size, sizes.$mini-vertical-padding, sizes.$mini-horizontal-padding);
+    }
+
+    &:is(.button-group--small, .small, [small], [size="small"]) {
+      @include button-size-vars(sizes.$small-font-size, sizes.$small-vertical-padding, sizes.$small-horizontal-padding);
+    }
+
+    &:is(.button-group--normal, .normal, [normal], [size="normal"]) {
+      @include button-size-vars(sizes.$normal-font-size, sizes.$normal-vertical-padding, sizes.$normal-horizontal-padding);
+    }
+
+    &:is(.button-group--large, .large, [large], [size="large"]) {
+      @include button-size-vars(sizes.$large-font-size, sizes.$large-vertical-padding, sizes.$large-horizontal-padding);
+    }
+
+    &:is(.button-group--mega, .mega, [mega], [size="mega"]) {
+      @include button-size-vars(sizes.$mega-font-size, sizes.$mega-vertical-padding, sizes.$mega-horizontal-padding);
+    }
+  }
+
+  // Color modifiers propagated to child buttons with (0, 1, 0) specificity
+  @each $color-name, $color-val in colors.$all-colors {
+    :where(.button-group, fz-button-group):where(.button-group--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+      > :is(button, .button, [class*="button--"]),
+      > :where(.dropdown, fz-dropdown) > :is(button, .button, [class*="button--"]) {
+        @include button-color-vars($color-name);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, .button, :where(.form-submit-area) input:where([type="submit"])) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :is(button, .button, :where(.form-submit-area) input:where([type="submit"])) {
+      border: 1px solid ButtonBorder;
+    }
   }
 }

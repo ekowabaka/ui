@@ -1,4 +1,23 @@
 import style from './progress.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="progress" part="base">
+        <div class="progress__header progress__header--empty" part="header">
+            <span class="progress__label" part="label">
+                <slot><span class="progress__label-fallback"></span></slot>
+            </span>
+            <span class="progress__value progress__value--empty" part="value"></span>
+        </div>
+        <div class="progress__track" role="progressbar" part="track">
+            <div class="progress__buffer" part="buffer"></div>
+            <div class="progress__bar" part="bar">
+                <span class="progress__inside-value progress__inside-value--empty"></span>
+            </div>
+        </div>
+    </div>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -43,34 +62,23 @@ export class ProgressComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="progress" part="base">
-                <div class="progress__header progress__header--empty" part="header">
-                    <span class="progress__label" id="${this.#labelId}" part="label">
-                        <slot><span class="progress__label-fallback"></span></slot>
-                    </span>
-                    <span class="progress__value progress__value--empty" part="value"></span>
-                </div>
-                <div class="progress__track" role="progressbar" part="track">
-                    <div class="progress__buffer" part="buffer"></div>
-                    <div class="progress__bar" part="bar">
-                        <span class="progress__inside-value progress__inside-value--empty"></span>
-                    </div>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#root = this.shadowRoot.querySelector('.progress');
-        this.#header = this.shadowRoot.querySelector('.progress__header');
-        this.#labelEl = this.shadowRoot.querySelector('.progress__label');
-        this.#labelSlot = this.shadowRoot.querySelector('slot');
-        this.#labelFallback = this.shadowRoot.querySelector('.progress__label-fallback');
-        this.#valueEl = this.shadowRoot.querySelector('.progress__value');
-        this.#track = this.shadowRoot.querySelector('.progress__track');
-        this.#bufferEl = this.shadowRoot.querySelector('.progress__buffer');
-        this.#bar = this.shadowRoot.querySelector('.progress__bar');
-        this.#insideValueEl = this.shadowRoot.querySelector('.progress__inside-value');
+        this.#root = shadow.querySelector('.progress');
+        this.#header = shadow.querySelector('.progress__header');
+        this.#labelEl = shadow.querySelector('.progress__label');
+        this.#labelEl.id = this.#labelId;
+        this.#labelSlot = shadow.querySelector('slot');
+        this.#labelFallback = shadow.querySelector('.progress__label-fallback');
+        this.#valueEl = shadow.querySelector('.progress__value');
+        this.#track = shadow.querySelector('.progress__track');
+        this.#bufferEl = shadow.querySelector('.progress__buffer');
+        this.#bar = shadow.querySelector('.progress__bar');
+        this.#insideValueEl = shadow.querySelector('.progress__inside-value');
 
         this.#labelSlot.addEventListener('slotchange', () => this.#sync());
     }
@@ -163,12 +171,12 @@ export class ProgressComponent extends HTMLElement {
         let displayText = '';
         if (isIndeterminate) {
             this.#track.removeAttribute('aria-valuenow');
-            this.#bar.style.width = '';
+            this.#bar.style.removeProperty('--_progress-scale');
         } else {
             const pct = this.#percentOf(val, min, max);
             const clampedVal = Math.max(min, Math.min(max, val));
             this.#track.setAttribute('aria-valuenow', String(clampedVal));
-            this.#bar.style.width = `${pct}%`;
+            this.#bar.style.setProperty('--_progress-scale', String(pct / 100));
             displayText = this.getAttribute('value-text') || `${Math.round(pct)}%`;
         }
 
@@ -180,10 +188,10 @@ export class ProgressComponent extends HTMLElement {
         }
 
         if (buffer !== null && !isIndeterminate) {
-            this.#bufferEl.style.width = `${this.#percentOf(buffer, min, max)}%`;
+            this.#bufferEl.style.setProperty('--_buffer-scale', String(this.#percentOf(buffer, min, max) / 100));
             this.#bufferEl.style.display = '';
         } else {
-            this.#bufferEl.style.width = '0%';
+            this.#bufferEl.style.setProperty('--_buffer-scale', '0');
             this.#bufferEl.style.display = 'none';
         }
 

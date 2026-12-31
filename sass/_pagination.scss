@@ -4,21 +4,6 @@
 @use 'modifiers';
 @use 'sizes';
 
-@function pagination-luminance($c) {
-  $r: color.channel($c, 'red', $space: rgb);
-  $g: color.channel($c, 'green', $space: rgb);
-  $b: color.channel($c, 'blue', $space: rgb);
-  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
-}
-
-@function pagination-active-text($val) {
-  @if pagination-luminance($val) < 0.65 {
-    @return #ffffff;
-  } @else {
-    @return #1a1a1a;
-  }
-}
-
 @function pagination-hover-text($val) {
   $l: color.channel($val, 'lightness', $space: hsl);
   @if $l > 30% {
@@ -28,212 +13,222 @@
   }
 }
 
-:is(fz-pagination, .fz-pagination) {
-  box-sizing: border-box;
-  --fz-pagination-font-size: #{sizes.$normal-font-size};
-  --fz-pagination-btn-size: 34px;
-  --fz-pagination-btn-padding: 0 0.6em;
-  --fz-pagination-gap: 0.25rem;
-  --fz-pagination-summary-size: 0.875em;
-  --fz-pagination-color: #{colors.$gray-1};
-  --fz-pagination-muted-color: #{colors.$gray-2};
-  --fz-pagination-bg: #{colors.$white};
-  --fz-pagination-border-color: #{colors.$gray-5};
-  --fz-pagination-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-pagination-box-shadow: none;
-  --fz-pagination-hover-bg: #{color.mix(colors.$blue, #ffffff, 10%)};
-  --fz-pagination-hover-color: #{pagination-hover-text(colors.$blue)};
-  --fz-pagination-hover-border: #{colors.$blue};
-  --fz-pagination-active-bg: #{colors.$blue};
-  --fz-pagination-active-color: #{pagination-active-text(colors.$blue)};
-  --fz-pagination-active-border: #{colors.$blue};
-  --fz-pagination-focus-color: #{colors.$blue};
-
-  // Size modifiers
-  &:is(.fz-pagination--mini, .mini, [mini], [size="mini"]) {
-    --fz-pagination-font-size: #{sizes.$mini-font-size};
-    --fz-pagination-btn-size: 26px;
-    --fz-pagination-btn-padding: 0 0.45em;
-  }
-
-  &:is(.fz-pagination--small, .small, [small], [size="small"]) {
-    --fz-pagination-font-size: 13px;
-    --fz-pagination-btn-size: 30px;
-    --fz-pagination-btn-padding: 0 0.5em;
-  }
-
-  &:is(.fz-pagination--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-pagination, .fz-pagination) {
+    box-sizing: border-box;
     --fz-pagination-font-size: #{sizes.$normal-font-size};
-    --fz-pagination-btn-size: 34px;
+    --fz-pagination-btn-size: 2.125rem;
     --fz-pagination-btn-padding: 0 0.6em;
-  }
+    --fz-pagination-gap: 0.25rem;
+    --fz-pagination-summary-size: 0.875em;
+    --fz-pagination-color: var(--fz-text, #{colors.$gray-1});
+    --fz-pagination-muted-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-pagination-bg: var(--fz-surface, #{colors.$white});
+    --fz-pagination-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --fz-pagination-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-pagination-box-shadow: none;
+    --fz-pagination-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 12%, transparent);
+    --fz-pagination-hover-color: light-dark(#{pagination-hover-text(colors.$blue)}, #{colors.dark-fg('blue')});
+    --fz-pagination-hover-border: #{colors.adaptive('blue')};
+    --fz-pagination-active-bg: #{colors.adaptive('blue')};
+    --fz-pagination-active-color: #{colors.on-adaptive('blue')};
+    --fz-pagination-active-border: #{colors.adaptive('blue')};
+    --fz-pagination-focus-color: var(--fz-focus-ring, #{colors.$blue});
 
-  &:is(.fz-pagination--large, .large, [large], [size="large"]) {
-    --fz-pagination-font-size: #{sizes.$large-font-size};
-    --fz-pagination-btn-size: 40px;
-    --fz-pagination-btn-padding: 0 0.75em;
-  }
+    &:is(.fz-pagination--mini, .mini, [mini], [size="mini"]) {
+      --fz-pagination-font-size: #{sizes.$mini-font-size};
+      --fz-pagination-btn-size: 1.625rem;
+      --fz-pagination-btn-padding: 0 0.45em;
+    }
 
-  &:is(.fz-pagination--mega, .mega, [mega], [size="mega"]) {
-    --fz-pagination-font-size: #{sizes.$mega-font-size};
-    --fz-pagination-btn-size: 46px;
-    --fz-pagination-btn-padding: 0 0.9em;
-  }
+    &:is(.fz-pagination--small, .small, [small], [size="small"]) {
+      --fz-pagination-font-size: 0.8125rem;
+      --fz-pagination-btn-size: 1.875rem;
+      --fz-pagination-btn-padding: 0 0.5em;
+    }
 
-  // Corner modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-pagination--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      @if $modifier == 'circle' {
-        --fz-pagination-border-radius: 999px;
-      } @else {
-        --fz-pagination-border-radius: #{$radius};
+    &:is(.fz-pagination--normal, .normal, [normal], [size="normal"]) {
+      --fz-pagination-font-size: #{sizes.$normal-font-size};
+      --fz-pagination-btn-size: 2.125rem;
+      --fz-pagination-btn-padding: 0 0.6em;
+    }
+
+    &:is(.fz-pagination--large, .large, [large], [size="large"]) {
+      --fz-pagination-font-size: #{sizes.$large-font-size};
+      --fz-pagination-btn-size: 2.5rem;
+      --fz-pagination-btn-padding: 0 0.75em;
+    }
+
+    &:is(.fz-pagination--mega, .mega, [mega], [size="mega"]) {
+      --fz-pagination-font-size: #{sizes.$mega-font-size};
+      --fz-pagination-btn-size: 2.875rem;
+      --fz-pagination-btn-padding: 0 0.9em;
+    }
+
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-pagination--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        @if $modifier == 'circle' {
+          --fz-pagination-border-radius: 999px;
+        } @else {
+          --fz-pagination-border-radius: #{$radius};
+        }
+      }
+    }
+
+    &:is(.fz-pagination--pill, .pill, [pill]) {
+      --fz-pagination-border-radius: 999px;
+    }
+
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-pagination--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-pagination-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-pagination--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-pagination-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 12%, transparent);
+          --fz-pagination-hover-color: light-dark(#{pagination-hover-text($color-val)}, #{colors.dark-fg($color-name)});
+          --fz-pagination-hover-border: #{colors.adaptive($color-name)};
+          --fz-pagination-active-bg: #{colors.adaptive($color-name)};
+          --fz-pagination-active-color: #{colors.on-adaptive($color-name)};
+          --fz-pagination-active-border: #{colors.adaptive($color-name)};
+          --fz-pagination-focus-color: #{colors.adaptive($color-name)};
+        }
       }
     }
   }
 
-  &:is(.fz-pagination--pill, .pill, [pill]) {
-    --fz-pagination-border-radius: 999px;
+  fz-pagination {
+    display: block;
   }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-pagination--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-pagination-box-shadow: #{modifiers.layer($layer)};
-    }
-  }
-
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-pagination--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-pagination-hover-bg: #{color.mix($color-val, #ffffff, 10%)};
-        --fz-pagination-hover-color: #{pagination-hover-text($color-val)};
-        --fz-pagination-hover-border: #{$color-val};
-        --fz-pagination-active-bg: #{$color-val};
-        --fz-pagination-active-color: #{pagination-active-text($color-val)};
-        --fz-pagination-active-border: #{$color-val};
-        --fz-pagination-focus-color: #{$color-val};
-      }
-    }
-  }
-}
-
-fz-pagination {
-  display: block;
-}
-
-// Pure CSS .fz-pagination styles
-.fz-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  font-family: inherit;
-
-  &__list {
-    display: inline-flex;
+  .fz-pagination {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--fz-pagination-gap);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  &__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: var(--fz-pagination-btn-size);
-    height: var(--fz-pagination-btn-size);
-    padding: var(--fz-pagination-btn-padding);
+    gap: 0.75rem 1rem;
     font-family: inherit;
-    font-size: var(--fz-pagination-font-size);
-    font-weight: 500;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    text-decoration: none;
-    color: var(--fz-pagination-color);
-    background-color: var(--fz-pagination-bg);
-    border: 1px solid var(--fz-pagination-border-color);
-    border-radius: var(--fz-pagination-border-radius);
-    box-shadow: var(--fz-pagination-box-shadow);
-    cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
-    &:hover:not(:disabled):not(.is-active):not([aria-current="page"]) {
-      background-color: var(--fz-pagination-hover-bg);
-      color: var(--fz-pagination-hover-color);
-      border-color: var(--fz-pagination-hover-border);
+    &__list {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fz-pagination-gap);
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
-    &:is(.is-active, .active, [aria-current="page"]) {
-      background-color: var(--fz-pagination-active-bg);
-      color: var(--fz-pagination-active-color);
-      border-color: var(--fz-pagination-active-border);
-      font-weight: 600;
-      cursor: default;
-    }
-
-    &:is(:disabled, .disabled, [aria-disabled="true"]) {
-      opacity: 0.45;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-  }
-
-  &:is(.fz-pagination--joined, .joined, [joined], [variant="joined"]) {
-    .fz-pagination__list {
-      gap: 0;
-    }
-
-    .fz-pagination__list > li + li > .fz-pagination__btn {
-      margin-left: -1px;
-    }
-
-    .fz-pagination__btn {
-      border-radius: 0;
-    }
-
-    .fz-pagination__list > li:first-child > .fz-pagination__btn {
-      border-start-start-radius: var(--fz-pagination-border-radius);
-      border-end-start-radius: var(--fz-pagination-border-radius);
-    }
-
-    .fz-pagination__list > li:last-child > .fz-pagination__btn {
-      border-start-end-radius: var(--fz-pagination-border-radius);
-      border-end-end-radius: var(--fz-pagination-border-radius);
-    }
-  }
-
-  &:is(.fz-pagination--pills, .pills, [pills], [variant="pills"]) {
-    .fz-pagination__btn {
-      border-radius: 999px;
-    }
-  }
-
-  &:is(.fz-pagination--minimal, .minimal, [minimal], [variant="minimal"]) {
-    .fz-pagination__btn {
-      background-color: transparent;
-      border-color: transparent;
-      box-shadow: none;
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: var(--fz-pagination-btn-size);
+      min-block-size: var(--fz-pagination-btn-size);
+      padding: var(--fz-pagination-btn-padding);
+      font-family: inherit;
+      font-size: var(--fz-pagination-font-size);
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+      color: var(--fz-pagination-color);
+      background-color: var(--fz-pagination-bg);
+      border: 1px solid var(--fz-pagination-border-color);
+      border-radius: var(--fz-pagination-border-radius);
+      box-shadow: var(--fz-pagination-box-shadow);
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
       &:hover:not(:disabled):not(.is-active):not([aria-current="page"]) {
         background-color: var(--fz-pagination-hover-bg);
-        border-color: transparent;
+        color: var(--fz-pagination-hover-color);
+        border-color: var(--fz-pagination-hover-border);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--fz-pagination-focus-color);
+        outline-offset: 1px;
+        position: relative;
+        z-index: 2;
       }
 
       &:is(.is-active, .active, [aria-current="page"]) {
         background-color: var(--fz-pagination-active-bg);
         color: var(--fz-pagination-active-color);
+        border-color: var(--fz-pagination-active-border);
+        font-weight: 600;
+        cursor: default;
+      }
+
+      &:is(:disabled, .disabled, [aria-disabled="true"]) {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+    }
+
+    &:is(.fz-pagination--joined, .joined, [joined], [variant="joined"]) {
+      .fz-pagination__list {
+        gap: 0;
+      }
+
+      .fz-pagination__list > li + li > .fz-pagination__btn {
+        margin-inline-start: -1px;
+      }
+
+      .fz-pagination__btn {
+        border-radius: 0;
+      }
+
+      .fz-pagination__list > li:first-child > .fz-pagination__btn {
+        border-start-start-radius: var(--fz-pagination-border-radius);
+        border-end-start-radius: var(--fz-pagination-border-radius);
+      }
+
+      .fz-pagination__list > li:last-child > .fz-pagination__btn {
+        border-start-end-radius: var(--fz-pagination-border-radius);
+        border-end-end-radius: var(--fz-pagination-border-radius);
+      }
+    }
+
+    &:is(.fz-pagination--pills, .pills, [pills], [variant="pills"]) {
+      .fz-pagination__btn {
+        border-radius: 999px;
+      }
+    }
+
+    &:is(.fz-pagination--minimal, .minimal, [minimal], [variant="minimal"]) {
+      .fz-pagination__btn {
+        background-color: transparent;
         border-color: transparent;
+        box-shadow: none;
+
+        &:hover:not(:disabled):not(.is-active):not([aria-current="page"]) {
+          background-color: var(--fz-pagination-hover-bg);
+          border-color: transparent;
+        }
+
+        &:is(.is-active, .active, [aria-current="page"]) {
+          background-color: var(--fz-pagination-active-bg);
+          color: var(--fz-pagination-active-color);
+          border-color: transparent;
+        }
       }
     }
   }
-}
 
-@media (forced-colors: active) {
-  .fz-pagination__btn:is(.is-active, .active, [aria-current="page"]) {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
+  @media (prefers-reduced-motion: reduce) {
+    .fz-pagination__btn {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-pagination__btn:is(.is-active, .active, [aria-current="page"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 }

@@ -4,95 +4,92 @@
 @use 'modifiers';
 @use 'sizes';
 
-:is(fz-combobox, .fz-combobox) {
-  box-sizing: border-box;
-  --fz-combobox-height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-  --fz-combobox-font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
-  --fz-combobox-bg: #{colors.$white};
-  --fz-combobox-border-color: #{colors.$gray-5};
-  --fz-combobox-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-combobox-control-shadow: inset 1px 1px 3px #{rgba(color.adjust(colors.$gray-5, $lightness: -30%), 0.2)};
-  --fz-combobox-box-shadow: #{modifiers.layer('2')};
-  --fz-combobox-text-color: #{colors.$gray-0};
-  --fz-combobox-focus-color: var(--fz-form-control-color, #{colors.$blue});
-  --fz-combobox-focus-border-color: var(--fz-form-focus-border, #{colors.$light-blue});
-  --fz-combobox-hover-bg: #{rgba(colors.$blue, 0.12)};
-  --fz-combobox-hover-color: #{color.adjust(colors.$blue, $lightness: -25%)};
-  --fz-combobox-active-color: #{color.adjust(colors.$blue, $lightness: -25%)};
-  --fz-combobox-chip-bg: #{rgba(colors.$blue, 0.14)};
-  --fz-combobox-chip-color: #{color.adjust(colors.$blue, $lightness: -25%)};
+@layer fzui.components {
+  :is(fz-combobox, .fz-combobox) {
+    box-sizing: border-box;
+    --fz-combobox-height: var(--fz-form-control-height, #{sizes.$normal-control-height});
+    --fz-combobox-font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
+    --fz-combobox-bg: var(--fz-surface, #{colors.$white});
+    --fz-combobox-border-color: var(--fz-border, #{colors.$gray-5});
+    --fz-combobox-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-combobox-control-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.08);
+    --fz-combobox-box-shadow: #{modifiers.layer('2')};
+    --fz-combobox-text-color: var(--fz-text, #{colors.$gray-0});
+    --fz-combobox-focus-color: var(--fz-form-control-color, var(--fz-accent, #{colors.$blue}));
+    --fz-combobox-focus-border-color: var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$light-blue}));
+    --fz-combobox-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 14%, transparent);
+    --fz-combobox-hover-color: light-dark(#{color.adjust(colors.$blue, $lightness: -25%)}, #{colors.dark-fg('blue')});
+    --fz-combobox-active-color: light-dark(#{color.adjust(colors.$blue, $lightness: -25%)}, #{colors.dark-fg('blue')});
+    --fz-combobox-chip-bg: color-mix(in oklab, #{colors.adaptive('blue')} 16%, transparent);
+    --fz-combobox-chip-color: light-dark(#{color.adjust(colors.$blue, $lightness: -25%)}, #{colors.dark-fg('blue')});
 
-  // Size modifiers (aligned with _forms.scss)
-  &:is(.fz-combobox--small, .small, [small], [size="small"]) {
-    --fz-combobox-height: 30px;
-    --fz-combobox-font-size: 13px;
-  }
-
-  &:is(.fz-combobox--normal, .normal, [normal], [size="normal"]) {
-    --fz-combobox-height: #{sizes.$normal-control-height};
-    --fz-combobox-font-size: #{sizes.$normal-font-size};
-  }
-
-  &:is(.fz-combobox--large, .large, [large], [size="large"]) {
-    --fz-combobox-height: #{sizes.$large-control-height};
-    --fz-combobox-font-size: #{sizes.$large-font-size};
-  }
-
-  &:is(.fz-combobox--mega, .mega, [mega], [size="mega"]) {
-    --fz-combobox-height: #{sizes.$mega-control-height};
-    --fz-combobox-font-size: #{sizes.$mega-font-size};
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
-    &:is(.fz-combobox--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-combobox-border-radius: #{$radius};
+    &:is(.fz-combobox--small, .small, [small], [size="small"]) {
+      --fz-combobox-height: 1.875rem;
+      --fz-combobox-font-size: 0.8125rem;
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-combobox--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-combobox-box-shadow: #{modifiers.layer($layer)};
+    &:is(.fz-combobox--normal, .normal, [normal], [size="normal"]) {
+      --fz-combobox-height: #{sizes.$normal-control-height};
+      --fz-combobox-font-size: #{sizes.$normal-font-size};
     }
-  }
 
-  // Validation states
-  &:is(.form-error, .error, [error]) {
-    --fz-combobox-border-color: #{colors.$light-red};
-    --fz-combobox-focus-color: #{colors.$red};
-    --fz-combobox-focus-border-color: #{colors.$red};
-  }
+    &:is(.fz-combobox--large, .large, [large], [size="large"]) {
+      --fz-combobox-height: #{sizes.$large-control-height};
+      --fz-combobox-font-size: #{sizes.$large-font-size};
+    }
 
-  &:is(.form-warning, .warning, [warning]) {
-    --fz-combobox-border-color: #{colors.$light-yellow};
-    --fz-combobox-focus-color: #{colors.$yellow};
-    --fz-combobox-focus-border-color: #{colors.$yellow};
-  }
+    &:is(.fz-combobox--mega, .mega, [mega], [size="mega"]) {
+      --fz-combobox-height: #{sizes.$mega-control-height};
+      --fz-combobox-font-size: #{sizes.$mega-font-size};
+    }
 
-  &:is(.form-success, .success, [success]) {
-    --fz-combobox-border-color: #{colors.$light-green};
-    --fz-combobox-focus-color: #{colors.$green};
-    --fz-combobox-focus-border-color: #{colors.$green};
-  }
+    @each $modifier, $radius in map.remove(modifiers.$corner-radii, 'circle') {
+      &:is(.fz-combobox--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-combobox-border-radius: #{$radius};
+      }
+    }
 
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-combobox--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-combobox-focus-color: #{$color-val};
-        --fz-combobox-focus-border-color: #{colors.light-shade($color-val)};
-        --fz-combobox-hover-bg: #{rgba($color-val, 0.12)};
-        --fz-combobox-hover-color: #{$color-val};
-        --fz-combobox-active-color: #{$color-val};
-        --fz-combobox-chip-bg: #{rgba($color-val, 0.14)};
-        --fz-combobox-chip-color: #{$color-val};
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-combobox--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-combobox-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    &:is(.form-error, .error, [error]) {
+      --fz-combobox-border-color: #{colors.$light-red};
+      --fz-combobox-focus-color: #{colors.$red};
+      --fz-combobox-focus-border-color: #{colors.$red};
+    }
+
+    &:is(.form-warning, .warning, [warning]) {
+      --fz-combobox-border-color: #{colors.$light-yellow};
+      --fz-combobox-focus-color: #{colors.$yellow};
+      --fz-combobox-focus-border-color: #{colors.$yellow};
+    }
+
+    &:is(.form-success, .success, [success]) {
+      --fz-combobox-border-color: #{colors.$light-green};
+      --fz-combobox-focus-color: #{colors.$green};
+      --fz-combobox-focus-border-color: #{colors.$green};
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-combobox--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-combobox-focus-color: #{colors.adaptive($color-name)};
+          --fz-combobox-focus-border-color: light-dark(#{colors.light-shade($color-val)}, #{colors.dark-fg($color-name)});
+          --fz-combobox-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 14%, transparent);
+          --fz-combobox-hover-color: light-dark(#{$color-val}, #{colors.dark-fg($color-name)});
+          --fz-combobox-active-color: light-dark(#{$color-val}, #{colors.dark-fg($color-name)});
+          --fz-combobox-chip-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 16%, transparent);
+          --fz-combobox-chip-color: light-dark(#{$color-val}, #{colors.dark-fg($color-name)});
+        }
       }
     }
   }
-}
 
-fz-combobox {
-  display: block;
-  width: 100%;
+  fz-combobox {
+    display: block;
+    inline-size: 100%;
+  }
 }

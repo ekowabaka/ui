@@ -1,226 +1,286 @@
-import appFrameStyle from './appframe.scss'
-import sidebarStyle from './sidebar.scss'
-import sidebarItemStyle from './sidebaritem.scss'
+import appFrameStyle from './appframe.scss';
+import sidebarStyle from './sidebar.scss';
+import sidebarItemStyle from './sidebaritem.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+
+const appFrameSheet = createStyleSheet(appFrameStyle);
+const getAppFrameTemplate = createTemplate(`
+    <div id="wrapper" part="wrapper">
+        <header part="header">
+            <button type="button" class="menu-toggle" part="toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
+            <slot name="logo"></slot>
+            <slot name="search"></slot>
+            <slot name="topnav"></slot>
+        </header>
+        <aside part="aside">
+            <slot name="sidebar"></slot>
+        </aside>
+        <div class="backdrop" part="backdrop"></div>
+        <main part="main">
+            <slot></slot>
+        </main>
+        <footer part="footer">
+            <slot name="footer"></slot>
+        </footer>
+    </div>
+`);
+
+const sidebarSheet = createStyleSheet(sidebarStyle);
+const getSidebarTemplate = createTemplate(`
+    <nav id="sidebar" part="nav" aria-label="Sidebar">
+        <slot></slot>
+    </nav>
+`);
+
+const sidebarItemSheet = createStyleSheet(sidebarItemStyle);
+const getSidebarItemTemplate = createTemplate(`
+    <div class="sidebar-item" part="row">
+        <slot name="icon"></slot>
+        <slot></slot>
+        <span class="sidebar-item__caret" aria-hidden="true"></span>
+    </div>
+    <div class="sidebar-item__children" part="children">
+        <slot name="subitems"></slot>
+    </div>
+`);
 
 export class AppFrameComponent extends HTMLElement {
-    #toggle
-    #backdrop
-    #mediaQuery = window.matchMedia('(max-width: 600px)')
+    #toggle;
+    #aside;
+    #backdrop;
+    #main;
+    #footer;
+    #mediaQuery = null;
 
     static get observedAttributes() {
-        return ['open']
+        return ['open'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${appFrameStyle}</style>
-            <div id="wrapper">
-                <header>
-                    <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-                        </svg>
-                    </button>
-                    <slot name="logo"></slot>
-                    <slot name="search"></slot>
-                    <slot name="topnav"></slot>
-                </header>
-                <aside>
-                    <slot name="sidebar"></slot>
-                </aside>
-                <div class="backdrop"></div>
-                <main>
-                    <slot></slot>
-                </main>
-                <footer>
-                    <slot name="footer"></slot>
-                </footer>
-            </div>`
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: getAppFrameTemplate,
+            sheet: appFrameSheet,
+            cssText: appFrameStyle
+        });
 
-        this.#toggle = this.shadowRoot.querySelector('.menu-toggle')
-        this.#backdrop = this.shadowRoot.querySelector('.backdrop')
+        this.#toggle = shadow.querySelector('.menu-toggle');
+        this.#aside = shadow.querySelector('aside');
+        this.#backdrop = shadow.querySelector('.backdrop');
+        this.#main = shadow.querySelector('main');
+        this.#footer = shadow.querySelector('footer');
 
-        const logoSlot = this.shadowRoot.querySelector('slot[name="logo"]')
-        if (logoSlot) {
-            logoSlot.addEventListener('slotchange', () => this.#styleLogoSlot(logoSlot))
-            this.#styleLogoSlot(logoSlot)
-        }
-
-        this.#toggle.addEventListener('click', () => { this.open = !this.open })
-        this.#backdrop.addEventListener('click', () => { this.open = false })
+        this.#toggle.addEventListener('click', () => { this.open = !this.open; });
+        this.#backdrop.addEventListener('click', () => { this.open = false; });
         this.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && this.open) {
-                this.open = false
-                this.#toggle.focus()
+                this.open = false;
+                this.#toggle.focus();
             }
-        })
+        });
     }
 
-    // Whether the off-canvas sidebar is open (only meaningful on narrow viewports).
     get open() {
-        return this.hasAttribute('open')
+        return this.hasAttribute('open');
     }
 
     set open(value) {
-        this.toggleAttribute('open', Boolean(value))
+        this.toggleAttribute('open', Boolean(value));
     }
 
     connectedCallback() {
-        this.#mediaQuery.addEventListener('change', this.#onViewportChange)
+        if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+            this.#mediaQuery = window.matchMedia('(max-width: 600px)');
+            this.#mediaQuery.addEventListener('change', this.#onViewportChange);
+        }
+        this.#syncDrawerState();
     }
 
     disconnectedCallback() {
-        this.#mediaQuery.removeEventListener('change', this.#onViewportChange)
+        this.#mediaQuery?.removeEventListener('change', this.#onViewportChange);
+        this.#mediaQuery = null;
+        this.#setBackgroundInert(false);
     }
 
     attributeChangedCallback(name) {
         if (name === 'open') {
-            this.#toggle.setAttribute('aria-expanded', String(this.open))
+            this.#toggle.setAttribute('aria-expanded', String(this.open));
+            this.#syncDrawerState();
         }
     }
 
-    // Leaving the narrow layout always resets the drawer to closed.
     #onViewportChange = () => {
-        this.open = false
+        this.open = false;
+    };
+
+    #setBackgroundInert(isInert) {
+        if (this.#main) this.#main.inert = isInert;
+        if (this.#footer) this.#footer.inert = isInert;
     }
 
-    #styleLogoSlot(slot) {
-        const assigned = slot.assignedElements({ flatten: true })
-        for (const el of assigned) {
-            const images = el.matches('img') ? [el] : Array.from(el.querySelectorAll('img'))
-            for (const img of images) {
-                img.style.height = '100%'
-                img.style.width = 'auto'
-                img.style.objectFit = 'contain'
-                img.style.boxSizing = 'border-box'
-            }
+    #syncDrawerState() {
+        const isNarrow = Boolean(this.#mediaQuery?.matches);
+        const activeDrawer = isNarrow && this.open;
+        this.#setBackgroundInert(activeDrawer);
+
+        if (activeDrawer) {
+            const firstFocusable = this.#aside?.querySelector('a[href], button:not(:disabled), [tabindex="0"]')
+                || this.querySelector('[slot="sidebar"] a[href], [slot="sidebar"] button:not(:disabled), [slot="sidebar"] fz-sidebar-item');
+            firstFocusable?.focus?.();
         }
     }
 }
 
 export class SidebarComponent extends HTMLElement {
+    static get observedAttributes() {
+        return ['label', 'aria-label'];
+    }
+
+    #nav;
+
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${sidebarStyle}</style>
-            <div id="sidebar">
-                <slot></slot>
-            </div>`
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: getSidebarTemplate,
+            sheet: sidebarSheet,
+            cssText: sidebarStyle
+        });
+        this.#nav = shadow.querySelector('nav');
+    }
+
+    connectedCallback() {
+        this.#syncLabel();
+    }
+
+    attributeChangedCallback() {
+        this.#syncLabel();
+    }
+
+    #syncLabel() {
+        if (!this.#nav) return;
+        const label = this.getAttribute('label') || this.getAttribute('aria-label') || 'Sidebar';
+        this.#nav.setAttribute('aria-label', label);
     }
 }
 
 export class SidebarItemComponent extends HTMLElement {
-    #row
-    #defaultSlot
-    #childrenSlot
+    #internals;
+    #row;
+    #defaultSlot;
+    #childrenSlot;
 
     static get observedAttributes() {
-        return ['selected', 'expanded']
+        return ['selected', 'expanded'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${sidebarItemStyle}</style>
-            <div class="sidebar-item">
-                <slot name="icon"></slot>
-                <slot></slot>
-                <span class="sidebar-item__caret" aria-hidden="true"></span>
-            </div>
-            <div class="sidebar-item__children">
-                <slot name="subitems"></slot>
-            </div>`
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        const shadow = attachComponentShadow(this, {
+            template: getSidebarItemTemplate,
+            sheet: sidebarItemSheet,
+            cssText: sidebarItemStyle
+        });
 
-        this.#row = this.shadowRoot.querySelector('.sidebar-item')
-        this.#defaultSlot = this.shadowRoot.querySelector('slot:not([name])')
-        this.#childrenSlot = this.shadowRoot.querySelector('slot[name="subitems"]')
+        this.#row = shadow.querySelector('.sidebar-item');
+        this.#defaultSlot = shadow.querySelector('slot:not([name])');
+        this.#childrenSlot = shadow.querySelector('slot[name="subitems"]');
 
-        this.#defaultSlot.addEventListener('slotchange', () => this.#moveNestedSidebars())
-        this.#childrenSlot.addEventListener('slotchange', () => this.#updateChildren())
-        this.#row.addEventListener('click', () => this.#toggle())
+        this.#defaultSlot.addEventListener('slotchange', () => this.#moveNestedSidebars());
+        this.#childrenSlot.addEventListener('slotchange', () => this.#updateChildren());
+        this.#row.addEventListener('click', () => this.#toggle());
         this.#row.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                this.#toggle()
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                this.#toggle();
+            } else if (event.key === ' ') {
+                event.preventDefault();
             }
-        })
+        });
+        this.#row.addEventListener('keyup', (event) => {
+            if (event.key === ' ') {
+                event.preventDefault();
+                this.#toggle();
+            }
+        });
     }
 
     get selected() {
-        return this.hasAttribute('selected')
+        return this.hasAttribute('selected');
     }
 
     set selected(value) {
-        this.toggleAttribute('selected', Boolean(value))
+        this.toggleAttribute('selected', Boolean(value));
     }
 
     get expanded() {
-        return this.hasAttribute('expanded')
+        return this.hasAttribute('expanded');
     }
 
     set expanded(value) {
-        this.toggleAttribute('expanded', Boolean(value))
+        this.toggleAttribute('expanded', Boolean(value));
     }
 
     get hasChildren() {
-        return this.#childrenSlot.assignedElements().length > 0
+        return this.#childrenSlot.assignedElements().length > 0;
     }
 
     connectedCallback() {
-        this.#moveNestedSidebars()
-        this.#updateChildren()
-        this.#updateAria()
+        this.#moveNestedSidebars();
+        this.#updateChildren();
+        this.#updateAria();
     }
 
     attributeChangedCallback(name) {
         if (name === 'selected' || name === 'expanded') {
-            this.#updateAria()
+            this.#updateAria();
         }
     }
 
-    // A nested <fz-sidebar> written as a plain child is reassigned to the
-    // "subitems" slot so it renders below the row instead of inline.
     #moveNestedSidebars() {
         for (const child of this.children) {
             if (child.matches('fz-sidebar, .sidebar') && !child.hasAttribute('slot')) {
-                child.setAttribute('slot', 'subitems')
+                child.setAttribute('slot', 'subitems');
             }
         }
     }
 
     #updateChildren() {
-        const hasChildren = this.hasChildren
-        this.toggleAttribute('has-children', hasChildren)
+        const hasChildren = this.hasChildren;
+        this.toggleAttribute('has-children', hasChildren);
         if (hasChildren) {
-            this.#row.setAttribute('role', 'button')
-            this.#row.setAttribute('tabindex', '0')
+            this.#row.setAttribute('role', 'button');
+            this.#row.setAttribute('tabindex', '0');
         } else {
-            this.#row.removeAttribute('role')
-            this.#row.removeAttribute('tabindex')
+            this.#row.removeAttribute('role');
+            this.#row.removeAttribute('tabindex');
         }
-        this.#updateAria()
+        this.#updateAria();
     }
 
     #toggle() {
         if (this.hasChildren) {
-            this.expanded = !this.expanded
+            this.expanded = !this.expanded;
         }
     }
 
     #updateAria() {
-        if (this.selected) {
-            this.setAttribute('aria-current', 'page')
+        if (this.#internals && 'ariaCurrent' in this.#internals) {
+            this.#internals.ariaCurrent = this.selected ? 'page' : null;
+        } else if (this.selected) {
+            this.setAttribute('aria-current', 'page');
         } else {
-            this.removeAttribute('aria-current')
+            this.removeAttribute('aria-current');
         }
 
         if (this.hasChildren) {
-            this.#row.setAttribute('aria-expanded', String(this.expanded))
+            this.#row.setAttribute('aria-expanded', String(this.expanded));
         } else {
-            this.#row.removeAttribute('aria-expanded')
+            this.#row.removeAttribute('aria-expanded');
         }
     }
 }
-
-

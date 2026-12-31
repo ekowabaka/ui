@@ -8,11 +8,11 @@ $dialog-radii: map.remove(modifiers.$corner-radii, 'circle');
 $default-layer: '3';
 
 $dialog-classifications: (
-  'info': colors.$blue,
-  'error': colors.$red,
-  'danger': colors.$red,
-  'warning': colors.$yellow,
-  'success': colors.$green,
+  'info': 'blue',
+  'error': 'red',
+  'danger': 'red',
+  'warning': 'yellow',
+  'success': 'green',
 );
 
 @function safe-dialog-title-color($c) {
@@ -24,248 +24,267 @@ $dialog-classifications: (
   }
 }
 
-:is(fz-dialog, dialog.fz-dialog, .fz-dialog) {
-  --fz-dialog-width: 520px;
-  --fz-dialog-bg: #{colors.$white};
-  --fz-dialog-border-width: 1px;
-  --fz-dialog-border-color: #{colors.$gray-5};
-  --fz-dialog-divider-color: #{color.adjust(colors.$gray-5, $lightness: 6%)};
-  --fz-dialog-accent-color: #{colors.$blue};
-  --fz-dialog-accent-bar: var(--fz-dialog-border-width) solid var(--fz-dialog-border-color);
-  --fz-dialog-header-bg: transparent;
-  --fz-dialog-footer-bg: #f8fafc;
-  --fz-dialog-title-color: #{colors.$gray-0};
-  --fz-dialog-body-color: #{colors.$gray-1};
-  --fz-dialog-close-color: #{colors.$gray-2};
-  --fz-dialog-focus-color: #{colors.$blue};
-  --fz-dialog-icon-color: var(--fz-dialog-accent-color);
-  --fz-dialog-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-dialog-box-shadow: #{modifiers.layer($default-layer)};
-  --fz-dialog-backdrop: rgba(15, 23, 42, 0.55);
-  --fz-dialog-backdrop-filter: blur(2px);
-  --fz-dialog-font-size: #{sizes.$normal-font-size};
-  --fz-dialog-title-font-size: 1.125rem;
-  --fz-dialog-line-height: 1.5;
-
-  // Size modifiers
-  &:is(.fz-dialog--small, .small, [small], [size="small"]) {
-    --fz-dialog-width: 360px;
-  }
-
-  &:is(.fz-dialog--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-dialog, dialog.fz-dialog, .fz-dialog) {
     --fz-dialog-width: 520px;
-  }
+    --fz-dialog-bg: var(--fz-surface-elevated, #{colors.$white});
+    --fz-dialog-border-width: 1px;
+    --fz-dialog-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --fz-dialog-divider-color: var(--fz-divider, #e5e7eb);
+    --fz-dialog-accent-color: var(--fz-accent, #{colors.$blue});
+    --fz-dialog-accent-bar: var(--fz-dialog-border-width) solid var(--fz-dialog-border-color);
+    --fz-dialog-header-bg: transparent;
+    --fz-dialog-footer-bg: var(--fz-surface-subtle, #f8fafc);
+    --fz-dialog-title-color: var(--fz-text, #{colors.$gray-0});
+    --fz-dialog-body-color: var(--fz-text, #{colors.$gray-1});
+    --fz-dialog-close-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-dialog-focus-color: var(--fz-focus-ring, #{colors.$blue});
+    --fz-dialog-icon-color: var(--fz-dialog-accent-color);
+    --fz-dialog-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-dialog-box-shadow: #{modifiers.layer($default-layer)};
+    --fz-dialog-backdrop: var(--fz-backdrop, rgba(15, 23, 42, 0.55));
+    --fz-dialog-backdrop-filter: blur(2px);
+    --fz-dialog-font-size: #{sizes.$normal-font-size};
+    --fz-dialog-title-font-size: 1.125rem;
+    --fz-dialog-line-height: 1.5;
 
-  &:is(.fz-dialog--large, .large, [large], [size="large"]) {
-    --fz-dialog-width: 720px;
-  }
-
-  &:is(.fz-dialog--mega, .mega, [mega], [size="mega"]) {
-    --fz-dialog-width: 960px;
-  }
-
-  &:is(.fz-dialog--full, .fz-dialog--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
-    --fz-dialog-width: calc(100vw - 2rem);
-  }
-
-  // Corner radius modifiers
-  @each $modifier, $radius in $dialog-radii {
-    &:is(.fz-dialog--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-dialog-border-radius: #{$radius};
+    // Size modifiers
+    &:is(.fz-dialog--small, .small, [small], [size="small"]) {
+      --fz-dialog-width: 360px;
     }
-  }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-dialog--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-dialog-box-shadow: #{modifiers.layer($layer)};
+    &:is(.fz-dialog--normal, .normal, [normal], [size="normal"]) {
+      --fz-dialog-width: 520px;
     }
-  }
 
-  // Classification modifiers
-  @each $name, $color-val in $dialog-classifications {
-    &:is(.fz-dialog--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-dialog-accent-color: #{$color-val};
-      --fz-dialog-accent-bar: 3px solid #{$color-val};
-      --fz-dialog-focus-color: #{$color-val};
-      --fz-dialog-icon-color: #{$color-val};
-      --fz-dialog-title-color: #{safe-dialog-title-color($color-val)};
+    &:is(.fz-dialog--large, .large, [large], [size="large"]) {
+      --fz-dialog-width: 720px;
     }
-  }
 
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-dialog--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-dialog-accent-color: #{$color-val};
-        --fz-dialog-focus-color: #{$color-val};
-        --fz-dialog-icon-color: #{$color-val};
-        --fz-dialog-header-bg: #{rgba($color-val, 0.06)};
+    &:is(.fz-dialog--mega, .mega, [mega], [size="mega"]) {
+      --fz-dialog-width: 960px;
+    }
+
+    &:is(.fz-dialog--full, .fz-dialog--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
+      --fz-dialog-width: calc(100dvw - 2rem);
+    }
+
+    // Corner radius modifiers
+    @each $modifier, $radius in $dialog-radii {
+      &:is(.fz-dialog--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-dialog-border-radius: #{$radius};
+      }
+    }
+
+    // Layer modifiers
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-dialog--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-dialog-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    // Classification modifiers
+    @each $name, $color-name in $dialog-classifications {
+      $color-val: map.get(colors.$all-colors, $color-name);
+      &:is(.fz-dialog--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-dialog-accent-color: #{colors.adaptive($color-name)};
+        --fz-dialog-accent-bar: 3px solid #{colors.adaptive($color-name)};
+        --fz-dialog-focus-color: #{colors.adaptive($color-name)};
+        --fz-dialog-icon-color: #{colors.adaptive($color-name)};
+        --fz-dialog-title-color: light-dark(#{safe-dialog-title-color($color-val)}, #{colors.dark-fg($color-name)});
+      }
+    }
+
+    // Color modifiers (excluding white)
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-dialog--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-dialog-accent-color: #{colors.adaptive($color-name)};
+          --fz-dialog-focus-color: #{colors.adaptive($color-name)};
+          --fz-dialog-icon-color: #{colors.adaptive($color-name)};
+          --fz-dialog-header-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, transparent);
+        }
       }
     }
   }
-}
 
-// Pure CSS native <dialog class="fz-dialog">
-dialog.fz-dialog {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  margin: auto;
-  width: var(--fz-dialog-width, 520px);
-  max-width: calc(100vw - 2rem);
-  max-height: calc(100dvh - 2rem);
-  overflow: hidden;
-  background-color: var(--fz-dialog-bg);
-  color: var(--fz-dialog-body-color);
-  border: var(--fz-dialog-border-width) solid var(--fz-dialog-border-color);
-  border-top: var(--fz-dialog-accent-bar);
-  border-radius: var(--fz-dialog-border-radius);
-  box-shadow: var(--fz-dialog-box-shadow);
-  font-family: inherit;
-  font-size: var(--fz-dialog-font-size);
-  line-height: var(--fz-dialog-line-height);
-  box-sizing: border-box;
-  opacity: 0;
-  transform: translateY(8px) scale(0.98);
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease,
-    overlay 0.18s ease allow-discrete,
-    display 0.18s ease allow-discrete;
+  // Pure CSS native <dialog class="fz-dialog">
+  dialog.fz-dialog {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: auto;
+    inline-size: var(--fz-dialog-width, 520px);
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    overflow: hidden;
+    background-color: var(--fz-dialog-bg);
+    color: var(--fz-dialog-body-color);
+    border: var(--fz-dialog-border-width) solid var(--fz-dialog-border-color);
+    border-block-start: var(--fz-dialog-accent-bar);
+    border-radius: var(--fz-dialog-border-radius);
+    box-shadow: var(--fz-dialog-box-shadow);
+    font-family: inherit;
+    font-size: var(--fz-dialog-font-size);
+    line-height: var(--fz-dialog-line-height);
+    box-sizing: border-box;
+    opacity: 0;
+    transition-property: opacity, transform, overlay, display;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
 
-  &:not([open]) {
-    display: none;
-  }
-
-  &[open] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-
-    &::backdrop {
-      opacity: 1;
+    &:not([open]) {
+      display: none;
     }
 
-    @starting-style {
-      opacity: 0;
-      transform: translateY(8px) scale(0.98);
+    &:modal {
+      overscroll-behavior: contain;
+    }
+
+    &[open] {
+      opacity: 1;
 
       &::backdrop {
+        opacity: 1;
+      }
+
+      @starting-style {
         opacity: 0;
+
+        &::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+
+    &::backdrop {
+      background: var(--fz-dialog-backdrop);
+      backdrop-filter: var(--fz-dialog-backdrop-filter);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      opacity: 0;
+      transition-property: opacity, overlay, display;
+      transition-duration: 0.18s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    &:is(.fz-dialog--top, .top, [top], [placement="top"]) {
+      margin-block-start: var(--fz-dialog-top-offset, 5vh);
+      margin-block-end: auto;
+    }
+
+    &:is(.fz-dialog--full, .fz-dialog--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
+      inline-size: calc(100dvw - 2rem);
+      max-inline-size: none;
+      block-size: calc(100dvh - 2rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.fz-dialog {
+      transform: translateY(8px) scale(0.98);
+    }
+
+    dialog.fz-dialog[open] {
+      transform: translateY(0) scale(1);
+
+      @starting-style {
+        transform: translateY(8px) scale(0.98);
       }
     }
   }
 
-  &::backdrop {
-    background: var(--fz-dialog-backdrop);
-    backdrop-filter: var(--fz-dialog-backdrop-filter);
-    opacity: 0;
-    transition:
-      opacity 0.18s ease,
-      overlay 0.18s ease allow-discrete,
-      display 0.18s ease allow-discrete;
+  .fz-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+    padding: var(--fz-dialog-header-padding, 1rem 1.25rem);
+    background-color: var(--fz-dialog-header-bg);
+    border-block-end: 1px solid var(--fz-dialog-divider-color);
+    flex-shrink: 0;
   }
 
-  &:is(.fz-dialog--top, .top, [top], [placement="top"]) {
-    margin-top: var(--fz-dialog-top-offset, 5vh);
-    margin-bottom: auto;
-  }
-
-  &:is(.fz-dialog--full, .fz-dialog--fullscreen, .full, .fullscreen, [full], [fullscreen], [size="full"], [size="fullscreen"]) {
-    width: calc(100vw - 2rem);
-    max-width: none;
-    height: calc(100dvh - 2rem);
-  }
-}
-
-.fz-dialog__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75em;
-  padding: var(--fz-dialog-header-padding, 1rem 1.25rem);
-  background-color: var(--fz-dialog-header-bg);
-  border-bottom: 1px solid var(--fz-dialog-divider-color);
-  flex-shrink: 0;
-}
-
-.fz-dialog__title {
-  margin: 0;
-  font-size: var(--fz-dialog-title-font-size);
-  font-weight: 700;
-  color: var(--fz-dialog-title-color);
-  line-height: 1.3;
-  min-width: 0;
-}
-
-.fz-dialog__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: transparent;
-  border: none;
-  padding: 0.35em;
-  border-radius: 3px;
-  cursor: pointer;
-  color: var(--fz-dialog-close-color);
-  line-height: 1;
-  transition: background-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.06);
+  .fz-dialog__title {
+    margin: 0;
+    font-size: var(--fz-dialog-title-font-size);
+    font-weight: 700;
     color: var(--fz-dialog-title-color);
+    line-height: 1.3;
+    min-inline-size: 0;
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--fz-dialog-focus-color);
-    outline-offset: 2px;
-  }
-}
-
-.fz-dialog__body {
-  padding: var(--fz-dialog-body-padding, 1.25rem);
-  overflow-y: auto;
-  flex: 1 1 auto;
-  min-height: 0;
-
-  > *:first-child {
-    margin-top: 0;
-  }
-
-  > *:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.fz-dialog__footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  padding: var(--fz-dialog-footer-padding, 0.85rem 1.25rem);
-  background-color: var(--fz-dialog-footer-bg);
-  border-top: 1px solid var(--fz-dialog-divider-color);
-  flex-shrink: 0;
-}
-
-// Lock page scrolling while a modal dialog is open
-html:has(fz-dialog[open]:not([non-modal])),
-html:has(dialog.fz-dialog[open]) {
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  dialog.fz-dialog,
-  dialog.fz-dialog::backdrop,
   .fz-dialog__close {
-    transition: none;
-  }
-}
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-inline-size: 28px;
+    min-block-size: 28px;
+    background: transparent;
+    border: none;
+    padding: 0.35em;
+    border-radius: 3px;
+    cursor: pointer;
+    color: var(--fz-dialog-close-color);
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
 
-@media (forced-colors: active) {
-  dialog.fz-dialog {
-    border: 1px solid CanvasText;
+    &:hover {
+      background-color: var(--fz-surface-hover, rgba(0, 0, 0, 0.06));
+      color: var(--fz-dialog-title-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fz-dialog-focus-color);
+      outline-offset: 2px;
+    }
+  }
+
+  .fz-dialog__body {
+    padding: var(--fz-dialog-body-padding, 1.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1 1 auto;
+    min-block-size: 0;
+
+    > *:first-child {
+      margin-block-start: 0;
+    }
+
+    > *:last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .fz-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: var(--fz-dialog-footer-padding, 0.85rem 1.25rem);
+    background-color: var(--fz-dialog-footer-bg);
+    border-block-start: 1px solid var(--fz-dialog-divider-color);
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog.fz-dialog,
+    dialog.fz-dialog::backdrop {
+      transition-duration: 0.08s;
+    }
+
+    .fz-dialog__close {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    dialog.fz-dialog {
+      border: 1px solid CanvasText;
+    }
   }
 }

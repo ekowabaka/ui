@@ -6,7 +6,22 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  min-width: 0;
+  min-inline-size: 0;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+@supports (z-index: sibling-index()) {
+  :host {
+    position: relative;
+    z-index: calc(sibling-count() - sibling-index());
+  }
+
+  :host(:focus-within) {
+    z-index: calc(sibling-count() + 1);
+  }
 }
 
 *, *::before, *::after {
@@ -208,6 +223,13 @@ slot[name="icon"] {
       background-color: var(--fz-breadcrumb-pill-current-bg, #{color.mix(colors.$blue, #ffffff, 18%)});
       color: var(--fz-breadcrumb-pill-current-color, #{color.adjust(colors.$blue, $lightness: -25%)});
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumb-item__link,
+  ::slotted(a) {
+    transition: none;
   }
 }
 

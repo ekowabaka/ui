@@ -1,8 +1,46 @@
 import tabsStyles from './tabs.scss';
 import tabStyles from './tab.scss';
 import tabPanelStyles from './tab-panel.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
 
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const tabsSheet = createStyleSheet(tabsStyles);
+const getTabsTemplate = createTemplate(`
+    <div class="tabs" part="base">
+        <div class="tabs__list" role="tablist" part="tablist">
+            <slot name="tab"></slot>
+        </div>
+        <div class="tabs__panels tabs__panels--empty" part="panels">
+            <slot></slot>
+        </div>
+    </div>
+`);
+
+const tabSheet = createStyleSheet(tabStyles);
+const getTabTemplate = createTemplate(`
+    <span class="tab" part="tab">
+        <span class="tab__icon tab__icon--empty" part="icon">
+            <slot name="icon"></slot>
+        </span>
+        <span class="tab__label" part="label">
+            <slot></slot>
+        </span>
+        <span class="tab__badge tab__badge--empty" part="badge">
+            <slot name="badge"></slot>
+        </span>
+        <button type="button" class="tab__close" part="close" tabindex="-1" aria-label="Close tab">
+            ${CLOSE_ICON}
+        </button>
+    </span>
+`);
+
+const tabPanelSheet = createStyleSheet(tabPanelStyles);
+const getTabPanelTemplate = createTemplate(`
+    <div class="tab-panel__body" part="body">
+        <slot></slot>
+    </div>
+`);
 
 let uidCounter = 0;
 function nextId(prefix) {
@@ -16,6 +54,18 @@ function hasAssignedContent(slot) {
         if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().length > 0;
         return false;
     });
+}
+
+function hidePanel(panel) {
+    if (panel.getAttribute('hidden') !== 'until-found') {
+        panel.setAttribute('hidden', 'until-found');
+    }
+}
+
+function showPanel(panel) {
+    if (panel.hasAttribute('hidden')) {
+        panel.removeAttribute('hidden');
+    }
 }
 
 export class TabsComponent extends HTMLElement {
@@ -49,6 +99,19 @@ export class TabsComponent extends HTMLElement {
         const tab = event.target.closest?.('fz-tab');
         if (!tab || tab.closest('fz-tabs') !== this || tab.disabled) return;
         this.select(tab, { focus: false, emit: true });
+    };
+
+    #onBeforeMatch = (event) => {
+        const panel = event.target.closest?.('fz-tab-panel');
+        if (!panel || panel.closest('fz-tabs') !== this) return;
+        const panels = this.#getPanels();
+        const tabs = this.#getTabs();
+        const panelIndex = panels.indexOf(panel);
+        if (panelIndex === -1) return;
+        const matchingTab = tabs.find((t, i) => this.#findPanelForTab(t, i, panels) === panel);
+        if (matchingTab && !matchingTab.disabled) {
+            this.select(matchingTab, { focus: false, emit: true });
+        }
     };
 
     #onTablistKeyDown = (event) => {
@@ -143,22 +206,16 @@ export class TabsComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tabsStyles}</style>
-            <div class="tabs" part="base">
-                <div class="tabs__list" role="tablist" part="tablist">
-                    <slot name="tab"></slot>
-                </div>
-                <div class="tabs__panels tabs__panels--empty" part="panels">
-                    <slot></slot>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTabsTemplate,
+            sheet: tabsSheet,
+            cssText: tabsStyles
+        });
 
-        this.#tablist = this.shadowRoot.querySelector('.tabs__list');
-        this.#tabSlot = this.shadowRoot.querySelector('slot[name="tab"]');
-        this.#panelsWrap = this.shadowRoot.querySelector('.tabs__panels');
-        this.#panelSlot = this.shadowRoot.querySelector('slot:not([name])');
+        this.#tablist = shadow.querySelector('.tabs__list');
+        this.#tabSlot = shadow.querySelector('slot[name="tab"]');
+        this.#panelsWrap = shadow.querySelector('.tabs__panels');
+        this.#panelSlot = shadow.querySelector('slot:not([name])');
 
         this.#tabSlot.addEventListener('slotchange', () => this.#syncAll());
         this.#panelSlot.addEventListener('slotchange', () => this.#syncAll());
@@ -213,6 +270,7 @@ export class TabsComponent extends HTMLElement {
 
     connectedCallback() {
         this.addEventListener('click', this.#onHostClick);
+        this.addEventListener('beforematch', this.#onBeforeMatch);
         this.addEventListener('fz-tab-close-request', this.#onTabCloseRequest);
         this.#tablist.addEventListener('keydown', this.#onTablistKeyDown);
         this.#syncAll();
@@ -220,6 +278,7 @@ export class TabsComponent extends HTMLElement {
 
     disconnectedCallback() {
         this.removeEventListener('click', this.#onHostClick);
+        this.removeEventListener('beforematch', this.#onBeforeMatch);
         this.removeEventListener('fz-tab-close-request', this.#onTabCloseRequest);
         this.#tablist.removeEventListener('keydown', this.#onTablistKeyDown);
     }
@@ -339,10 +398,14 @@ export class TabsComponent extends HTMLElement {
             if (p.hasAttribute('active') !== isActivePanel) {
                 p.toggleAttribute('active', isActivePanel);
             }
-            if (p.hidden !== !isActivePanel) {
-                p.hidden = !isActivePanel;
+            if (isActivePanel) {
+                showPanel(p);
+            } else {
+                hidePanel(p);
             }
         });
+
+        tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
 
         if (focus) {
             tab.focus();
@@ -431,7 +494,6 @@ export class TabsComponent extends HTMLElement {
             return;
         }
 
-        // Preserve valid active selection if already tracked
         if (this.#activeIndex !== -1) {
             const currentResolved = this.#resolveTarget(this.#activeName, tabs);
             if (currentResolved && !currentResolved.tab.disabled) {
@@ -457,18 +519,13 @@ export class TabsComponent extends HTMLElement {
                     if (p.hasAttribute('active') !== isActivePanel) {
                         p.toggleAttribute('active', isActivePanel);
                     }
-                    if (p.hidden !== !isActivePanel) {
-                        p.hidden = !isActivePanel;
-                    }
+                    if (isActivePanel) showPanel(p);
+                    else hidePanel(p);
                 });
                 return;
             }
         }
 
-        // Determine initial active tab:
-        // 1. active attribute on <fz-tabs>
-        // 2. first enabled <fz-tab active>
-        // 3. first enabled <fz-tab>
         let initial = null;
         const activeAttr = this.getAttribute('active');
         if (activeAttr !== null && activeAttr !== '') {
@@ -494,7 +551,7 @@ export class TabsComponent extends HTMLElement {
             });
             panels.forEach((p) => {
                 p.removeAttribute('active');
-                p.hidden = true;
+                hidePanel(p);
             });
         }
     }
@@ -513,29 +570,17 @@ export class TabComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tabStyles}</style>
-            <span class="tab" part="tab">
-                <span class="tab__icon tab__icon--empty" part="icon">
-                    <slot name="icon"></slot>
-                </span>
-                <span class="tab__label" part="label">
-                    <slot></slot>
-                </span>
-                <span class="tab__badge tab__badge--empty" part="badge">
-                    <slot name="badge"></slot>
-                </span>
-                <button type="button" class="tab__close" part="close" tabindex="-1" aria-label="Close tab">
-                    ${CLOSE_ICON}
-                </button>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTabTemplate,
+            sheet: tabSheet,
+            cssText: tabStyles
+        });
 
-        this.#iconWrap = this.shadowRoot.querySelector('.tab__icon');
-        this.#badgeWrap = this.shadowRoot.querySelector('.tab__badge');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#badgeSlot = this.shadowRoot.querySelector('slot[name="badge"]');
-        this.#closeBtn = this.shadowRoot.querySelector('.tab__close');
+        this.#iconWrap = shadow.querySelector('.tab__icon');
+        this.#badgeWrap = shadow.querySelector('.tab__badge');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#badgeSlot = shadow.querySelector('slot[name="badge"]');
+        this.#closeBtn = shadow.querySelector('.tab__close');
 
         this.#iconSlot.addEventListener('slotchange', () => this.#syncSlots());
         this.#badgeSlot.addEventListener('slotchange', () => this.#syncSlots());
@@ -625,10 +670,11 @@ export class TabPanelComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tabPanelStyles}</style>
-            <slot></slot>
-        `;
+        attachComponentShadow(this, {
+            template: getTabPanelTemplate,
+            sheet: tabPanelSheet,
+            cssText: tabPanelStyles
+        });
     }
 
     get active() {

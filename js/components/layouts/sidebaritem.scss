@@ -1,4 +1,3 @@
-@use "sass:color";
 @use "../../../sass/sizes" as sizes;
 @use "../../../sass/colors";
 
@@ -8,23 +7,32 @@
   cursor: pointer;
 }
 
-// Hover tint (declared before the selected rule so selection wins).
+:host([hidden]) {
+  display: none;
+}
+
 .sidebar-item:hover {
-  background-color: var(--fz-sidebar-item-hover-bg, #{color.mix(colors.$blue, #ffffff, 8%)});
-  color: var(--fz-sidebar-item-hover-color, #{colors.$black});
+  background-color: var(--fz-sidebar-item-hover-bg, color-mix(in oklab, #{colors.$blue} 8%, transparent));
+  color: var(--fz-sidebar-item-hover-color, var(--fz-text, #{colors.$black}));
+  border-radius: var(--fz-sidebar-item-selected-radius, 5px);
+}
+
+.sidebar-item:focus-visible {
+  outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+  outline-offset: -2px;
   border-radius: var(--fz-sidebar-item-selected-radius, 5px);
 }
 
 :host([selected]) .sidebar-item {
-  background-color: var(--fz-sidebar-item-selected-bg, #{color.mix(colors.$blue, #ffffff, 18%)});
-  color: var(--fz-sidebar-item-selected-color, #{color.adjust(colors.$blue, $lightness: -25%)});
+  background-color: var(--fz-sidebar-item-selected-bg, color-mix(in oklab, #{colors.$blue} 18%, transparent));
+  color: var(--fz-sidebar-item-selected-color, light-dark(#167a96, #7dd3fc));
   border-radius: var(--fz-sidebar-item-selected-radius, 5px);
   font-weight: var(--fz-sidebar-item-selected-font-weight, 600);
 }
 
 .sidebar-item__children {
   display: none;
-  padding-left: var(--fz-sidebar-item-children-indent, 16px);
+  padding-inline-start: var(--fz-sidebar-item-children-indent, 16px);
 }
 
 :host([expanded]) .sidebar-item__children {
@@ -33,12 +41,11 @@
 
 .sidebar-item__caret {
   display: none;
-  margin-left: auto;
-  width: 0;
-  height: 0;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 5px solid currentColor;
+  margin-inline-start: auto;
+  inline-size: 0;
+  block-size: 0;
+  border-block: 4px solid transparent;
+  border-inline-start: 5px solid currentColor;
   transition: transform 0.15s ease;
 }
 
@@ -63,6 +70,7 @@
   gap: 5px;
   margin: var(--fz-sidebar-item-margin, 2px 6px);
   padding: var(--fz-sidebar-item-padding, #{sizes.$normal-vertical-padding} #{sizes.$normal-horizontal-padding});
+  transition: background-color 0.15s ease, color 0.15s ease;
 
   slot[name="icon"],
   .sidebar-item__icon,
@@ -88,6 +96,10 @@
     align-items: center;
     vertical-align: middle;
     padding: var(--fz-sidebar-item-label-padding, #{sizes.$mini-vertical-padding} #{sizes.$mini-horizontal-padding});
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.15s ease;
 
     &::slotted(*) {
       display: inline-flex;
@@ -108,49 +120,22 @@
 
   ::slotted(fz-sidebar),
   ::slotted(.sidebar) {
-    display: none !important;
+    display: none;
   }
 }
 
-// Compact (icon-only) mode for medium viewports: hide the label and caret,
-// centre the icon and make it slightly larger. Below this range the sidebar
-// becomes an off-canvas drawer in the app frame and shows full items again.
-//
-// Label width, opacity and icon size are transitioned so the change from full
-// to compact is gradual rather than a sudden jump.
-.sidebar-item {
-  transition: gap 0.25s ease, padding 0.25s ease, background-color 0.15s ease, color 0.15s ease;
-
-  slot:not([name]) {
-    max-width: 240px;
-    overflow: hidden;
-    white-space: nowrap;
-    opacity: 1;
-    transition: max-width 0.25s ease, opacity 0.15s ease, padding 0.25s ease;
-  }
-
-  ::slotted([slot="icon"]) {
-    transition: font-size 0.25s ease;
-  }
-}
-
-@media (min-width: 601px) and (max-width: 1024px) {
+@media (width > 600px) and (width <= 1024px) {
   .sidebar-item {
     justify-content: center;
     gap: 0;
 
     slot:not([name]) {
-      max-width: 0;
+      display: none;
       opacity: 0;
-      padding-left: 0;
-      padding-right: 0;
     }
 
-    // !important is required to beat font-size set by document-level icon
-    // font classes (e.g. .material-symbols-outlined), which otherwise win
-    // over ::slotted() rules.
     ::slotted([slot="icon"]) {
-      font-size: var(--fz-sidebar-item-compact-icon-size, 28px) !important;
+      font-size: var(--fz-sidebar-item-compact-icon-size, 28px);
     }
   }
 
@@ -159,14 +144,21 @@
   }
 
   .sidebar-item__children {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sidebar-item,
   .sidebar-item slot:not([name]),
-  .sidebar-item ::slotted([slot="icon"]) {
+  .sidebar-item__caret {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :host([selected]) .sidebar-item {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }

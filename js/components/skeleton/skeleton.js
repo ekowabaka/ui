@@ -1,4 +1,16 @@
 import style from './skeleton.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="skeleton" part="base" data-variant="text" data-effect="shimmer">
+        <div class="skeleton__bones" part="bones" aria-hidden="true"></div>
+        <span class="sr-only"></span>
+    </div>
+    <div class="skeleton__content skeleton__content--hidden" part="content">
+        <slot></slot>
+    </div>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -44,6 +56,7 @@ export class SkeletonComponent extends HTMLElement {
         ];
     }
 
+    #internals;
     #root;
     #bones;
     #contentWrap;
@@ -52,22 +65,18 @@ export class SkeletonComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="skeleton" part="base" data-variant="text" data-effect="shimmer">
-                <div class="skeleton__bones" part="bones" aria-hidden="true"></div>
-                <span class="sr-only"></span>
-            </div>
-            <div class="skeleton__content skeleton__content--hidden" part="content">
-                <slot></slot>
-            </div>
-        `;
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#root = this.shadowRoot.querySelector('.skeleton');
-        this.#bones = this.shadowRoot.querySelector('.skeleton__bones');
-        this.#contentWrap = this.shadowRoot.querySelector('.skeleton__content');
-        this.#slot = this.shadowRoot.querySelector('slot');
-        this.#srOnly = this.shadowRoot.querySelector('.sr-only');
+        this.#root = shadow.querySelector('.skeleton');
+        this.#bones = shadow.querySelector('.skeleton__bones');
+        this.#contentWrap = shadow.querySelector('.skeleton__content');
+        this.#slot = shadow.querySelector('slot');
+        this.#srOnly = shadow.querySelector('.sr-only');
 
         this.#slot.addEventListener('slotchange', () => this.#sync());
     }
@@ -176,12 +185,17 @@ export class SkeletonComponent extends HTMLElement {
         }
 
         const label = this.getAttribute('label') || this.getAttribute('aria-label') || '';
-        if (showSkeleton) {
-            if (hasSlottedContent) {
+        const setBusy = (busy) => {
+            if (this.#internals && 'ariaBusy' in this.#internals) {
+                this.#internals.ariaBusy = busy ? 'true' : null;
+            } else if (busy) {
                 this.setAttribute('aria-busy', 'true');
             } else {
                 this.removeAttribute('aria-busy');
             }
+        };
+        if (showSkeleton) {
+            setBusy(hasSlottedContent);
             if (label) {
                 this.#root.setAttribute('role', 'status');
                 this.#srOnly.textContent = label;
@@ -190,7 +204,7 @@ export class SkeletonComponent extends HTMLElement {
                 this.#srOnly.textContent = '';
             }
         } else {
-            this.removeAttribute('aria-busy');
+            setBusy(false);
             this.#root.removeAttribute('role');
             this.#srOnly.textContent = '';
         }

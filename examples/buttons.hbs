@@ -60,4 +60,58 @@
             <button color="blue" outline size="mega">Mega</button>
         </section>
     </div>
+
+    <div class="variant third">
+        <h3>Button Groups (&lt;fz-button-group&gt;)</h3>
+        <section class="buttons">
+            <fz-button-group label="Default group">
+                <button>Left</button>
+                <button>Middle</button>
+                <button>Right</button>
+            </fz-button-group>
+            <fz-button-group color="blue" label="Blue group">
+                <button>Day</button>
+                <button>Week</button>
+                <button>Month</button>
+            </fz-button-group>
+            <fz-button-group color="green" outline label="Outline group">
+                <button>Cut</button>
+                <button>Copy</button>
+                <button>Paste</button>
+            </fz-button-group>
+            <fz-button-group color="blue" size="small" vertical label="Vertical group">
+                <button>Top</button>
+                <button>Middle</button>
+                <button>Bottom</button>
+            </fz-button-group>
+        </section>
+    </div>
+
+    <div class="variant third">
+        <h3>Button Groups with Dropdowns</h3>
+        <section class="buttons" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <fz-button-group color="blue" label="Save split button">
+                <button>Save</button>
+                <fz-dropdown right>
+                    <button slot="button" aria-label="More save options"></button>
+                    <fz-menu color="blue">
+                        <fz-menu-item>Save as Draft</fz-menu-item>
+                        <fz-menu-item>Save &amp; Close</fz-menu-item>
+                    </fz-menu>
+                </fz-dropdown>
+            </fz-button-group>
+
+            <fz-button-group outline color="green" label="Actions with dropdown">
+                <button>Edit</button>
+                <button>Duplicate</button>
+                <fz-dropdown right>
+                    <button slot="button">More</button>
+                    <fz-menu color="green">
+                        <fz-menu-item>Export</fz-menu-item>
+                        <fz-menu-item>Archive</fz-menu-item>
+                    </fz-menu>
+                </fz-dropdown>
+            </fz-button-group>
+        </section>
+    </div>
 </section>

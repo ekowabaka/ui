@@ -1,170 +1,150 @@
-@use 'sass:color';
 @use 'sass:map';
 @use 'colors';
 @use 'modifiers';
 @use 'sizes';
 
-:is(fz-skeleton, .fz-skeleton) {
-  box-sizing: border-box;
-  --fz-skeleton-bg: #e5e7eb;
-  --fz-skeleton-sheen: #f3f4f6;
-  --fz-skeleton-border-radius: 4px;
-  --fz-skeleton-line-height: 0.9rem;
-  --fz-skeleton-avatar-size: 40px;
-  --fz-skeleton-button-height: #{sizes.$normal-control-height};
-  --fz-skeleton-gap: 0.55rem;
-  --fz-skeleton-speed: 1.6s;
-
-  // Size modifiers
-  &:is(.fz-skeleton--mini, .mini, [mini], [size="mini"]) {
-    --fz-skeleton-line-height: 0.65rem;
-    --fz-skeleton-avatar-size: 24px;
-    --fz-skeleton-button-height: 24px;
-  }
-
-  &:is(.fz-skeleton--small, .small, [small], [size="small"]) {
-    --fz-skeleton-line-height: 0.78rem;
-    --fz-skeleton-avatar-size: 32px;
-    --fz-skeleton-button-height: 28px;
-  }
-
-  &:is(.fz-skeleton--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-skeleton, .fz-skeleton) {
+    box-sizing: border-box;
+    --fz-skeleton-bg: color-mix(in oklab, var(--fz-text, #242424) 12%, transparent);
+    --fz-skeleton-sheen: color-mix(in oklab, var(--fz-surface, #ffffff) 48%, transparent);
+    --fz-skeleton-border-radius: 4px;
     --fz-skeleton-line-height: 0.9rem;
     --fz-skeleton-avatar-size: 40px;
     --fz-skeleton-button-height: #{sizes.$normal-control-height};
-  }
+    --fz-skeleton-gap: 0.55rem;
+    --fz-skeleton-speed: 1.6s;
 
-  &:is(.fz-skeleton--large, .large, [large], [size="large"]) {
-    --fz-skeleton-line-height: 1.15rem;
-    --fz-skeleton-avatar-size: 56px;
-    --fz-skeleton-button-height: #{sizes.$large-control-height};
-  }
+    &:is(.fz-skeleton--mini, .mini, [mini], [size="mini"]) {
+      --fz-skeleton-line-height: 0.65rem;
+      --fz-skeleton-avatar-size: 24px;
+      --fz-skeleton-button-height: 24px;
+    }
 
-  &:is(.fz-skeleton--mega, .mega, [mega], [size="mega"]) {
-    --fz-skeleton-line-height: 1.5rem;
-    --fz-skeleton-avatar-size: 72px;
-    --fz-skeleton-button-height: #{sizes.$mega-control-height};
-  }
+    &:is(.fz-skeleton--small, .small, [small], [size="small"]) {
+      --fz-skeleton-line-height: 0.78rem;
+      --fz-skeleton-avatar-size: 32px;
+      --fz-skeleton-button-height: 28px;
+    }
 
-  // Corner modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-skeleton--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      @if $modifier == 'circle' {
-        --fz-skeleton-border-radius: 999px;
-      } @else {
-        --fz-skeleton-border-radius: #{$radius};
+    &:is(.fz-skeleton--normal, .normal, [normal], [size="normal"]) {
+      --fz-skeleton-line-height: 0.9rem;
+      --fz-skeleton-avatar-size: 40px;
+      --fz-skeleton-button-height: #{sizes.$normal-control-height};
+    }
+
+    &:is(.fz-skeleton--large, .large, [large], [size="large"]) {
+      --fz-skeleton-line-height: 1.15rem;
+      --fz-skeleton-avatar-size: 56px;
+      --fz-skeleton-button-height: #{sizes.$large-control-height};
+    }
+
+    &:is(.fz-skeleton--mega, .mega, [mega], [size="mega"]) {
+      --fz-skeleton-line-height: 1.5rem;
+      --fz-skeleton-avatar-size: 72px;
+      --fz-skeleton-button-height: #{sizes.$mega-control-height};
+    }
+
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-skeleton--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        @if $modifier == 'circle' {
+          --fz-skeleton-border-radius: 999px;
+        } @else {
+          --fz-skeleton-border-radius: #{$radius};
+        }
+      }
+    }
+
+    &:is(.fz-skeleton--pill, .pill, [pill], [corner="pill"], [radius="pill"]) {
+      --fz-skeleton-border-radius: 999px;
+    }
+
+    &:is(.fz-skeleton--dark, .dark, [dark]) {
+      --fz-skeleton-bg: rgba(255, 255, 255, 0.14);
+      --fz-skeleton-sheen: rgba(255, 255, 255, 0.26);
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-skeleton--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-skeleton-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 20%, var(--fz-surface, #ffffff));
+          --fz-skeleton-sheen: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, var(--fz-surface, #ffffff));
+        }
       }
     }
   }
 
-  &:is(.fz-skeleton--pill, .pill, [pill], [corner="pill"], [radius="pill"]) {
-    --fz-skeleton-border-radius: 999px;
-  }
+  fz-skeleton {
+    display: block;
 
-  // Dark surface modifier
-  &:is(.fz-skeleton--dark, .dark, [dark]) {
-    --fz-skeleton-bg: rgba(255, 255, 255, 0.14);
-    --fz-skeleton-sheen: rgba(255, 255, 255, 0.26);
-  }
-
-  // Soft palette color tints (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-skeleton--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-skeleton-bg: #{color.mix($color-val, #ffffff, 16%)};
-        --fz-skeleton-sheen: #{color.mix($color-val, #ffffff, 8%)};
-      }
+    &:is([circle], [avatar], [button], [variant="circle"], [variant="avatar"], [variant="button"]) {
+      display: inline-block;
     }
   }
-}
 
-fz-skeleton {
-  display: block;
-
-  &:is([circle], [avatar], [button], [variant="circle"], [variant="avatar"], [variant="button"]) {
-    display: inline-block;
-  }
-}
-
-@keyframes fz-css-skeleton-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
-}
-
-@keyframes fz-css-skeleton-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-// Pure CSS .fz-skeleton styles
-.fz-skeleton {
-  display: block;
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: var(--fz-skeleton-line-height);
-  background-color: var(--fz-skeleton-bg);
-  border-radius: var(--fz-skeleton-border-radius);
-  background-image: linear-gradient(
-    90deg,
-    var(--fz-skeleton-bg) 25%,
-    var(--fz-skeleton-sheen) 50%,
-    var(--fz-skeleton-bg) 75%
-  );
-  background-size: 200% 100%;
-  animation: fz-css-skeleton-shimmer var(--fz-skeleton-speed) linear infinite;
-
-  &--text {
-    width: 100%;
-    height: var(--fz-skeleton-line-height);
+  @keyframes fz-css-skeleton-shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
   }
 
-  &--rect {
-    width: 100%;
-    height: 120px;
+  @keyframes fz-css-skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
   }
 
-  &--circle {
-    display: inline-block;
-    width: var(--fz-skeleton-avatar-size);
-    height: var(--fz-skeleton-avatar-size);
-    border-radius: 50%;
-  }
-
-  &--button {
-    display: inline-block;
-    width: 96px;
-    height: var(--fz-skeleton-button-height);
-  }
-
-  &--pulse {
-    background-image: none;
-    animation: fz-css-skeleton-pulse 1.5s ease-in-out infinite;
-  }
-
-  &--static {
-    background-image: none;
-    animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .fz-skeleton {
-    animation: none;
-    background-image: none;
-  }
-}
+    display: block;
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: var(--fz-skeleton-line-height);
+    background-color: var(--fz-skeleton-bg);
+    border-radius: var(--fz-skeleton-border-radius);
 
-@media (forced-colors: active) {
-  .fz-skeleton {
-    border: 1px solid GrayText;
+    &--text {
+      inline-size: 100%;
+      block-size: var(--fz-skeleton-line-height);
+    }
+
+    &--rect {
+      inline-size: 100%;
+      block-size: 120px;
+    }
+
+    &--circle {
+      display: inline-block;
+      inline-size: var(--fz-skeleton-avatar-size);
+      block-size: var(--fz-skeleton-avatar-size);
+      border-radius: 50%;
+    }
+
+    &--button {
+      display: inline-block;
+      inline-size: 96px;
+      block-size: var(--fz-skeleton-button-height);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fz-skeleton:not(.fz-skeleton--pulse):not(.fz-skeleton--static)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, transparent 0%, var(--fz-skeleton-sheen) 50%, transparent 100%);
+      animation: fz-css-skeleton-shimmer var(--fz-skeleton-speed) linear infinite;
+      pointer-events: none;
+    }
+
+    .fz-skeleton--pulse {
+      animation: fz-css-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-skeleton {
+      forced-color-adjust: none;
+      background-color: GrayText;
+      border: 1px solid GrayText;
+    }
   }
 }

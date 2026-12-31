@@ -1,4 +1,10 @@
 import style from './pagination.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <nav class="pagination" part="base" aria-label="Pagination"></nav>
+`);
 
 function buildPageRange(current, total, siblings = 1, boundaries = 1) {
     if (total <= 0) return [];
@@ -76,11 +82,12 @@ export class PaginationComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <nav class="pagination" part="base" aria-label="Pagination"></nav>
-        `;
-        this.#nav = this.shadowRoot.querySelector('nav.pagination');
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
+        this.#nav = shadow.querySelector('nav.pagination');
 
         this.#nav.addEventListener('click', (event) => {
             const btn = event.target.closest?.('button[data-action], button[data-page]');
@@ -308,6 +315,19 @@ export class PaginationComponent extends HTMLElement {
         const showSummary = this.hasAttribute('show-summary') || this.hasAttribute('summary');
         const pageSizes = this.#getPageSizes();
 
+        // Capture focus before rebuilding DOM so keyboard users never lose focus to <body>
+        const prevActive = this.shadowRoot?.activeElement;
+        let focusKey = null;
+        if (prevActive) {
+            if (prevActive.classList?.contains('pagination__select')) {
+                focusKey = { type: 'select' };
+            } else if (prevActive.dataset?.action) {
+                focusKey = { type: 'action', value: prevActive.dataset.action };
+            } else if (prevActive.dataset?.page) {
+                focusKey = { type: 'page', value: prevActive.dataset.page };
+            }
+        }
+
         this.#nav.replaceChildren();
 
         if (showSummary) {
@@ -446,5 +466,21 @@ export class PaginationComponent extends HTMLElement {
         }
 
         this.#nav.appendChild(controls);
+
+        // Restore keyboard focus after re-render
+        if (focusKey) {
+            let nextFocus = null;
+            if (focusKey.type === 'select') {
+                nextFocus = this.#nav.querySelector('.pagination__select:not(:disabled)');
+            } else if (focusKey.type === 'action') {
+                nextFocus = this.#nav.querySelector(`button[data-action="${focusKey.value}"]:not(:disabled)`);
+            } else if (focusKey.type === 'page') {
+                nextFocus = this.#nav.querySelector(`button[data-page="${focusKey.value}"]:not(:disabled)`);
+            }
+            if (!nextFocus) {
+                nextFocus = this.#nav.querySelector('button[aria-current="page"]');
+            }
+            nextFocus?.focus?.();
+        }
     }
 }

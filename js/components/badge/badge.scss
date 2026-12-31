@@ -17,13 +17,13 @@
 
 @keyframes fz-badge-pulse {
     0% {
-        box-shadow: 0 0 0 0 var(--fz-badge-pulse-color, rgba(33, 173, 211, 0.55));
+        box-shadow: 0 0 0 0 var(--fz-badge-pulse-color, color-mix(in oklab, var(--fz-badge-bg, #21add3) 55%, transparent));
     }
     70% {
-        box-shadow: 0 0 0 6px rgba(33, 173, 211, 0);
+        box-shadow: 0 0 0 6px transparent;
     }
     100% {
-        box-shadow: 0 0 0 0 rgba(33, 173, 211, 0);
+        box-shadow: 0 0 0 0 transparent;
     }
 }
 
@@ -32,9 +32,9 @@
     align-items: center;
     justify-content: center;
     gap: 0.35em;
-    min-width: var(--fz-badge-min-width, auto);
+    min-inline-size: var(--fz-badge-min-width, auto);
     padding: var(--fz-badge-padding, 0.25em 0.65em);
-    font-size: var(--fz-badge-font-size, 12px);
+    font-size: var(--fz-badge-font-size, 0.75rem);
     font-weight: var(--fz-badge-font-weight, 600);
     line-height: var(--fz-badge-line-height, 1.25);
     letter-spacing: 0.01em;
@@ -48,14 +48,14 @@
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 
     &--numeric {
-        min-width: 1.75em;
+        min-inline-size: 1.75em;
         padding-inline: 0.45em;
     }
 
     &__dot {
         display: none;
-        width: var(--fz-badge-dot-size, 0.55em);
-        height: var(--fz-badge-dot-size, 0.55em);
+        inline-size: var(--fz-badge-dot-size, 0.55em);
+        block-size: var(--fz-badge-dot-size, 0.55em);
         border-radius: 50%;
         background-color: var(--fz-badge-dot-color, currentColor);
         flex-shrink: 0;
@@ -69,9 +69,9 @@
     }
 
     &--dot-only {
-        width: var(--fz-badge-standalone-dot-size, 10px);
-        height: var(--fz-badge-standalone-dot-size, 10px);
-        min-width: 0;
+        inline-size: var(--fz-badge-standalone-dot-size, 10px);
+        block-size: var(--fz-badge-standalone-dot-size, 10px);
+        min-inline-size: 0;
         padding: 0;
         border-radius: 50%;
         background-color: var(--fz-badge-dot-bg, var(--fz-badge-bg, #21add3));
@@ -81,7 +81,7 @@
         .badge__icon,
         .badge__label,
         .badge__close {
-            display: none !important;
+            display: none;
         }
     }
 
@@ -134,14 +134,15 @@
         }
 
         &:focus-visible {
+            opacity: 1;
             outline: 2px solid currentColor;
             outline-offset: 1px;
         }
 
         svg {
             display: block;
-            width: 1em;
-            height: 1em;
+            inline-size: 1em;
+            block-size: 1em;
         }
     }
 }
@@ -178,8 +179,8 @@
     .badge__close,
     .badge--dot-only,
     .badge--has-dot .badge__dot {
-        animation: none !important;
-        transition: none !important;
+        animation: none;
+        transition: none;
     }
 }
 

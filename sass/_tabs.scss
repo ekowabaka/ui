@@ -4,14 +4,6 @@
 @use 'modifiers';
 @use 'sizes';
 
-@function tabs-hover-bg($val) {
-  @return color.mix($val, #ffffff, 8%);
-}
-
-@function tabs-pill-hover-bg($val) {
-  @return color.mix($val, #ffffff, 15%);
-}
-
 @function tabs-active-text($val) {
   $l: color.channel($val, 'lightness', $space: hsl);
   @if $l > 30% {
@@ -21,312 +13,333 @@
   }
 }
 
-@function tabs-luminance($c) {
-  $r: color.channel($c, 'red', $space: rgb);
-  $g: color.channel($c, 'green', $space: rgb);
-  $b: color.channel($c, 'blue', $space: rgb);
-  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
-}
-
-@function tabs-pill-text($val) {
-  @if tabs-luminance($val) < 0.65 {
-    @return #ffffff;
-  } @else {
-    @return #1a1a1a;
-  }
-}
-
-:is(fz-tabs, .fz-tabs) {
-  box-sizing: border-box;
-  --fz-tabs-font-size: #{sizes.$normal-font-size};
-  --fz-tabs-font-weight: 500;
-  --fz-tabs-active-weight: 600;
-  --fz-tabs-line-height: 1.4;
-  --fz-tabs-tab-padding: 0.6em 1em;
-  --fz-tabs-gap: 0.25rem;
-  --fz-tabs-border-color: #{colors.$gray-5};
-  --fz-tabs-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --fz-tabs-box-shadow: none;
-  --fz-tabs-panel-bg: #{colors.$white};
-  --fz-tabs-tab-color: #{colors.$gray-2};
-  --fz-tabs-tab-hover-color: #{colors.$gray-0};
-  --fz-tabs-tab-hover-bg: #{tabs-hover-bg(colors.$blue)};
-  --fz-tabs-pill-hover-bg: #{tabs-pill-hover-bg(colors.$blue)};
-  --fz-tabs-tab-disabled-color: #{colors.$gray-4};
-  --fz-tabs-active-color: #{tabs-active-text(colors.$blue)};
-  --fz-tabs-focus-color: #{colors.$blue};
-  --fz-tabs-pill-active-bg: #{colors.$blue};
-  --fz-tabs-pill-active-color: #{tabs-pill-text(colors.$blue)};
-  --fz-tabs-pill-radius: 999px;
-
-  // Size modifiers
-  &:is(.fz-tabs--mini, .mini, [mini], [size="mini"]) {
-    --fz-tabs-font-size: #{sizes.$mini-font-size};
-    --fz-tabs-tab-padding: #{sizes.$mini-vertical-padding + 2px} #{sizes.$mini-horizontal-padding + 4px};
-  }
-
-  &:is(.fz-tabs--small, .small, [small], [size="small"]) {
-    --fz-tabs-font-size: #{sizes.$small-font-size};
-    --fz-tabs-tab-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
-  }
-
-  &:is(.fz-tabs--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-tabs, .fz-tabs) {
+    box-sizing: border-box;
     --fz-tabs-font-size: #{sizes.$normal-font-size};
+    --fz-tabs-font-weight: 500;
+    --fz-tabs-active-weight: 600;
+    --fz-tabs-line-height: 1.4;
     --fz-tabs-tab-padding: 0.6em 1em;
-  }
+    --fz-tabs-gap: 0.25rem;
+    --fz-tabs-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --fz-tabs-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --fz-tabs-box-shadow: none;
+    --fz-tabs-panel-bg: var(--fz-surface, #{colors.$white});
+    --fz-tabs-tab-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-tabs-tab-hover-color: var(--fz-text, #{colors.$gray-0});
+    --fz-tabs-tab-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 10%, transparent);
+    --fz-tabs-pill-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 16%, transparent);
+    --fz-tabs-tab-disabled-color: var(--fz-text-muted, #{colors.$gray-4});
+    --fz-tabs-active-color: light-dark(#{tabs-active-text(colors.$blue)}, #{colors.dark-fg('blue')});
+    --fz-tabs-focus-color: var(--fz-focus-ring, #{colors.$blue});
+    --fz-tabs-pill-active-bg: #{colors.adaptive('blue')};
+    --fz-tabs-pill-active-color: #{colors.on-adaptive('blue')};
+    --fz-tabs-pill-radius: 999px;
 
-  &:is(.fz-tabs--large, .large, [large], [size="large"]) {
-    --fz-tabs-font-size: #{sizes.$large-font-size};
-    --fz-tabs-tab-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
-  }
-
-  &:is(.fz-tabs--mega, .mega, [mega], [size="mega"]) {
-    --fz-tabs-font-size: #{sizes.$mega-font-size};
-    --fz-tabs-tab-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-tabs--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      @if $modifier == 'circle' {
-        --fz-tabs-border-radius: 10px;
-        --fz-tabs-pill-radius: 999px;
-      } @else {
-        --fz-tabs-border-radius: #{$radius};
-        --fz-tabs-pill-radius: #{$radius};
-      }
-    }
-  }
-
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-tabs--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-tabs-box-shadow: #{modifiers.layer($layer)};
-    }
-  }
-
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-tabs--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-tabs-tab-hover-bg: #{tabs-hover-bg($color-val)};
-        --fz-tabs-pill-hover-bg: #{tabs-pill-hover-bg($color-val)};
-        --fz-tabs-active-color: #{tabs-active-text($color-val)};
-        --fz-tabs-focus-color: #{$color-val};
-        --fz-tabs-pill-active-bg: #{$color-val};
-        --fz-tabs-pill-active-color: #{tabs-pill-text($color-val)};
-      }
-    }
-  }
-}
-
-fz-tabs {
-  display: block;
-}
-
-// Pure CSS .fz-tabs styles (default: boxed)
-.fz-tabs {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  font-family: inherit;
-
-  &__list {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: var(--fz-tabs-gap, 0.25rem);
-    position: relative;
-    overflow-x: auto;
-
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background-color: var(--fz-tabs-border-color);
-      z-index: 0;
-      pointer-events: none;
-    }
-  }
-
-  &__tab {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45em;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-    background: transparent;
-    border: 1px solid transparent;
-    padding: var(--fz-tabs-tab-padding);
-    border-radius: var(--fz-tabs-border-radius) var(--fz-tabs-border-radius) 0 0;
-    font-family: inherit;
-    font-size: var(--fz-tabs-font-size);
-    font-weight: var(--fz-tabs-font-weight);
-    line-height: var(--fz-tabs-line-height);
-    color: var(--fz-tabs-tab-color);
-    text-decoration: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-
-    &:hover:not(:disabled):not([aria-disabled="true"]) {
-      color: var(--fz-tabs-tab-hover-color);
-      background-color: var(--fz-tabs-tab-hover-bg);
+    &:is(.fz-tabs--mini, .mini, [mini], [size="mini"]) {
+      --fz-tabs-font-size: #{sizes.$mini-font-size};
+      --fz-tabs-tab-padding: #{sizes.$mini-vertical-padding + 0.125rem} #{sizes.$mini-horizontal-padding + 0.25rem};
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--fz-tabs-focus-color);
-      outline-offset: -2px;
-      z-index: 2;
+    &:is(.fz-tabs--small, .small, [small], [size="small"]) {
+      --fz-tabs-font-size: #{sizes.$small-font-size};
+      --fz-tabs-tab-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
     }
 
-    &:is(.is-active, .active, [aria-selected="true"]) {
-      background-color: var(--fz-tabs-panel-bg);
-      color: var(--fz-tabs-active-color);
-      font-weight: var(--fz-tabs-active-weight);
-      border-color: var(--fz-tabs-border-color);
-      border-bottom-color: var(--fz-tabs-panel-bg);
-
-      &:hover:not(:disabled):not([aria-disabled="true"]) {
-        background-color: var(--fz-tabs-panel-bg);
-        color: var(--fz-tabs-active-color);
-      }
+    &:is(.fz-tabs--normal, .normal, [normal], [size="normal"]) {
+      --fz-tabs-font-size: #{sizes.$normal-font-size};
+      --fz-tabs-tab-padding: 0.6em 1em;
     }
 
-    &:is(:disabled, [aria-disabled="true"], .disabled) {
-      color: var(--fz-tabs-tab-disabled-color);
-      cursor: not-allowed;
-      opacity: 0.65;
-    }
-  }
-
-  &__panel {
-    display: block;
-    border: 1px solid var(--fz-tabs-border-color);
-    border-top: none;
-    border-radius: 0 0 var(--fz-tabs-border-radius) var(--fz-tabs-border-radius);
-    background-color: var(--fz-tabs-panel-bg);
-    box-shadow: var(--fz-tabs-box-shadow);
-    padding: var(--fz-tabs-panel-padding, 1.25rem);
-
-    &[hidden] {
-      display: none;
-    }
-  }
-
-  // Pills variant (pure CSS)
-  &:is(.fz-tabs--pills, .pills, [pills], [variant="pills"]) {
-    .fz-tabs__list {
-      align-items: stretch;
-      gap: var(--fz-tabs-gap, 0.35rem);
-
-      &::after {
-        display: none;
-      }
+    &:is(.fz-tabs--large, .large, [large], [size="large"]) {
+      --fz-tabs-font-size: #{sizes.$large-font-size};
+      --fz-tabs-tab-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
     }
 
-    .fz-tabs__tab {
-      border: none;
-      border-radius: var(--fz-tabs-pill-radius);
+    &:is(.fz-tabs--mega, .mega, [mega], [size="mega"]) {
+      --fz-tabs-font-size: #{sizes.$mega-font-size};
+      --fz-tabs-tab-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
+    }
 
-      &:hover:not(:disabled):not([aria-disabled="true"]):not(.is-active):not(.active):not([aria-selected="true"]) {
-        color: var(--fz-tabs-tab-hover-color);
-        background-color: var(--fz-tabs-pill-hover-bg);
-      }
-
-      &:is(.is-active, .active, [aria-selected="true"]) {
-        background-color: var(--fz-tabs-pill-active-bg);
-        color: var(--fz-tabs-pill-active-color);
-
-        &:hover:not(:disabled):not([aria-disabled="true"]) {
-          background-color: var(--fz-tabs-pill-active-bg);
-          color: var(--fz-tabs-pill-active-color);
-          filter: brightness(0.94);
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-tabs--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        @if $modifier == 'circle' {
+          --fz-tabs-border-radius: 10px;
+          --fz-tabs-pill-radius: 999px;
+        } @else {
+          --fz-tabs-border-radius: #{$radius};
+          --fz-tabs-pill-radius: #{$radius};
         }
       }
     }
 
-    .fz-tabs__panel {
-      border: none;
-      border-radius: 0;
-      background-color: transparent;
-      box-shadow: none;
-      padding: var(--fz-tabs-pills-panel-padding, 1rem 0);
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-tabs--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-tabs-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-tabs--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-tabs-tab-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 10%, transparent);
+          --fz-tabs-pill-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 16%, transparent);
+          --fz-tabs-active-color: light-dark(#{tabs-active-text($color-val)}, #{colors.dark-fg($color-name)});
+          --fz-tabs-focus-color: #{colors.adaptive($color-name)};
+          --fz-tabs-pill-active-bg: #{colors.adaptive($color-name)};
+          --fz-tabs-pill-active-color: #{colors.on-adaptive($color-name)};
+        }
+      }
     }
   }
 
-  // Vertical orientation (pure CSS, default boxed)
-  &:is(.fz-tabs--vertical, .vertical, [vertical], [orientation="vertical"]) {
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0;
+  fz-tabs {
+    display: block;
+  }
 
-    .fz-tabs__list {
-      flex-direction: column;
-      align-items: stretch;
-      flex-shrink: 0;
-      min-width: 160px;
+  .fz-tabs {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    font-family: inherit;
+    container-type: inline-size;
+
+    &__list {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      gap: var(--fz-tabs-gap, 0.25rem);
+      position: relative;
+      overflow-x: auto;
 
       &::after {
-        left: auto;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 1px;
-        height: auto;
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: 0;
+        block-size: 1px;
+        background-color: var(--fz-tabs-border-color);
+        z-index: 0;
+        pointer-events: none;
       }
     }
 
-    .fz-tabs__tab {
-      justify-content: flex-start;
-      border-radius: var(--fz-tabs-border-radius) 0 0 var(--fz-tabs-border-radius);
+    &__tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: var(--fz-tabs-tab-padding);
+      border-start-start-radius: var(--fz-tabs-border-radius);
+      border-start-end-radius: var(--fz-tabs-border-radius);
+      font-family: inherit;
+      font-size: var(--fz-tabs-font-size);
+      font-weight: var(--fz-tabs-font-weight);
+      line-height: var(--fz-tabs-line-height);
+      color: var(--fz-tabs-tab-color);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+      &:hover:not(:disabled):not([aria-disabled="true"]) {
+        color: var(--fz-tabs-tab-hover-color);
+        background-color: var(--fz-tabs-tab-hover-bg);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--fz-tabs-focus-color);
+        outline-offset: -2px;
+        z-index: 2;
+      }
 
       &:is(.is-active, .active, [aria-selected="true"]) {
+        background-color: var(--fz-tabs-panel-bg);
+        color: var(--fz-tabs-active-color);
+        font-weight: var(--fz-tabs-active-weight);
         border-color: var(--fz-tabs-border-color);
-        border-right-color: var(--fz-tabs-panel-bg);
+        border-block-end-color: var(--fz-tabs-panel-bg);
+
+        &:hover:not(:disabled):not([aria-disabled="true"]) {
+          background-color: var(--fz-tabs-panel-bg);
+          color: var(--fz-tabs-active-color);
+        }
+      }
+
+      &:is(:disabled, [aria-disabled="true"], .disabled) {
+        color: var(--fz-tabs-tab-disabled-color);
+        cursor: not-allowed;
+        opacity: 0.55;
       }
     }
 
-    .fz-tabs__panel {
-      flex: 1 1 auto;
+    &__panel {
+      display: block;
       border: 1px solid var(--fz-tabs-border-color);
-      border-left: none;
-      border-radius: 0 var(--fz-tabs-border-radius) var(--fz-tabs-border-radius) 0;
+      border-block-start: none;
+      border-end-start-radius: var(--fz-tabs-border-radius);
+      border-end-end-radius: var(--fz-tabs-border-radius);
+      background-color: var(--fz-tabs-panel-bg);
+      box-shadow: var(--fz-tabs-box-shadow);
+      padding: var(--fz-tabs-panel-padding, 1.25rem);
+
+      &[hidden]:not([hidden="until-found"]) {
+        display: none;
+      }
     }
 
     &:is(.fz-tabs--pills, .pills, [pills], [variant="pills"]) {
-      gap: 1.25rem;
+      .fz-tabs__list {
+        align-items: stretch;
+        gap: var(--fz-tabs-gap, 0.35rem);
 
-      .fz-tabs__list::after {
-        display: none;
+        &::after {
+          display: none;
+        }
       }
 
       .fz-tabs__tab {
-        border-radius: var(--fz-tabs-border-radius);
+        border: none;
+        border-radius: var(--fz-tabs-pill-radius);
+
+        &:hover:not(:disabled):not([aria-disabled="true"]):not(.is-active):not(.active):not([aria-selected="true"]) {
+          color: var(--fz-tabs-tab-hover-color);
+          background-color: var(--fz-tabs-pill-hover-bg);
+        }
+
+        &:is(.is-active, .active, [aria-selected="true"]) {
+          background-color: var(--fz-tabs-pill-active-bg);
+          color: var(--fz-tabs-pill-active-color);
+
+          &:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--fz-tabs-pill-active-bg);
+            color: var(--fz-tabs-pill-active-color);
+            filter: brightness(0.94);
+          }
+        }
       }
 
       .fz-tabs__panel {
         border: none;
-        padding: 0.25rem 0;
+        border-radius: 0;
+        background-color: transparent;
+        box-shadow: none;
+        padding: var(--fz-tabs-pills-panel-padding, 1rem 0);
+      }
+    }
+
+    &:is(.fz-tabs--vertical, .vertical, [vertical], [orientation="vertical"]) {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0;
+
+      .fz-tabs__list {
+        flex-direction: column;
+        align-items: stretch;
+        flex-shrink: 0;
+        min-inline-size: 160px;
+
+        &::after {
+          inset-inline-start: auto;
+          inset-block: 0;
+          inset-inline-end: 0;
+          inline-size: 1px;
+          block-size: auto;
+        }
+      }
+
+      .fz-tabs__tab {
+        justify-content: flex-start;
+        border-radius: 0;
+        border-start-start-radius: var(--fz-tabs-border-radius);
+        border-end-start-radius: var(--fz-tabs-border-radius);
+
+        &:is(.is-active, .active, [aria-selected="true"]) {
+          border-color: var(--fz-tabs-border-color);
+          border-inline-end-color: var(--fz-tabs-panel-bg);
+        }
+      }
+
+      .fz-tabs__panel {
+        flex: 1 1 auto;
+        border: 1px solid var(--fz-tabs-border-color);
+        border-inline-start: none;
+        border-radius: 0;
+        border-start-end-radius: var(--fz-tabs-border-radius);
+        border-end-end-radius: var(--fz-tabs-border-radius);
+      }
+
+      &:is(.fz-tabs--pills, .pills, [pills], [variant="pills"]) {
+        gap: 1.25rem;
+
+        .fz-tabs__list::after {
+          display: none;
+        }
+
+        .fz-tabs__tab {
+          border-radius: var(--fz-tabs-border-radius);
+        }
+
+        .fz-tabs__panel {
+          border: none;
+          padding: 0.25rem 0;
+        }
       }
     }
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .fz-tabs__tab {
-    transition: none;
+  @container (inline-size < 32.5rem) {
+    .fz-tabs:is(.fz-tabs--vertical, .vertical, [vertical], [orientation="vertical"]) {
+      flex-direction: column;
+
+      .fz-tabs__list {
+        flex-direction: row;
+        align-items: flex-end;
+        overflow-x: auto;
+        min-inline-size: 0;
+
+        &::after {
+          inset-inline: 0;
+          inset-block-start: auto;
+          inset-block-end: 0;
+          inline-size: auto;
+          block-size: 1px;
+        }
+      }
+
+      .fz-tabs__tab {
+        justify-content: center;
+        border-radius: 0;
+        border-start-start-radius: var(--fz-tabs-border-radius);
+        border-start-end-radius: var(--fz-tabs-border-radius);
+      }
+
+      .fz-tabs__panel {
+        border-inline-start: 1px solid var(--fz-tabs-border-color);
+        border-block-start: none;
+        border-radius: 0;
+        border-end-start-radius: var(--fz-tabs-border-radius);
+        border-end-end-radius: var(--fz-tabs-border-radius);
+      }
+    }
   }
-}
 
-@media (forced-colors: active) {
-  .fz-tabs__tab:is(.is-active, .active, [aria-selected="true"]) {
-    outline: 2px solid Highlight;
-    outline-offset: -2px;
+  @media (prefers-reduced-motion: reduce) {
+    .fz-tabs__tab {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-tabs__tab:is(.is-active, .active, [aria-selected="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 }

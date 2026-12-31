@@ -19,7 +19,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-block;vertical-align:middle;box-sizing:border-box}:is(.avatar,.fz-avatar){box-sizing:border-box;--fz-avatar-pad: 7px 15px;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px;height:auto;padding:var(--fz-avatar-pad);display:inline-grid;grid-template-columns:var(--fz-avatar-cols);grid-template-rows:var(--fz-avatar-rows);align-items:var(--fz-avatar-align);justify-items:var(--fz-avatar-justify);text-align:var(--fz-avatar-text-align);row-gap:var(--fz-avatar-row-gap);width:max-content;max-width:var(--fz-avatar-max-w)}:is(.avatar,.fz-avatar) :is(slot[name=image],.avatar__image){display:block;width:var(--fz-avatar-size);height:var(--fz-avatar-size);min-width:var(--fz-avatar-size);max-width:var(--fz-avatar-size);min-height:var(--fz-avatar-size);max-height:var(--fz-avatar-size);border-radius:50%;grid-row:var(--fz-avatar-img-row);grid-column:1;justify-self:var(--fz-avatar-img-justify);margin-bottom:var(--fz-avatar-img-mb);overflow:hidden}:is(.avatar,.fz-avatar) :is(slot[name=image],.avatar__image)::slotted(*){display:block;width:var(--fz-avatar-size) !important;height:var(--fz-avatar-size) !important;min-width:var(--fz-avatar-size) !important;max-width:var(--fz-avatar-size) !important;min-height:var(--fz-avatar-size) !important;max-height:var(--fz-avatar-size) !important;object-fit:cover;border-radius:50%;grid-row:var(--fz-avatar-img-row);grid-column:1;margin:var(--fz-avatar-img-slotted-margin)}:is(.avatar,.fz-avatar) :is(slot[name=name],.avatar__name){display:var(--fz-avatar-name-display);align-items:center;grid-row:var(--fz-avatar-name-row);grid-column:var(--fz-avatar-name-col);align-self:var(--fz-avatar-name-align);justify-self:var(--fz-avatar-name-justify);height:var(--fz-avatar-name-height);font-size:var(--fz-avatar-name-font-size);font-weight:bold;line-height:var(--fz-avatar-name-lh);text-align:var(--fz-avatar-text-align)}:is(.avatar,.fz-avatar) :is(slot[name=name],.avatar__name)::slotted(*){margin:var(--fz-avatar-name-margin);display:var(--fz-avatar-name-slotted-display);align-items:center;vertical-align:var(--fz-avatar-name-valign);text-align:var(--fz-avatar-text-align);line-height:normal}:is(.avatar,.fz-avatar) :is(slot[name=subname],.avatar__subname){display:var(--fz-avatar-sub-display) !important;grid-row:var(--fz-avatar-sub-row);grid-column:var(--fz-avatar-sub-col);align-self:var(--fz-avatar-sub-align);justify-self:var(--fz-avatar-sub-justify);font-size:var(--fz-avatar-sub-font-size);color:#666;text-align:var(--fz-avatar-text-align)}:is(.avatar,.fz-avatar) :is(slot[name=subname],.avatar__subname)::slotted(*){display:var(--fz-avatar-sub-display) !important;margin:var(--fz-avatar-sub-margin);line-height:var(--fz-avatar-sub-lh);text-align:var(--fz-avatar-text-align)}:is(.avatar,.fz-avatar):is(.avatar--mini,.fz-avatar--mini,.mini,[mini],[size=mini]){--fz-avatar-pad: 3px 6px;--fz-avatar-size: 24px;--fz-avatar-cols: 24px auto;--fz-avatar-rows: 24px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 0.85em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 8px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:is(.avatar,.fz-avatar):is(.avatar--small,.fz-avatar--small,.small,[small],[size=small]){--fz-avatar-pad: 5px 12px;--fz-avatar-size: 40px;--fz-avatar-cols: 40px auto;--fz-avatar-rows: 40px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 1em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 10px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:is(.avatar,.fz-avatar):is(.avatar--default,.fz-avatar--default,.default,[default],[size=default],.avatar--normal,.fz-avatar--normal,.normal,[normal],[size=normal]){--fz-avatar-pad: 7px 15px;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px}:is(.avatar,.fz-avatar):is(.avatar--large,.fz-avatar--large,.large,[large],[size=large]){--fz-avatar-pad: 10px 18px;--fz-avatar-size: 96px;--fz-avatar-cols: minmax(96px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 4px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 6px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.3em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 0.95em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:is(.avatar,.fz-avatar):is(.avatar--mega,.fz-avatar--mega,.mega,[mega],[size=mega]){--fz-avatar-pad: 12px 24px;--fz-avatar-size: 128px;--fz-avatar-cols: minmax(128px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 6px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 8px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.6em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 1.1em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:host(.avatar--mini) .avatar,:host(.fz-avatar--mini) .avatar,:host(.mini) .avatar,:host([mini]) .avatar,:host([size=mini]) .avatar{--fz-avatar-pad: 3px 6px;--fz-avatar-size: 24px;--fz-avatar-cols: 24px auto;--fz-avatar-rows: 24px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 0.85em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 8px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:host(.avatar--small) .avatar,:host(.fz-avatar--small) .avatar,:host(.small) .avatar,:host([small]) .avatar,:host([size=small]) .avatar{--fz-avatar-pad: 5px 12px;--fz-avatar-size: 40px;--fz-avatar-cols: 40px auto;--fz-avatar-rows: 40px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 1em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 10px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:host(.avatar--default) .avatar,:host(.fz-avatar--default) .avatar,:host(.default) .avatar,:host([default]) .avatar,:host([size=default]) .avatar,:host(.avatar--normal) .avatar,:host(.fz-avatar--normal) .avatar,:host(.normal) .avatar,:host([normal]) .avatar,:host([size=normal]) .avatar{--fz-avatar-pad: 7px 15px;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: left;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px}:host(.avatar--large) .avatar,:host(.fz-avatar--large) .avatar,:host(.large) .avatar,:host([large]) .avatar,:host([size=large]) .avatar{--fz-avatar-pad: 10px 18px;--fz-avatar-size: 96px;--fz-avatar-cols: minmax(96px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 4px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 6px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.3em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 0.95em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:host(.avatar--mega) .avatar,:host(.fz-avatar--mega) .avatar,:host(.mega) .avatar,:host([mega]) .avatar,:host([size=mega]) .avatar{--fz-avatar-pad: 12px 24px;--fz-avatar-size: 128px;--fz-avatar-cols: minmax(128px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 6px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 8px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.6em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 1.1em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-block;vertical-align:middle;box-sizing:border-box}:host([hidden]){display:none}:is(.avatar,.fz-avatar){box-sizing:border-box;--fz-avatar-pad: 0.4375rem 0.9375rem;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px;block-size:auto;padding:var(--fz-avatar-pad);display:inline-grid;grid-template-columns:var(--fz-avatar-cols);grid-template-rows:var(--fz-avatar-rows);align-items:var(--fz-avatar-align);justify-items:var(--fz-avatar-justify);text-align:var(--fz-avatar-text-align);row-gap:var(--fz-avatar-row-gap);inline-size:max-content;max-inline-size:var(--fz-avatar-max-w)}:is(.avatar,.fz-avatar) .avatar__image{display:block;inline-size:var(--fz-avatar-size);block-size:var(--fz-avatar-size);border-radius:50%;grid-row:var(--fz-avatar-img-row);grid-column:1;justify-self:var(--fz-avatar-img-justify);margin-block-end:var(--fz-avatar-img-mb);overflow:hidden}:is(.avatar,.fz-avatar) .avatar__image ::slotted(*){display:block;inline-size:var(--fz-avatar-size);block-size:var(--fz-avatar-size);object-fit:cover;border-radius:50%;margin:var(--fz-avatar-img-slotted-margin)}:is(.avatar,.fz-avatar) .avatar__name{display:var(--fz-avatar-name-display);align-items:center;grid-row:var(--fz-avatar-name-row);grid-column:var(--fz-avatar-name-col);align-self:var(--fz-avatar-name-align);justify-self:var(--fz-avatar-name-justify);block-size:var(--fz-avatar-name-height);font-size:var(--fz-avatar-name-font-size);font-weight:700;line-height:var(--fz-avatar-name-lh);text-align:var(--fz-avatar-text-align);color:var(--fz-text, #242424)}:is(.avatar,.fz-avatar) .avatar__name ::slotted(*){margin:var(--fz-avatar-name-margin);display:var(--fz-avatar-name-slotted-display);align-items:center;vertical-align:var(--fz-avatar-name-valign);text-align:var(--fz-avatar-text-align);line-height:normal}:is(.avatar,.fz-avatar) .avatar__subname{display:var(--fz-avatar-sub-display);grid-row:var(--fz-avatar-sub-row);grid-column:var(--fz-avatar-sub-col);align-self:var(--fz-avatar-sub-align);justify-self:var(--fz-avatar-sub-justify);font-size:var(--fz-avatar-sub-font-size);color:var(--fz-text-muted, #595959);text-align:var(--fz-avatar-text-align)}:is(.avatar,.fz-avatar) .avatar__subname ::slotted(*){display:var(--fz-avatar-sub-display);margin:var(--fz-avatar-sub-margin);line-height:var(--fz-avatar-sub-lh);text-align:var(--fz-avatar-text-align)}:is(.avatar,.fz-avatar):is(.avatar--mini,.fz-avatar--mini,.mini,[mini],[size=mini]){--fz-avatar-pad: 0.1875rem 0.375rem;--fz-avatar-size: 24px;--fz-avatar-cols: 24px auto;--fz-avatar-rows: 24px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 0.85em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 8px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:is(.avatar,.fz-avatar):is(.avatar--small,.fz-avatar--small,.small,[small],[size=small]){--fz-avatar-pad: 0.3125rem 0.75rem;--fz-avatar-size: 40px;--fz-avatar-cols: 40px auto;--fz-avatar-rows: 40px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 1em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 10px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:is(.avatar,.fz-avatar):is(.avatar--default,.fz-avatar--default,.default,[default],[size=default],.avatar--normal,.fz-avatar--normal,.normal,[normal],[size=normal]){--fz-avatar-pad: 0.4375rem 0.9375rem;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px}:is(.avatar,.fz-avatar):is(.avatar--large,.fz-avatar--large,.large,[large],[size=large]){--fz-avatar-pad: 0.625rem 1.125rem;--fz-avatar-size: 96px;--fz-avatar-cols: minmax(96px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 4px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 6px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.3em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 0.95em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:is(.avatar,.fz-avatar):is(.avatar--mega,.fz-avatar--mega,.mega,[mega],[size=mega]){--fz-avatar-pad: 0.75rem 1.5rem;--fz-avatar-size: 128px;--fz-avatar-cols: minmax(128px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 6px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 8px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.6em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 1.1em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:host(:is(.avatar--mini,.fz-avatar--mini,.mini,[mini],[size=mini])) .avatar{--fz-avatar-pad: 0.1875rem 0.375rem;--fz-avatar-size: 24px;--fz-avatar-cols: 24px auto;--fz-avatar-rows: 24px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 0.85em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 8px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:host(:is(.avatar--small,.fz-avatar--small,.small,[small],[size=small])) .avatar{--fz-avatar-pad: 0.3125rem 0.75rem;--fz-avatar-size: 40px;--fz-avatar-cols: 40px auto;--fz-avatar-rows: 40px;--fz-avatar-align: center;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: flex;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: center;--fz-avatar-name-justify: auto;--fz-avatar-name-height: 100%;--fz-avatar-name-font-size: 1em;--fz-avatar-name-lh: 1;--fz-avatar-name-margin: 0 0 0 10px;--fz-avatar-name-slotted-display: inline-flex;--fz-avatar-name-valign: middle;--fz-avatar-sub-display: none}:host(:is(.avatar--default,.fz-avatar--default,.default,[default],[size=default],.avatar--normal,.fz-avatar--normal,.normal,[normal],[size=normal])) .avatar{--fz-avatar-pad: 0.4375rem 0.9375rem;--fz-avatar-size: 64px;--fz-avatar-cols: 64px auto;--fz-avatar-rows: 38px 26px;--fz-avatar-align: stretch;--fz-avatar-justify: start;--fz-avatar-text-align: start;--fz-avatar-row-gap: 0;--fz-avatar-max-w: none;--fz-avatar-img-row: 1 / 3;--fz-avatar-img-justify: auto;--fz-avatar-img-mb: 0;--fz-avatar-img-slotted-margin: 0;--fz-avatar-name-display: block;--fz-avatar-name-row: 1;--fz-avatar-name-col: 2;--fz-avatar-name-align: end;--fz-avatar-name-justify: auto;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.2em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 10px 0 0 10px;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: bottom;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 2;--fz-avatar-sub-col: 2;--fz-avatar-sub-align: start;--fz-avatar-sub-justify: auto;--fz-avatar-sub-font-size: 0.9em;--fz-avatar-sub-margin: 0 0 0 10px;--fz-avatar-sub-lh: 24px}:host(:is(.avatar--large,.fz-avatar--large,.large,[large],[size=large])) .avatar{--fz-avatar-pad: 0.625rem 1.125rem;--fz-avatar-size: 96px;--fz-avatar-cols: minmax(96px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 4px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 6px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.3em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 0.95em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}:host(:is(.avatar--mega,.fz-avatar--mega,.mega,[mega],[size=mega])) .avatar{--fz-avatar-pad: 0.75rem 1.5rem;--fz-avatar-size: 128px;--fz-avatar-cols: minmax(128px, auto);--fz-avatar-rows: auto auto auto;--fz-avatar-align: center;--fz-avatar-justify: center;--fz-avatar-text-align: center;--fz-avatar-row-gap: 6px;--fz-avatar-max-w: 100%;--fz-avatar-img-row: 1;--fz-avatar-img-justify: center;--fz-avatar-img-mb: 8px;--fz-avatar-img-slotted-margin: 0 auto;--fz-avatar-name-display: block;--fz-avatar-name-row: 2;--fz-avatar-name-col: 1;--fz-avatar-name-align: center;--fz-avatar-name-justify: center;--fz-avatar-name-height: auto;--fz-avatar-name-font-size: 1.6em;--fz-avatar-name-lh: normal;--fz-avatar-name-margin: 0;--fz-avatar-name-slotted-display: block;--fz-avatar-name-valign: baseline;--fz-avatar-sub-display: block;--fz-avatar-sub-row: 3;--fz-avatar-sub-col: 1;--fz-avatar-sub-align: center;--fz-avatar-sub-justify: center;--fz-avatar-sub-font-size: 1.1em;--fz-avatar-sub-margin: 0;--fz-avatar-sub-lh: 1.4}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -34,7 +34,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;vertical-align:middle;box-sizing:border-box;font-family:inherit;line-height:1}:host([hidden]),:host([data-hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-badge-pulse{0%{box-shadow:0 0 0 0 var(--fz-badge-pulse-color, rgba(33, 173, 211, 0.55))}70%{box-shadow:0 0 0 6px rgba(33,173,211,0)}100%{box-shadow:0 0 0 0 rgba(33,173,211,0)}}.badge{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-width:var(--fz-badge-min-width, auto);padding:var(--fz-badge-padding, 0.25em 0.65em);font-size:var(--fz-badge-font-size, 12px);font-weight:var(--fz-badge-font-weight, 600);line-height:var(--fz-badge-line-height, 1.25);letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;background-color:var(--fz-badge-bg, #21add3);color:var(--fz-badge-color, #ffffff);border:var(--fz-badge-border-width, 1px) solid var(--fz-badge-border-color, transparent);border-radius:var(--fz-badge-border-radius, 999px);box-shadow:var(--fz-badge-box-shadow, none);transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .15s ease}.badge--numeric{min-width:1.75em;padding-inline:.45em}.badge__dot{display:none;width:var(--fz-badge-dot-size, 0.55em);height:var(--fz-badge-dot-size, 0.55em);border-radius:50%;background-color:var(--fz-badge-dot-color, currentColor);flex-shrink:0;position:relative}.badge--has-dot .badge__dot{display:inline-block}.badge--dot-only{width:var(--fz-badge-standalone-dot-size, 10px);height:var(--fz-badge-standalone-dot-size, 10px);min-width:0;padding:0;border-radius:50%;background-color:var(--fz-badge-dot-bg, var(--fz-badge-bg, #21add3));border:var(--fz-badge-dot-border, none)}.badge--dot-only .badge__dot,.badge--dot-only .badge__icon,.badge--dot-only .badge__label,.badge--dot-only .badge__close{display:none !important}.badge__icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}.badge__icon--empty{display:none}.badge__label{display:inline-flex;align-items:center;line-height:inherit}.badge__value{display:none;line-height:inherit}.badge__value--visible{display:inline}.badge__close{display:none;align-items:center;justify-content:center;flex-shrink:0;padding:.1em;margin-inline-end:-0.2em;border:none;background:rgba(0,0,0,0);color:currentColor;opacity:.72;border-radius:999px;cursor:pointer;line-height:1;transition:opacity .15s ease,background-color .15s ease}.badge__close:hover{opacity:1;background-color:rgba(0,0,0,.12)}.badge__close:focus-visible{outline:2px solid currentColor;outline-offset:1px}.badge__close svg{display:block;width:1em;height:1em}::slotted([slot=icon]){display:inline-flex;align-items:center;font-size:1.15em;line-height:1}:host(:is([interactive],[clickable],.interactive,.clickable)) .badge{cursor:pointer;user-select:none}:host(:is([interactive],[clickable],.interactive,.clickable)) .badge:hover{filter:brightness(0.95)}:host(:is([closable],[removable],[dismissible])) .badge__close{display:inline-flex}:host(:is([pulse],.pulse,.fz-badge--pulse)) .badge--dot-only,:host(:is([pulse],.pulse,.fz-badge--pulse)) .badge--has-dot .badge__dot{animation:fz-badge-pulse 1.8s ease-out infinite}@media(prefers-reduced-motion: reduce){.badge,.badge__close,.badge--dot-only,.badge--has-dot .badge__dot{animation:none !important;transition:none !important}}@media(forced-colors: active){.badge{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;vertical-align:middle;box-sizing:border-box;font-family:inherit;line-height:1}:host([hidden]),:host([data-hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-badge-pulse{0%{box-shadow:0 0 0 0 var(--fz-badge-pulse-color, color-mix(in oklab, var(--fz-badge-bg, #21add3) 55%, transparent))}70%{box-shadow:0 0 0 6px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}.badge{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-inline-size:var(--fz-badge-min-width, auto);padding:var(--fz-badge-padding, 0.25em 0.65em);font-size:var(--fz-badge-font-size, 0.75rem);font-weight:var(--fz-badge-font-weight, 600);line-height:var(--fz-badge-line-height, 1.25);letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums;background-color:var(--fz-badge-bg, #21add3);color:var(--fz-badge-color, #ffffff);border:var(--fz-badge-border-width, 1px) solid var(--fz-badge-border-color, transparent);border-radius:var(--fz-badge-border-radius, 999px);box-shadow:var(--fz-badge-box-shadow, none);transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease,transform .15s ease}.badge--numeric{min-inline-size:1.75em;padding-inline:.45em}.badge__dot{display:none;inline-size:var(--fz-badge-dot-size, 0.55em);block-size:var(--fz-badge-dot-size, 0.55em);border-radius:50%;background-color:var(--fz-badge-dot-color, currentColor);flex-shrink:0;position:relative}.badge--has-dot .badge__dot{display:inline-block}.badge--dot-only{inline-size:var(--fz-badge-standalone-dot-size, 10px);block-size:var(--fz-badge-standalone-dot-size, 10px);min-inline-size:0;padding:0;border-radius:50%;background-color:var(--fz-badge-dot-bg, var(--fz-badge-bg, #21add3));border:var(--fz-badge-dot-border, none)}.badge--dot-only .badge__dot,.badge--dot-only .badge__icon,.badge--dot-only .badge__label,.badge--dot-only .badge__close{display:none}.badge__icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0}.badge__icon--empty{display:none}.badge__label{display:inline-flex;align-items:center;line-height:inherit}.badge__value{display:none;line-height:inherit}.badge__value--visible{display:inline}.badge__close{display:none;align-items:center;justify-content:center;flex-shrink:0;padding:.1em;margin-inline-end:-0.2em;border:none;background:rgba(0,0,0,0);color:currentColor;opacity:.72;border-radius:999px;cursor:pointer;line-height:1;transition:opacity .15s ease,background-color .15s ease}.badge__close:hover{opacity:1;background-color:rgba(0,0,0,.12)}.badge__close:focus-visible{opacity:1;outline:2px solid currentColor;outline-offset:1px}.badge__close svg{display:block;inline-size:1em;block-size:1em}::slotted([slot=icon]){display:inline-flex;align-items:center;font-size:1.15em;line-height:1}:host(:is([interactive],[clickable],.interactive,.clickable)) .badge{cursor:pointer;user-select:none}:host(:is([interactive],[clickable],.interactive,.clickable)) .badge:hover{filter:brightness(0.95)}:host(:is([closable],[removable],[dismissible])) .badge__close{display:inline-flex}:host(:is([pulse],.pulse,.fz-badge--pulse)) .badge--dot-only,:host(:is([pulse],.pulse,.fz-badge--pulse)) .badge--has-dot .badge__dot{animation:fz-badge-pulse 1.8s ease-out infinite}@media(prefers-reduced-motion: reduce){.badge,.badge__close,.badge--dot-only,.badge--has-dot .badge__dot{animation:none;transition:none}}@media(forced-colors: active){.badge{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -49,7 +49,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;box-sizing:border-box;min-width:0}*,*::before,*::after{box-sizing:border-box}.breadcrumb-item{display:inline-flex;align-items:center;min-width:0;color:inherit}.breadcrumb-item::before{content:none}:host(:not(:first-child)) .breadcrumb-item::before{content:var(--fz-breadcrumb-separator, "/") / "";display:inline-flex;align-items:center;align-self:center;font-size:var(--fz-breadcrumb-separator-size, 1.6em);font-weight:var(--fz-breadcrumb-separator-weight, 200);color:var(--fz-breadcrumb-separator-color, rgb(60.8235294118%, 85.5294117647%, 92.2352941176%));margin-inline:var(--fz-breadcrumb-separator-margin, 0.2rem);user-select:none;flex-shrink:0;line-height:1;transform:translateY(-0.04em)}.breadcrumb-item__link,::slotted(a){display:inline-flex;align-items:center;gap:.3em;color:var(--fz-breadcrumb-link-color, rgb(39.0588235294%, 77.4901960784%, 87.9215686275%));text-decoration:var(--fz-breadcrumb-link-decoration, none);text-underline-offset:.2em;border-radius:var(--fz-breadcrumb-item-radius, 5px);padding:var(--fz-breadcrumb-item-padding, 0.15em 0.35em);transition:color .15s ease,background-color .15s ease;white-space:nowrap;cursor:pointer}.breadcrumb-item__link:hover,::slotted(a):hover{color:var(--fz-breadcrumb-link-hover-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));text-decoration:underline;background-color:var(--fz-breadcrumb-link-hover-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}.breadcrumb-item__link:focus-visible,::slotted(a):focus-visible{position:relative;z-index:1;outline:2px solid var(--fz-breadcrumb-focus-color, #21add3);outline-offset:var(--fz-breadcrumb-focus-offset, 2px);text-decoration:underline}:host(:is([current],[data-auto-current])) .breadcrumb-item__link,:host(:is([current],[data-auto-current])) ::slotted(a){color:var(--fz-breadcrumb-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));font-weight:var(--fz-breadcrumb-current-weight, 600);text-decoration:none;cursor:default}:host(:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host(:is([current],[data-auto-current])) ::slotted(a):hover{color:var(--fz-breadcrumb-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));background-color:rgba(0,0,0,0);text-decoration:none}slot[name=icon]{display:inline-flex;align-items:center;justify-content:center;line-height:1}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;font-size:1.15em;line-height:1}:host([data-variant=bar]) .breadcrumb-item{height:100%}:host([data-variant=bar]) .breadcrumb-item__link,:host([data-variant=bar]) ::slotted(a){padding:var(--fz-breadcrumb-bar-item-padding, 0.45em 0.85em);border-radius:0}:host([data-variant=bar]) .breadcrumb-item__link:hover,:host([data-variant=bar]) ::slotted(a):hover{background-color:var(--fz-breadcrumb-bar-hover-bg, rgba(0, 0, 0, 0.04))}:host([data-variant=bar]) .breadcrumb-item__link:focus-visible,:host([data-variant=bar]) ::slotted(a):focus-visible{outline-offset:-2px}:host([data-variant=bar]:not(:first-child)) .breadcrumb-item::before{margin-inline:0;padding-inline-start:.45rem}:host([data-variant=bar]:first-child) .breadcrumb-item__link,:host([data-variant=bar]:first-child) ::slotted(a){border-start-start-radius:var(--fz-breadcrumb-border-radius, 3px);border-end-start-radius:var(--fz-breadcrumb-border-radius, 3px)}:host([data-variant=bar]:last-child) .breadcrumb-item__link,:host([data-variant=bar]:last-child) ::slotted(a){border-start-end-radius:var(--fz-breadcrumb-border-radius, 3px);border-end-end-radius:var(--fz-breadcrumb-border-radius, 3px)}:host([data-variant=bar]:is([current],[data-auto-current])){background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}:host([data-variant=bar]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=bar]:is([current],[data-auto-current])) ::slotted(a){background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}:host([data-variant=bar]:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host([data-variant=bar]:is([current],[data-auto-current])) ::slotted(a):hover{background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}@container (max-width: 420px){:host([data-variant=bar]){display:flex;width:100%}:host([data-variant=bar]) .breadcrumb-item{width:100%}:host([data-variant=bar]) .breadcrumb-item__link,:host([data-variant=bar]) ::slotted(a){flex:1 1 auto;padding:.35em .75em;border-radius:0}:host([data-variant=bar]:not(:first-child)){border-block-start:1px solid var(--fz-breadcrumb-bar-border, #dbdbdb)}:host([data-variant=bar]:not(:first-child)) .breadcrumb-item::before{display:inline-block;transform:rotate(90deg)}}:host([data-variant=pills]) .breadcrumb-item__link,:host([data-variant=pills]) ::slotted(a){padding:.25em .75em;border-radius:999px;background-color:rgba(0,0,0,0)}:host([data-variant=pills]) .breadcrumb-item__link:hover,:host([data-variant=pills]) ::slotted(a):hover{background-color:var(--fz-breadcrumb-pill-hover-bg, rgb(93.0352941176%, 97.4274509804%, 98.6196078431%));text-decoration:none}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a){background-color:var(--fz-breadcrumb-pill-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%));color:var(--fz-breadcrumb-pill-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%))}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a):hover{background-color:var(--fz-breadcrumb-pill-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%));color:var(--fz-breadcrumb-pill-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%))}@media(forced-colors: active){:host(:is([current],[data-auto-current])) .breadcrumb-item__link,:host(:is([current],[data-auto-current])) ::slotted(a){text-decoration:underline}:host([data-variant=pills]) .breadcrumb-item__link,:host([data-variant=pills]) ::slotted(a){border:1px solid LinkText}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a){border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;box-sizing:border-box;min-inline-size:0}:host([hidden]){display:none}@supports(z-index: sibling-index()){:host{position:relative;z-index:calc(sibling-count() - sibling-index())}:host(:focus-within){z-index:calc(sibling-count() + 1)}}*,*::before,*::after{box-sizing:border-box}.breadcrumb-item{display:inline-flex;align-items:center;min-width:0;color:inherit}.breadcrumb-item::before{content:none}:host(:not(:first-child)) .breadcrumb-item::before{content:var(--fz-breadcrumb-separator, "/") / "";display:inline-flex;align-items:center;align-self:center;font-size:var(--fz-breadcrumb-separator-size, 1.6em);font-weight:var(--fz-breadcrumb-separator-weight, 200);color:var(--fz-breadcrumb-separator-color, rgb(60.8235294118%, 85.5294117647%, 92.2352941176%));margin-inline:var(--fz-breadcrumb-separator-margin, 0.2rem);user-select:none;flex-shrink:0;line-height:1;transform:translateY(-0.04em)}.breadcrumb-item__link,::slotted(a){display:inline-flex;align-items:center;gap:.3em;color:var(--fz-breadcrumb-link-color, rgb(39.0588235294%, 77.4901960784%, 87.9215686275%));text-decoration:var(--fz-breadcrumb-link-decoration, none);text-underline-offset:.2em;border-radius:var(--fz-breadcrumb-item-radius, 5px);padding:var(--fz-breadcrumb-item-padding, 0.15em 0.35em);transition:color .15s ease,background-color .15s ease;white-space:nowrap;cursor:pointer}.breadcrumb-item__link:hover,::slotted(a):hover{color:var(--fz-breadcrumb-link-hover-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));text-decoration:underline;background-color:var(--fz-breadcrumb-link-hover-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}.breadcrumb-item__link:focus-visible,::slotted(a):focus-visible{position:relative;z-index:1;outline:2px solid var(--fz-breadcrumb-focus-color, #21add3);outline-offset:var(--fz-breadcrumb-focus-offset, 2px);text-decoration:underline}:host(:is([current],[data-auto-current])) .breadcrumb-item__link,:host(:is([current],[data-auto-current])) ::slotted(a){color:var(--fz-breadcrumb-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));font-weight:var(--fz-breadcrumb-current-weight, 600);text-decoration:none;cursor:default}:host(:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host(:is([current],[data-auto-current])) ::slotted(a):hover{color:var(--fz-breadcrumb-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));background-color:rgba(0,0,0,0);text-decoration:none}slot[name=icon]{display:inline-flex;align-items:center;justify-content:center;line-height:1}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;font-size:1.15em;line-height:1}:host([data-variant=bar]) .breadcrumb-item{height:100%}:host([data-variant=bar]) .breadcrumb-item__link,:host([data-variant=bar]) ::slotted(a){padding:var(--fz-breadcrumb-bar-item-padding, 0.45em 0.85em);border-radius:0}:host([data-variant=bar]) .breadcrumb-item__link:hover,:host([data-variant=bar]) ::slotted(a):hover{background-color:var(--fz-breadcrumb-bar-hover-bg, rgba(0, 0, 0, 0.04))}:host([data-variant=bar]) .breadcrumb-item__link:focus-visible,:host([data-variant=bar]) ::slotted(a):focus-visible{outline-offset:-2px}:host([data-variant=bar]:not(:first-child)) .breadcrumb-item::before{margin-inline:0;padding-inline-start:.45rem}:host([data-variant=bar]:first-child) .breadcrumb-item__link,:host([data-variant=bar]:first-child) ::slotted(a){border-start-start-radius:var(--fz-breadcrumb-border-radius, 3px);border-end-start-radius:var(--fz-breadcrumb-border-radius, 3px)}:host([data-variant=bar]:last-child) .breadcrumb-item__link,:host([data-variant=bar]:last-child) ::slotted(a){border-start-end-radius:var(--fz-breadcrumb-border-radius, 3px);border-end-end-radius:var(--fz-breadcrumb-border-radius, 3px)}:host([data-variant=bar]:is([current],[data-auto-current])){background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}:host([data-variant=bar]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=bar]:is([current],[data-auto-current])) ::slotted(a){background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}:host([data-variant=bar]:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host([data-variant=bar]:is([current],[data-auto-current])) ::slotted(a):hover{background-color:var(--fz-breadcrumb-bar-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%))}@container (max-width: 420px){:host([data-variant=bar]){display:flex;width:100%}:host([data-variant=bar]) .breadcrumb-item{width:100%}:host([data-variant=bar]) .breadcrumb-item__link,:host([data-variant=bar]) ::slotted(a){flex:1 1 auto;padding:.35em .75em;border-radius:0}:host([data-variant=bar]:not(:first-child)){border-block-start:1px solid var(--fz-breadcrumb-bar-border, #dbdbdb)}:host([data-variant=bar]:not(:first-child)) .breadcrumb-item::before{display:inline-block;transform:rotate(90deg)}}:host([data-variant=pills]) .breadcrumb-item__link,:host([data-variant=pills]) ::slotted(a){padding:.25em .75em;border-radius:999px;background-color:rgba(0,0,0,0)}:host([data-variant=pills]) .breadcrumb-item__link:hover,:host([data-variant=pills]) ::slotted(a):hover{background-color:var(--fz-breadcrumb-pill-hover-bg, rgb(93.0352941176%, 97.4274509804%, 98.6196078431%));text-decoration:none}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a){background-color:var(--fz-breadcrumb-pill-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%));color:var(--fz-breadcrumb-pill-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%))}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link:hover,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a):hover{background-color:var(--fz-breadcrumb-pill-current-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%));color:var(--fz-breadcrumb-pill-current-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%))}@media(prefers-reduced-motion: reduce){.breadcrumb-item__link,::slotted(a){transition:none}}@media(forced-colors: active){:host(:is([current],[data-auto-current])) .breadcrumb-item__link,:host(:is([current],[data-auto-current])) ::slotted(a){text-decoration:underline}:host([data-variant=pills]) .breadcrumb-item__link,:host([data-variant=pills]) ::slotted(a){border:1px solid LinkText}:host([data-variant=pills]:is([current],[data-auto-current])) .breadcrumb-item__link,:host([data-variant=pills]:is([current],[data-auto-current])) ::slotted(a){border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -64,7 +64,22 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}.breadcrumb{display:block;width:100%;font-size:var(--fz-breadcrumb-font-size, 1.35em);line-height:var(--fz-breadcrumb-line-height, 1.3);color:var(--fz-breadcrumb-text-color, #494949)}.breadcrumb__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--fz-breadcrumb-gap, 0.1rem);list-style:none;margin:0;padding:0}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)){container-type:inline-size}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{display:inline-block;max-width:100%;background-color:var(--fz-breadcrumb-bar-bg, #f8fafc);border:1px solid var(--fz-breadcrumb-bar-border, #dbdbdb);border-radius:var(--fz-breadcrumb-border-radius, 3px);box-shadow:var(--fz-breadcrumb-box-shadow, none);overflow:clip}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb__list{flex-wrap:nowrap;gap:0}@container (max-width: 420px){:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{display:block;border-radius:var(--fz-breadcrumb-bar-stacked-radius, 6px)}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb__list{flex-direction:column;align-items:stretch}}:host(:is([pills],[variant=pills],.pills,.fz-breadcrumb--pills)) .breadcrumb__list{gap:var(--fz-breadcrumb-gap, 0.35rem)}@media(forced-colors: active){:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.breadcrumb{display:block;inline-size:100%;font-size:var(--fz-breadcrumb-font-size, 1.35em);line-height:var(--fz-breadcrumb-line-height, 1.3);color:var(--fz-breadcrumb-text-color, var(--fz-text, #494949))}.breadcrumb__list{display:flex;flex-wrap:wrap;align-items:center;gap:var(--fz-breadcrumb-gap, 0.1rem);list-style:none;margin:0;padding:0}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)){container-type:inline-size}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{display:inline-block;max-width:100%;background-color:var(--fz-breadcrumb-bar-bg, var(--fz-surface-subtle, #f8fafc));border:1px solid var(--fz-breadcrumb-bar-border, var(--fz-border-subtle, #dbdbdb));border-radius:var(--fz-breadcrumb-border-radius, 3px);box-shadow:var(--fz-breadcrumb-box-shadow, none);overflow:clip}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb__list{flex-wrap:nowrap;gap:0}@container (max-width: 420px){:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{display:block;border-radius:var(--fz-breadcrumb-bar-stacked-radius, 6px)}:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb__list{flex-direction:column;align-items:stretch}}:host(:is([pills],[variant=pills],.pills,.fz-breadcrumb--pills)) .breadcrumb__list{gap:var(--fz-breadcrumb-gap, 0.35rem)}@media(forced-colors: active){:host(:is([bar],[variant=bar],.bar,.fz-breadcrumb--bar)) .breadcrumb{border:1px solid CanvasText}}`, ""]);
+// Exports
+module.exports = ___CSS_LOADER_EXPORT___;
+
+
+/***/ },
+
+/***/ 801
+(module, __unused_webpack_exports, __webpack_require__) {
+
+// Imports
+var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
+var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
+var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;vertical-align:middle;box-sizing:border-box;max-width:100%}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.button-group{display:inline-flex;flex-direction:row;align-items:stretch;width:100%}:host(:is([vertical],[orientation=vertical],.vertical,.button-group--vertical)) .button-group,.button-group[data-orientation=vertical]{flex-direction:column}:host(:is([full],[full-width],[block],.full,.button-group--full)){display:flex;width:100%}::slotted(:is(button,.button)){border-radius:0}::slotted(:is(.dropdown,fz-dropdown)){display:inline-flex;align-items:stretch;position:relative}:host(:is([vertical],[orientation=vertical],.vertical,.button-group--vertical)) ::slotted(:is(.dropdown,fz-dropdown)){width:100%}:host(:not([vertical]):not([orientation=vertical]):not(.vertical):not(.button-group--vertical)) ::slotted(:is(button,.button):first-child){border-start-start-radius:var(--fz-btn-group-radius, 3px);border-end-start-radius:var(--fz-btn-group-radius, 3px)}:host(:not([vertical]):not([orientation=vertical]):not(.vertical):not(.button-group--vertical)) ::slotted(:is(button,.button):last-child){border-start-end-radius:var(--fz-btn-group-radius, 3px);border-end-end-radius:var(--fz-btn-group-radius, 3px)}:host(:is([vertical],[orientation=vertical],.vertical,.button-group--vertical)) ::slotted(:is(button,.button):first-child){border-start-start-radius:var(--fz-btn-group-radius, 3px);border-start-end-radius:var(--fz-btn-group-radius, 3px)}:host(:is([vertical],[orientation=vertical],.vertical,.button-group--vertical)) ::slotted(:is(button,.button):last-child){border-end-start-radius:var(--fz-btn-group-radius, 3px);border-end-end-radius:var(--fz-btn-group-radius, 3px)}::slotted(:is(button,.button):only-child){border-radius:var(--fz-btn-group-radius, 3px)}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -79,7 +94,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;position:relative;z-index:var(--callout-z-index, 1000)}*,*::before,*::after{box-sizing:border-box}.callout{display:flex;align-items:center;gap:.75em;padding:var(--callout-padding, 0.9em 1.2em);background-color:var(--callout-bg-color, #ffffff);border:var(--callout-border-width, 1px) var(--callout-border-style, solid) var(--callout-border-color, #e2e8f0);border-radius:var(--callout-border-radius, 3px);box-shadow:var(--callout-box-shadow, 1.2px 1.2px 4px rgba(0, 0, 0, 0.15));color:var(--callout-body-color, #1e293b);box-sizing:border-box;position:relative;z-index:var(--callout-z-index, 1000);font-family:inherit;line-height:var(--callout-line-height, 1.5);font-size:var(--callout-font-size, 0.95rem);transition:background-color .15s ease,border-color .15s ease,color .15s ease}.callout__icon{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;align-self:center;color:var(--callout-icon-color, var(--callout-accent-color, #21add3));line-height:1;margin-top:0}.callout__icon svg{display:block;width:20px;height:20px}.callout__content{flex:1 1 auto;min-width:0}.callout__title{display:block}.callout__body{display:block}.callout__actions{display:flex;align-items:center;justify-content:center;align-self:center;gap:.5em;flex-shrink:0;margin-left:auto}.callout__close{display:none;align-items:center;justify-content:center;align-self:center;background:rgba(0,0,0,0);border:none;padding:.25em;cursor:pointer;color:var(--callout-body-color, #1e293b);opacity:.6;border-radius:3px;line-height:1;transition:opacity .15s ease,background-color .15s ease}.callout__close:hover{opacity:1;background-color:rgba(0,0,0,.08)}.callout__close svg{display:block}:host([closable]) .callout__close,:host([dismissible]) .callout__close{display:inline-flex}:host([no-icon]) .callout__icon{display:none}slot[name=title]{display:block}slot:not([name]){display:block}[slot=title]:empty{display:none}::slotted([slot=title]){display:block;color:var(--callout-title-color, #1a1a1a);font-size:var(--callout-title-font-size, 1em);font-weight:var(--callout-title-font-weight, 700);line-height:1.3;margin-bottom:var(--callout-title-margin-bottom, 0.25em)}::slotted(:not([slot=title]):not([slot=icon]):not([slot=action])){color:var(--callout-body-color, #1e293b);font-size:var(--callout-body-font-size, 0.95em);line-height:1.5}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;align-self:center;color:var(--callout-icon-color, var(--callout-accent-color, #21add3))}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;position:relative}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.callout{display:flex;align-items:center;gap:.75em;padding:var(--callout-padding, 0.9em 1.2em);background-color:var(--callout-bg-color, var(--fz-surface-elevated, #ffffff));border:var(--callout-border-width, 1px) var(--callout-border-style, solid) var(--callout-border-color, var(--fz-border-subtle, #dbdbdb));border-radius:var(--callout-border-radius, 3px);box-shadow:var(--callout-box-shadow, 1.2px 1.2px 4px rgba(0, 0, 0, 0.15));color:var(--callout-body-color, var(--fz-text, #242424));box-sizing:border-box;position:relative;font-family:inherit;line-height:var(--callout-line-height, 1.5);font-size:var(--callout-font-size, 0.95rem);transition:background-color .15s ease,border-color .15s ease,color .15s ease}.callout__icon{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;align-self:center;color:var(--callout-icon-color, var(--callout-accent-color, var(--fz-accent, #198fb0)));line-height:1}.callout__icon svg{display:block;inline-size:20px;block-size:20px}.callout__content{flex:1 1 auto;min-inline-size:0}.callout__title{display:block}.callout__title--empty{display:none}.callout__body{display:block}.callout__actions{display:flex;align-items:center;justify-content:center;align-self:center;gap:.5em;flex-shrink:0;margin-inline-start:auto}.callout__close{display:none;align-items:center;justify-content:center;align-self:center;min-inline-size:24px;min-block-size:24px;background:rgba(0,0,0,0);border:none;padding:.25em;cursor:pointer;color:var(--callout-body-color, var(--fz-text, #242424));opacity:.7;border-radius:3px;line-height:1;transition:opacity .15s ease,background-color .15s ease}.callout__close:hover{opacity:1;background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.08))}.callout__close:focus-visible{opacity:1;outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:2px}.callout__close svg{display:block}:host([closable]) .callout__close,:host([dismissible]) .callout__close{display:inline-flex}:host([no-icon]) .callout__icon{display:none}slot[name=title],slot:not([name]){display:block}::slotted([slot=title]){display:block;color:var(--callout-title-color, var(--fz-text, #242424));font-size:var(--callout-title-font-size, 1em);font-weight:var(--callout-title-font-weight, 700);line-height:1.3;margin-block-end:var(--callout-title-margin-bottom, 0.25em)}::slotted(:not([slot=title]):not([slot=icon]):not([slot=action])){color:var(--callout-body-color, var(--fz-text, #242424));font-size:var(--callout-body-font-size, 0.95em);line-height:1.5}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;align-self:center;color:var(--callout-icon-color, var(--callout-accent-color, var(--fz-accent, #198fb0)))}@media(prefers-reduced-motion: reduce){.callout,.callout__close{transition:none}}@media(forced-colors: active){.callout{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -94,7 +109,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block}.card{display:flex;flex-direction:var(--card-flex-direction, column);border:var(--card-border, 1px solid #ccc);border-color:var(--card-border-color, #ccc);box-shadow:var(--card-box-shadow, 2px 2px 4px rgba(0, 0, 0, 0.1));border-radius:var(--card-border-radius, 4px);background-color:var(--card-background-color, #fff);color:var(--card-body-color, #4a4a4a);line-height:1.1em;font-family:inherit;overflow:hidden;height:100%;slot[name=image]{display:block;width:var(--card-image-width, 100%);height:var(--card-image-height, auto);order:var(--card-image-order, 0);padding:var(--card-image-calculated-padding, 0);box-sizing:border-box;flex-shrink:0}slot[name=title]{display:block}slot:not([name]){display:block}[slot=title]:empty{display:none}.card__body{display:flex;flex-direction:column;flex:1 1 auto;padding:var(--card-body-calculated-padding, var(--card-padding, 1.25em));order:1}}::slotted([slot=image]),::slotted(.fz-card__image){display:block;width:100%;height:100%;object-fit:var(--card-image-object-fit, cover);border-radius:var(--card-image-border-radius, var(--card-border-radius, 4px));box-sizing:border-box}::slotted([slot=title]){display:block;color:var(--card-title-color, #1a1a1a);font-size:var(--card-title-font-size, 1em);font-weight:var(--card-title-font-weight, 700);letter-spacing:-0.01em;margin-bottom:var(--card-title-margin-bottom, 0.3em)}::slotted(:not([slot=title]):not([slot=image])){color:var(--card-body-color, #4a4a4a);font-size:var(--card-body-font-size, 1em);font-weight:var(--card-body-font-weight, 400);line-height:1.5}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;container-type:inline-size}:host([hidden]){display:none}.card{display:flex;flex-direction:var(--card-flex-direction, column);border:var(--card-border, 1px solid var(--fz-border-subtle, #dbdbdb));border-color:var(--card-border-color, var(--fz-border-subtle, #dbdbdb));box-shadow:var(--card-box-shadow, 2px 2px 4px rgba(0, 0, 0, 0.1));border-radius:var(--card-border-radius, 4px);background-color:var(--card-background-color, var(--fz-surface-elevated, #ffffff));color:var(--card-body-color, var(--fz-text, #242424));line-height:1.5;font-family:inherit;overflow:clip;block-size:100%;box-sizing:border-box}.card__image{display:block;inline-size:var(--card-image-width, 100%);block-size:var(--card-image-height, auto);order:var(--card-image-order, 0);padding:var(--card-image-calculated-padding, 0);box-sizing:border-box;flex-shrink:0}.card__image--empty{display:none}.card__header--empty,.card__footer--empty{display:none}.card__body{display:flex;flex-direction:column;flex:1 1 auto;padding:var(--card-body-calculated-padding, var(--card-padding, 1.25em));order:1;min-inline-size:0}.card__footer{margin-block-start:auto;padding-block-start:.75em}@container (inline-size >= 30rem){:host(:is([responsive],.fz-card--responsive)) .card:has(.card__image:not(.card__image--empty)){flex-direction:row}:host(:is([responsive],.fz-card--responsive)) .card:has(.card__image:not(.card__image--empty)) .card__image{inline-size:var(--card-image-width, 40%)}}slot[name=title],slot:not([name]){display:block}::slotted([slot=image]),::slotted(.fz-card__image){display:block;inline-size:100%;block-size:100%;object-fit:var(--card-image-object-fit, cover);border-radius:var(--card-image-border-radius, var(--card-border-radius, 4px));box-sizing:border-box}::slotted([slot=title]){display:block;color:var(--card-title-color, var(--fz-text, #1a1a1a));font-size:var(--card-title-font-size, 1em);font-weight:var(--card-title-font-weight, 700);line-height:1.2;letter-spacing:-0.01em;margin-block-end:var(--card-title-margin-bottom, 0.3em)}::slotted(:not([slot=title]):not([slot=image]):not([slot=footer])){color:var(--card-body-color, var(--fz-text, #242424));font-size:var(--card-body-font-size, 1em);font-weight:var(--card-body-font-weight, 400);line-height:1.5}@media(forced-colors: active){.card{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -109,7 +124,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;width:100%;box-sizing:border-box;font-family:inherit;position:relative}*,*::before,*::after{box-sizing:border-box}.combobox{position:relative;width:100%}.combobox__control{display:flex;align-items:center;gap:.25rem;min-height:var(--fz-combobox-height, 34px);padding:2px 5px;background-color:var(--fz-combobox-bg, #ffffff);border:1px solid var(--fz-combobox-border-color, #dbdbdb);border-radius:var(--fz-combobox-border-radius, 3px);box-shadow:var(--fz-combobox-control-shadow, inset 1px 1px 3px rgba(143, 143, 143, 0.2));cursor:text;transition:border-color .15s ease}.combobox__control:focus-within{border-color:var(--fz-combobox-focus-border-color, #6cd0ec)}:host([disabled]) .combobox__control{background-color:#f3f4f6;cursor:not-allowed;opacity:.65}.combobox__values{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;flex:1 1 auto;min-width:0}.combobox__chip{display:inline-flex;align-items:center;gap:.25rem;padding:.15em .45em;font-size:calc(var(--fz-combobox-font-size, 14px)*.85);line-height:1.3;background-color:var(--fz-combobox-chip-bg, rgba(33, 173, 211, 0.14));color:var(--fz-combobox-chip-color, #167a96);border-radius:3px;max-width:100%}.combobox__chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.combobox__chip-remove{display:inline-flex;align-items:center;justify-content:center;border:none;background:rgba(0,0,0,0);color:inherit;opacity:.7;padding:0;cursor:pointer;line-height:1;border-radius:2px}.combobox__chip-remove:hover{opacity:1;background-color:rgba(0,0,0,.1)}.combobox__input{flex:1 1 60px;min-width:60px;width:100%;border:none;outline:none;background:rgba(0,0,0,0);color:var(--fz-combobox-text-color, #242424);font-family:inherit;font-size:var(--fz-combobox-font-size, 14px);line-height:1.4;padding:2px 3px}.combobox__input::placeholder{color:#a0a0a0}.combobox__input:disabled{cursor:not-allowed}.combobox__actions{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}.combobox__clear,.combobox__caret{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:none;background:rgba(0,0,0,0);color:#6d6d6d;border-radius:3px;cursor:pointer;transition:color .15s ease,background-color .15s ease,transform .15s ease}.combobox__clear:hover:not(:disabled),.combobox__caret:hover:not(:disabled){color:#242424;background-color:rgba(0,0,0,.06)}.combobox__clear:disabled,.combobox__caret:disabled{cursor:not-allowed;opacity:.5}.combobox__clear{display:none}.combobox__clear--visible{display:inline-flex}.combobox--open .combobox__caret{transform:rotate(180deg)}.combobox__listbox{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:var(--fz-combobox-z-index, 1000);max-height:var(--fz-combobox-max-height, 240px);overflow-y:auto;margin:0;padding:4px 0;list-style:none;background-color:var(--fz-combobox-bg, #ffffff);border:1px solid var(--fz-combobox-border-color, #dbdbdb);border-radius:var(--fz-combobox-border-radius, 3px);box-shadow:var(--fz-combobox-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.18));display:none}.combobox--open .combobox__listbox{display:block}.combobox__group-label{padding:6px 10px 3px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6d6d6d;user-select:none}.combobox__option{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:7px 10px;font-size:var(--fz-combobox-font-size, 14px);color:var(--fz-combobox-text-color, #242424);cursor:pointer;transition:background-color .1s ease,color .1s ease}.combobox__option--highlighted{background-color:var(--fz-combobox-hover-bg, rgba(33, 173, 211, 0.12));color:var(--fz-combobox-hover-color, #167a96)}.combobox__option--selected{font-weight:600;color:var(--fz-combobox-active-color, #167a96)}.combobox__option--disabled{color:#b6b6b6;cursor:not-allowed;pointer-events:none}.combobox__check{display:inline-flex;align-items:center;flex-shrink:0;opacity:0;color:var(--fz-combobox-focus-color, #21add3)}.combobox__option--selected .combobox__check{opacity:1}.combobox__empty{padding:12px 10px;text-align:center;font-size:calc(var(--fz-combobox-font-size, 14px)*.9);color:#6d6d6d}.combobox__source{display:none}@media(forced-colors: active){.combobox__control,.combobox__listbox{border:1px solid CanvasText}.combobox__option--highlighted{outline:1px solid Highlight}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;inline-size:100%;box-sizing:border-box;font-family:inherit;position:relative}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.combobox{position:relative;inline-size:100%}.combobox__control{display:flex;align-items:center;gap:.25rem;min-block-size:var(--fz-combobox-height, 2.125rem);padding:2px 5px;background-color:var(--fz-combobox-bg, var(--fz-surface, #ffffff));border:1px solid var(--fz-combobox-border-color, var(--fz-border, #767676));border-radius:var(--fz-combobox-border-radius, 3px);box-shadow:var(--fz-combobox-control-shadow, inset 1px 1px 3px rgba(143, 143, 143, 0.2));cursor:text;transition:border-color .15s ease}.combobox__control:focus-within{border-color:var(--fz-combobox-focus-border-color, var(--fz-focus-ring, #0d6e8a))}.combobox__control:has(.combobox__input:focus-visible){outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:2px}.combobox__control--disabled{background-color:var(--fz-surface-hover, #f3f4f6);cursor:not-allowed;opacity:.65}:host(:is([disabled],:state(disabled))) .combobox__control{background-color:var(--fz-surface-hover, #f3f4f6);cursor:not-allowed;opacity:.65}.combobox__values{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;flex:1 1 auto;min-inline-size:0}.combobox__chip{display:inline-flex;align-items:center;gap:.25rem;padding:.15em .45em;font-size:calc(var(--fz-combobox-font-size, 0.875rem)*.85);line-height:1.3;background-color:var(--fz-combobox-chip-bg, rgba(33, 173, 211, 0.14));color:var(--fz-combobox-chip-color, light-dark(#167a96, #7dd3fc));border-radius:3px;max-inline-size:100%}.combobox__chip-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.combobox__chip-remove{display:inline-flex;align-items:center;justify-content:center;border:none;background:rgba(0,0,0,0);color:inherit;opacity:.75;padding:0;cursor:pointer;line-height:1;border-radius:2px}.combobox__chip-remove:hover{opacity:1;background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.1))}.combobox__chip-remove:focus-visible{opacity:1;outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:1px}.combobox__input{flex:1 1 60px;min-inline-size:60px;inline-size:100%;border:none;outline:none;background:rgba(0,0,0,0);color:var(--fz-combobox-text-color, var(--fz-text, #242424));font-family:inherit;font-size:var(--fz-combobox-font-size, 0.875rem);line-height:1.4;padding:2px 3px}.combobox__input::placeholder{color:var(--fz-placeholder, #646464)}.combobox__input:disabled{cursor:not-allowed}.combobox__actions{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}.combobox__clear,.combobox__caret{display:inline-flex;align-items:center;justify-content:center;inline-size:24px;block-size:24px;padding:0;border:none;background:rgba(0,0,0,0);color:var(--fz-text-muted, #595959);border-radius:3px;cursor:pointer;transition:color .15s ease,background-color .15s ease,transform .15s ease}.combobox__clear:hover:not(:disabled),.combobox__caret:hover:not(:disabled){color:var(--fz-text, #242424);background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.06))}.combobox__clear:focus-visible,.combobox__caret:focus-visible{outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:1px}.combobox__clear:disabled,.combobox__caret:disabled{cursor:not-allowed;opacity:.5}.combobox__clear{display:none}.combobox__clear--visible{display:inline-flex}.combobox--open .combobox__caret{transform:rotate(180deg)}.combobox__listbox{max-block-size:var(--fz-combobox-max-height, 240px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px 0;list-style:none;background-color:var(--fz-combobox-bg, var(--fz-surface-elevated, #ffffff));color:var(--fz-combobox-text-color, var(--fz-text, #242424));border:1px solid var(--fz-combobox-border-color, var(--fz-border-subtle, #dbdbdb));border-radius:var(--fz-combobox-border-radius, 3px);box-shadow:var(--fz-combobox-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.18));display:none}.combobox__listbox:not([popover]){position:absolute;inset-block-start:calc(100% + 4px);inset-inline:0;z-index:var(--fz-combobox-z-index, 1000)}.combobox--open .combobox__listbox:not([popover]){display:block}.combobox__listbox[popover]:popover-open{display:block;margin:0}@supports(position-area: block-end) and (anchor-name: --a){.combobox__control{anchor-name:--fz-combobox-anchor}.combobox__listbox[popover]{position-anchor:--fz-combobox-anchor;position-area:block-end span-inline-end;position-try-fallbacks:flip-block;inset:auto;margin-block:4px;min-inline-size:anchor-size(inline-size)}}.combobox__group-label{padding:6px 10px 3px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--fz-text-muted, #595959);user-select:none}.combobox__option{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:7px 10px;font-size:var(--fz-combobox-font-size, 0.875rem);color:var(--fz-combobox-text-color, var(--fz-text, #242424));cursor:pointer;transition:background-color .1s ease,color .1s ease}.combobox__option--highlighted{background-color:var(--fz-combobox-hover-bg, rgba(33, 173, 211, 0.12));color:var(--fz-combobox-hover-color, light-dark(#167a96, #7dd3fc))}.combobox__option--selected{font-weight:600;color:var(--fz-combobox-active-color, light-dark(#167a96, #7dd3fc))}.combobox__option--disabled{color:var(--fz-text-muted, #929292);opacity:.55;cursor:not-allowed;pointer-events:none}.combobox__check{display:inline-flex;align-items:center;flex-shrink:0;opacity:0;color:var(--fz-combobox-focus-color, var(--fz-accent, #198fb0))}.combobox__option--selected .combobox__check{opacity:1}.combobox__empty{padding:12px 10px;text-align:center;font-size:calc(var(--fz-combobox-font-size, 0.875rem)*.9);color:var(--fz-text-muted, #595959)}.combobox__source{display:none}@media(prefers-reduced-motion: reduce){.combobox__control,.combobox__clear,.combobox__caret,.combobox__option{transition:none}}@media(forced-colors: active){.combobox__control,.combobox__listbox{border:1px solid CanvasText}.combobox__option--highlighted{outline:1px solid Highlight}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -124,7 +139,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:contents}*,*::before,*::after{box-sizing:border-box}@keyframes fz-dialog-in{from{opacity:0;transform:translateY(8px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes fz-dialog-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(8px) scale(0.98)}}@keyframes fz-backdrop-in{from{opacity:0}to{opacity:1}}@keyframes fz-backdrop-out{from{opacity:1}to{opacity:0}}@keyframes fz-dialog-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}dialog.dialog{padding:0;border:none;background:rgba(0,0,0,0);color:inherit;overflow:visible;max-width:calc(100vw - 2rem);max-height:calc(100dvh - 2rem);width:var(--fz-dialog-width, 520px);margin:auto;font-family:inherit}dialog.dialog:focus{outline:none}dialog.dialog[open]{animation:fz-dialog-in .18s ease-out}dialog.dialog[open]::backdrop{animation:fz-backdrop-in .18s ease-out}dialog.dialog.dialog--closing{animation:fz-dialog-out .16s ease-in forwards;pointer-events:none}dialog.dialog.dialog--closing::backdrop{animation:fz-backdrop-out .16s ease-in forwards}dialog.dialog::backdrop{background:var(--fz-dialog-backdrop, rgba(15, 23, 42, 0.55));backdrop-filter:var(--fz-dialog-backdrop-filter, blur(2px))}:host(:is([top],.top,.fz-dialog--top,[placement=top])) dialog.dialog{margin-top:var(--fz-dialog-top-offset, 5vh);margin-bottom:auto}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-dialog--full,.fz-dialog--fullscreen,[size=full],[size=fullscreen])) dialog.dialog{width:calc(100vw - 2rem);max-width:none;height:calc(100dvh - 2rem)}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-dialog--full,.fz-dialog--fullscreen,[size=full],[size=fullscreen])) .dialog__surface{height:100%}.dialog__surface{display:flex;flex-direction:column;width:100%;max-height:calc(100dvh - 2rem);overflow:hidden;background-color:var(--fz-dialog-bg, #ffffff);color:var(--fz-dialog-body-color, #1e293b);border:var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, #dbdbdb);border-top:var(--fz-dialog-accent-bar, var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, #dbdbdb));border-radius:var(--fz-dialog-border-radius, 3px);box-shadow:var(--fz-dialog-box-shadow, 10.8px 10.8px 36px rgba(0, 0, 0, 0.2));font-family:inherit;font-size:var(--fz-dialog-font-size, 0.95rem);line-height:var(--fz-dialog-line-height, 1.5)}.dialog__surface.dialog--shake{animation:fz-dialog-shake .3s ease}.dialog__header{display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:var(--fz-dialog-header-padding, 1rem 1.25rem);background-color:var(--fz-dialog-header-bg, transparent);border-bottom:1px solid var(--fz-dialog-divider-color, #e5e7eb);flex-shrink:0}.dialog__header--hidden{display:none}.dialog__header-content{display:flex;align-items:center;gap:.6em;min-width:0;flex:1 1 auto}.dialog__icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, #21add3));line-height:1}.dialog__icon svg{display:block;width:20px;height:20px}.dialog__icon--empty{display:none}.dialog__title{font-size:var(--fz-dialog-title-font-size, 1.125rem);font-weight:var(--fz-dialog-title-font-weight, 700);color:var(--fz-dialog-title-color, #1a1a1a);line-height:1.3;min-width:0}.dialog__title-fallback{display:inline}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit;line-height:inherit}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;color:var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, #21add3))}.dialog__close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,0);border:none;padding:.35em;border-radius:3px;cursor:pointer;color:var(--fz-dialog-close-color, #6d6d6d);line-height:1;transition:background-color .15s ease,color .15s ease}.dialog__close:hover{background-color:rgba(0,0,0,.06);color:var(--fz-dialog-title-color, #1a1a1a)}.dialog__close:focus-visible{outline:2px solid var(--fz-dialog-focus-color, #21add3);outline-offset:2px}.dialog__close svg{display:block;width:16px;height:16px}:host(:is([no-close],[non-closable],[closable=false])) .dialog__close{display:none}.dialog__body{padding:var(--fz-dialog-body-padding, 1.25rem);overflow-y:auto;flex:1 1 auto;min-height:0;line-height:var(--fz-dialog-line-height, 1.5)}.dialog__body ::slotted(*:first-child){margin-top:0}.dialog__body ::slotted(*:last-child){margin-bottom:0}.dialog__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;padding:var(--fz-dialog-footer-padding, 0.85rem 1.25rem);background-color:var(--fz-dialog-footer-bg, #f8fafc);border-top:1px solid var(--fz-dialog-divider-color, #e5e7eb);flex-shrink:0}.dialog__footer--empty{display:none}::slotted([slot=footer]){margin:0}::slotted(div[slot=footer]){display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;width:100%}@media(prefers-reduced-motion: reduce){dialog.dialog[open],dialog.dialog[open]::backdrop,dialog.dialog.dialog--closing,dialog.dialog.dialog--closing::backdrop,.dialog__surface.dialog--shake{animation:none}.dialog__close{transition:none}}@media(forced-colors: active){.dialog__surface{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:contents}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-dialog-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}dialog.dialog{padding:0;border:none;background:rgba(0,0,0,0);color:inherit;overflow:visible;max-inline-size:calc(100dvw - 2rem);max-block-size:calc(100dvh - 2rem);inline-size:var(--fz-dialog-width, 520px);margin:auto;font-family:inherit;opacity:0;transition-property:opacity,transform,display,overlay;transition-duration:.18s;transition-timing-function:ease-out;transition-behavior:allow-discrete}dialog.dialog:focus{outline:none}dialog.dialog:modal{overscroll-behavior:contain}dialog.dialog::backdrop{background:var(--fz-dialog-backdrop, var(--fz-backdrop, rgba(15, 23, 42, 0.55)));backdrop-filter:var(--fz-dialog-backdrop-filter, blur(2px));overflow:hidden;overscroll-behavior:contain;opacity:0;transition-property:opacity,display,overlay;transition-duration:.18s;transition-timing-function:ease-out;transition-behavior:allow-discrete}:is(dialog.dialog[open]):where(:not([data-closing])){opacity:1}:is(dialog.dialog[open]):where(:not([data-closing]))::backdrop{opacity:1}@starting-style{:is(dialog.dialog[open]):where(:not([data-closing])){opacity:0}:is(dialog.dialog[open]):where(:not([data-closing]))::backdrop{opacity:0}}@media(prefers-reduced-motion: no-preference){dialog.dialog{transform:translateY(8px) scale(0.98)}:is(dialog.dialog[open]):where(:not([data-closing])){transform:translateY(0) scale(1)}@starting-style{:is(dialog.dialog[open]):where(:not([data-closing])){transform:translateY(8px) scale(0.98)}}}:host(:is([top],.top,.fz-dialog--top,[placement=top])) dialog.dialog{margin-block-start:var(--fz-dialog-top-offset, 5vh);margin-block-end:auto}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-dialog--full,.fz-dialog--fullscreen,[size=full],[size=fullscreen])) dialog.dialog{inline-size:calc(100dvw - 2rem);max-inline-size:none;block-size:calc(100dvh - 2rem)}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-dialog--full,.fz-dialog--fullscreen,[size=full],[size=fullscreen])) .dialog__surface{block-size:100%}.dialog__surface{display:flex;flex-direction:column;inline-size:100%;max-block-size:calc(100dvh - 2rem);overflow:hidden;background-color:var(--fz-dialog-bg, var(--fz-surface-elevated, #ffffff));color:var(--fz-dialog-body-color, var(--fz-text, #242424));border:var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, var(--fz-border-subtle, #dbdbdb));border-block-start:var(--fz-dialog-accent-bar, var(--fz-dialog-border-width, 1px) solid var(--fz-dialog-border-color, var(--fz-border-subtle, #dbdbdb)));border-radius:var(--fz-dialog-border-radius, 3px);box-shadow:var(--fz-dialog-box-shadow, 10.8px 10.8px 36px rgba(0, 0, 0, 0.2));font-family:inherit;font-size:var(--fz-dialog-font-size, 0.95rem);line-height:var(--fz-dialog-line-height, 1.5)}.dialog__surface.dialog--shake{animation:fz-dialog-shake .3s ease}.dialog__header{display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:var(--fz-dialog-header-padding, 1rem 1.25rem);background-color:var(--fz-dialog-header-bg, transparent);border-block-end:1px solid var(--fz-dialog-divider-color, var(--fz-divider, #e5e7eb));flex-shrink:0}.dialog__header--hidden{display:none}.dialog__header-content{display:flex;align-items:center;gap:.6em;min-inline-size:0;flex:1 1 auto}.dialog__icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, var(--fz-accent, #198fb0)));line-height:1}.dialog__icon svg{display:block;inline-size:20px;block-size:20px}.dialog__icon--empty{display:none}.dialog__title{font-size:var(--fz-dialog-title-font-size, 1.125rem);font-weight:var(--fz-dialog-title-font-weight, 700);color:var(--fz-dialog-title-color, var(--fz-text, #242424));line-height:1.3;min-inline-size:0}.dialog__title-fallback{display:inline}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit;line-height:inherit}::slotted([slot=icon]){display:inline-flex;align-items:center;justify-content:center;color:var(--fz-dialog-icon-color, var(--fz-dialog-accent-color, var(--fz-accent, #198fb0)))}.dialog__close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-inline-size:28px;min-block-size:28px;background:rgba(0,0,0,0);border:none;padding:.35em;border-radius:3px;cursor:pointer;color:var(--fz-dialog-close-color, var(--fz-text-muted, #595959));line-height:1;transition:background-color .15s ease,color .15s ease}.dialog__close:hover{background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.06));color:var(--fz-dialog-title-color, var(--fz-text, #242424))}.dialog__close:focus-visible{outline:2px solid var(--fz-dialog-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:2px}.dialog__close svg{display:block;inline-size:16px;block-size:16px}:host(:is([no-close],[non-closable],[closable=false])) .dialog__close{display:none}.dialog__body{padding:var(--fz-dialog-body-padding, 1.25rem);overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-block-size:0;line-height:var(--fz-dialog-line-height, 1.5)}.dialog__body ::slotted(*:first-child){margin-block-start:0}.dialog__body ::slotted(*:last-child){margin-block-end:0}.dialog__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;padding:var(--fz-dialog-footer-padding, 0.85rem 1.25rem);background-color:var(--fz-dialog-footer-bg, var(--fz-surface-subtle, #f8fafc));border-block-start:1px solid var(--fz-dialog-divider-color, var(--fz-divider, #e5e7eb));flex-shrink:0}.dialog__footer--empty{display:none}::slotted([slot=footer]){margin:0}::slotted(div[slot=footer]){display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;inline-size:100%}@media(prefers-reduced-motion: reduce){dialog.dialog,dialog.dialog::backdrop{transition-duration:.08s}.dialog__surface.dialog--shake{animation:none}.dialog__close{transition:none}}@media(forced-colors: active){.dialog__surface{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -139,7 +154,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:contents}*,*::before,*::after{box-sizing:border-box}@keyframes fz-drawer-in-right{from{transform:translateX(100%)}to{transform:translateX(0)}}@keyframes fz-drawer-in-left{from{transform:translateX(-100%)}to{transform:translateX(0)}}@keyframes fz-drawer-in-top{from{transform:translateY(-100%)}to{transform:translateY(0)}}@keyframes fz-drawer-in-bottom{from{transform:translateY(100%)}to{transform:translateY(0)}}@keyframes fz-drawer-backdrop-in{from{opacity:0}to{opacity:1}}@keyframes fz-drawer-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}dialog.drawer{padding:0;border:none;background:rgba(0,0,0,0);color:inherit;overflow:visible;max-width:100vw;max-height:100dvh;font-family:inherit}dialog.drawer:focus{outline:none}dialog.drawer::backdrop{background:var(--fz-drawer-backdrop, rgba(15, 23, 42, 0.55));backdrop-filter:var(--fz-drawer-backdrop-filter, blur(2px))}dialog.drawer[open]::backdrop{animation:fz-drawer-backdrop-in .2s ease-out}dialog.drawer[data-placement=right]{margin:0 0 0 auto;width:var(--fz-drawer-size, 420px);height:100dvh}dialog.drawer[data-placement=right][open]{animation:fz-drawer-in-right .22s ease-out}dialog.drawer[data-placement=left]{margin:0 auto 0 0;width:var(--fz-drawer-size, 420px);height:100dvh}dialog.drawer[data-placement=left][open]{animation:fz-drawer-in-left .22s ease-out}dialog.drawer[data-placement=top]{margin:0 0 auto 0;width:100vw;height:var(--fz-drawer-size, 340px)}dialog.drawer[data-placement=top][open]{animation:fz-drawer-in-top .22s ease-out}dialog.drawer[data-placement=bottom]{margin:auto 0 0 0;width:100vw;height:var(--fz-drawer-size, 340px)}dialog.drawer[data-placement=bottom][open]{animation:fz-drawer-in-bottom .22s ease-out}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-drawer--full,.fz-drawer--fullscreen,[size=full],[size=fullscreen])) dialog.drawer{width:100vw;height:100dvh}.drawer__surface{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background-color:var(--fz-drawer-bg, #ffffff);color:var(--fz-drawer-body-color, #1e293b);box-shadow:var(--fz-drawer-box-shadow, 10.8px 10.8px 36px rgba(0, 0, 0, 0.2));font-family:inherit;font-size:var(--fz-drawer-font-size, 0.95rem);line-height:var(--fz-drawer-line-height, 1.5)}.drawer__surface.drawer--shake{animation:fz-drawer-shake .3s ease}dialog.drawer[data-placement=right] .drawer__surface{border-left:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, #dbdbdb))}dialog.drawer[data-placement=left] .drawer__surface{border-right:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, #dbdbdb))}dialog.drawer[data-placement=top] .drawer__surface{border-bottom:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, #dbdbdb))}dialog.drawer[data-placement=bottom] .drawer__surface{border-top:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, #dbdbdb))}.drawer__header{display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:var(--fz-drawer-header-padding, 1rem 1.25rem);background-color:var(--fz-drawer-header-bg, transparent);border-bottom:1px solid var(--fz-drawer-divider-color, #e5e7eb);flex-shrink:0}.drawer__header--hidden{display:none}.drawer__header-content{display:flex;align-items:center;gap:.6em;min-width:0;flex:1 1 auto}.drawer__icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fz-drawer-icon-color, var(--fz-drawer-accent-color, #21add3));line-height:1}.drawer__icon--empty{display:none}.drawer__title{font-size:var(--fz-drawer-title-font-size, 1.125rem);font-weight:700;color:var(--fz-drawer-title-color, #1a1a1a);line-height:1.3;min-width:0}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit}.drawer__close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,0);border:none;padding:.35em;border-radius:3px;cursor:pointer;color:var(--fz-drawer-close-color, #6d6d6d);line-height:1;transition:background-color .15s ease,color .15s ease}.drawer__close:hover{background-color:rgba(0,0,0,.06);color:var(--fz-drawer-title-color, #1a1a1a)}.drawer__close:focus-visible{outline:2px solid var(--fz-drawer-focus-color, #21add3);outline-offset:2px}:host(:is([no-close],[non-closable],[closable=false])) .drawer__close{display:none}.drawer__body{padding:var(--fz-drawer-body-padding, 1.25rem);overflow-y:auto;flex:1 1 auto;min-height:0}.drawer__body ::slotted(*:first-child){margin-top:0}.drawer__body ::slotted(*:last-child){margin-bottom:0}.drawer__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;padding:var(--fz-drawer-footer-padding, 0.85rem 1.25rem);background-color:var(--fz-drawer-footer-bg, #f8fafc);border-top:1px solid var(--fz-drawer-divider-color, #e5e7eb);flex-shrink:0}.drawer__footer--empty{display:none}::slotted(div[slot=footer]){display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;width:100%}@media(prefers-reduced-motion: reduce){dialog.drawer[open],dialog.drawer[open]::backdrop,.drawer__surface.drawer--shake{animation:none !important}}@media(forced-colors: active){.drawer__surface{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:contents}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-drawer-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}dialog.drawer{padding:0;border:none;background:rgba(0,0,0,0);color:inherit;overflow:visible;max-inline-size:100%;max-block-size:100dvh;font-family:inherit;opacity:0;transition-property:opacity,transform,display,overlay;transition-duration:.22s;transition-timing-function:ease-out;transition-behavior:allow-discrete}dialog.drawer:focus{outline:none}dialog.drawer:modal{overscroll-behavior:contain}dialog.drawer::backdrop{background:var(--fz-drawer-backdrop, var(--fz-backdrop, rgba(15, 23, 42, 0.55)));backdrop-filter:var(--fz-drawer-backdrop-filter, blur(2px));overflow:hidden;overscroll-behavior:contain;opacity:0;transition-property:opacity,display,overlay;transition-duration:.2s;transition-timing-function:ease-out;transition-behavior:allow-discrete}dialog.drawer[data-placement=right]{margin:0 0 0 auto;inline-size:var(--fz-drawer-size, 420px);block-size:100dvh}dialog.drawer[data-placement=left]{margin:0 auto 0 0;inline-size:var(--fz-drawer-size, 420px);block-size:100dvh}dialog.drawer[data-placement=top]{margin:0 0 auto 0;inline-size:100%;block-size:var(--fz-drawer-size, 340px)}dialog.drawer[data-placement=bottom]{margin:auto 0 0 0;inline-size:100%;block-size:var(--fz-drawer-size, 340px)}:is(dialog.drawer[open]):where(:not([data-closing])){opacity:1}:is(dialog.drawer[open]):where(:not([data-closing]))::backdrop{opacity:1}@starting-style{:is(dialog.drawer[open]):where(:not([data-closing])){opacity:0}:is(dialog.drawer[open]):where(:not([data-closing]))::backdrop{opacity:0}}@media(prefers-reduced-motion: no-preference){dialog.drawer[data-placement=right]{transform:translateX(100%)}dialog.drawer[data-placement=left]{transform:translateX(-100%)}dialog.drawer[data-placement=top]{transform:translateY(-100%)}dialog.drawer[data-placement=bottom]{transform:translateY(100%)}:is(dialog.drawer[open]):where(:not([data-closing])){transform:translate(0, 0)}@starting-style{:is(dialog.drawer[open]):where(:not([data-closing]))[data-placement=right]{transform:translateX(100%)}:is(dialog.drawer[open]):where(:not([data-closing]))[data-placement=left]{transform:translateX(-100%)}:is(dialog.drawer[open]):where(:not([data-closing]))[data-placement=top]{transform:translateY(-100%)}:is(dialog.drawer[open]):where(:not([data-closing]))[data-placement=bottom]{transform:translateY(100%)}}}:host(:is([full],[fullscreen],.full,.fullscreen,.fz-drawer--full,.fz-drawer--fullscreen,[size=full],[size=fullscreen])) dialog.drawer{inline-size:100%;block-size:100dvh}.drawer__surface{display:flex;flex-direction:column;inline-size:100%;block-size:100%;overflow:hidden;background-color:var(--fz-drawer-bg, var(--fz-surface-elevated, #ffffff));color:var(--fz-drawer-body-color, var(--fz-text, #242424));box-shadow:var(--fz-drawer-box-shadow, 10.8px 10.8px 36px rgba(0, 0, 0, 0.2));font-family:inherit;font-size:var(--fz-drawer-font-size, 0.95rem);line-height:var(--fz-drawer-line-height, 1.5)}.drawer__surface.drawer--shake{animation:fz-drawer-shake .3s ease}dialog.drawer[data-placement=right] .drawer__surface{border-inline-start:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, var(--fz-border-subtle, #dbdbdb)))}dialog.drawer[data-placement=left] .drawer__surface{border-inline-end:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, var(--fz-border-subtle, #dbdbdb)))}dialog.drawer[data-placement=top] .drawer__surface{border-block-end:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, var(--fz-border-subtle, #dbdbdb)))}dialog.drawer[data-placement=bottom] .drawer__surface{border-block-start:var(--fz-drawer-accent-bar, 1px solid var(--fz-drawer-border-color, var(--fz-border-subtle, #dbdbdb)))}.drawer__header{display:flex;align-items:center;justify-content:space-between;gap:.75em;padding:var(--fz-drawer-header-padding, 1rem 1.25rem);background-color:var(--fz-drawer-header-bg, transparent);border-block-end:1px solid var(--fz-drawer-divider-color, var(--fz-divider, #e5e7eb));flex-shrink:0}.drawer__header--hidden{display:none}.drawer__header-content{display:flex;align-items:center;gap:.6em;min-inline-size:0;flex:1 1 auto}.drawer__icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fz-drawer-icon-color, var(--fz-drawer-accent-color, var(--fz-accent, #198fb0)));line-height:1}.drawer__icon--empty{display:none}.drawer__title{font-size:var(--fz-drawer-title-font-size, 1.125rem);font-weight:700;color:var(--fz-drawer-title-color, var(--fz-text, #242424));line-height:1.3;min-inline-size:0}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit}.drawer__close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-inline-size:28px;min-block-size:28px;background:rgba(0,0,0,0);border:none;padding:.35em;border-radius:3px;cursor:pointer;color:var(--fz-drawer-close-color, var(--fz-text-muted, #595959));line-height:1;transition:background-color .15s ease,color .15s ease}.drawer__close:hover{background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.06));color:var(--fz-drawer-title-color, var(--fz-text, #242424))}.drawer__close:focus-visible{outline:2px solid var(--fz-drawer-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:2px}:host(:is([no-close],[non-closable],[closable=false])) .drawer__close{display:none}.drawer__body{padding:var(--fz-drawer-body-padding, 1.25rem);overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-block-size:0}.drawer__body ::slotted(*:first-child){margin-block-start:0}.drawer__body ::slotted(*:last-child){margin-block-end:0}.drawer__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;padding:var(--fz-drawer-footer-padding, 0.85rem 1.25rem);background-color:var(--fz-drawer-footer-bg, var(--fz-surface-subtle, #f8fafc));border-block-start:1px solid var(--fz-drawer-divider-color, var(--fz-divider, #e5e7eb));flex-shrink:0}.drawer__footer--empty{display:none}::slotted(div[slot=footer]){display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;inline-size:100%}@media(prefers-reduced-motion: reduce){dialog.drawer,dialog.drawer::backdrop{transition-duration:.08s}.drawer__surface.drawer--shake{animation:none}.drawer__close{transition:none}}@media(forced-colors: active){.drawer__surface{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -154,7 +169,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-block;position:relative;--dropdown-arrow: "▼";--dropdown-arrow-padding: 10px;--dropdown-arrow-display: inline}:host(.fz-dropdown--no-arrow),:host(.dropdown--no-arrow),:host(.no-arrow),:host(.no-caret),:host(.without-arrow),:host([no-arrow]),:host([no-caret]),:host([without-arrow]),:host([arrow=none]),:host([arrow=false]){--dropdown-arrow: "";--dropdown-arrow-padding: 0;--dropdown-arrow-display: none}::slotted([slot=button]){cursor:pointer}::slotted([slot=button]):after{content:var(--dropdown-arrow, "▼");padding-left:var(--dropdown-arrow-padding, 10px);display:var(--dropdown-arrow-display, inline)}:host(.fz-dropdown--no-arrow) ::slotted([slot=button]):after,:host(.dropdown--no-arrow) ::slotted([slot=button]):after,:host(.no-arrow) ::slotted([slot=button]):after,:host(.no-caret) ::slotted([slot=button]):after,:host(.without-arrow) ::slotted([slot=button]):after,:host([no-arrow]) ::slotted([slot=button]):after,:host([no-caret]) ::slotted([slot=button]):after,:host([without-arrow]) ::slotted([slot=button]):after,:host([arrow=none]) ::slotted([slot=button]):after,:host([arrow=false]) ::slotted([slot=button]):after,::slotted([slot=button][no-arrow]):after,::slotted([slot=button][no-caret]):after,::slotted([slot=button][without-arrow]):after,::slotted([slot=button][arrow=none]):after,::slotted([slot=button][arrow=false]):after,::slotted([slot=button].no-arrow):after,::slotted([slot=button].no-caret):after,::slotted([slot=button].without-arrow):after,::slotted([slot=button].button--no-arrow):after,::slotted([no-arrow]):after,::slotted([no-caret]):after,::slotted([without-arrow]):after,::slotted(.no-arrow):after,::slotted(.no-caret):after,::slotted(.without-arrow):after,::slotted(.button--no-arrow):after{content:none !important;display:none !important;padding-left:0 !important}div.contents{display:none;position:absolute;top:var(--dropdown-contents-top, 100%);bottom:var(--dropdown-contents-bottom, auto);left:var(--dropdown-contents-left, 0);right:var(--dropdown-contents-right, auto);box-shadow:var(--dropdown-contents-box-shadow, 1.2px 1.2px 4px rgba(0, 0, 0, 0.2));margin:var(--dropdown-contents-margin, 5px 0);background-color:var(--dropdown-contents-background-color, #ffffff);color:var(--dropdown-contents-color, #494949);border-radius:var(--dropdown-contents-border-radius, 3px);border:var(--dropdown-contents-border, 1px solid #dbdbdb);z-index:1000;padding:.5em}div.contents.active{display:block}:host(.fz-dropdown--right),:host(.dropdown--right),:host(.dropdown-right),:host([right]){--dropdown-contents-left: auto;--dropdown-contents-right: 0}:host(.fz-dropdown--dropup),:host(.dropdown--dropup),:host(.fz-dropdown--up),:host(.dropdown--up),:host(.dropup),:host([dropup]),:host([up]){--dropdown-contents-top: auto;--dropdown-contents-bottom: 100%;--dropdown-contents-margin: 0 0 5px 0}:host(.fz-dropdown--sharp),:host(.dropdown--sharp),:host(.sharp),:host([sharp]),:host([corner=sharp]),:host([radius=sharp]){--dropdown-contents-border-radius: 0px}:host(.fz-dropdown--subtle),:host(.dropdown--subtle),:host(.subtle),:host([subtle]),:host([corner=subtle]),:host([radius=subtle]){--dropdown-contents-border-radius: 3px}:host(.fz-dropdown--curved),:host(.dropdown--curved),:host(.curved),:host([curved]),:host([corner=curved]),:host([radius=curved]){--dropdown-contents-border-radius: 10px}:host(.fz-dropdown--circle),:host(.dropdown--circle),:host(.circle),:host([circle]),:host([corner=circle]),:host([radius=circle]){--dropdown-contents-border-radius: 50%}:host(.fz-dropdown--layer-0),:host(.dropdown--layer-0),:host(.layer-0),:host([layer="0"]),:host([layer-0]){--dropdown-contents-box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.2)}:host(.fz-dropdown--layer-1),:host(.dropdown--layer-1),:host(.layer-1),:host([layer="1"]),:host([layer-1]){--dropdown-contents-box-shadow: 1.2px 1.2px 4px rgba(0, 0, 0, 0.2)}:host(.fz-dropdown--layer-2),:host(.dropdown--layer-2),:host(.layer-2),:host([layer="2"]),:host([layer-2]){--dropdown-contents-box-shadow: 3.6px 3.6px 12px rgba(0, 0, 0, 0.2)}:host(.fz-dropdown--layer-3),:host(.dropdown--layer-3),:host(.layer-3),:host([layer="3"]),:host([layer-3]){--dropdown-contents-box-shadow: 10.8px 10.8px 36px rgba(0, 0, 0, 0.2)}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-block;position:relative;--dropdown-arrow: "▼";--dropdown-arrow-padding: 10px;--dropdown-arrow-display: inline}:host([hidden]){display:none}:host(:is(.fz-dropdown--no-arrow,.dropdown--no-arrow,.no-arrow,.no-caret,.without-arrow,[no-arrow],[no-caret],[without-arrow],[arrow=none],[arrow=false])){--dropdown-arrow: none;--dropdown-arrow-padding: 0;--dropdown-arrow-display: none}.trigger{display:inline-flex;align-items:stretch}::slotted([slot=button]){cursor:pointer}::slotted([slot=button])::after{content:var(--dropdown-arrow, "▼")/"";padding-inline-start:var(--dropdown-arrow-padding, 10px);display:var(--dropdown-arrow-display, inline)}::slotted([slot=button]:empty)::after{padding-inline-start:0}::slotted([slot=button]:is([no-arrow],[no-caret],[without-arrow],[arrow=none],[arrow=false],.no-arrow,.no-caret,.without-arrow,.button--no-arrow))::after{content:none;display:none;padding-inline-start:0}div.contents{box-shadow:var(--dropdown-contents-box-shadow, 1.2px 1.2px 4px rgba(0, 0, 0, 0.2));background-color:var(--dropdown-contents-background-color, var(--fz-surface-elevated, #ffffff));color:var(--dropdown-contents-color, var(--fz-text, #242424));border-radius:var(--dropdown-contents-border-radius, 3px);border:var(--dropdown-contents-border, 1px solid var(--fz-border-subtle, #dbdbdb));padding:.5em;min-inline-size:140px}div.contents:not([popover]){display:none;position:absolute;inset-block-start:var(--dropdown-contents-top, 100%);inset-block-end:var(--dropdown-contents-bottom, auto);inset-inline-start:var(--dropdown-contents-left, 0);inset-inline-end:var(--dropdown-contents-right, auto);margin:var(--dropdown-contents-margin, 5px 0);z-index:1000}div.contents:not([popover]).active{display:block}div.contents[popover]{display:none;margin:0;opacity:0;transition-property:opacity,display,overlay;transition-duration:.14s;transition-timing-function:ease-out;transition-behavior:allow-discrete}div.contents[popover]:popover-open{display:block;opacity:1}@starting-style{div.contents[popover]:popover-open{opacity:0}}@supports(position-area: block-end) and (anchor-name: --a){.trigger{anchor-name:--fz-dropdown-anchor}div.contents[popover]{position-anchor:--fz-dropdown-anchor;inset:auto;margin:0;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline}div.contents[popover][data-placement=bottom-start]{position-area:block-end span-inline-end;margin-block-start:5px}div.contents[popover][data-placement=bottom-end]{position-area:block-end span-inline-start;margin-block-start:5px}div.contents[popover][data-placement=top-start]{position-area:block-start span-inline-end;margin-block-end:5px}div.contents[popover][data-placement=top-end]{position-area:block-start span-inline-start;margin-block-end:5px}}:host(:is(.fz-dropdown--right,.dropdown--right,.dropdown-right,[right])){--dropdown-contents-left: auto;--dropdown-contents-right: 0}:host(:is(.fz-dropdown--dropup,.dropdown--dropup,.fz-dropdown--up,.dropdown--up,.dropup,[dropup],[up])){--dropdown-contents-top: auto;--dropdown-contents-bottom: 100%;--dropdown-contents-margin: 0 0 5px 0}:host(:is(.fz-dropdown--sharp,.dropdown--sharp,.sharp,[sharp],[corner=sharp],[radius=sharp])){--dropdown-contents-border-radius: 0px}:host(:is(.fz-dropdown--subtle,.dropdown--subtle,.subtle,[subtle],[corner=subtle],[radius=subtle])){--dropdown-contents-border-radius: 3px}:host(:is(.fz-dropdown--curved,.dropdown--curved,.curved,[curved],[corner=curved],[radius=curved])){--dropdown-contents-border-radius: 10px}:host(:is(.fz-dropdown--circle,.dropdown--circle,.circle,[circle],[corner=circle],[radius=circle])){--dropdown-contents-border-radius: 50%}:host(:is(.fz-dropdown--layer-0,.dropdown--layer-0,.layer-0,[layer="0"],[layer-0])){--dropdown-contents-box-shadow: 0px 0px 0px rgba(0, 0, 0, 0.2)}:host(:is(.fz-dropdown--layer-1,.dropdown--layer-1,.layer-1,[layer="1"],[layer-1])){--dropdown-contents-box-shadow: 1.2px 1.2px 4px rgba(0, 0, 0, 0.2)}:host(:is(.fz-dropdown--layer-2,.dropdown--layer-2,.layer-2,[layer="2"],[layer-2])){--dropdown-contents-box-shadow: 3.6px 3.6px 12px rgba(0, 0, 0, 0.2)}:host(:is(.fz-dropdown--layer-3,.dropdown--layer-3,.layer-3,[layer="3"],[layer-3])){--dropdown-contents-box-shadow: 10.8px 10.8px 36px rgba(0, 0, 0, 0.2)}@media(prefers-reduced-motion: reduce){div.contents[popover]{transition:none}}@media(forced-colors: active){div.contents{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -169,7 +184,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;width:100%;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}.upload{display:flex;flex-direction:column;gap:.65rem;width:100%}.upload__input{display:none}.upload__dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:var(--fz-upload-padding, 1.75rem 1.25rem);text-align:center;background-color:var(--fz-upload-bg, #f8fafc);border:2px dashed var(--fz-upload-border-color, #cbd5e1);border-radius:var(--fz-upload-border-radius, 6px);color:var(--fz-upload-color, #494949);box-shadow:var(--fz-upload-box-shadow, none);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}.upload__dropzone:hover:not(.upload__dropzone--disabled),.upload__dropzone:focus-visible:not(.upload__dropzone--disabled),.upload__dropzone--dragging{border-color:var(--fz-upload-accent, #21add3);background-color:var(--fz-upload-hover-bg, rgba(33, 173, 211, 0.06));outline:none}.upload__dropzone:focus-visible:not(.upload__dropzone--disabled){box-shadow:0 0 0 2px var(--fz-upload-focus-ring, rgba(33, 173, 211, 0.2))}.upload__dropzone--disabled{cursor:not-allowed;opacity:.6;background-color:#f3f4f6}:host(:is([compact],.compact)) .upload__dropzone{flex-direction:row;justify-content:flex-start;text-align:left;gap:.85rem;padding:.75rem 1rem}.upload__icon{display:inline-flex;align-items:center;justify-content:center;color:var(--fz-upload-accent, #21add3);flex-shrink:0}.upload__text{display:flex;flex-direction:column;gap:.2rem;min-width:0}.upload__label{font-size:var(--fz-upload-font-size, 0.95rem);font-weight:600;color:var(--fz-upload-label-color, #1e293b)}.upload__hint{font-size:.82rem;color:#6d6d6d}.upload__hint--empty{display:none}.upload__errors{margin:0;padding:.5rem .75rem;list-style:none;font-size:.85rem;color:#b91c1c;background-color:#fef2f2;border:1px solid #fecaca;border-radius:var(--fz-upload-border-radius, 4px)}.upload__errors--empty{display:none}.upload__errors li+li{margin-top:.2rem}.upload__list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}.upload__list--empty{display:none}.upload__item{display:flex;align-items:center;gap:.75rem;padding:.5rem .65rem;background-color:#fff;border:1px solid #e5e7eb;border-radius:var(--fz-upload-border-radius, 4px)}.upload__preview{width:36px;height:36px;border-radius:3px;flex-shrink:0;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background-color:#f1f5f9;color:#64748b}.upload__preview img{width:100%;height:100%;object-fit:cover;display:block}.upload__meta{flex:1 1 auto;min-width:0}.upload__name{font-size:.875rem;font-weight:500;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.upload__size{font-size:.78rem;color:#6d6d6d;font-variant-numeric:tabular-nums}.upload__remove{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:none;background:rgba(0,0,0,0);color:#6d6d6d;border-radius:3px;cursor:pointer;flex-shrink:0;transition:color .15s ease,background-color .15s ease}.upload__remove:hover{color:#dc2626;background-color:#fee2e2}@media(prefers-reduced-motion: reduce){.upload__dropzone,.upload__remove{transition:none}}@media(forced-colors: active){.upload__dropzone,.upload__item{border-color:CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;inline-size:100%;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.upload{display:flex;flex-direction:column;gap:.65rem;inline-size:100%}.upload__input{display:none}.upload__dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:var(--fz-upload-padding, 1.75rem 1.25rem);text-align:center;background-color:var(--fz-upload-bg, var(--fz-surface-subtle, #f8fafc));border:2px dashed var(--fz-upload-border-color, var(--fz-border, #767676));border-radius:var(--fz-upload-border-radius, 6px);color:var(--fz-upload-color, var(--fz-text-muted, #595959));box-shadow:var(--fz-upload-box-shadow, none);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}.upload__dropzone:hover:not(.upload__dropzone--disabled),.upload__dropzone--dragging{border-color:var(--fz-upload-accent, var(--fz-accent, #198fb0));background-color:var(--fz-upload-hover-bg, color-mix(in oklab, var(--fz-accent, #198fb0) 8%, transparent))}.upload__dropzone:focus-visible:not(.upload__dropzone--disabled){border-color:var(--fz-upload-accent, var(--fz-accent, #198fb0));outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:2px}.upload__dropzone--disabled{cursor:not-allowed;opacity:.6;background-color:var(--fz-surface-hover, #f1f5f9)}:host(:is([compact],.compact)) .upload__dropzone{flex-direction:row;justify-content:flex-start;text-align:start;gap:.85rem;padding:.75rem 1rem}.upload__icon{display:inline-flex;align-items:center;justify-content:center;color:var(--fz-upload-accent, var(--fz-accent, #198fb0));flex-shrink:0}.upload__text{display:flex;flex-direction:column;gap:.2rem;min-inline-size:0}.upload__label{font-size:var(--fz-upload-font-size, 0.95rem);font-weight:600;color:var(--fz-upload-label-color, var(--fz-text, #242424))}.upload__hint{font-size:.82rem;color:var(--fz-text-muted, #595959)}.upload__hint--empty{display:none}.upload__errors{margin:0;padding:.5rem .75rem;list-style:none;font-size:.85rem;color:light-dark(#b91c1c, #fca5a5);background-color:light-dark(#fef2f2, rgba(220, 38, 38, 0.16));border:1px solid light-dark(#fecaca, rgba(248, 113, 113, 0.45));border-radius:var(--fz-upload-border-radius, 4px)}.upload__errors--empty{display:none}.upload__errors li+li{margin-block-start:.2rem}.upload__list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}.upload__list--empty{display:none}.upload__item{display:flex;align-items:center;gap:.75rem;padding:.5rem .65rem;background-color:var(--fz-surface-elevated, #ffffff);border:1px solid var(--fz-border-subtle, #dbdbdb);border-radius:var(--fz-upload-border-radius, 4px)}.upload__preview{inline-size:36px;block-size:36px;border-radius:3px;flex-shrink:0;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background-color:var(--fz-surface-subtle, #f1f5f9);color:var(--fz-text-muted, #595959)}.upload__preview img{inline-size:100%;block-size:100%;object-fit:cover;display:block}.upload__meta{flex:1 1 auto;min-inline-size:0}.upload__name{font-size:.875rem;font-weight:500;color:var(--fz-text, #242424);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.upload__size{font-size:.78rem;color:var(--fz-text-muted, #595959);font-variant-numeric:tabular-nums}.upload__remove{display:inline-flex;align-items:center;justify-content:center;inline-size:26px;block-size:26px;padding:0;border:none;background:rgba(0,0,0,0);color:var(--fz-text-muted, #595959);border-radius:3px;cursor:pointer;flex-shrink:0;transition:color .15s ease,background-color .15s ease}.upload__remove:hover{color:light-dark(#b91c1c, #fca5a5);background-color:light-dark(#fee2e2, rgba(220, 38, 38, 0.2))}.upload__remove:focus-visible{outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:1px}@media(prefers-reduced-motion: reduce){.upload__dropzone,.upload__remove{transition:none}}@media(forced-colors: active){.upload__dropzone,.upload__item{border-color:CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -184,7 +199,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;height:100%}#wrapper{box-sizing:border-box;width:100%;height:100%;display:grid;grid-template-columns:var(--fz-app-frame-sidebar-width, 280px) minmax(0, 1fr);grid-template-rows:auto minmax(0, 1fr) auto;grid-template-areas:"header header" "sidebar main" "footer footer";position:relative;transition:grid-template-columns .25s ease}@media(max-width: 1024px){#wrapper{grid-template-columns:var(--fz-app-frame-sidebar-collapsed-width, 64px) minmax(0, 1fr)}}@media(max-width: 600px){#wrapper{grid-template-columns:minmax(0, 1fr);grid-template-areas:"header" "main" "footer"}}.menu-toggle{display:none;align-items:center;justify-content:center;margin:5px 0;padding:4px;border:0;border-radius:5px;background:rgba(0,0,0,0);color:inherit;cursor:pointer}.menu-toggle:hover{background:rgba(0,0,0,.08)}@media(max-width: 600px){.menu-toggle{display:inline-flex}}.backdrop{display:none}header{grid-area:header;box-sizing:border-box;display:flex;align-items:center;gap:5px;width:100%;height:64px;padding-left:10px;padding-right:10px;position:relative;z-index:10}header slot[name=logo]{display:inline-flex;align-items:center;height:100%;box-sizing:border-box;padding:8px 5px}header slot[name=logo]::slotted(img){height:100%;width:auto;object-fit:contain;box-sizing:border-box}header slot[name=logo]::slotted(*){display:inline-flex;align-items:center;height:100%;max-height:100%;box-sizing:border-box}header slot[name=search]::slotted(*){flex-grow:1;text-align:center}header ::slotted(*){margin:5px}aside{grid-area:sidebar;min-width:0;overflow-y:auto;overflow-x:hidden}@media(max-width: 600px){aside{grid-area:main;position:absolute;top:0;bottom:0;left:0;z-index:2;width:var(--fz-app-frame-drawer-width, 280px);max-width:85%;background:var(--fz-app-frame-drawer-bg, #fff);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s,box-shadow .25s ease}}@media(max-width: 600px){:host([open]) aside{transform:translateX(0);visibility:visible;box-shadow:2px 0 8px rgba(0,0,0,.25);transition:transform .25s ease,visibility 0s,box-shadow .25s ease}}@media(max-width: 600px){.backdrop{display:block;grid-area:main;position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s ease}:host([open]) .backdrop{opacity:1;pointer-events:auto}}@media(prefers-reduced-motion: reduce){#wrapper,aside,.backdrop{transition:none !important}}main{grid-area:main;min-width:0;overflow:auto}footer{grid-area:footer}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;block-size:100%}:host([hidden]){display:none}#wrapper{box-sizing:border-box;inline-size:100%;block-size:100%;display:grid;grid-template-columns:var(--fz-app-frame-sidebar-width, 280px) minmax(0, 1fr);grid-template-rows:auto minmax(0, 1fr) auto;grid-template-areas:"header header" "sidebar main" "footer footer";position:relative;transition:grid-template-columns .25s ease}@media(width <= 1024px){#wrapper{grid-template-columns:var(--fz-app-frame-sidebar-collapsed-width, 64px) minmax(0, 1fr)}}@media(width <= 600px){#wrapper{grid-template-columns:minmax(0, 1fr);grid-template-areas:"header" "main" "footer"}}.menu-toggle{display:none;align-items:center;justify-content:center;min-inline-size:36px;min-block-size:36px;margin-block:5px;padding:4px;border:0;border-radius:5px;background:rgba(0,0,0,0);color:inherit;cursor:pointer}.menu-toggle:hover{background:var(--fz-surface-hover, rgba(0, 0, 0, 0.08))}.menu-toggle:focus-visible{outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:2px}@media(width <= 600px){.menu-toggle{display:inline-flex}}.backdrop{display:none}header{grid-area:header;box-sizing:border-box;display:flex;align-items:center;gap:5px;inline-size:100%;min-block-size:64px;padding-inline:10px;position:relative;z-index:10}header slot[name=logo]{display:inline-flex;align-items:center;block-size:100%;box-sizing:border-box;padding:8px 5px}header slot[name=logo]::slotted(img){block-size:100%;max-block-size:48px;inline-size:auto;object-fit:contain;box-sizing:border-box}header slot[name=logo]::slotted(*){display:inline-flex;align-items:center;block-size:100%;max-block-size:100%;box-sizing:border-box}header slot[name=search]::slotted(*){flex-grow:1;text-align:center}header ::slotted(*){margin:5px}aside{grid-area:sidebar;min-inline-size:0;overflow-y:auto;overflow-x:hidden}@media(width <= 600px){aside{grid-area:main;position:absolute;inset-block:0;inset-inline-start:0;z-index:2;inline-size:var(--fz-app-frame-drawer-width, 280px);max-inline-size:85%;background:var(--fz-app-frame-drawer-bg, var(--fz-surface-elevated, #ffffff));transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s,box-shadow .25s ease}}@media(width <= 600px){:host([open]) aside{transform:translateX(0);visibility:visible;box-shadow:2px 0 8px rgba(0,0,0,.25);transition:transform .25s ease,visibility 0s,box-shadow .25s ease}}@media(width <= 600px){.backdrop{display:block;grid-area:main;position:absolute;inset:0;z-index:1;background:var(--fz-backdrop, rgba(0, 0, 0, 0.35));opacity:0;pointer-events:none;transition:opacity .25s ease}:host([open]) .backdrop{opacity:1;pointer-events:auto}}@media(prefers-reduced-motion: reduce){#wrapper,aside,.backdrop{transition:none}}@media(forced-colors: active){aside{border-inline-end:1px solid CanvasText}}main{grid-area:main;min-inline-size:0;overflow:auto}footer{grid-area:footer}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -199,7 +214,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `#sidebar{width:100%}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `#sidebar{inline-size:100%}:host([hidden]){display:none}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -214,7 +229,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;cursor:pointer}.sidebar-item:hover{background-color:var(--fz-sidebar-item-hover-bg, rgb(93.0352941176%, 97.4274509804%, 98.6196078431%));color:var(--fz-sidebar-item-hover-color, black);border-radius:var(--fz-sidebar-item-selected-radius, 5px)}:host([selected]) .sidebar-item{background-color:var(--fz-sidebar-item-selected-bg, rgb(84.3294117647%, 94.2117647059%, 96.8941176471%));color:var(--fz-sidebar-item-selected-color, rgb(6.1788813886%, 32.3923175828%, 39.5073931212%));border-radius:var(--fz-sidebar-item-selected-radius, 5px);font-weight:var(--fz-sidebar-item-selected-font-weight, 600)}.sidebar-item__children{display:none;padding-left:var(--fz-sidebar-item-children-indent, 16px)}:host([expanded]) .sidebar-item__children{display:block}.sidebar-item__caret{display:none;margin-left:auto;width:0;height:0;border-top:4px solid rgba(0,0,0,0);border-bottom:4px solid rgba(0,0,0,0);border-left:5px solid currentColor;transition:transform .15s ease}:host([has-children]) .sidebar-item{cursor:pointer;user-select:none}:host([has-children]) .sidebar-item__caret{display:inline-block}:host([expanded]) .sidebar-item__caret{transform:rotate(90deg)}.sidebar-item{box-sizing:border-box;display:flex;align-items:center;vertical-align:middle;gap:5px;margin:var(--fz-sidebar-item-margin, 2px 6px);padding:var(--fz-sidebar-item-padding, 7px 15px)}.sidebar-item slot[name=icon],.sidebar-item .sidebar-item__icon,.sidebar-item .sidebar-item-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.sidebar-item slot[name=icon]::slotted(*),.sidebar-item .sidebar-item__icon::slotted(*),.sidebar-item .sidebar-item-icon::slotted(*){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.sidebar-item slot:not([name]),.sidebar-item .sidebar-item-label,.sidebar-item .sidebar-item__label,.sidebar-item label{display:inline-flex;align-items:center;vertical-align:middle;padding:var(--fz-sidebar-item-label-padding, 3px 6px)}.sidebar-item slot:not([name])::slotted(*),.sidebar-item .sidebar-item-label::slotted(*),.sidebar-item .sidebar-item__label::slotted(*),.sidebar-item label::slotted(*){display:inline-flex;align-items:center;vertical-align:middle}.sidebar-item ::slotted(span:not([slot=icon])),.sidebar-item ::slotted(label),.sidebar-item ::slotted(.sidebar-item-label),.sidebar-item ::slotted(.label){display:inline-flex;align-items:center;vertical-align:middle;padding:var(--fz-sidebar-item-label-padding, 3px 6px)}.sidebar-item ::slotted(fz-sidebar),.sidebar-item ::slotted(.sidebar){display:none !important}.sidebar-item{transition:gap .25s ease,padding .25s ease,background-color .15s ease,color .15s ease}.sidebar-item slot:not([name]){max-width:240px;overflow:hidden;white-space:nowrap;opacity:1;transition:max-width .25s ease,opacity .15s ease,padding .25s ease}.sidebar-item ::slotted([slot=icon]){transition:font-size .25s ease}@media(min-width: 601px)and (max-width: 1024px){.sidebar-item{justify-content:center;gap:0}.sidebar-item slot:not([name]){max-width:0;opacity:0;padding-left:0;padding-right:0}.sidebar-item ::slotted([slot=icon]){font-size:var(--fz-sidebar-item-compact-icon-size, 28px) !important}:host([has-children]) .sidebar-item__caret{display:none}.sidebar-item__children{padding-left:0}}@media(prefers-reduced-motion: reduce){.sidebar-item,.sidebar-item slot:not([name]),.sidebar-item ::slotted([slot=icon]){transition:none}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;cursor:pointer}:host([hidden]){display:none}.sidebar-item:hover{background-color:var(--fz-sidebar-item-hover-bg, color-mix(in oklab, #21add3 8%, transparent));color:var(--fz-sidebar-item-hover-color, var(--fz-text, black));border-radius:var(--fz-sidebar-item-selected-radius, 5px)}.sidebar-item:focus-visible{outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:-2px;border-radius:var(--fz-sidebar-item-selected-radius, 5px)}:host([selected]) .sidebar-item{background-color:var(--fz-sidebar-item-selected-bg, color-mix(in oklab, #21add3 18%, transparent));color:var(--fz-sidebar-item-selected-color, light-dark(#167a96, #7dd3fc));border-radius:var(--fz-sidebar-item-selected-radius, 5px);font-weight:var(--fz-sidebar-item-selected-font-weight, 600)}.sidebar-item__children{display:none;padding-inline-start:var(--fz-sidebar-item-children-indent, 16px)}:host([expanded]) .sidebar-item__children{display:block}.sidebar-item__caret{display:none;margin-inline-start:auto;inline-size:0;block-size:0;border-block:4px solid rgba(0,0,0,0);border-inline-start:5px solid currentColor;transition:transform .15s ease}:host([has-children]) .sidebar-item{cursor:pointer;user-select:none}:host([has-children]) .sidebar-item__caret{display:inline-block}:host([expanded]) .sidebar-item__caret{transform:rotate(90deg)}.sidebar-item{box-sizing:border-box;display:flex;align-items:center;vertical-align:middle;gap:5px;margin:var(--fz-sidebar-item-margin, 2px 6px);padding:var(--fz-sidebar-item-padding, 0.4375rem 0.9375rem);transition:background-color .15s ease,color .15s ease}.sidebar-item slot[name=icon],.sidebar-item .sidebar-item__icon,.sidebar-item .sidebar-item-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.sidebar-item slot[name=icon]::slotted(*),.sidebar-item .sidebar-item__icon::slotted(*),.sidebar-item .sidebar-item-icon::slotted(*){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.sidebar-item slot:not([name]),.sidebar-item .sidebar-item-label,.sidebar-item .sidebar-item__label,.sidebar-item label{display:inline-flex;align-items:center;vertical-align:middle;padding:var(--fz-sidebar-item-label-padding, 0.1875rem 0.375rem);overflow:hidden;white-space:nowrap;opacity:1;transition:opacity .15s ease}.sidebar-item slot:not([name])::slotted(*),.sidebar-item .sidebar-item-label::slotted(*),.sidebar-item .sidebar-item__label::slotted(*),.sidebar-item label::slotted(*){display:inline-flex;align-items:center;vertical-align:middle}.sidebar-item ::slotted(span:not([slot=icon])),.sidebar-item ::slotted(label),.sidebar-item ::slotted(.sidebar-item-label),.sidebar-item ::slotted(.label){display:inline-flex;align-items:center;vertical-align:middle;padding:var(--fz-sidebar-item-label-padding, 0.1875rem 0.375rem)}.sidebar-item ::slotted(fz-sidebar),.sidebar-item ::slotted(.sidebar){display:none}@media(width > 600px)and (width <= 1024px){.sidebar-item{justify-content:center;gap:0}.sidebar-item slot:not([name]){display:none;opacity:0}.sidebar-item ::slotted([slot=icon]){font-size:var(--fz-sidebar-item-compact-icon-size, 28px)}:host([has-children]) .sidebar-item__caret{display:none}.sidebar-item__children{padding-inline-start:0}}@media(prefers-reduced-motion: reduce){.sidebar-item,.sidebar-item slot:not([name]),.sidebar-item__caret{transition:none}}@media(forced-colors: active){:host([selected]) .sidebar-item{outline:2px solid Highlight;outline-offset:-2px}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -229,7 +244,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;cursor:pointer}:host([hidden]){display:none}.menu-item{display:flex;align-items:center;padding:var(--fz-menu-item-padding, 6px 12px);font-size:var(--fz-menu-item-font-size, 14px);color:var(--fz-menu-item-color, #6d6d6d);cursor:pointer;white-space:nowrap;user-select:none;transition:background-color .15s ease,color .15s ease}.menu-item:hover{background-color:var(--fz-menu-item-hover-bg, rgb(93.8823529412%, 93.8823529412%, 93.8823529412%));color:var(--fz-menu-item-hover-color, #242424)}:host([disabled]) .menu-item{color:var(--fz-menu-item-disabled-color, #b6b6b6);cursor:not-allowed;background-color:rgba(0,0,0,0);pointer-events:none}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;cursor:pointer}:host([hidden]){display:none}:host(:focus-visible){outline:2px solid var(--fz-focus-ring, #0d6e8a);outline-offset:-2px}.menu-item{display:flex;align-items:center;padding:var(--fz-menu-item-padding, 0.375rem 0.75rem);font-size:var(--fz-menu-item-font-size, 0.875rem);color:var(--fz-menu-item-color, var(--fz-text-muted, #6d6d6d));cursor:pointer;white-space:nowrap;user-select:none;transition:background-color .15s ease,color .15s ease}.menu-item:hover{background-color:var(--fz-menu-item-hover-bg, var(--fz-surface-hover, #f1f5f9));color:var(--fz-menu-item-hover-color, var(--fz-text, #242424))}:host(:focus-visible) .menu-item{background-color:var(--fz-menu-item-hover-bg, var(--fz-surface-hover, #f1f5f9));color:var(--fz-menu-item-hover-color, var(--fz-text, #242424))}:host([disabled]){cursor:not-allowed;pointer-events:none}:host([disabled]) .menu-item{color:var(--fz-menu-item-disabled-color, var(--fz-text-muted, #b6b6b6));opacity:.55;cursor:not-allowed;background-color:rgba(0,0,0,0);pointer-events:none}@media(prefers-reduced-motion: reduce){.menu-item{transition:none}}@media(forced-colors: active){:host(:focus-visible){outline:2px solid Highlight}:host([disabled]) .menu-item{color:GrayText;opacity:1}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -244,7 +259,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;user-select:none;pointer-events:none}.menu-separator{height:1px;margin:var(--fz-menu-separator-margin, 4px 0);background-color:var(--fz-menu-separator-color, #dbdbdb);border:none}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;user-select:none;pointer-events:none}:host([hidden]){display:none}.menu-separator{block-size:1px;margin:var(--fz-menu-separator-margin, 4px 0);background-color:var(--fz-menu-separator-color, var(--fz-divider, #dbdbdb));border:none}@media(forced-colors: active){.menu-separator{border-block-start:1px solid CanvasText;background-color:rgba(0,0,0,0)}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -259,7 +274,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block}.menu{display:flex;flex-direction:column;padding:var(--fz-menu-padding, 0px);margin:0;list-style:none;background-color:var(--fz-menu-bg, transparent);min-width:var(--fz-menu-min-width, 140px)}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block}:host([hidden]){display:none}.menu{display:flex;flex-direction:column;padding:var(--fz-menu-padding, 0px);margin:0;list-style:none;background-color:var(--fz-menu-bg, transparent);min-inline-size:var(--fz-menu-min-width, 140px)}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -274,7 +289,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--fz-pagination-justify, flex-start);gap:.75rem 1rem;width:100%}:host(:is([centered],[align=center],.centered,.fz-pagination--centered)) .pagination{justify-content:center}:host(:is([end],[align=end],.end,.fz-pagination--end)) .pagination{justify-content:flex-end}:host(:is([between],[align=between],.between,.fz-pagination--between)) .pagination{justify-content:space-between}.pagination__summary{font-size:var(--fz-pagination-summary-size, 0.875em);color:var(--fz-pagination-muted-color, #6d6d6d);white-space:nowrap}.pagination__controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}.pagination__list{display:inline-flex;align-items:center;gap:var(--fz-pagination-gap, 0.25rem);list-style:none;margin:0;padding:0}.pagination__item{display:inline-flex;align-items:center}.pagination__btn{display:inline-flex;align-items:center;justify-content:center;min-width:var(--fz-pagination-btn-size, 34px);height:var(--fz-pagination-btn-size, 34px);padding:var(--fz-pagination-btn-padding, 0 0.6em);font-family:inherit;font-size:var(--fz-pagination-font-size, 14px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--fz-pagination-color, #494949);background-color:var(--fz-pagination-bg, #ffffff);border:1px solid var(--fz-pagination-border-color, #dbdbdb);border-radius:var(--fz-pagination-border-radius, 3px);box-shadow:var(--fz-pagination-box-shadow, none);cursor:pointer;user-select:none;transition:color .15s ease,background-color .15s ease,border-color .15s ease}.pagination__btn:hover:not(:disabled):not([aria-current=page]){background-color:var(--fz-pagination-hover-bg, rgba(33, 173, 211, 0.1));color:var(--fz-pagination-hover-color, #167a96);border-color:var(--fz-pagination-hover-border, #21add3);position:relative;z-index:1}.pagination__btn[aria-current=page]{background-color:var(--fz-pagination-active-bg, #21add3);color:var(--fz-pagination-active-color, #ffffff);border-color:var(--fz-pagination-active-border, #21add3);font-weight:600;cursor:default;position:relative;z-index:1}.pagination__btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}.pagination__btn:focus-visible{outline:2px solid var(--fz-pagination-focus-color, #21add3);outline-offset:1px;z-index:2;position:relative}.pagination__ellipsis{display:inline-flex;align-items:center;justify-content:center;min-width:var(--fz-pagination-btn-size, 34px);height:var(--fz-pagination-btn-size, 34px);color:var(--fz-pagination-muted-color, #6d6d6d);user-select:none;font-size:var(--fz-pagination-font-size, 14px)}.pagination__compact-info{display:inline-flex;align-items:center;padding:0 .65em;font-size:var(--fz-pagination-font-size, 14px);color:var(--fz-pagination-color, #494949);font-variant-numeric:tabular-nums;white-space:nowrap}.pagination__size{display:inline-flex;align-items:center;gap:.45rem;font-size:var(--fz-pagination-summary-size, 0.875em);color:var(--fz-pagination-muted-color, #6d6d6d);white-space:nowrap}.pagination__select{height:var(--fz-pagination-btn-size, 34px);padding:0 .55em;font-family:inherit;font-size:var(--fz-pagination-font-size, 14px);color:var(--fz-pagination-color, #494949);background-color:var(--fz-pagination-bg, #ffffff);border:1px solid var(--fz-pagination-border-color, #dbdbdb);border-radius:var(--fz-pagination-border-radius, 3px);cursor:pointer}.pagination__select:focus-visible{outline:2px solid var(--fz-pagination-focus-color, #21add3);outline-offset:1px}.pagination__select:disabled{opacity:.45;cursor:not-allowed}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__list{gap:0}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item+.pagination__item .pagination__btn,:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item+.pagination__item .pagination__ellipsis{margin-left:-1px}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__btn{border-radius:0}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item:first-child .pagination__btn{border-start-start-radius:var(--fz-pagination-border-radius, 3px);border-end-start-radius:var(--fz-pagination-border-radius, 3px)}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item:last-child .pagination__btn{border-start-end-radius:var(--fz-pagination-border-radius, 3px);border-end-end-radius:var(--fz-pagination-border-radius, 3px)}:host(:is([pills],[variant=pills],.pills,.fz-pagination--pills)) .pagination__btn{border-radius:999px}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn{background-color:rgba(0,0,0,0);border-color:rgba(0,0,0,0);box-shadow:none}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn:hover:not(:disabled):not([aria-current=page]){background-color:var(--fz-pagination-hover-bg, rgba(33, 173, 211, 0.1));border-color:rgba(0,0,0,0)}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn[aria-current=page]{background-color:var(--fz-pagination-active-bg, #21add3);color:var(--fz-pagination-active-color, #ffffff);border-color:rgba(0,0,0,0)}@media(forced-colors: active){.pagination__btn[aria-current=page]{outline:2px solid Highlight;outline-offset:-2px}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:var(--fz-pagination-justify, flex-start);gap:.75rem 1rem;inline-size:100%}:host(:is([centered],[align=center],.centered,.fz-pagination--centered)) .pagination{justify-content:center}:host(:is([end],[align=end],.end,.fz-pagination--end)) .pagination{justify-content:flex-end}:host(:is([between],[align=between],.between,.fz-pagination--between)) .pagination{justify-content:space-between}.pagination__summary{font-size:var(--fz-pagination-summary-size, 0.875em);color:var(--fz-pagination-muted-color, var(--fz-text-muted, #595959));white-space:nowrap}.pagination__controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}.pagination__list{display:inline-flex;align-items:center;gap:var(--fz-pagination-gap, 0.25rem);list-style:none;margin:0;padding:0}.pagination__item{display:inline-flex;align-items:center}.pagination__btn{display:inline-flex;align-items:center;justify-content:center;min-inline-size:var(--fz-pagination-btn-size, 2.125rem);min-block-size:var(--fz-pagination-btn-size, 2.125rem);padding:var(--fz-pagination-btn-padding, 0 0.6em);font-family:inherit;font-size:var(--fz-pagination-font-size, 0.875rem);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:var(--fz-pagination-color, var(--fz-text, #494949));background-color:var(--fz-pagination-bg, var(--fz-surface, #ffffff));border:1px solid var(--fz-pagination-border-color, var(--fz-border-subtle, #dbdbdb));border-radius:var(--fz-pagination-border-radius, 3px);box-shadow:var(--fz-pagination-box-shadow, none);cursor:pointer;user-select:none;transition:color .15s ease,background-color .15s ease,border-color .15s ease}.pagination__btn:hover:not(:disabled):not([aria-current=page]){background-color:var(--fz-pagination-hover-bg, color-mix(in oklab, var(--fz-accent, #198fb0) 12%, transparent));color:var(--fz-pagination-hover-color, light-dark(#167a96, #7dd3fc));border-color:var(--fz-pagination-hover-border, var(--fz-accent, #198fb0));position:relative;z-index:1}.pagination__btn[aria-current=page]{background-color:var(--fz-pagination-active-bg, #21add3);color:var(--fz-pagination-active-color, #ffffff);border-color:var(--fz-pagination-active-border, #21add3);font-weight:600;cursor:default;position:relative;z-index:1}.pagination__btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}.pagination__btn:focus-visible{outline:2px solid var(--fz-pagination-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:1px;z-index:2;position:relative}.pagination__ellipsis{display:inline-flex;align-items:center;justify-content:center;min-inline-size:var(--fz-pagination-btn-size, 2.125rem);min-block-size:var(--fz-pagination-btn-size, 2.125rem);color:var(--fz-pagination-muted-color, var(--fz-text-muted, #595959));user-select:none;font-size:var(--fz-pagination-font-size, 0.875rem)}.pagination__compact-info{display:inline-flex;align-items:center;padding-inline:.65em;font-size:var(--fz-pagination-font-size, 0.875rem);color:var(--fz-pagination-color, var(--fz-text, #494949));font-variant-numeric:tabular-nums;white-space:nowrap}.pagination__size{display:inline-flex;align-items:center;gap:.45rem;font-size:var(--fz-pagination-summary-size, 0.875em);color:var(--fz-pagination-muted-color, var(--fz-text-muted, #595959));white-space:nowrap}.pagination__select{min-block-size:var(--fz-pagination-btn-size, 2.125rem);padding-inline:.55em;font-family:inherit;font-size:var(--fz-pagination-font-size, 0.875rem);color:var(--fz-pagination-color, var(--fz-text, #494949));background-color:var(--fz-pagination-bg, var(--fz-surface, #ffffff));border:1px solid var(--fz-pagination-border-color, var(--fz-border-subtle, #dbdbdb));border-radius:var(--fz-pagination-border-radius, 3px);cursor:pointer}.pagination__select:focus-visible{outline:2px solid var(--fz-pagination-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:1px}.pagination__select:disabled{opacity:.45;cursor:not-allowed}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__list{gap:0}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item+.pagination__item .pagination__btn,:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item+.pagination__item .pagination__ellipsis{margin-inline-start:-1px}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__btn{border-radius:0}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item:first-child .pagination__btn{border-start-start-radius:var(--fz-pagination-border-radius, 3px);border-end-start-radius:var(--fz-pagination-border-radius, 3px)}:host(:is([joined],[bar],[variant=joined],[variant=bar],.joined,.bar,.fz-pagination--joined,.fz-pagination--bar)) .pagination__item:last-child .pagination__btn{border-start-end-radius:var(--fz-pagination-border-radius, 3px);border-end-end-radius:var(--fz-pagination-border-radius, 3px)}:host(:is([pills],[variant=pills],.pills,.fz-pagination--pills)) .pagination__btn{border-radius:999px}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn{background-color:rgba(0,0,0,0);border-color:rgba(0,0,0,0);box-shadow:none}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn:hover:not(:disabled):not([aria-current=page]){background-color:var(--fz-pagination-hover-bg, color-mix(in oklab, var(--fz-accent, #198fb0) 12%, transparent));border-color:rgba(0,0,0,0)}:host(:is([minimal],[ghost],[variant=minimal],[variant=ghost],.minimal,.ghost,.fz-pagination--minimal,.fz-pagination--ghost)) .pagination__btn[aria-current=page]{background-color:var(--fz-pagination-active-bg, #21add3);color:var(--fz-pagination-active-color, #ffffff);border-color:rgba(0,0,0,0)}@media(prefers-reduced-motion: reduce){.pagination__btn{transition:none}}@media(forced-colors: active){.pagination__btn[aria-current=page]{outline:2px solid Highlight;outline-offset:-2px}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -289,7 +304,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;position:relative;vertical-align:middle;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}.popover{position:relative;display:inline-flex;align-items:center}.popover__trigger{display:inline-flex;align-items:center}.popover__panel{position:absolute;z-index:var(--fz-popover-z-index, 1050);width:var(--fz-popover-width, 300px);max-width:calc(100vw - 2rem);background-color:var(--fz-popover-bg, #ffffff);color:var(--fz-popover-body-color, #1e293b);border:1px solid var(--fz-popover-border-color, #dbdbdb);border-top:var(--fz-popover-accent-bar, 1px solid var(--fz-popover-border-color, #dbdbdb));border-radius:var(--fz-popover-border-radius, 3px);box-shadow:var(--fz-popover-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.2));opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease;font-size:var(--fz-popover-font-size, 0.9rem);line-height:1.45}.popover--open .popover__panel{opacity:1;visibility:visible;pointer-events:auto}.popover__arrow{position:absolute;width:10px;height:10px;background-color:var(--fz-popover-bg, #ffffff);border:1px solid var(--fz-popover-border-color, #dbdbdb);transform:rotate(45deg)}:host([no-arrow]) .popover__arrow{display:none}.popover__panel[data-placement=bottom]{top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px)}.popover__panel[data-placement=bottom] .popover__arrow{top:-6px;left:calc(50% - 5px);border-right:none;border-bottom:none}.popover--open .popover__panel[data-placement=bottom]{transform:translateX(-50%) translateY(0)}.popover__panel[data-placement=bottom-start]{top:calc(100% + 10px);left:0;transform:translateY(-4px)}.popover__panel[data-placement=bottom-start] .popover__arrow{top:-6px;left:16px;border-right:none;border-bottom:none}.popover--open .popover__panel[data-placement=bottom-start]{transform:translateY(0)}.popover__panel[data-placement=bottom-end]{top:calc(100% + 10px);right:0;transform:translateY(-4px)}.popover__panel[data-placement=bottom-end] .popover__arrow{top:-6px;right:16px;border-right:none;border-bottom:none}.popover--open .popover__panel[data-placement=bottom-end]{transform:translateY(0)}.popover__panel[data-placement=top]{bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px)}.popover__panel[data-placement=top] .popover__arrow{bottom:-6px;left:calc(50% - 5px);border-left:none;border-top:none}.popover--open .popover__panel[data-placement=top]{transform:translateX(-50%) translateY(0)}.popover__panel[data-placement=top-start]{bottom:calc(100% + 10px);left:0;transform:translateY(4px)}.popover__panel[data-placement=top-start] .popover__arrow{bottom:-6px;left:16px;border-left:none;border-top:none}.popover--open .popover__panel[data-placement=top-start]{transform:translateY(0)}.popover__panel[data-placement=top-end]{bottom:calc(100% + 10px);right:0;transform:translateY(4px)}.popover__panel[data-placement=top-end] .popover__arrow{bottom:-6px;right:16px;border-left:none;border-top:none}.popover--open .popover__panel[data-placement=top-end]{transform:translateY(0)}.popover__panel[data-placement=left]{right:calc(100% + 10px);top:50%;transform:translateY(-50%) translateX(4px)}.popover__panel[data-placement=left] .popover__arrow{right:-6px;top:calc(50% - 5px);border-left:none;border-bottom:none}.popover--open .popover__panel[data-placement=left]{transform:translateY(-50%) translateX(0)}.popover__panel[data-placement=right]{left:calc(100% + 10px);top:50%;transform:translateY(-50%) translateX(-4px)}.popover__panel[data-placement=right] .popover__arrow{left:-6px;top:calc(50% - 5px);border-right:none;border-top:none}.popover--open .popover__panel[data-placement=right]{transform:translateY(-50%) translateX(0)}.popover__header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .9rem;background-color:var(--fz-popover-header-bg, transparent);border-bottom:1px solid var(--fz-popover-divider-color, #e5e7eb)}.popover__header--hidden{display:none}.popover__title{font-weight:700;font-size:.95rem;color:var(--fz-popover-title-color, #1a1a1a);line-height:1.3;min-width:0}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit}.popover__close{display:none;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,0);border:none;padding:.2em;border-radius:3px;cursor:pointer;color:var(--fz-popover-close-color, #6d6d6d);line-height:1;transition:background-color .15s ease,color .15s ease}.popover__close:hover{background-color:rgba(0,0,0,.06);color:var(--fz-popover-title-color, #1a1a1a)}.popover__close:focus-visible{outline:2px solid var(--fz-popover-focus-color, #21add3);outline-offset:1px}:host([closable]) .popover__close{display:inline-flex}.popover__body{padding:.85rem .9rem}.popover__body ::slotted(*:first-child){margin-top:0}.popover__body ::slotted(*:last-child){margin-bottom:0}.popover__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.65rem .9rem;background-color:var(--fz-popover-footer-bg, #f8fafc);border-top:1px solid var(--fz-popover-divider-color, #e5e7eb)}.popover__footer--empty{display:none}@media(prefers-reduced-motion: reduce){.popover__panel,.popover__close{transition:none}}@media(forced-colors: active){.popover__panel{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;position:relative;vertical-align:middle;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.popover{position:relative;display:inline-flex;align-items:center}.popover__trigger{display:inline-flex;align-items:center}.popover__panel{width:var(--fz-popover-width, 300px);max-inline-size:calc(100dvw - 2rem);background-color:var(--fz-popover-bg, var(--fz-surface-elevated, #ffffff));color:var(--fz-popover-body-color, var(--fz-text, #242424));border:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));border-block-start:var(--fz-popover-accent-bar, 1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb)));border-radius:var(--fz-popover-border-radius, 3px);box-shadow:var(--fz-popover-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.2));padding:0;font-size:var(--fz-popover-font-size, 0.9rem);line-height:1.45;overflow:visible;opacity:0;transition-property:opacity,transform,display,overlay;transition-duration:.16s;transition-timing-function:ease-out;transition-behavior:allow-discrete}.popover__panel:not([popover]){position:absolute;z-index:var(--fz-popover-z-index, 1050);visibility:hidden;pointer-events:none}.popover--open .popover__panel:not([popover]){opacity:1;visibility:visible;pointer-events:auto}.popover__panel[popover]{display:none;margin:0;color:var(--fz-popover-body-color, var(--fz-text, #242424));background-color:var(--fz-popover-bg, var(--fz-surface-elevated, #ffffff))}.popover__panel[popover]:popover-open{display:block;opacity:1}@starting-style{.popover__panel[popover]:popover-open{opacity:0}}.popover__content{position:relative}.popover__arrow{position:absolute;inline-size:10px;block-size:10px;background-color:var(--fz-popover-bg, var(--fz-surface-elevated, #ffffff));border:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));transform:rotate(45deg)}:host([no-arrow]) .popover__arrow{display:none}.popover__panel[popover] .popover__arrow{display:none}@supports(position-area: block-end) and (anchor-name: --a){.popover__trigger{anchor-name:--fz-popover-anchor}.popover__panel[popover]{position-anchor:--fz-popover-anchor;inset:auto;margin:0;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline}.popover__panel[popover][data-placement=bottom]{position-area:block-end center;margin-block-start:10px}.popover__panel[popover][data-placement=bottom-start]{position-area:block-end span-inline-end;margin-block-start:10px}.popover__panel[popover][data-placement=bottom-end]{position-area:block-end span-inline-start;margin-block-start:10px}.popover__panel[popover][data-placement=top]{position-area:block-start center;margin-block-end:10px}.popover__panel[popover][data-placement=top-start]{position-area:block-start span-inline-end;margin-block-end:10px}.popover__panel[popover][data-placement=top-end]{position-area:block-start span-inline-start;margin-block-end:10px}.popover__panel[popover][data-placement=left]{position-area:inline-start center;margin-inline-end:10px}.popover__panel[popover][data-placement=right]{position-area:inline-end center;margin-inline-start:10px}}@supports(container-type: anchored){.popover__panel[popover]{container-type:anchored}.popover__panel[popover] .popover__arrow{display:block}.popover__panel[popover][data-placement^=bottom] .popover__arrow{inset-block-start:-6px;inset-inline-start:calc(50% - 5px);border-inline-end:none;border-block-end:none}.popover__panel[popover][data-placement=bottom-start] .popover__arrow{inset-inline-start:16px}.popover__panel[popover][data-placement=bottom-end] .popover__arrow{inset-inline-start:auto;inset-inline-end:16px}.popover__panel[popover][data-placement^=top] .popover__arrow{inset-block-end:-6px;inset-inline-start:calc(50% - 5px);border-inline-start:none;border-block-start:none}.popover__panel[popover][data-placement=top-start] .popover__arrow{inset-inline-start:16px}.popover__panel[popover][data-placement=top-end] .popover__arrow{inset-inline-start:auto;inset-inline-end:16px}.popover__panel[popover][data-placement=left] .popover__arrow{inset-inline-end:-6px;inset-block-start:calc(50% - 5px);border-inline-start:none;border-block-end:none}.popover__panel[popover][data-placement=right] .popover__arrow{inset-inline-start:-6px;inset-block-start:calc(50% - 5px);border-inline-end:none;border-block-start:none}@container anchored(fallback: flip-block){.popover__panel[popover][data-placement^=bottom] .popover__arrow{inset-block-start:auto;inset-block-end:-6px;border-inline-end:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));border-block-end:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));border-inline-start:none;border-block-start:none}.popover__panel[popover][data-placement^=top] .popover__arrow{inset-block-end:auto;inset-block-start:-6px;border-inline-start:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));border-block-start:1px solid var(--fz-popover-border-color, var(--fz-border-subtle, #dbdbdb));border-inline-end:none;border-block-end:none}}}.popover__panel:not([popover])[data-placement=bottom]{inset-block-start:calc(100% + 10px);inset-inline-start:50%;transform:translateX(-50%) translateY(-4px)}.popover__panel:not([popover])[data-placement=bottom] .popover__arrow{inset-block-start:-6px;inset-inline-start:calc(50% - 5px);border-inline-end:none;border-block-end:none}.popover--open .popover__panel:not([popover])[data-placement=bottom]{transform:translateX(-50%) translateY(0)}.popover__panel:not([popover])[data-placement=bottom-start]{inset-block-start:calc(100% + 10px);inset-inline-start:0;transform:translateY(-4px)}.popover__panel:not([popover])[data-placement=bottom-start] .popover__arrow{inset-block-start:-6px;inset-inline-start:16px;border-inline-end:none;border-block-end:none}.popover--open .popover__panel:not([popover])[data-placement=bottom-start]{transform:translateY(0)}.popover__panel:not([popover])[data-placement=bottom-end]{inset-block-start:calc(100% + 10px);inset-inline-end:0;transform:translateY(-4px)}.popover__panel:not([popover])[data-placement=bottom-end] .popover__arrow{inset-block-start:-6px;inset-inline-end:16px;border-inline-end:none;border-block-end:none}.popover--open .popover__panel:not([popover])[data-placement=bottom-end]{transform:translateY(0)}.popover__panel:not([popover])[data-placement=top]{inset-block-end:calc(100% + 10px);inset-inline-start:50%;transform:translateX(-50%) translateY(4px)}.popover__panel:not([popover])[data-placement=top] .popover__arrow{inset-block-end:-6px;inset-inline-start:calc(50% - 5px);border-inline-start:none;border-block-start:none}.popover--open .popover__panel:not([popover])[data-placement=top]{transform:translateX(-50%) translateY(0)}.popover__panel:not([popover])[data-placement=top-start]{inset-block-end:calc(100% + 10px);inset-inline-start:0;transform:translateY(4px)}.popover__panel:not([popover])[data-placement=top-start] .popover__arrow{inset-block-end:-6px;inset-inline-start:16px;border-inline-start:none;border-block-start:none}.popover--open .popover__panel:not([popover])[data-placement=top-start]{transform:translateY(0)}.popover__panel:not([popover])[data-placement=top-end]{inset-block-end:calc(100% + 10px);inset-inline-end:0;transform:translateY(4px)}.popover__panel:not([popover])[data-placement=top-end] .popover__arrow{inset-block-end:-6px;inset-inline-end:16px;border-inline-start:none;border-block-start:none}.popover--open .popover__panel:not([popover])[data-placement=top-end]{transform:translateY(0)}.popover__panel:not([popover])[data-placement=left]{inset-inline-end:calc(100% + 10px);inset-block-start:50%;transform:translateY(-50%) translateX(4px)}.popover__panel:not([popover])[data-placement=left] .popover__arrow{inset-inline-end:-6px;inset-block-start:calc(50% - 5px);border-inline-start:none;border-block-end:none}.popover--open .popover__panel:not([popover])[data-placement=left]{transform:translateY(-50%) translateX(0)}.popover__panel:not([popover])[data-placement=right]{inset-inline-start:calc(100% + 10px);inset-block-start:50%;transform:translateY(-50%) translateX(-4px)}.popover__panel:not([popover])[data-placement=right] .popover__arrow{inset-inline-start:-6px;inset-block-start:calc(50% - 5px);border-inline-end:none;border-block-start:none}.popover--open .popover__panel:not([popover])[data-placement=right]{transform:translateY(-50%) translateX(0)}.popover__header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .9rem;background-color:var(--fz-popover-header-bg, transparent);border-block-end:1px solid var(--fz-popover-divider-color, var(--fz-divider, #e5e7eb))}.popover__header--hidden{display:none}.popover__title{font-weight:700;font-size:.95rem;color:var(--fz-popover-title-color, var(--fz-text, #242424));line-height:1.3;min-inline-size:0}::slotted([slot=title]){margin:0;font-size:inherit;font-weight:inherit;color:inherit}.popover__close{display:none;align-items:center;justify-content:center;flex-shrink:0;min-inline-size:24px;min-block-size:24px;background:rgba(0,0,0,0);border:none;padding:.2em;border-radius:3px;cursor:pointer;color:var(--fz-popover-close-color, var(--fz-text-muted, #595959));line-height:1;transition:background-color .15s ease,color .15s ease}.popover__close:hover{background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.06));color:var(--fz-popover-title-color, var(--fz-text, #242424))}.popover__close:focus-visible{outline:2px solid var(--fz-popover-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:1px}:host([closable]) .popover__close{display:inline-flex}.popover__body{padding:.85rem .9rem}.popover__body ::slotted(*:first-child){margin-block-start:0}.popover__body ::slotted(*:last-child){margin-block-end:0}.popover__footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.65rem .9rem;background-color:var(--fz-popover-footer-bg, var(--fz-surface-subtle, #f8fafc));border-block-start:1px solid var(--fz-popover-divider-color, var(--fz-divider, #e5e7eb))}.popover__footer--empty{display:none}@media(prefers-reduced-motion: reduce){.popover__panel,.popover__close{transition:none}}@media(forced-colors: active){.popover__panel{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -304,7 +319,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;width:100%;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}@keyframes fz-progress-indeterminate{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}@keyframes fz-progress-stripes{from{background-position:1rem 0}to{background-position:0 0}}.progress{display:block;width:100%}.progress__header{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.35rem;font-size:var(--fz-progress-label-size, 0.875rem);color:var(--fz-progress-label-color, #242424);line-height:1.3}.progress__header--empty{display:none}.progress__label{font-weight:500;min-width:0}.progress__value{font-variant-numeric:tabular-nums;font-weight:600;color:var(--fz-progress-value-color, #494949);white-space:nowrap;margin-left:auto}.progress__value--empty{display:none}.progress__track{position:relative;width:100%;height:var(--fz-progress-height, 10px);background-color:var(--fz-progress-track-bg, #e5e7eb);border-radius:var(--fz-progress-border-radius, 999px);overflow:hidden;box-shadow:var(--fz-progress-box-shadow, none)}.progress__buffer{position:absolute;inset:0 auto 0 0;width:0%;background-color:var(--fz-progress-buffer-bg, rgba(33, 173, 211, 0.28));border-radius:inherit;transition:width .25s ease,background-color .25s ease}.progress__bar{position:relative;height:100%;width:0%;background-color:var(--fz-progress-bar-bg, #21add3);color:var(--fz-progress-bar-text, #ffffff);border-radius:inherit;display:flex;align-items:center;justify-content:center;font-size:var(--fz-progress-inside-font-size, 0.72rem);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;overflow:hidden;transition:width .25s ease,background-color .25s ease,color .25s ease}.progress__inside-value{padding:0 .45em}.progress__inside-value--empty{display:none}.progress--indeterminate .progress__bar{width:35% !important;transition:none;animation:fz-progress-indeterminate 1.4s ease-in-out infinite}:host(:is([striped],.striped,.fz-progress--striped)) .progress__bar{background-image:linear-gradient(45deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) 75%, transparent 75%, transparent);background-size:1rem 1rem}:host(:is([animated],.animated,.fz-progress--animated)) .progress__bar{animation:fz-progress-stripes .9s linear infinite}:host(:is([animated],.animated,.fz-progress--animated)) .progress--indeterminate .progress__bar{animation:fz-progress-indeterminate 1.4s ease-in-out infinite,fz-progress-stripes .9s linear infinite}@media(prefers-reduced-motion: reduce){.progress__bar,.progress__buffer{transition:none}:host(:is([animated],.animated,.fz-progress--animated)) .progress__bar{animation:none}.progress--indeterminate .progress__bar{animation-duration:2.8s}}@media(forced-colors: active){.progress__track{border:1px solid CanvasText}.progress__bar{background-color:Highlight}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;inline-size:100%;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-progress-indeterminate{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}@keyframes fz-progress-stripes{from{background-position:1rem 0}to{background-position:0 0}}.progress{display:block;inline-size:100%}.progress__header{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-block-end:.35rem;font-size:var(--fz-progress-label-size, 0.875rem);color:var(--fz-progress-label-color, var(--fz-text, #242424));line-height:1.3}.progress__header--empty{display:none}.progress__label{font-weight:500;min-inline-size:0}.progress__value{font-variant-numeric:tabular-nums;font-weight:600;color:var(--fz-progress-value-color, var(--fz-text-muted, #494949));white-space:nowrap;margin-inline-start:auto}.progress__value--empty{display:none}.progress__track{position:relative;inline-size:100%;block-size:var(--fz-progress-height, 10px);background-color:var(--fz-progress-track-bg, var(--fz-divider, #e5e7eb));border-radius:var(--fz-progress-border-radius, 999px);overflow:hidden;box-shadow:var(--fz-progress-box-shadow, none)}.progress__buffer{position:absolute;inset:0;inline-size:100%;background-color:var(--fz-progress-buffer-bg, rgba(33, 173, 211, 0.28));border-radius:inherit;transform-origin:left center;transform:scaleX(var(--_buffer-scale, 0));transition:transform .25s ease,background-color .25s ease}.progress__bar{position:relative;block-size:100%;inline-size:100%;background-color:var(--fz-progress-bar-bg, #21add3);color:var(--fz-progress-bar-text, #ffffff);border-radius:inherit;display:flex;align-items:center;justify-content:center;font-size:var(--fz-progress-inside-font-size, 0.72rem);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;overflow:hidden;transform-origin:left center;transform:scaleX(var(--_progress-scale, 0));transition:transform .25s ease,background-color .25s ease,color .25s ease}:host(:dir(rtl)) .progress__bar,:host(:dir(rtl)) .progress__buffer{transform-origin:right center}.progress__inside-value{padding-inline:.45em}.progress__inside-value--empty{display:none}.progress--indeterminate .progress__bar{inline-size:35%;transition:none;transform:none;animation:fz-progress-indeterminate 1.4s ease-in-out infinite}:host(:is([striped],.striped,.fz-progress--striped)) .progress__bar{background-image:linear-gradient(45deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) 75%, transparent 75%, transparent);background-size:1rem 1rem}:host(:is([animated],.animated,.fz-progress--animated)) .progress__bar{animation:fz-progress-stripes .9s linear infinite}:host(:is([animated],.animated,.fz-progress--animated)) .progress--indeterminate .progress__bar{animation:fz-progress-indeterminate 1.4s ease-in-out infinite,fz-progress-stripes .9s linear infinite}@media(prefers-reduced-motion: reduce){.progress__bar,.progress__buffer{transition:none}:host(:is([animated],.animated,.fz-progress--animated)) .progress__bar{animation:none}.progress--indeterminate .progress__bar,:host(:is([animated],.animated,.fz-progress--animated)) .progress--indeterminate .progress__bar{animation:fz-progress-indeterminate 3.6s ease-in-out infinite}}@media(forced-colors: active){.progress__track{border:1px solid CanvasText}.progress__bar{background-color:Highlight}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -319,7 +334,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit;width:var(--fz-skeleton-host-width, auto)}:host(:is([circle],[avatar],[button],[variant=circle],[variant=avatar],[variant=button])){display:inline-block;vertical-align:middle}*,*::before,*::after{box-sizing:border-box}@keyframes fz-skeleton-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}@keyframes fz-skeleton-pulse{0%,100%{opacity:1}50%{opacity:.45}}.skeleton{display:block;width:100%}.skeleton--hidden{display:none}.skeleton__bones{display:flex;flex-direction:column;gap:var(--fz-skeleton-gap, 0.55rem);width:100%}.skeleton__bone{display:block;position:relative;overflow:hidden;background-color:var(--fz-skeleton-bg, #e5e7eb);border-radius:var(--fz-skeleton-border-radius, 4px)}.skeleton[data-effect=shimmer] .skeleton__bone{background-image:linear-gradient(90deg, var(--fz-skeleton-bg, #e5e7eb) 25%, var(--fz-skeleton-sheen, #f3f4f6) 50%, var(--fz-skeleton-bg, #e5e7eb) 75%);background-size:200% 100%;animation:fz-skeleton-shimmer var(--fz-skeleton-speed, 1.6s) linear infinite}.skeleton[data-effect=pulse] .skeleton__bone{animation:fz-skeleton-pulse var(--fz-skeleton-speed, 1.5s) ease-in-out infinite}.skeleton[data-variant=text] .skeleton__bone{width:var(--fz-skeleton-width, 100%);height:var(--fz-skeleton-line-height, 0.9rem)}.skeleton[data-variant=text] .skeleton__bone:not(:only-child):last-child{width:var(--fz-skeleton-last-line-width, 65%)}.skeleton[data-variant=rect] .skeleton__bone{width:var(--fz-skeleton-width, 100%);height:var(--fz-skeleton-height, 120px);aspect-ratio:var(--fz-skeleton-aspect-ratio, auto)}.skeleton[data-variant=circle] .skeleton__bone{width:var(--fz-skeleton-width, var(--fz-skeleton-avatar-size, 40px));height:var(--fz-skeleton-height, var(--fz-skeleton-avatar-size, 40px));border-radius:50%}.skeleton[data-variant=button] .skeleton__bone{width:var(--fz-skeleton-width, 96px);height:var(--fz-skeleton-height, var(--fz-skeleton-button-height, 34px));border-radius:var(--fz-skeleton-border-radius, 3px)}.skeleton__content{display:block}.skeleton__content--hidden{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}@media(prefers-reduced-motion: reduce){.skeleton[data-effect=shimmer] .skeleton__bone,.skeleton[data-effect=pulse] .skeleton__bone{animation:none;background-image:none}}@media(forced-colors: active){.skeleton__bone{border:1px solid GrayText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit;inline-size:var(--fz-skeleton-host-width, auto)}:host([hidden]){display:none}:host(:is([circle],[avatar],[button],[variant=circle],[variant=avatar],[variant=button])){display:inline-block;vertical-align:middle}*,*::before,*::after{box-sizing:border-box}@keyframes fz-skeleton-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes fz-skeleton-pulse{0%,100%{opacity:1}50%{opacity:.45}}.skeleton{display:block;inline-size:100%}.skeleton--hidden{display:none}.skeleton__bones{display:flex;flex-direction:column;gap:var(--fz-skeleton-gap, 0.55rem);inline-size:100%}.skeleton__bone{display:block;position:relative;overflow:hidden;background-color:var(--fz-skeleton-bg, color-mix(in oklab, var(--fz-text, #242424) 12%, transparent));border-radius:var(--fz-skeleton-border-radius, 4px)}@media(prefers-reduced-motion: no-preference){.skeleton[data-effect=shimmer] .skeleton__bone::after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg, transparent 0%, var(--fz-skeleton-sheen, color-mix(in oklab, var(--fz-surface, #ffffff) 48%, transparent)) 50%, transparent 100%);animation:fz-skeleton-shimmer var(--fz-skeleton-speed, 1.6s) linear infinite;pointer-events:none}.skeleton[data-effect=pulse] .skeleton__bone{animation:fz-skeleton-pulse var(--fz-skeleton-speed, 1.5s) ease-in-out infinite}}.skeleton[data-variant=text] .skeleton__bone{inline-size:var(--fz-skeleton-width, 100%);block-size:var(--fz-skeleton-line-height, 0.9rem)}.skeleton[data-variant=text] .skeleton__bone:not(:only-child):last-child{inline-size:var(--fz-skeleton-last-line-width, 65%)}.skeleton[data-variant=rect] .skeleton__bone{inline-size:var(--fz-skeleton-width, 100%);block-size:var(--fz-skeleton-height, 120px);aspect-ratio:var(--fz-skeleton-aspect-ratio, auto)}.skeleton[data-variant=circle] .skeleton__bone{inline-size:var(--fz-skeleton-width, var(--fz-skeleton-avatar-size, 40px));block-size:var(--fz-skeleton-height, var(--fz-skeleton-avatar-size, 40px));border-radius:50%}.skeleton[data-variant=button] .skeleton__bone{inline-size:var(--fz-skeleton-width, 96px);block-size:var(--fz-skeleton-height, var(--fz-skeleton-button-height, 34px));border-radius:var(--fz-skeleton-border-radius, 3px)}.skeleton__content{display:block}.skeleton__content--hidden{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media(forced-colors: active){.skeleton__bone{forced-color-adjust:none;background-color:GrayText;border:1px solid GrayText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -334,7 +349,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;vertical-align:middle;box-sizing:border-box;font-family:inherit;line-height:1}*,*::before,*::after{box-sizing:border-box}@keyframes fz-spinner-rotate{to{transform:rotate(360deg)}}@keyframes fz-spinner-dot{0%,80%,100%{opacity:.3;transform:scale(0.75)}40%{opacity:1;transform:scale(1)}}@keyframes fz-spinner-bar{0%,40%,100%{opacity:.35;transform:scaleY(0.45)}20%{opacity:1;transform:scaleY(1)}}.spinner{display:inline-flex;align-items:center;justify-content:center;gap:var(--fz-spinner-gap, 0.5em);color:var(--fz-spinner-color, #21add3)}:host(:is([stacked],[label-position=bottom])) .spinner{flex-direction:column}.spinner__visual{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.spinner__ring{width:var(--fz-spinner-size, 24px);height:var(--fz-spinner-size, 24px);animation:fz-spinner-rotate var(--fz-spinner-speed, 0.75s) linear infinite}.spinner__track{opacity:.22}.spinner__arc{stroke-dasharray:44 100;stroke-linecap:round}.spinner__dots{display:none;align-items:center;justify-content:center;gap:calc(var(--fz-spinner-size, 24px)*.2);height:var(--fz-spinner-size, 24px)}.spinner__dot{width:calc(var(--fz-spinner-size, 24px)*.28);height:calc(var(--fz-spinner-size, 24px)*.28);border-radius:50%;background-color:currentColor;animation:fz-spinner-dot calc(var(--fz-spinner-speed, 0.75s)*1.6) ease-in-out infinite both}.spinner__dot:nth-child(2){animation-delay:.16s}.spinner__dot:nth-child(3){animation-delay:.32s}.spinner__bars{display:none;align-items:center;justify-content:center;gap:calc(var(--fz-spinner-size, 24px)*.16);height:var(--fz-spinner-size, 24px)}.spinner__bar{width:max(2px,var(--fz-spinner-size, 24px)*.16);height:100%;border-radius:999px;background-color:currentColor;animation:fz-spinner-bar calc(var(--fz-spinner-speed, 0.75s)*1.5) ease-in-out infinite}.spinner__bar:nth-child(2){animation-delay:.12s}.spinner__bar:nth-child(3){animation-delay:.24s}.spinner[data-variant=dots] .spinner__ring{display:none}.spinner[data-variant=dots] .spinner__dots{display:inline-flex}.spinner[data-variant=bars] .spinner__ring{display:none}.spinner[data-variant=bars] .spinner__bars{display:inline-flex}.spinner__label{font-size:var(--fz-spinner-label-size, 0.9em);color:var(--fz-spinner-label-color, #494949);line-height:1.3}.spinner__label--empty{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}@media(prefers-reduced-motion: reduce){.spinner__ring{animation-duration:2s}.spinner__dot,.spinner__bar{animation-duration:2.4s}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;vertical-align:middle;box-sizing:border-box;font-family:inherit;line-height:1}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-spinner-rotate{to{transform:rotate(360deg)}}@keyframes fz-spinner-dot{0%,80%,100%{opacity:.3;transform:scale(0.75)}40%{opacity:1;transform:scale(1)}}@keyframes fz-spinner-bar{0%,40%,100%{opacity:.35;transform:scaleY(0.45)}20%{opacity:1;transform:scaleY(1)}}.spinner{display:inline-flex;align-items:center;justify-content:center;gap:var(--fz-spinner-gap, 0.5em);color:var(--fz-spinner-color, #21add3)}:host(:is([stacked],[label-position=bottom])) .spinner{flex-direction:column}.spinner__visual{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.spinner__ring{width:var(--fz-spinner-size, 24px);height:var(--fz-spinner-size, 24px);animation:fz-spinner-rotate var(--fz-spinner-speed, 0.75s) linear infinite}.spinner__track{opacity:.22}.spinner__arc{stroke-dasharray:44 100;stroke-linecap:round}.spinner__dots{display:none;align-items:center;justify-content:center;gap:calc(var(--fz-spinner-size, 24px)*.2);height:var(--fz-spinner-size, 24px)}.spinner__dot{width:calc(var(--fz-spinner-size, 24px)*.28);height:calc(var(--fz-spinner-size, 24px)*.28);border-radius:50%;background-color:currentColor;animation:fz-spinner-dot calc(var(--fz-spinner-speed, 0.75s)*1.6) ease-in-out infinite both}.spinner__dot:nth-child(2){animation-delay:.16s}.spinner__dot:nth-child(3){animation-delay:.32s}.spinner__bars{display:none;align-items:center;justify-content:center;gap:calc(var(--fz-spinner-size, 24px)*.16);height:var(--fz-spinner-size, 24px)}.spinner__bar{width:max(2px,var(--fz-spinner-size, 24px)*.16);height:100%;border-radius:999px;background-color:currentColor;animation:fz-spinner-bar calc(var(--fz-spinner-speed, 0.75s)*1.5) ease-in-out infinite}.spinner__bar:nth-child(2){animation-delay:.12s}.spinner__bar:nth-child(3){animation-delay:.24s}.spinner[data-variant=dots] .spinner__ring{display:none}.spinner[data-variant=dots] .spinner__dots{display:inline-flex}.spinner[data-variant=bars] .spinner__ring{display:none}.spinner[data-variant=bars] .spinner__bars{display:inline-flex}.spinner__label{font-size:var(--fz-spinner-label-size, 0.9em);color:var(--fz-spinner-label-color, var(--fz-text-muted, #494949));line-height:1.3}.spinner__label--empty{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media(prefers-reduced-motion: reduce){.spinner__ring{animation-duration:2s}.spinner__dot,.spinner__bar{animation-duration:2.4s}}@media(forced-colors: active){.spinner{color:CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -349,7 +364,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;vertical-align:middle;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}@keyframes fz-switch-spin{to{transform:rotate(360deg)}}.switch{display:inline-flex;align-items:center;gap:var(--fz-switch-gap, 0.6em);cursor:pointer;user-select:none;font-size:var(--fz-switch-font-size, 14px);color:var(--fz-switch-label-color, #242424);line-height:1.4}:host(:is([label-left],[label-position=left])) .switch{flex-direction:row-reverse}:host([disabled]) .switch{cursor:not-allowed;opacity:.55}:host([readonly]) .switch{cursor:default}.switch__control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;margin:0;padding:0 calc(var(--fz-switch-inset, 2px) + 4px);width:var(--fz-switch-width, 42px);height:var(--fz-switch-height, 24px);border:1px solid var(--fz-switch-off-border, #cbd5e1);border-radius:var(--fz-switch-radius, 999px);background-color:var(--fz-switch-off-bg, #cbd5e1);box-shadow:var(--fz-switch-box-shadow, none);cursor:inherit;flex-shrink:0;font-family:inherit;color:var(--fz-switch-off-text, #475569);transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}.switch__control:focus-visible{outline:2px solid var(--fz-switch-focus-color, #21add3);outline-offset:2px}.switch__control[aria-checked=true]{background-color:var(--fz-switch-on-bg, #21add3);border-color:var(--fz-switch-on-bg, #21add3);color:var(--fz-switch-on-text, #ffffff)}.switch__control[aria-checked=true] .switch__thumb{transform:translateX(calc(var(--fz-switch-width, 42px) - var(--fz-switch-height, 24px)))}.switch__control[aria-checked=true] .switch__track-on{opacity:1}.switch__control[aria-checked=true] .switch__track-off{opacity:0}.switch__track-on,.switch__track-off{font-size:.65em;font-weight:700;letter-spacing:.03em;line-height:1;text-transform:uppercase;pointer-events:none;transition:opacity .15s ease}.switch__track-on{opacity:0}.switch__track-off{opacity:1;margin-left:auto}.switch__thumb{position:absolute;top:var(--fz-switch-inset, 2px);left:var(--fz-switch-inset, 2px);width:calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px)*2 - 2px);height:calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px)*2 - 2px);border-radius:var(--fz-switch-thumb-radius, 999px);background-color:var(--fz-switch-thumb-bg, #ffffff);box-shadow:var(--fz-switch-thumb-shadow, 0 1px 3px rgba(0, 0, 0, 0.25));display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease;pointer-events:none}.switch__spinner{display:none;width:65%;height:65%;border-radius:50%;border:2px solid rgba(0,0,0,.15);border-top-color:var(--fz-switch-on-bg, #21add3);animation:fz-switch-spin .7s linear infinite}:host([loading]) .switch{cursor:wait}:host([loading]) .switch__spinner{display:block}.switch__label{display:inline-flex;align-items:center}.switch__label--empty{display:none}@media(prefers-reduced-motion: reduce){.switch__control,.switch__thumb,.switch__track-on,.switch__track-off{transition:none}.switch__spinner{animation-duration:1.5s}}@media(forced-colors: active){.switch__control{border:1px solid ButtonText}.switch__control[aria-checked=true]{background-color:Highlight;border-color:Highlight}.switch__thumb{background-color:ButtonFace;border:1px solid ButtonText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;vertical-align:middle;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}@keyframes fz-switch-spin{to{transform:rotate(360deg)}}.switch{display:inline-flex;align-items:center;gap:var(--fz-switch-gap, 0.6em);cursor:pointer;user-select:none;font-size:var(--fz-switch-font-size, 0.875rem);color:var(--fz-switch-label-color, var(--fz-text, #242424));line-height:1.4}:host(:is([label-left],[label-position=left])) .switch{flex-direction:row-reverse}:host(:is([disabled],:state(disabled))) .switch,.switch--disabled{cursor:not-allowed;opacity:.55}:host([readonly]) .switch{cursor:default}.switch__control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;margin:0;padding-block:0;padding-inline:calc(var(--fz-switch-inset, 2px) + 4px);inline-size:var(--fz-switch-width, 42px);block-size:var(--fz-switch-height, 24px);border:1px solid var(--fz-switch-off-border, #94a3b8);border-radius:var(--fz-switch-radius, 999px);background-color:var(--fz-switch-off-bg, #cbd5e1);box-shadow:var(--fz-switch-box-shadow, none);cursor:inherit;flex-shrink:0;font-family:inherit;color:var(--fz-switch-off-text, #334155);transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}.switch__control:focus-visible{outline:2px solid var(--fz-switch-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:2px}.switch__control[aria-checked=true]{background-color:var(--fz-switch-on-bg, #21add3);border-color:var(--fz-switch-on-bg, #21add3);color:var(--fz-switch-on-text, #ffffff)}.switch__control[aria-checked=true] .switch__thumb{transform:translateX(calc(var(--fz-switch-width, 42px) - var(--fz-switch-height, 24px)))}.switch__control[aria-checked=true] .switch__track-on{opacity:1}.switch__control[aria-checked=true] .switch__track-off{opacity:0}.switch__control:dir(rtl)[aria-checked=true] .switch__thumb{transform:translateX(calc((var(--fz-switch-width, 42px) - var(--fz-switch-height, 24px)) * -1))}.switch__track-on,.switch__track-off{font-size:.65em;font-weight:700;letter-spacing:.03em;line-height:1;text-transform:uppercase;pointer-events:none;transition:opacity .15s ease}.switch__track-on{opacity:0}.switch__track-off{opacity:1;margin-inline-start:auto}.switch__thumb{position:absolute;inset-block-start:var(--fz-switch-inset, 2px);inset-inline-start:var(--fz-switch-inset, 2px);inline-size:calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px)*2 - 2px);block-size:calc(var(--fz-switch-height, 24px) - var(--fz-switch-inset, 2px)*2 - 2px);border-radius:var(--fz-switch-thumb-radius, 999px);background-color:var(--fz-switch-thumb-bg, #ffffff);box-shadow:var(--fz-switch-thumb-shadow, 0 1px 3px rgba(0, 0, 0, 0.25));display:inline-flex;align-items:center;justify-content:center;transition:transform .18s ease;pointer-events:none}.switch__spinner{display:none;inline-size:65%;block-size:65%;border-radius:50%;border:2px solid rgba(0,0,0,.15);border-block-start-color:var(--fz-switch-on-bg, #21add3);animation:fz-switch-spin .7s linear infinite}:host([loading]) .switch{cursor:wait}:host([loading]) .switch__spinner{display:block}.switch__label{display:inline-flex;align-items:center}.switch__label--empty{display:none}@media(prefers-reduced-motion: reduce){.switch__control,.switch__thumb,.switch__track-on,.switch__track-off{transition:none}.switch__spinner{animation-duration:1.5s}}@media(forced-colors: active){.switch__control{border:1px solid ButtonText}.switch__control[aria-checked=true]{background-color:Highlight;border-color:Highlight}.switch__thumb{background-color:ButtonFace;border:1px solid ButtonText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -364,7 +379,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}:host(:focus-visible){outline:2px solid var(--fz-tabs-focus-color, #21add3);outline-offset:2px;border-radius:3px}@keyframes fz-tab-panel-in{from{opacity:0}to{opacity:1}}:host([active]:not([hidden])){animation:fz-tab-panel-in .15s ease-out}@media(prefers-reduced-motion: reduce){:host([active]:not([hidden])){animation:none}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit;padding:0;margin:0;border:0}:host([hidden]:not([hidden=until-found])){display:none}:host(:focus-visible){outline:2px solid var(--fz-tabs-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:2px;border-radius:3px}@keyframes fz-tab-panel-in{from{opacity:0}to{opacity:1}}:host([active]:not([hidden])){animation:fz-tab-panel-in .15s ease-out}@media(prefers-reduced-motion: reduce){:host([active]:not([hidden])){animation:none}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -379,7 +394,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;cursor:pointer;user-select:none;position:relative;z-index:1;font-family:inherit;font-size:var(--fz-tabs-font-size, 14px);font-weight:var(--fz-tabs-font-weight, 500);line-height:var(--fz-tabs-line-height, 1.4);color:var(--fz-tabs-tab-color, #6d6d6d);background:rgba(0,0,0,0);padding:var(--fz-tabs-tab-padding, 0.6em 1em);border:1px solid rgba(0,0,0,0);border-radius:var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px) 0 0;white-space:nowrap;transition:color .15s ease,background-color .15s ease,border-color .15s ease}:host:focus-visible{outline:2px solid var(--fz-tabs-focus-color, #21add3);outline-offset:-2px;z-index:2}:host:hover:not([disabled]):not([aria-disabled=true]){color:var(--fz-tabs-tab-hover-color, #242424);background-color:var(--fz-tabs-tab-hover-bg, rgba(33, 173, 211, 0.08))}:host(:is([disabled],[aria-disabled=true])){color:var(--fz-tabs-tab-disabled-color, #b6b6b6);cursor:not-allowed;pointer-events:none;opacity:.65}:host([data-stretch]){flex:1 1 0}*,*::before,*::after{box-sizing:border-box}.tab{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-width:0}.tab__icon,.tab__badge{display:inline-flex;align-items:center;justify-content:center;line-height:1}.tab__icon--empty,.tab__badge--empty{display:none}.tab__label{display:inline-flex;align-items:center;min-width:0}::slotted([slot=icon]){display:inline-flex;align-items:center;font-size:1.15em;line-height:1}::slotted([slot=badge]){display:inline-flex;align-items:center;font-size:.78em;font-weight:600;padding:.1em .45em;border-radius:999px;background-color:var(--fz-tabs-badge-bg, rgba(0, 0, 0, 0.08));color:inherit;line-height:1.3}.tab__close{display:none;align-items:center;justify-content:center;padding:.15em;margin-inline-start:.15em;border:none;background:rgba(0,0,0,0);color:inherit;opacity:.65;border-radius:3px;cursor:pointer;line-height:1;transition:opacity .15s ease,background-color .15s ease}.tab__close:hover{opacity:1;background-color:rgba(0,0,0,.08)}.tab__close svg{display:block}:host([closable]:not([disabled]):not([aria-disabled=true])) .tab__close{display:inline-flex}:host(:is([active],[aria-selected=true])){background-color:var(--fz-tabs-panel-bg, #ffffff);color:var(--fz-tabs-active-color, #167a96);font-weight:var(--fz-tabs-active-weight, 600);border-color:var(--fz-tabs-border-color, #dbdbdb);border-bottom-color:var(--fz-tabs-panel-bg, #ffffff)}:host(:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-panel-bg, #ffffff);color:var(--fz-tabs-active-color, #167a96)}:host([data-orientation=vertical]){justify-content:flex-start;border:1px solid rgba(0,0,0,0);border-radius:var(--fz-tabs-border-radius, 3px) 0 0 var(--fz-tabs-border-radius, 3px)}:host([data-orientation=vertical]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-panel-bg, #ffffff);color:var(--fz-tabs-active-color, #167a96);font-weight:var(--fz-tabs-active-weight, 600);border-color:var(--fz-tabs-border-color, #dbdbdb);border-right-color:var(--fz-tabs-panel-bg, #ffffff)}:host([data-orientation=vertical]:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-panel-bg, #ffffff);color:var(--fz-tabs-active-color, #167a96)}:host([data-variant=pills]){border:none;border-radius:var(--fz-tabs-pill-radius, 999px)}:host([data-variant=pills]:hover:not([disabled]):not([aria-disabled=true]):not([active]):not([aria-selected=true])){color:var(--fz-tabs-tab-hover-color, #242424);background-color:var(--fz-tabs-pill-hover-bg, rgba(33, 173, 211, 0.14))}:host([data-variant=pills]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff);font-weight:var(--fz-tabs-active-weight, 600)}:host([data-variant=pills]:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff);filter:brightness(0.94)}:host([data-variant=pills][data-orientation=vertical]){justify-content:flex-start;border-radius:var(--fz-tabs-border-radius, 3px)}@container (max-width: 520px){:host([data-orientation=vertical]){justify-content:center;border:1px solid rgba(0,0,0,0);border-radius:var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px) 0 0}:host([data-orientation=vertical]:is([active],[aria-selected=true])){border-color:var(--fz-tabs-border-color, #dbdbdb);border-bottom-color:var(--fz-tabs-panel-bg, #ffffff);background-color:var(--fz-tabs-panel-bg, #ffffff)}:host([data-variant=pills][data-orientation=vertical]){border:none;border-radius:var(--fz-tabs-pill-radius, 999px)}:host([data-variant=pills][data-orientation=vertical]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff)}}@media(prefers-reduced-motion: reduce){:host,.tab__close{transition:none}}@media(forced-colors: active){:host(:is([active],[aria-selected=true])){outline:2px solid Highlight;outline-offset:-2px;border-color:Highlight}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;cursor:pointer;user-select:none;position:relative;z-index:1;font-family:inherit;font-size:var(--fz-tabs-font-size, 0.875rem);font-weight:var(--fz-tabs-font-weight, 500);line-height:var(--fz-tabs-line-height, 1.4);color:var(--fz-tabs-tab-color, var(--fz-text-muted, #595959));background:rgba(0,0,0,0);padding:var(--fz-tabs-tab-padding, 0.6em 1em);border:1px solid rgba(0,0,0,0);border-start-start-radius:var(--fz-tabs-border-radius, 3px);border-start-end-radius:var(--fz-tabs-border-radius, 3px);white-space:nowrap;transition:color .15s ease,background-color .15s ease,border-color .15s ease}:host:focus-visible{outline:2px solid var(--fz-tabs-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:-2px;z-index:2}:host:hover:not([disabled]):not([aria-disabled=true]){color:var(--fz-tabs-tab-hover-color, var(--fz-text, #242424));background-color:var(--fz-tabs-tab-hover-bg, color-mix(in oklab, var(--fz-accent, #198fb0) 8%, transparent))}:host([hidden]){display:none}:host(:is([disabled],[aria-disabled=true])){color:var(--fz-tabs-tab-disabled-color, var(--fz-text-muted, #929292));cursor:not-allowed;pointer-events:none;opacity:.55}:host([data-stretch]){flex:1 1 0}*,*::before,*::after{box-sizing:border-box}.tab{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-inline-size:0}.tab__icon,.tab__badge{display:inline-flex;align-items:center;justify-content:center;line-height:1}.tab__icon--empty,.tab__badge--empty{display:none}.tab__label{display:inline-flex;align-items:center;min-inline-size:0}::slotted([slot=icon]){display:inline-flex;align-items:center;font-size:1.15em;line-height:1}::slotted([slot=badge]){display:inline-flex;align-items:center;font-size:.78em;font-weight:600;padding:.1em .45em;border-radius:999px;background-color:var(--fz-tabs-badge-bg, var(--fz-surface-hover, rgba(0, 0, 0, 0.08)));color:inherit;line-height:1.3}.tab__close{display:none;align-items:center;justify-content:center;padding:.15em;margin-inline-start:.15em;border:none;background:rgba(0,0,0,0);color:inherit;opacity:.7;border-radius:3px;cursor:pointer;line-height:1;transition:opacity .15s ease,background-color .15s ease}.tab__close:hover{opacity:1;background-color:var(--fz-surface-hover, rgba(0, 0, 0, 0.08))}.tab__close:focus-visible{opacity:1;outline:2px solid var(--fz-tabs-focus-color, var(--fz-focus-ring, #0d6e8a));outline-offset:1px}.tab__close svg{display:block}:host([closable]:not([disabled]):not([aria-disabled=true])) .tab__close{display:inline-flex}:host(:is([active],[aria-selected=true])){background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));color:var(--fz-tabs-active-color, light-dark(#167a96, #7dd3fc));font-weight:var(--fz-tabs-active-weight, 600);border-color:var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-block-end-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff))}:host(:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));color:var(--fz-tabs-active-color, light-dark(#167a96, #7dd3fc))}:host([data-orientation=vertical]){justify-content:flex-start;border:1px solid rgba(0,0,0,0);border-radius:0;border-start-start-radius:var(--fz-tabs-border-radius, 3px);border-end-start-radius:var(--fz-tabs-border-radius, 3px)}:host([data-orientation=vertical]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));color:var(--fz-tabs-active-color, light-dark(#167a96, #7dd3fc));font-weight:var(--fz-tabs-active-weight, 600);border-color:var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-inline-end-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff))}:host([data-orientation=vertical]:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));color:var(--fz-tabs-active-color, light-dark(#167a96, #7dd3fc))}:host([data-variant=pills]){border:none;border-radius:var(--fz-tabs-pill-radius, 999px)}:host([data-variant=pills]:hover:not([disabled]):not([aria-disabled=true]):not([active]):not([aria-selected=true])){color:var(--fz-tabs-tab-hover-color, var(--fz-text, #242424));background-color:var(--fz-tabs-pill-hover-bg, color-mix(in oklab, var(--fz-accent, #198fb0) 14%, transparent))}:host([data-variant=pills]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff);font-weight:var(--fz-tabs-active-weight, 600)}:host([data-variant=pills]:is([active],[aria-selected=true]):hover:not([disabled]):not([aria-disabled=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff);filter:brightness(0.94)}:host([data-variant=pills][data-orientation=vertical]){justify-content:flex-start;border-radius:var(--fz-tabs-border-radius, 3px)}@container (inline-size < 32.5rem){:host([data-orientation=vertical]){justify-content:center;border:1px solid rgba(0,0,0,0);border-radius:0;border-start-start-radius:var(--fz-tabs-border-radius, 3px);border-start-end-radius:var(--fz-tabs-border-radius, 3px)}:host([data-orientation=vertical]:is([active],[aria-selected=true])){border-color:var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-block-end-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff))}:host([data-variant=pills][data-orientation=vertical]){border:none;border-radius:var(--fz-tabs-pill-radius, 999px)}:host([data-variant=pills][data-orientation=vertical]:is([active],[aria-selected=true])){background-color:var(--fz-tabs-pill-active-bg, #21add3);color:var(--fz-tabs-pill-active-color, #ffffff)}}@media(prefers-reduced-motion: reduce){:host,.tab__close{transition:none}}@media(forced-colors: active){:host(:is([active],[aria-selected=true])){outline:2px solid Highlight;outline-offset:-2px;border-color:Highlight}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -394,7 +409,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit;container-type:inline-size}*,*::before,*::after{box-sizing:border-box}.tabs{display:flex;flex-direction:column;width:100%}.tabs__list{display:flex;flex-direction:row;align-items:flex-end;gap:var(--fz-tabs-gap, 0.25rem);position:relative;overflow-x:auto;scrollbar-width:thin}.tabs__list::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background-color:var(--fz-tabs-border-color, #dbdbdb);z-index:0;pointer-events:none}.tabs__panels{display:block;flex:1 1 auto;min-width:0;border:1px solid var(--fz-tabs-border-color, #dbdbdb);border-top:none;border-radius:0 0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px);background-color:var(--fz-tabs-panel-bg, #ffffff);box-shadow:var(--fz-tabs-box-shadow, none);padding:var(--fz-tabs-panel-padding, 1.25rem)}.tabs__panels--empty{display:none}:host(:is([centered],[align=center],.centered,.fz-tabs--centered)) .tabs__list{justify-content:center}:host(:is([end],[align=end],.end,.fz-tabs--end)) .tabs__list{justify-content:flex-end}:host(:is([stretch],[justified],[full-width],.stretch,.justified,.fz-tabs--stretch)) .tabs__list{gap:var(--fz-tabs-gap, 0)}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list{align-items:stretch;gap:var(--fz-tabs-gap, 0.35rem)}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;background-color:rgba(0,0,0,0);box-shadow:none;padding:var(--fz-tabs-pills-panel-padding, 1rem 0)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs{flex-direction:row;align-items:stretch;gap:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list{flex-direction:column;align-items:stretch;flex-shrink:0;overflow-x:visible;overflow-y:auto;min-width:var(--fz-tabs-vertical-list-width, 160px)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list::after{left:auto;top:0;right:0;bottom:0;width:1px;height:auto}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__panels{border:1px solid var(--fz-tabs-border-color, #dbdbdb);border-left:none;border-radius:0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px) 0;padding:var(--fz-tabs-panel-padding, 1.25rem)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs{gap:var(--fz-tabs-vertical-gap, 1.25rem)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;background-color:rgba(0,0,0,0);box-shadow:none;padding:var(--fz-tabs-vertical-panel-padding, 0.25rem 0)}@container (max-width: 520px){:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs{flex-direction:column}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list{flex-direction:row;align-items:flex-end;overflow-x:auto;min-width:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list::after{left:0;right:0;top:auto;bottom:0;width:auto;height:1px}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__panels{border-left:1px solid var(--fz-tabs-border-color, #dbdbdb);border-top:none;border-radius:0 0 var(--fz-tabs-border-radius, 3px) var(--fz-tabs-border-radius, 3px)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs{gap:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list{align-items:stretch}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;padding:var(--fz-tabs-pills-panel-padding, 1rem 0)}}@media(forced-colors: active){.tabs__panels{border-color:CanvasText}.tabs__list::after{background-color:CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:block;box-sizing:border-box;font-family:inherit;container-type:inline-size}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.tabs{display:flex;flex-direction:column;inline-size:100%}.tabs__list{display:flex;flex-direction:row;align-items:flex-end;gap:var(--fz-tabs-gap, 0.25rem);position:relative;overflow-x:auto;scrollbar-width:thin}.tabs__list::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:1px;background-color:var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));z-index:0;pointer-events:none}.tabs__panels{display:block;flex:1 1 auto;min-inline-size:0;border:1px solid var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-block-start:none;border-end-start-radius:var(--fz-tabs-border-radius, 3px);border-end-end-radius:var(--fz-tabs-border-radius, 3px);background-color:var(--fz-tabs-panel-bg, var(--fz-surface, #ffffff));box-shadow:var(--fz-tabs-box-shadow, none);padding:var(--fz-tabs-panel-padding, 1.25rem)}.tabs__panels--empty{display:none}:host(:is([centered],[align=center],.centered,.fz-tabs--centered)) .tabs__list{justify-content:center}:host(:is([end],[align=end],.end,.fz-tabs--end)) .tabs__list{justify-content:flex-end}:host(:is([stretch],[justified],[full-width],.stretch,.justified,.fz-tabs--stretch)) .tabs__list{gap:var(--fz-tabs-gap, 0)}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list{align-items:stretch;gap:var(--fz-tabs-gap, 0.35rem)}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;background-color:rgba(0,0,0,0);box-shadow:none;padding:var(--fz-tabs-pills-panel-padding, 1rem 0)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs{flex-direction:row;align-items:stretch;gap:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list{flex-direction:column;align-items:stretch;flex-shrink:0;overflow-x:visible;overflow-y:auto;min-inline-size:var(--fz-tabs-vertical-list-width, 160px)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list::after{inset-inline-start:auto;inset-block:0;inset-inline-end:0;inline-size:1px;block-size:auto}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__panels{border:1px solid var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-inline-start:none;border-radius:0;border-start-end-radius:var(--fz-tabs-border-radius, 3px);border-end-end-radius:var(--fz-tabs-border-radius, 3px);padding:var(--fz-tabs-panel-padding, 1.25rem)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs{gap:var(--fz-tabs-vertical-gap, 1.25rem)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;background-color:rgba(0,0,0,0);box-shadow:none;padding:var(--fz-tabs-vertical-panel-padding, 0.25rem 0)}@supports(position-anchor: --fz-active-tab){:host(:not([pills]):not([variant=pills]):not(.pills):not(.fz-tabs--pills):not([vertical]):not([orientation=vertical]):not(.vertical):not(.fz-tabs--vertical)) ::slotted(fz-tab[aria-selected=true]){anchor-name:--fz-active-tab}:host(:not([pills]):not([variant=pills]):not(.pills):not(.fz-tabs--pills):not([vertical]):not([orientation=vertical]):not(.vertical):not(.fz-tabs--vertical)) .tabs__list::before{content:"";position:absolute;position-anchor:--fz-active-tab;inset-block-start:anchor(self-start);inset-inline-start:anchor(self-start);inset-inline-end:anchor(self-end);block-size:2px;background-color:var(--fz-tabs-focus-color, var(--fz-accent, #198fb0));z-index:3;pointer-events:none}@media(prefers-reduced-motion: no-preference){:host(:not([pills]):not([variant=pills]):not(.pills):not(.fz-tabs--pills):not([vertical]):not([orientation=vertical]):not(.vertical):not(.fz-tabs--vertical)) .tabs__list::before{transition:inset .2s ease}}@media(forced-colors: active){:host(:not([pills]):not([variant=pills]):not(.pills):not(.fz-tabs--pills):not([vertical]):not([orientation=vertical]):not(.vertical):not(.fz-tabs--vertical)) .tabs__list::before{background-color:Highlight}}}@container (inline-size < 32.5rem){:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs{flex-direction:column}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list{flex-direction:row;align-items:flex-end;overflow-x:auto;min-inline-size:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__list::after{inset-inline:0;inset-block-start:auto;inset-block-end:0;inline-size:auto;block-size:1px}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical)) .tabs__panels{border-inline-start:1px solid var(--fz-tabs-border-color, var(--fz-border-subtle, #dbdbdb));border-block-start:none;border-radius:0;border-end-start-radius:var(--fz-tabs-border-radius, 3px);border-end-end-radius:var(--fz-tabs-border-radius, 3px)}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs{gap:0}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list{align-items:stretch}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__list::after{display:none}:host(:is([vertical],[orientation=vertical],.vertical,.fz-tabs--vertical):is([pills],[variant=pills],.pills,.fz-tabs--pills)) .tabs__panels{border:none;border-radius:0;padding:var(--fz-tabs-pills-panel-padding, 1rem 0)}}@media(forced-colors: active){.tabs__panels{border-color:CanvasText}.tabs__list::after{background-color:CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -409,7 +424,7 @@ var ___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___ = __webpack_require__(1601);
 var ___CSS_LOADER_API_IMPORT___ = __webpack_require__(6314);
 var ___CSS_LOADER_EXPORT___ = ___CSS_LOADER_API_IMPORT___(___CSS_LOADER_API_NO_SOURCEMAP_IMPORT___);
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;position:relative;vertical-align:middle;box-sizing:border-box;font-family:inherit}*,*::before,*::after{box-sizing:border-box}.tooltip{position:relative;display:inline-flex;align-items:center}.tooltip__trigger{display:inline-flex;align-items:center}.tooltip__bubble{position:absolute;z-index:var(--fz-tooltip-z-index, 1100);pointer-events:none;opacity:0;visibility:hidden;width:max-content;max-width:var(--fz-tooltip-max-width, 240px);padding:var(--fz-tooltip-padding, 0.4em 0.7em);font-size:var(--fz-tooltip-font-size, 12px);font-weight:var(--fz-tooltip-font-weight, 500);line-height:1.35;text-align:center;background-color:var(--fz-tooltip-bg, #1e293b);color:var(--fz-tooltip-color, #ffffff);border:1px solid var(--fz-tooltip-border-color, transparent);border-radius:var(--fz-tooltip-border-radius, 4px);box-shadow:var(--fz-tooltip-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.2));transition:opacity .14s ease,transform .14s ease,visibility .14s ease}.tooltip__arrow{position:absolute;width:8px;height:8px;background-color:var(--fz-tooltip-bg, #1e293b);border:1px solid var(--fz-tooltip-border-color, transparent);transform:rotate(45deg)}:host([no-arrow]) .tooltip__arrow{display:none}.tooltip__bubble[data-placement=top]{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px)}.tooltip__bubble[data-placement=top] .tooltip__arrow{bottom:-5px;left:calc(50% - 4px);border-top:none;border-left:none}.tooltip--open .tooltip__bubble[data-placement=top]{transform:translateX(-50%) translateY(0)}.tooltip__bubble[data-placement=bottom]{top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-4px)}.tooltip__bubble[data-placement=bottom] .tooltip__arrow{top:-5px;left:calc(50% - 4px);border-bottom:none;border-right:none}.tooltip--open .tooltip__bubble[data-placement=bottom]{transform:translateX(-50%) translateY(0)}.tooltip__bubble[data-placement=left]{right:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(4px)}.tooltip__bubble[data-placement=left] .tooltip__arrow{right:-5px;top:calc(50% - 4px);border-bottom:none;border-left:none}.tooltip--open .tooltip__bubble[data-placement=left]{transform:translateY(-50%) translateX(0)}.tooltip__bubble[data-placement=right]{left:calc(100% + 8px);top:50%;transform:translateY(-50%) translateX(-4px)}.tooltip__bubble[data-placement=right] .tooltip__arrow{left:-5px;top:calc(50% - 4px);border-top:none;border-right:none}.tooltip--open .tooltip__bubble[data-placement=right]{transform:translateY(-50%) translateX(0)}.tooltip--open .tooltip__bubble{opacity:1;visibility:visible}@media(prefers-reduced-motion: reduce){.tooltip__bubble{transition:none}}@media(forced-colors: active){.tooltip__bubble{border:1px solid CanvasText}}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `:host{display:inline-flex;position:relative;vertical-align:middle;box-sizing:border-box;font-family:inherit}:host([hidden]){display:none}*,*::before,*::after{box-sizing:border-box}.tooltip{position:relative;display:inline-flex;align-items:center}.tooltip__trigger{display:inline-flex;align-items:center}.tooltip__bubble{pointer-events:none;opacity:0;inline-size:max-content;max-inline-size:var(--fz-tooltip-max-width, 240px);padding:var(--fz-tooltip-padding, 0.4em 0.7em);font-size:var(--fz-tooltip-font-size, 0.75rem);font-weight:var(--fz-tooltip-font-weight, 500);line-height:1.35;text-align:center;background-color:var(--fz-tooltip-bg, #1e293b);color:var(--fz-tooltip-color, #ffffff);border:1px solid var(--fz-tooltip-border-color, transparent);border-radius:var(--fz-tooltip-border-radius, 4px);box-shadow:var(--fz-tooltip-box-shadow, 3.6px 3.6px 12px rgba(0, 0, 0, 0.2));overflow:visible;transition-property:opacity,transform,display,overlay;transition-duration:.14s;transition-timing-function:ease-out;transition-behavior:allow-discrete}.tooltip__bubble:not([popover]){position:absolute;z-index:var(--fz-tooltip-z-index, 1100);visibility:hidden}.tooltip--open .tooltip__bubble:not([popover]){opacity:1;visibility:visible;pointer-events:auto}.tooltip__bubble[popover]{display:none;margin:0}.tooltip__bubble[popover]:popover-open{display:block;opacity:1;pointer-events:auto}@starting-style{.tooltip__bubble[popover]:popover-open{opacity:0}}.tooltip__arrow{position:absolute;inline-size:8px;block-size:8px;background-color:var(--fz-tooltip-bg, #1e293b);border:1px solid var(--fz-tooltip-border-color, transparent);transform:rotate(45deg)}:host([no-arrow]) .tooltip__arrow{display:none}.tooltip__bubble[popover] .tooltip__arrow{display:none}@supports(position-area: block-end) and (anchor-name: --a){.tooltip__trigger{anchor-name:--fz-tooltip-anchor}.tooltip__bubble[popover]{position-anchor:--fz-tooltip-anchor;inset:auto;margin:0;position-try-fallbacks:flip-block,flip-inline}.tooltip__bubble[popover][data-placement=top]{position-area:block-start center;margin-block-end:8px}.tooltip__bubble[popover][data-placement=bottom]{position-area:block-end center;margin-block-start:8px}.tooltip__bubble[popover][data-placement=left]{position-area:inline-start center;margin-inline-end:8px}.tooltip__bubble[popover][data-placement=right]{position-area:inline-end center;margin-inline-start:8px}}@supports(container-type: anchored){.tooltip__bubble[popover]{container-type:anchored}.tooltip__bubble[popover] .tooltip__arrow{display:block}.tooltip__bubble[popover][data-placement=top] .tooltip__arrow{inset-block-end:-5px;inset-inline-start:calc(50% - 4px);border-block-start:none;border-inline-start:none}.tooltip__bubble[popover][data-placement=bottom] .tooltip__arrow{inset-block-start:-5px;inset-inline-start:calc(50% - 4px);border-block-end:none;border-inline-end:none}.tooltip__bubble[popover][data-placement=left] .tooltip__arrow{inset-inline-end:-5px;inset-block-start:calc(50% - 4px);border-block-end:none;border-inline-start:none}.tooltip__bubble[popover][data-placement=right] .tooltip__arrow{inset-inline-start:-5px;inset-block-start:calc(50% - 4px);border-block-start:none;border-inline-end:none}}.tooltip__bubble:not([popover])[data-placement=top]{inset-block-end:calc(100% + 8px);inset-inline-start:50%;transform:translateX(-50%) translateY(4px)}.tooltip__bubble:not([popover])[data-placement=top] .tooltip__arrow{inset-block-end:-5px;inset-inline-start:calc(50% - 4px);border-block-start:none;border-inline-start:none}.tooltip--open .tooltip__bubble:not([popover])[data-placement=top]{transform:translateX(-50%) translateY(0)}.tooltip__bubble:not([popover])[data-placement=bottom]{inset-block-start:calc(100% + 8px);inset-inline-start:50%;transform:translateX(-50%) translateY(-4px)}.tooltip__bubble:not([popover])[data-placement=bottom] .tooltip__arrow{inset-block-start:-5px;inset-inline-start:calc(50% - 4px);border-block-end:none;border-inline-end:none}.tooltip--open .tooltip__bubble:not([popover])[data-placement=bottom]{transform:translateX(-50%) translateY(0)}.tooltip__bubble:not([popover])[data-placement=left]{inset-inline-end:calc(100% + 8px);inset-block-start:50%;transform:translateY(-50%) translateX(4px)}.tooltip__bubble:not([popover])[data-placement=left] .tooltip__arrow{inset-inline-end:-5px;inset-block-start:calc(50% - 4px);border-block-end:none;border-inline-start:none}.tooltip--open .tooltip__bubble:not([popover])[data-placement=left]{transform:translateY(-50%) translateX(0)}.tooltip__bubble:not([popover])[data-placement=right]{inset-inline-start:calc(100% + 8px);inset-block-start:50%;transform:translateY(-50%) translateX(-4px)}.tooltip__bubble:not([popover])[data-placement=right] .tooltip__arrow{inset-inline-start:-5px;inset-block-start:calc(50% - 4px);border-block-start:none;border-inline-end:none}.tooltip--open .tooltip__bubble:not([popover])[data-placement=right]{transform:translateY(-50%) translateX(0)}@media(prefers-reduced-motion: reduce){.tooltip__bubble{transition:none}}@media(forced-colors: active){.tooltip__bubble{border:1px solid CanvasText}}`, ""]);
 // Exports
 module.exports = ___CSS_LOADER_EXPORT___;
 
@@ -582,6 +597,25 @@ module.exports = function (i) {
 
 
         var result = __webpack_require__(9827);
+
+        if (result && result.__esModule) {
+            result = result.default;
+        }
+
+        if (typeof result === "string") {
+            module.exports = result;
+        } else {
+            module.exports = result.toString();
+        }
+    
+
+/***/ },
+
+/***/ 1845
+(module, __unused_webpack_exports, __webpack_require__) {
+
+
+        var result = __webpack_require__(801);
 
         if (result && result.__esModule) {
             result = result.default;
@@ -1093,6 +1127,7 @@ __webpack_require__.d(__webpack_exports__, {
   BadgeComponent: () => (/* reexport */ BadgeComponent),
   BreadcrumbComponent: () => (/* reexport */ BreadcrumbComponent),
   BreadcrumbItemComponent: () => (/* reexport */ BreadcrumbItemComponent),
+  ButtonGroupComponent: () => (/* reexport */ ButtonGroupComponent),
   CalloutComponent: () => (/* reexport */ CalloutComponent),
   ComboboxComponent: () => (/* reexport */ ComboboxComponent),
   DialogComponent: () => (/* reexport */ DialogComponent),
@@ -1110,29 +1145,334 @@ __webpack_require__.d(__webpack_exports__, {
   TabsComponent: () => (/* reexport */ TabsComponent),
   TooltipComponent: () => (/* reexport */ TooltipComponent),
   dialog: () => (/* reexport */ dialog_dialog),
+  enhanceFormValidation: () => (/* reexport */ enhanceFormValidation),
   initialize: () => (/* binding */ initialize),
-  notify: () => (/* reexport */ notify)
+  notify: () => (/* reexport */ notify),
+  setSafeHTML: () => (/* reexport */ setSafeHTML)
 });
 
 // EXTERNAL MODULE: ./js/components/cards/cards.css
 var cards = __webpack_require__(4732);
+;// ./js/utils/shadow.js
+let _topLayerTransitionSupported = null;
+let _popoverHintSupported = null;
+
+/**
+ * Create and cache a constructable CSSStyleSheet for Shadow DOM adoption.
+ * Returns null in environments that do not support constructable stylesheets.
+ *
+ * @param {string} cssText
+ * @returns {CSSStyleSheet | null}
+ */
+function createStyleSheet(cssText) {
+    if (
+        typeof CSSStyleSheet === 'function' &&
+        'replaceSync' in CSSStyleSheet.prototype &&
+        typeof Document !== 'undefined' &&
+        'adoptedStyleSheets' in Document.prototype
+    ) {
+        try {
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync(cssText);
+            return sheet;
+        } catch {
+            return null;
+        }
+    }
+    return null;
+}
+
+/**
+ * Create a reusable <template> element parsed once at module scope.
+ * Returns a lazy accessor compatible with SSR (where document may be absent).
+ *
+ * @param {string} html
+ * @returns {() => HTMLTemplateElement}
+ */
+function createTemplate(html) {
+    let cached = null;
+    return () => {
+        if (!cached) {
+            cached = document.createElement('template');
+            cached.innerHTML = html;
+        }
+        return cached;
+    };
+}
+
+/**
+ * Attach an open Shadow DOM root, adopt the shared stylesheet (or fall back
+ * to a <style> element), and clone the pre-parsed template content.
+ *
+ * @param {HTMLElement} host
+ * @param {Object} options
+ * @param {HTMLTemplateElement | (() => HTMLTemplateElement)} options.template
+ * @param {CSSStyleSheet | null} [options.sheet]
+ * @param {string} [options.cssText]
+ * @param {boolean} [options.delegatesFocus=false]
+ * @returns {ShadowRoot}
+ */
+function attachComponentShadow(host, { template, sheet = null, cssText = '', delegatesFocus = false }) {
+    const shadow = host.attachShadow({ mode: 'open', delegatesFocus });
+    if (sheet && 'adoptedStyleSheets' in shadow) {
+        shadow.adoptedStyleSheets = [sheet];
+    } else if (cssText) {
+        const styleEl = document.createElement('style');
+        styleEl.textContent = cssText;
+        shadow.appendChild(styleEl);
+    }
+    const tpl = typeof template === 'function' ? template() : template;
+    shadow.appendChild(tpl.content.cloneNode(true));
+    return shadow;
+}
+
+/**
+ * Feature probe for native top-layer exit transitions (`overlay: auto` +
+ * discrete `display` transition). Guards Firefox bug 1882408 where
+ * `allow-discrete` parses cleanly without actually transitioning `display`.
+ *
+ * @returns {boolean}
+ */
+function canTransitionTopLayer() {
+    if (_topLayerTransitionSupported !== null) return _topLayerTransitionSupported;
+    if (typeof document === 'undefined' || typeof CSS === 'undefined' || !CSS.supports?.('overlay', 'auto')) {
+        _topLayerTransitionSupported = false;
+        return false;
+    }
+    const parent = document.body || document.documentElement;
+    if (!parent) return false;
+
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;transition:display 1s allow-discrete !important;display:block;';
+    parent.appendChild(probe);
+    try {
+        // Force style flush
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        _topLayerTransitionSupported = getComputedStyle(probe).display === 'block';
+    } catch {
+        _topLayerTransitionSupported = false;
+    } finally {
+        probe.remove();
+    }
+    return _topLayerTransitionSupported;
+}
+
+/**
+ * Whether the browser supports the native Popover API.
+ *
+ * @returns {boolean}
+ */
+function supportsPopover() {
+    return typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
+}
+
+/**
+ * Whether the browser supports `popover="hint"`.
+ *
+ * @returns {boolean}
+ */
+function supportsPopoverHint() {
+    if (_popoverHintSupported !== null) return _popoverHintSupported;
+    if (!supportsPopover() || typeof document === 'undefined') {
+        _popoverHintSupported = false;
+        return false;
+    }
+    const probe = document.createElement('div');
+    probe.setAttribute('popover', 'hint');
+    _popoverHintSupported = probe.popover === 'hint';
+    return _popoverHintSupported;
+}
+
+/**
+ * Whether the browser supports CSS Anchor Positioning (`position-area` & `anchor-name`).
+ *
+ * @returns {boolean}
+ */
+function supportsAnchorPositioning() {
+    return (
+        typeof CSS !== 'undefined' &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('position-area: block-end') &&
+        CSS.supports('anchor-name: --a')
+    );
+}
+
+/**
+ * Lightweight zero-dependency fallback positioning helper for top-layer
+ * popovers when CSS Anchor Positioning is not supported.
+ * Computes viewport-clamped `position: fixed` coordinates with axis flipping.
+ *
+ * @param {Element} triggerEl
+ * @param {HTMLElement} panelEl
+ * @param {string} [placement='bottom']
+ * @param {number} [offset=8]
+ * @param {Object} [options]
+ * @param {boolean} [options.matchWidth=false]
+ */
+function positionFloatingFallback(triggerEl, panelEl, placement = 'bottom', offset = 8, { matchWidth = false } = {}) {
+    if (!triggerEl || !panelEl || typeof window === 'undefined') return;
+    const margin = 8;
+    const triggerRect = triggerEl.getBoundingClientRect();
+    if (matchWidth) {
+        panelEl.style.minWidth = `${Math.round(triggerRect.width)}px`;
+    }
+
+    const panelRect = panelEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pw = panelRect.width;
+    const ph = panelRect.height;
+
+    const isRtl = getComputedStyle(triggerEl).direction === 'rtl';
+    let top = 0;
+    let left = 0;
+
+    const calcTopBottom = (side) => {
+        if (side === 'top') return triggerRect.top - ph - offset;
+        return triggerRect.bottom + offset;
+    };
+
+    const calcStartEnd = (align) => {
+        if (align === 'start') {
+            return isRtl ? triggerRect.right - pw : triggerRect.left;
+        }
+        if (align === 'end') {
+            return isRtl ? triggerRect.left : triggerRect.right - pw;
+        }
+        return triggerRect.left + (triggerRect.width - pw) / 2;
+    };
+
+    if (placement.startsWith('top')) {
+        const align = placement === 'top-start' ? 'start' : placement === 'top-end' ? 'end' : 'center';
+        top = calcTopBottom('top');
+        if (top < margin && triggerRect.bottom + offset + ph <= vh - margin) {
+            top = calcTopBottom('bottom');
+        }
+        left = calcStartEnd(align);
+    } else if (placement.startsWith('bottom')) {
+        const align = placement === 'bottom-start' ? 'start' : placement === 'bottom-end' ? 'end' : 'center';
+        top = calcTopBottom('bottom');
+        if (top + ph > vh - margin && triggerRect.top - ph - offset >= margin) {
+            top = calcTopBottom('top');
+        }
+        left = calcStartEnd(align);
+    } else if (placement === 'left') {
+        left = triggerRect.left - pw - offset;
+        if (left < margin && triggerRect.right + offset + pw <= vw - margin) {
+            left = triggerRect.right + offset;
+        }
+        top = triggerRect.top + (triggerRect.height - ph) / 2;
+    } else if (placement === 'right') {
+        left = triggerRect.right + offset;
+        if (left + pw > vw - margin && triggerRect.left - pw - offset >= margin) {
+            left = triggerRect.left - pw - offset;
+        }
+        top = triggerRect.top + (triggerRect.height - ph) / 2;
+    } else {
+        top = calcTopBottom('bottom');
+        left = calcStartEnd('center');
+    }
+
+    // Clamp to viewport
+    const maxLeft = Math.max(margin, vw - pw - margin);
+    const maxTop = Math.max(margin, vh - ph - margin);
+    left = Math.min(Math.max(margin, left), maxLeft);
+    top = Math.min(Math.max(margin, top), maxTop);
+
+    panelEl.style.position = 'fixed';
+    panelEl.style.inset = 'auto';
+    panelEl.style.margin = '0';
+    panelEl.style.left = `${Math.round(left)}px`;
+    panelEl.style.top = `${Math.round(top)}px`;
+}
+
+/**
+ * Helper to clear fallback inline positioning styles so CSS Anchor Positioning
+ * or normal CSS rules take over cleanly.
+ *
+ * @param {HTMLElement} panelEl
+ */
+function clearFloatingFallback(panelEl) {
+    if (!panelEl) return;
+    panelEl.style.position = '';
+    panelEl.style.inset = '';
+    panelEl.style.margin = '';
+    panelEl.style.left = '';
+    panelEl.style.top = '';
+    panelEl.style.minWidth = '';
+}
+
 ;// ./js/components/cards/cards.js
 
 
+
+const sheet = createStyleSheet(cards);
+const getTemplate = createTemplate(`
+    <article class="card" part="card">
+        <div class="card__image" part="image">
+            <slot name="image"></slot>
+        </div>
+        <div class="card__body" part="body">
+            <header class="card__header card__header--empty" part="header">
+                <slot name="title"></slot>
+            </header>
+            <div class="card__content">
+                <slot></slot>
+            </div>
+            <footer class="card__footer card__footer--empty" part="footer">
+                <slot name="footer"></slot>
+            </footer>
+        </div>
+    </article>
+`);
+
+function hasAssignedContent(slot) {
+    if (!slot) return false;
+    return slot.assignedNodes({ flatten: true }).some((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) return true;
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().length > 0;
+        return false;
+    });
+}
+
 class CardComponent extends HTMLElement {
+    #imageWrap;
+    #headerWrap;
+    #footerWrap;
+    #imageSlot;
+    #titleSlot;
+    #footerSlot;
+
     constructor() {
         super();
-        this.attachShadow({mode: 'open'}).innerHTML = 
-            `<style>
-                ${cards}
-            </style>
-            <div class="card">
-                <slot name="image"></slot>
-                <div class="card__body">
-                    <slot name="title"></slot>
-                    <slot></slot>
-                </div>
-            </div>`
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: cards
+        });
+
+        this.#imageWrap = shadow.querySelector('.card__image');
+        this.#headerWrap = shadow.querySelector('.card__header');
+        this.#footerWrap = shadow.querySelector('.card__footer');
+        this.#imageSlot = shadow.querySelector('slot[name="image"]');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
+
+        this.#imageSlot.addEventListener('slotchange', () => this.#syncSlots());
+        this.#titleSlot.addEventListener('slotchange', () => this.#syncSlots());
+        this.#footerSlot.addEventListener('slotchange', () => this.#syncSlots());
+        this.#syncSlots();
+    }
+
+    #syncSlots() {
+        const hasImage = hasAssignedContent(this.#imageSlot);
+        const hasTitle = hasAssignedContent(this.#titleSlot);
+        const hasFooter = hasAssignedContent(this.#footerSlot);
+
+        this.#imageWrap.classList.toggle('card__image--empty', !hasImage);
+        this.#headerWrap.classList.toggle('card__header--empty', !hasTitle);
+        this.#footerWrap.classList.toggle('card__footer--empty', !hasFooter);
     }
 }
 
@@ -1141,19 +1481,74 @@ var dropdown = __webpack_require__(3319);
 ;// ./js/components/dropdown/dropdown.js
 
 
+
+const dropdown_sheet = createStyleSheet(dropdown);
+const dropdown_getTemplate = createTemplate(`
+    <div class="dropdown" part="base">
+        <span class="trigger" part="trigger">
+            <slot name="button"></slot>
+        </span>
+        <div class="contents" part="contents">
+            <slot></slot>
+        </div>
+    </div>
+`);
+
 class DropdownComponent extends HTMLElement {
     static get observedAttributes() {
-        return ['no-arrow', 'arrow', 'without-arrow', 'no-caret']
+        return ['no-arrow', 'arrow', 'without-arrow', 'no-caret', 'dropup', 'up', 'right'];
     }
 
-    #button
-    #contents
+    #triggerWrap;
+    #buttonSlot;
+    #contents;
+    #useNativePopover = false;
+    #isOpenState = false;
 
     #onDocumentClick = (event) => {
         if (!event.composedPath().includes(this)) {
-            this.close()
+            this.close();
         }
-    }
+    };
+
+    #onKeyDown = (event) => {
+        if (event.key === 'Escape' && this.#isOpenState) {
+            event.stopPropagation();
+            this.close();
+            const triggerEl = this.#getTriggerElement();
+            triggerEl?.focus?.();
+        }
+    };
+
+    #onButtonClick = () => {
+        this.toggle();
+    };
+
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpenState) {
+            positionFloatingFallback(this.#triggerWrap, this.#contents, this.#getPlacement(), 5);
+        }
+    };
+
+    #onNativeToggle = (event) => {
+        const opened = event.newState === 'open';
+        if (opened === this.#isOpenState) return;
+        this.#isOpenState = opened;
+        this.#contents.classList.toggle('active', opened);
+        this.#syncTriggerExpanded(opened);
+        if (opened) {
+            if (!supportsAnchorPositioning()) {
+                positionFloatingFallback(this.#triggerWrap, this.#contents, this.#getPlacement(), 5);
+                window.addEventListener('scroll', this.#onReposition, true);
+                window.addEventListener('resize', this.#onReposition);
+            }
+            this.dispatchEvent(new CustomEvent('open', { bubbles: true, composed: true }));
+        } else {
+            this.#cleanupRepositionListeners();
+            clearFloatingFallback(this.#contents);
+            this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
+        }
+    };
 
     get noArrow() {
         return this.hasAttribute('no-arrow') ||
@@ -1163,79 +1558,152 @@ class DropdownComponent extends HTMLElement {
             this.getAttribute('arrow') === 'none' ||
             this.classList.contains('no-arrow') ||
             this.classList.contains('fz-dropdown--no-arrow') ||
-            this.classList.contains('dropdown--no-arrow')
+            this.classList.contains('dropdown--no-arrow');
     }
 
     set noArrow(value) {
         if (value) {
-            this.setAttribute('no-arrow', '')
+            this.setAttribute('no-arrow', '');
         } else {
-            this.removeAttribute('no-arrow')
-            this.removeAttribute('without-arrow')
-            this.removeAttribute('no-caret')
+            this.removeAttribute('no-arrow');
+            this.removeAttribute('without-arrow');
+            this.removeAttribute('no-caret');
             if (this.getAttribute('arrow') === 'false' || this.getAttribute('arrow') === 'none') {
-                this.removeAttribute('arrow')
+                this.removeAttribute('arrow');
             }
         }
     }
 
     get arrow() {
-        return !this.noArrow
+        return !this.noArrow;
     }
 
     set arrow(value) {
-        if (!value || value === 'false' || value === 'none') {
-            this.noArrow = true
-        } else {
-            this.noArrow = false
-        }
+        this.noArrow = !value || value === 'false' || value === 'none';
     }
 
     constructor() {
-        super()
-        this.attachShadow({mode: 'open'}).innerHTML =
-            `<style>
-                ${dropdown}
-            </style>
-            <div class="dropdown">
-                <slot name="button"></slot>
-                <div class="contents">
-                    <slot></slot>
-                </div>
-            </div>`
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: dropdown_getTemplate,
+            sheet: dropdown_sheet,
+            cssText: dropdown
+        });
 
-        this.#button = this.shadowRoot.querySelector('slot[name="button"]')
-        this.#contents = this.shadowRoot.querySelector('.contents')
+        this.#triggerWrap = shadow.querySelector('.trigger');
+        this.#buttonSlot = shadow.querySelector('slot[name="button"]');
+        this.#contents = shadow.querySelector('.contents');
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#contents.setAttribute('popover', 'auto');
+            this.#contents.addEventListener('toggle', this.#onNativeToggle);
+        }
+
+        this.#buttonSlot.addEventListener('slotchange', () => {
+            this.#syncTriggerExpanded(this.#isOpenState);
+        });
     }
 
     connectedCallback() {
-        this.#button.addEventListener('click', this.#onButtonClick)
+        this.#buttonSlot.addEventListener('click', this.#onButtonClick);
+        this.addEventListener('keydown', this.#onKeyDown);
+        this.#syncPlacementAttr();
+        this.#syncTriggerExpanded(this.#isOpenState);
     }
 
     disconnectedCallback() {
-        this.#button.removeEventListener('click', this.#onButtonClick)
-        this.close()
+        this.#buttonSlot.removeEventListener('click', this.#onButtonClick);
+        this.removeEventListener('keydown', this.#onKeyDown);
+        document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#contents.matches?.(':popover-open')) {
+            try { this.#contents.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
-    #onButtonClick = () => {
-        this.toggle()
+    attributeChangedCallback() {
+        this.#syncPlacementAttr();
+        this.#onReposition();
     }
 
     open() {
-        this.#contents.classList.add('active')
-        document.addEventListener('click', this.#onDocumentClick)
+        this.#syncPlacementAttr();
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#contents.matches?.(':popover-open')) {
+                    this.#contents.showPopover();
+                }
+                return;
+            } catch {
+                // Fall back to class-based rendering
+            }
+        }
+
+        this.#isOpenState = true;
+        this.#contents.classList.add('active');
+        this.#syncTriggerExpanded(true);
+        document.addEventListener('click', this.#onDocumentClick);
     }
 
     close() {
-        this.#contents.classList.remove('active')
-        document.removeEventListener('click', this.#onDocumentClick)
+        document.removeEventListener('click', this.#onDocumentClick);
+        if (this.#useNativePopover && this.#contents.matches?.(':popover-open')) {
+            try {
+                this.#contents.hidePopover();
+                return;
+            } catch {
+                // Fall through
+            }
+        }
+
+        this.#isOpenState = false;
+        this.#contents.classList.remove('active');
+        this.#syncTriggerExpanded(false);
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#contents);
     }
 
     toggle() {
-        if (this.#contents.classList.contains('active')) {
-            this.close()
+        if (this.#isOpenState || this.#contents.classList.contains('active')) {
+            this.close();
         } else {
-            this.open()
+            this.open();
+        }
+    }
+
+    #getTriggerElement() {
+        return this.#buttonSlot?.assignedElements?.()[0] || null;
+    }
+
+    #syncTriggerExpanded(expanded) {
+        const triggerEl = this.#getTriggerElement();
+        if (triggerEl) {
+            triggerEl.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        }
+    }
+
+    #getPlacement() {
+        const isUp = this.hasAttribute('dropup') || this.hasAttribute('up') ||
+            this.classList.contains('dropup') || this.classList.contains('dropdown--dropup') ||
+            this.classList.contains('fz-dropdown--dropup') || this.classList.contains('dropdown--up') ||
+            this.classList.contains('fz-dropdown--up');
+        const isRight = this.hasAttribute('right') || this.classList.contains('dropdown-right') ||
+            this.classList.contains('dropdown--right') || this.classList.contains('fz-dropdown--right');
+        if (isUp) return isRight ? 'top-end' : 'top-start';
+        return isRight ? 'bottom-end' : 'bottom-start';
+    }
+
+    #syncPlacementAttr() {
+        if (this.#contents) {
+            this.#contents.setAttribute('data-placement', this.#getPlacement());
+        }
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
         }
     }
 }
@@ -1251,61 +1719,213 @@ var menu_separator = __webpack_require__(2797);
 
 
 
+
+const menuSheet = createStyleSheet(menu);
+const getMenuTemplate = createTemplate(`
+    <div class="menu" part="base">
+        <slot></slot>
+    </div>
+`);
+
+const menuItemSheet = createStyleSheet(menu_item);
+const getMenuItemTemplate = createTemplate(`
+    <div class="menu-item" part="item">
+        <slot></slot>
+    </div>
+`);
+
+const separatorSheet = createStyleSheet(menu_separator);
+const getSeparatorTemplate = createTemplate(`
+    <hr class="menu-separator" aria-hidden="true" part="separator" />
+`);
+
 class MenuComponent extends HTMLElement {
+    #internals;
+
+    #onKeyDown = (event) => {
+        const items = this.#getEnabledItems();
+        if (items.length === 0) return;
+
+        const activeItem = event.target.closest?.('fz-menu-item');
+        const idx = activeItem ? items.indexOf(activeItem) : -1;
+
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            const next = idx === -1 ? items[0] : items[(idx + 1) % items.length];
+            this.#focusItem(next, items);
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            const prev = idx === -1 ? items[items.length - 1] : items[(idx - 1 + items.length) % items.length];
+            this.#focusItem(prev, items);
+        } else if (event.key === 'Home') {
+            event.preventDefault();
+            this.#focusItem(items[0], items);
+        } else if (event.key === 'End') {
+            event.preventDefault();
+            this.#focusItem(items[items.length - 1], items);
+        }
+    };
+
+    #onSlotChange = () => {
+        this.#syncRovingTabIndex();
+    };
+
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>
-                ${menu}
-            </style>
-            <div class="menu" role="menu">
-                <slot></slot>
-            </div>`
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        if (this.#internals && 'role' in this.#internals) {
+            this.#internals.role = 'menu';
+        }
+        const shadow = attachComponentShadow(this, {
+            template: getMenuTemplate,
+            sheet: menuSheet,
+            cssText: menu
+        });
+        const slot = shadow.querySelector('slot');
+        slot?.addEventListener('slotchange', this.#onSlotChange);
+    }
+
+    connectedCallback() {
+        if ((!this.#internals || !('role' in this.#internals)) && !this.hasAttribute('role')) {
+            this.setAttribute('role', 'menu');
+        }
+        this.addEventListener('keydown', this.#onKeyDown);
+        this.#syncRovingTabIndex();
+    }
+
+    disconnectedCallback() {
+        this.removeEventListener('keydown', this.#onKeyDown);
+    }
+
+    #getEnabledItems() {
+        return Array.from(this.querySelectorAll('fz-menu-item')).filter(
+            (el) => el.closest('fz-menu') === this && !el.hasAttribute('disabled') && !el.hasAttribute('hidden')
+        );
+    }
+
+    #syncRovingTabIndex() {
+        const items = this.#getEnabledItems();
+        if (items.length === 0) return;
+        const hasFocusable = items.some((el) => el.getAttribute('tabindex') === '0');
+        items.forEach((el, i) => {
+            if (!hasFocusable) {
+                el.tabIndex = i === 0 ? 0 : -1;
+            }
+        });
+    }
+
+    #focusItem(target, items) {
+        items.forEach((el) => { el.tabIndex = el === target ? 0 : -1; });
+        target?.focus();
     }
 }
 
 class MenuItemComponent extends HTMLElement {
-    #parentMenu = null
+    static get observedAttributes() {
+        return ['disabled'];
+    }
+
+    #internals;
+    #parentMenu = null;
+
+    #onKeyDown = (event) => {
+        if (this.hasAttribute('disabled')) return;
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            this.click();
+        } else if (event.key === ' ') {
+            event.preventDefault();
+        }
+    };
+
+    #onKeyUp = (event) => {
+        if (this.hasAttribute('disabled')) return;
+        if (event.key === ' ') {
+            event.preventDefault();
+            this.click();
+        }
+    };
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>
-                ${menu_item}
-            </style>
-            <div class="menu-item" role="menuitem">
-                <slot></slot>
-            </div>`
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        if (this.#internals && 'role' in this.#internals) {
+            this.#internals.role = 'menuitem';
+        }
+        attachComponentShadow(this, {
+            template: getMenuItemTemplate,
+            sheet: menuItemSheet,
+            cssText: menu_item
+        });
     }
 
     connectedCallback() {
-        this.#parentMenu = this.closest('fz-menu')
+        this.#parentMenu = this.closest('fz-menu');
         if (!this.#parentMenu) {
-            console.warn('<fz-menu-item> should be nested inside an <fz-menu>.', this)
+            console.warn('<fz-menu-item> should be nested inside an <fz-menu>.', this);
         }
+        if ((!this.#internals || !('role' in this.#internals)) && !this.hasAttribute('role')) {
+            this.setAttribute('role', 'menuitem');
+        }
+        this.#syncDisabled();
+        this.addEventListener('keydown', this.#onKeyDown);
+        this.addEventListener('keyup', this.#onKeyUp);
+    }
 
-        if (this.hasAttribute('disabled')) {
-            this.setAttribute('aria-disabled', 'true')
+    disconnectedCallback() {
+        this.removeEventListener('keydown', this.#onKeyDown);
+        this.removeEventListener('keyup', this.#onKeyUp);
+    }
+
+    attributeChangedCallback(name) {
+        if (name === 'disabled') {
+            this.#syncDisabled();
+        }
+    }
+
+    #syncDisabled() {
+        const isDisabled = this.hasAttribute('disabled');
+        if (this.#internals && 'ariaDisabled' in this.#internals) {
+            this.#internals.ariaDisabled = isDisabled ? 'true' : null;
+        } else if (isDisabled) {
+            this.setAttribute('aria-disabled', 'true');
+        } else {
+            this.removeAttribute('aria-disabled');
+        }
+        if (isDisabled) {
+            this.tabIndex = -1;
+        } else if (!this.hasAttribute('tabindex')) {
+            this.tabIndex = -1;
         }
     }
 }
 
 class MenuSeparatorComponent extends HTMLElement {
-    #parentMenu = null
+    #internals;
+    #parentMenu = null;
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>
-                ${menu_separator}
-            </style>
-            <hr class="menu-separator" role="separator" aria-orientation="horizontal" />`
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        if (this.#internals && 'role' in this.#internals) {
+            this.#internals.role = 'separator';
+            this.#internals.ariaOrientation = 'horizontal';
+        }
+        attachComponentShadow(this, {
+            template: getSeparatorTemplate,
+            sheet: separatorSheet,
+            cssText: menu_separator
+        });
     }
 
     connectedCallback() {
-        this.#parentMenu = this.closest('fz-menu')
+        this.#parentMenu = this.closest('fz-menu');
         if (!this.#parentMenu) {
-            console.warn('<fz-menu-separator> should be nested inside an <fz-menu>.', this)
+            console.warn('<fz-menu-separator> should be nested inside an <fz-menu>.', this);
+        }
+        if ((!this.#internals || !('role' in this.#internals)) && !this.hasAttribute('role')) {
+            this.setAttribute('role', 'separator');
+            this.setAttribute('aria-orientation', 'horizontal');
         }
     }
 }
@@ -1321,263 +1941,522 @@ var sidebaritem = __webpack_require__(1743);
 
 
 
+
+const appFrameSheet = createStyleSheet(appframe);
+const getAppFrameTemplate = createTemplate(`
+    <div id="wrapper" part="wrapper">
+        <header part="header">
+            <button type="button" class="menu-toggle" part="toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+            </button>
+            <slot name="logo"></slot>
+            <slot name="search"></slot>
+            <slot name="topnav"></slot>
+        </header>
+        <aside part="aside">
+            <slot name="sidebar"></slot>
+        </aside>
+        <div class="backdrop" part="backdrop"></div>
+        <main part="main">
+            <slot></slot>
+        </main>
+        <footer part="footer">
+            <slot name="footer"></slot>
+        </footer>
+    </div>
+`);
+
+const sidebarSheet = createStyleSheet(sidebar);
+const getSidebarTemplate = createTemplate(`
+    <nav id="sidebar" part="nav" aria-label="Sidebar">
+        <slot></slot>
+    </nav>
+`);
+
+const sidebarItemSheet = createStyleSheet(sidebaritem);
+const getSidebarItemTemplate = createTemplate(`
+    <div class="sidebar-item" part="row">
+        <slot name="icon"></slot>
+        <slot></slot>
+        <span class="sidebar-item__caret" aria-hidden="true"></span>
+    </div>
+    <div class="sidebar-item__children" part="children">
+        <slot name="subitems"></slot>
+    </div>
+`);
+
 class AppFrameComponent extends HTMLElement {
-    #toggle
-    #backdrop
-    #mediaQuery = window.matchMedia('(max-width: 600px)')
+    #toggle;
+    #aside;
+    #backdrop;
+    #main;
+    #footer;
+    #mediaQuery = null;
 
     static get observedAttributes() {
-        return ['open']
+        return ['open'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${appframe}</style>
-            <div id="wrapper">
-                <header>
-                    <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
-                        </svg>
-                    </button>
-                    <slot name="logo"></slot>
-                    <slot name="search"></slot>
-                    <slot name="topnav"></slot>
-                </header>
-                <aside>
-                    <slot name="sidebar"></slot>
-                </aside>
-                <div class="backdrop"></div>
-                <main>
-                    <slot></slot>
-                </main>
-                <footer>
-                    <slot name="footer"></slot>
-                </footer>
-            </div>`
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: getAppFrameTemplate,
+            sheet: appFrameSheet,
+            cssText: appframe
+        });
 
-        this.#toggle = this.shadowRoot.querySelector('.menu-toggle')
-        this.#backdrop = this.shadowRoot.querySelector('.backdrop')
+        this.#toggle = shadow.querySelector('.menu-toggle');
+        this.#aside = shadow.querySelector('aside');
+        this.#backdrop = shadow.querySelector('.backdrop');
+        this.#main = shadow.querySelector('main');
+        this.#footer = shadow.querySelector('footer');
 
-        const logoSlot = this.shadowRoot.querySelector('slot[name="logo"]')
-        if (logoSlot) {
-            logoSlot.addEventListener('slotchange', () => this.#styleLogoSlot(logoSlot))
-            this.#styleLogoSlot(logoSlot)
-        }
-
-        this.#toggle.addEventListener('click', () => { this.open = !this.open })
-        this.#backdrop.addEventListener('click', () => { this.open = false })
+        this.#toggle.addEventListener('click', () => { this.open = !this.open; });
+        this.#backdrop.addEventListener('click', () => { this.open = false; });
         this.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && this.open) {
-                this.open = false
-                this.#toggle.focus()
+                this.open = false;
+                this.#toggle.focus();
             }
-        })
+        });
     }
 
-    // Whether the off-canvas sidebar is open (only meaningful on narrow viewports).
     get open() {
-        return this.hasAttribute('open')
+        return this.hasAttribute('open');
     }
 
     set open(value) {
-        this.toggleAttribute('open', Boolean(value))
+        this.toggleAttribute('open', Boolean(value));
     }
 
     connectedCallback() {
-        this.#mediaQuery.addEventListener('change', this.#onViewportChange)
+        if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+            this.#mediaQuery = window.matchMedia('(max-width: 600px)');
+            this.#mediaQuery.addEventListener('change', this.#onViewportChange);
+        }
+        this.#syncDrawerState();
     }
 
     disconnectedCallback() {
-        this.#mediaQuery.removeEventListener('change', this.#onViewportChange)
+        this.#mediaQuery?.removeEventListener('change', this.#onViewportChange);
+        this.#mediaQuery = null;
+        this.#setBackgroundInert(false);
     }
 
     attributeChangedCallback(name) {
         if (name === 'open') {
-            this.#toggle.setAttribute('aria-expanded', String(this.open))
+            this.#toggle.setAttribute('aria-expanded', String(this.open));
+            this.#syncDrawerState();
         }
     }
 
-    // Leaving the narrow layout always resets the drawer to closed.
     #onViewportChange = () => {
-        this.open = false
+        this.open = false;
+    };
+
+    #setBackgroundInert(isInert) {
+        if (this.#main) this.#main.inert = isInert;
+        if (this.#footer) this.#footer.inert = isInert;
     }
 
-    #styleLogoSlot(slot) {
-        const assigned = slot.assignedElements({ flatten: true })
-        for (const el of assigned) {
-            const images = el.matches('img') ? [el] : Array.from(el.querySelectorAll('img'))
-            for (const img of images) {
-                img.style.height = '100%'
-                img.style.width = 'auto'
-                img.style.objectFit = 'contain'
-                img.style.boxSizing = 'border-box'
-            }
+    #syncDrawerState() {
+        const isNarrow = Boolean(this.#mediaQuery?.matches);
+        const activeDrawer = isNarrow && this.open;
+        this.#setBackgroundInert(activeDrawer);
+
+        if (activeDrawer) {
+            const firstFocusable = this.#aside?.querySelector('a[href], button:not(:disabled), [tabindex="0"]')
+                || this.querySelector('[slot="sidebar"] a[href], [slot="sidebar"] button:not(:disabled), [slot="sidebar"] fz-sidebar-item');
+            firstFocusable?.focus?.();
         }
     }
 }
 
 class SidebarComponent extends HTMLElement {
+    static get observedAttributes() {
+        return ['label', 'aria-label'];
+    }
+
+    #nav;
+
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${sidebar}</style>
-            <div id="sidebar">
-                <slot></slot>
-            </div>`
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: getSidebarTemplate,
+            sheet: sidebarSheet,
+            cssText: sidebar
+        });
+        this.#nav = shadow.querySelector('nav');
+    }
+
+    connectedCallback() {
+        this.#syncLabel();
+    }
+
+    attributeChangedCallback() {
+        this.#syncLabel();
+    }
+
+    #syncLabel() {
+        if (!this.#nav) return;
+        const label = this.getAttribute('label') || this.getAttribute('aria-label') || 'Sidebar';
+        this.#nav.setAttribute('aria-label', label);
     }
 }
 
 class SidebarItemComponent extends HTMLElement {
-    #row
-    #defaultSlot
-    #childrenSlot
+    #internals;
+    #row;
+    #defaultSlot;
+    #childrenSlot;
 
     static get observedAttributes() {
-        return ['selected', 'expanded']
+        return ['selected', 'expanded'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>${sidebaritem}</style>
-            <div class="sidebar-item">
-                <slot name="icon"></slot>
-                <slot></slot>
-                <span class="sidebar-item__caret" aria-hidden="true"></span>
-            </div>
-            <div class="sidebar-item__children">
-                <slot name="subitems"></slot>
-            </div>`
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        const shadow = attachComponentShadow(this, {
+            template: getSidebarItemTemplate,
+            sheet: sidebarItemSheet,
+            cssText: sidebaritem
+        });
 
-        this.#row = this.shadowRoot.querySelector('.sidebar-item')
-        this.#defaultSlot = this.shadowRoot.querySelector('slot:not([name])')
-        this.#childrenSlot = this.shadowRoot.querySelector('slot[name="subitems"]')
+        this.#row = shadow.querySelector('.sidebar-item');
+        this.#defaultSlot = shadow.querySelector('slot:not([name])');
+        this.#childrenSlot = shadow.querySelector('slot[name="subitems"]');
 
-        this.#defaultSlot.addEventListener('slotchange', () => this.#moveNestedSidebars())
-        this.#childrenSlot.addEventListener('slotchange', () => this.#updateChildren())
-        this.#row.addEventListener('click', () => this.#toggle())
+        this.#defaultSlot.addEventListener('slotchange', () => this.#moveNestedSidebars());
+        this.#childrenSlot.addEventListener('slotchange', () => this.#updateChildren());
+        this.#row.addEventListener('click', () => this.#toggle());
         this.#row.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                this.#toggle()
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                this.#toggle();
+            } else if (event.key === ' ') {
+                event.preventDefault();
             }
-        })
+        });
+        this.#row.addEventListener('keyup', (event) => {
+            if (event.key === ' ') {
+                event.preventDefault();
+                this.#toggle();
+            }
+        });
     }
 
     get selected() {
-        return this.hasAttribute('selected')
+        return this.hasAttribute('selected');
     }
 
     set selected(value) {
-        this.toggleAttribute('selected', Boolean(value))
+        this.toggleAttribute('selected', Boolean(value));
     }
 
     get expanded() {
-        return this.hasAttribute('expanded')
+        return this.hasAttribute('expanded');
     }
 
     set expanded(value) {
-        this.toggleAttribute('expanded', Boolean(value))
+        this.toggleAttribute('expanded', Boolean(value));
     }
 
     get hasChildren() {
-        return this.#childrenSlot.assignedElements().length > 0
+        return this.#childrenSlot.assignedElements().length > 0;
     }
 
     connectedCallback() {
-        this.#moveNestedSidebars()
-        this.#updateChildren()
-        this.#updateAria()
+        this.#moveNestedSidebars();
+        this.#updateChildren();
+        this.#updateAria();
     }
 
     attributeChangedCallback(name) {
         if (name === 'selected' || name === 'expanded') {
-            this.#updateAria()
+            this.#updateAria();
         }
     }
 
-    // A nested <fz-sidebar> written as a plain child is reassigned to the
-    // "subitems" slot so it renders below the row instead of inline.
     #moveNestedSidebars() {
         for (const child of this.children) {
             if (child.matches('fz-sidebar, .sidebar') && !child.hasAttribute('slot')) {
-                child.setAttribute('slot', 'subitems')
+                child.setAttribute('slot', 'subitems');
             }
         }
     }
 
     #updateChildren() {
-        const hasChildren = this.hasChildren
-        this.toggleAttribute('has-children', hasChildren)
+        const hasChildren = this.hasChildren;
+        this.toggleAttribute('has-children', hasChildren);
         if (hasChildren) {
-            this.#row.setAttribute('role', 'button')
-            this.#row.setAttribute('tabindex', '0')
+            this.#row.setAttribute('role', 'button');
+            this.#row.setAttribute('tabindex', '0');
         } else {
-            this.#row.removeAttribute('role')
-            this.#row.removeAttribute('tabindex')
+            this.#row.removeAttribute('role');
+            this.#row.removeAttribute('tabindex');
         }
-        this.#updateAria()
+        this.#updateAria();
     }
 
     #toggle() {
         if (this.hasChildren) {
-            this.expanded = !this.expanded
+            this.expanded = !this.expanded;
         }
     }
 
     #updateAria() {
-        if (this.selected) {
-            this.setAttribute('aria-current', 'page')
+        if (this.#internals && 'ariaCurrent' in this.#internals) {
+            this.#internals.ariaCurrent = this.selected ? 'page' : null;
+        } else if (this.selected) {
+            this.setAttribute('aria-current', 'page');
         } else {
-            this.removeAttribute('aria-current')
+            this.removeAttribute('aria-current');
         }
 
         if (this.hasChildren) {
-            this.#row.setAttribute('aria-expanded', String(this.expanded))
+            this.#row.setAttribute('aria-expanded', String(this.expanded));
         } else {
-            this.#row.removeAttribute('aria-expanded')
+            this.#row.removeAttribute('aria-expanded');
         }
     }
 }
-
-
 
 // EXTERNAL MODULE: ./js/components/avatars/avatars.scss
 var avatars = __webpack_require__(5947);
 ;// ./js/components/avatars/avatars.js
 
 
+
+const avatars_sheet = createStyleSheet(avatars);
+const avatars_getTemplate = createTemplate(`
+    <div class="avatar" part="avatar">
+        <span class="avatar__image" part="image">
+            <slot name="image"></slot>
+        </span>
+        <span class="avatar__name" part="name">
+            <slot name="name"></slot>
+        </span>
+        <span class="avatar__subname" part="subname">
+            <slot name="subname"></slot>
+        </span>
+    </div>
+`);
+
 class AvatarComponent extends HTMLElement {
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML =
-            `<style>
-                ${avatars}
-            </style>
-            <div class="avatar">
-                <slot name="image"></slot>
-                <slot name="name"></slot>
-                <slot name="subname"></slot>
-            </div>`
+        super();
+        attachComponentShadow(this, {
+            template: avatars_getTemplate,
+            sheet: avatars_sheet,
+            cssText: avatars
+        });
     }
 }
+
 // EXTERNAL MODULE: ./js/components/callout/callout.scss
 var callout = __webpack_require__(9495);
+;// ./js/utils/sanitize.js
+const HTML_ELEMENTS = [
+    'p', 'b', 'i', 'strong', 'em', 'br', 'span', 'a',
+    'ul', 'ol', 'li', 'code', 'small', 'sub', 'sup', 'mark', 'u', 's'
+];
+
+const HTML_ATTRIBUTES = [
+    'class', 'href', 'target', 'rel', 'title', 'aria-hidden', 'aria-label'
+];
+
+const SVG_ELEMENTS = [
+    'svg', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'g'
+];
+
+const SVG_ATTRIBUTES = [
+    'viewbox', 'width', 'height', 'fill', 'stroke', 'stroke-width',
+    'stroke-linecap', 'stroke-linejoin', 'd', 'cx', 'cy', 'r', 'rx', 'ry',
+    'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points', 'aria-hidden', 'focusable'
+];
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SVG_ATTR_CASE_MAP = new Map([
+    ['viewbox', 'viewBox']
+]);
+
+function isSafeHref(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('#') || trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
+        return true;
+    }
+    try {
+        const parsed = new URL(trimmed, typeof window !== 'undefined' ? window.location.href : 'https://example.com');
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:';
+    } catch {
+        return false;
+    }
+}
+
+function cloneSafeNode(node, allowedHtml, allowedSvg, allowedHtmlAttrs, allowedSvgAttrs, inSvg = false) {
+    if (node.nodeType === Node.TEXT_NODE) {
+        return document.createTextNode(node.nodeValue || '');
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+        return null;
+    }
+
+    const tag = node.localName.toLowerCase();
+    const isSvgTag = allowedSvg && allowedSvg.has(tag);
+    const isHtmlTag = !inSvg && allowedHtml.has(tag);
+
+    if (!isSvgTag && !isHtmlTag) {
+        return null;
+    }
+
+    const nextInSvg = isSvgTag;
+    const el = nextInSvg
+        ? document.createElementNS(SVG_NS, tag)
+        : document.createElement(tag);
+
+    const allowedAttrs = nextInSvg ? allowedSvgAttrs : allowedHtmlAttrs;
+    for (const attr of Array.from(node.attributes)) {
+        const attrLower = attr.name.toLowerCase();
+        if (attrLower.startsWith('on') || attrLower === 'style') continue;
+        if (!allowedAttrs.has(attrLower)) continue;
+        if (attrLower === 'href' && !isSafeHref(attr.value)) continue;
+        const finalName = nextInSvg ? (SVG_ATTR_CASE_MAP.get(attrLower) || attrLower) : attrLower;
+        el.setAttribute(finalName, attr.value);
+    }
+
+    if (tag === 'a' && el.getAttribute('target') === '_blank' && !el.hasAttribute('rel')) {
+        el.setAttribute('rel', 'noopener noreferrer');
+    }
+
+    for (const child of Array.from(node.childNodes)) {
+        const safeChild = cloneSafeNode(child, allowedHtml, allowedSvg, allowedHtmlAttrs, allowedSvgAttrs, nextInSvg);
+        if (safeChild) {
+            el.appendChild(safeChild);
+        }
+    }
+
+    return el;
+}
+
+/**
+ * Safely parse and insert untrusted HTML string into `target`.
+ * Uses the native Sanitizer API (`Element.prototype.setHTML`) when available,
+ * falling back to an inert DOMParser + strict allowlist node cloner (zero dependencies).
+ *
+ * @param {Element} target
+ * @param {string} html
+ * @param {Object} [options]
+ * @param {boolean} [options.allowSvg=false]
+ */
+function setSafeHTML(target, html, { allowSvg = false } = {}) {
+    if (!target) return;
+    const raw = String(html ?? '');
+
+    if ('setHTML' in Element.prototype && !allowSvg) {
+        target.setHTML(raw, {
+            sanitizer: {
+                elements: HTML_ELEMENTS,
+                attributes: HTML_ATTRIBUTES
+            }
+        });
+        return;
+    }
+
+    const allowedHtml = new Set(HTML_ELEMENTS);
+    const allowedSvg = allowSvg ? new Set(SVG_ELEMENTS) : null;
+    const allowedHtmlAttrs = new Set(HTML_ATTRIBUTES);
+    const allowedSvgAttrs = allowSvg ? new Set(SVG_ATTRIBUTES) : null;
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(raw, 'text/html');
+    const fragment = document.createDocumentFragment();
+
+    for (const child of Array.from(doc.body.childNodes)) {
+        const safeChild = cloneSafeNode(child, allowedHtml, allowedSvg, allowedHtmlAttrs, allowedSvgAttrs, false);
+        if (safeChild) {
+            fragment.appendChild(safeChild);
+        }
+    }
+
+    target.replaceChildren(fragment);
+}
+
 ;// ./js/components/callout/callout.js
 
 
+
+
 const DEFAULT_ICONS = {
-    notification: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
-    info: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
-    error: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
-    danger: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
-    warning: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
-    success: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="9 11 12 14 22 4"></polyline></svg>`,
-    neutral: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
-    default: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`
+    notification: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
+    info: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
+    error: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+    danger: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+    warning: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`,
+    success: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="9 11 12 14 22 4"></polyline></svg>`,
+    neutral: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`,
+    default: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`
 };
+
+const callout_sheet = createStyleSheet(callout);
+const callout_getTemplate = createTemplate(`
+    <div class="callout" part="base">
+        <div class="callout__icon" part="icon">
+            <slot name="icon">
+                <span class="callout__default-icon"></span>
+            </slot>
+        </div>
+        <div class="callout__content" part="content">
+            <div class="callout__title callout__title--empty" part="title">
+                <slot name="title"></slot>
+            </div>
+            <div class="callout__body" part="body">
+                <slot></slot>
+            </div>
+        </div>
+        <div class="callout__actions" part="actions">
+            <slot name="action"></slot>
+            <button type="button" class="callout__close" part="close" aria-label="Dismiss">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+`);
+
+function callout_hasAssignedContent(slot) {
+    if (!slot) return false;
+    return slot.assignedNodes({ flatten: true }).some((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) return true;
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().length > 0;
+        return false;
+    });
+}
+
+function announceToast(text) {
+    if (!text) return;
+    if (typeof document.ariaNotify === 'function') {
+        document.ariaNotify(text);
+        return;
+    }
+    let liveEl = document.querySelector('[data-fz-toast-announcer]');
+    if (!liveEl) {
+        liveEl = document.createElement('div');
+        liveEl.setAttribute('aria-live', 'polite');
+        liveEl.setAttribute('data-fz-toast-announcer', '');
+        liveEl.className = 'fz-visually-hidden';
+        document.body.appendChild(liveEl);
+    }
+    liveEl.textContent = '';
+    setTimeout(() => {
+        liveEl.textContent = text;
+    }, 50);
+}
 
 class CalloutComponent extends HTMLElement {
     static get observedAttributes() {
@@ -1596,52 +2475,41 @@ class CalloutComponent extends HTMLElement {
         ];
     }
 
+    #calloutEl;
+    #titleWrap;
+    #titleSlot;
     #defaultIconEl;
     #closeBtn;
+    #isDismissing = false;
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${callout}</style>
-            <div class="callout" role="status" aria-live="polite">
-                <div class="callout__icon">
-                    <slot name="icon">
-                        <span class="callout__default-icon"></span>
-                    </slot>
-                </div>
-                <div class="callout__content">
-                    <div class="callout__title">
-                        <slot name="title"></slot>
-                    </div>
-                    <div class="callout__body">
-                        <slot></slot>
-                    </div>
-                </div>
-                <div class="callout__actions">
-                    <slot name="action"></slot>
-                    <button type="button" class="callout__close" aria-label="Dismiss">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: callout_getTemplate,
+            sheet: callout_sheet,
+            cssText: callout
+        });
 
-        this.#defaultIconEl = this.shadowRoot.querySelector('.callout__default-icon');
-        this.#closeBtn = this.shadowRoot.querySelector('.callout__close');
+        this.#calloutEl = shadow.querySelector('.callout');
+        this.#titleWrap = shadow.querySelector('.callout__title');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#defaultIconEl = shadow.querySelector('.callout__default-icon');
+        this.#closeBtn = shadow.querySelector('.callout__close');
+
+        this.#titleSlot.addEventListener('slotchange', () => this.#syncTitle());
 
         this.#closeBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            this.dismiss();
+            this.dismiss({ restoreFocus: e.detail === 0 });
         });
 
         this.#updateIcon();
+        this.#syncTitle();
     }
 
     connectedCallback() {
         this.#updateIcon();
+        this.#syncTitle();
     }
 
     attributeChangedCallback(name) {
@@ -1650,11 +2518,17 @@ class CalloutComponent extends HTMLElement {
         }
     }
 
+    #syncTitle() {
+        if (this.#titleWrap) {
+            this.#titleWrap.classList.toggle('callout__title--empty', !callout_hasAssignedContent(this.#titleSlot));
+        }
+    }
+
     #updateIcon() {
         if (!this.#defaultIconEl) return;
         const cls = this.getClassification();
         const iconSvg = DEFAULT_ICONS[cls] || DEFAULT_ICONS.default;
-        this.#defaultIconEl.innerHTML = iconSvg;
+        setSafeHTML(this.#defaultIconEl, iconSvg, { allowSvg: true });
     }
 
     getClassification() {
@@ -1668,17 +2542,50 @@ class CalloutComponent extends HTMLElement {
         return 'notification';
     }
 
-    dismiss() {
+    async dismiss({ restoreFocus = false } = {}) {
+        if (this.#isDismissing) return;
         const event = new CustomEvent('dismiss', { bubbles: true, composed: true, cancelable: true });
         this.dispatchEvent(event);
-        if (!event.defaultPrevented) {
-            this.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-            this.style.opacity = '0';
-            this.style.transform = 'translateY(-4px)';
-            setTimeout(() => {
-                this.remove();
-                this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
-            }, 200);
+        if (event.defaultPrevented) return;
+
+        this.#isDismissing = true;
+        const parent = this.parentElement;
+        const hadFocus = this.contains(document.activeElement) || this.shadowRoot?.activeElement !== null;
+
+        const prefersReducedMotion = typeof window !== 'undefined'
+            && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion && typeof this.animate === 'function') {
+            try {
+                const anim = this.animate(
+                    [
+                        { opacity: 1, transform: 'translateY(0)' },
+                        { opacity: 0, transform: 'translateY(-4px)' }
+                    ],
+                    { duration: 180, easing: 'ease-out', fill: 'forwards' }
+                );
+                await anim.finished;
+            } catch {
+                // ignore aborted animation
+            }
+        }
+
+        // Dispatch before removal so bubbling listeners still receive the event
+        this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
+
+        if (hadFocus && restoreFocus && parent) {
+            const nextToast = this.nextElementSibling || this.previousElementSibling;
+            const nextClose = nextToast?.shadowRoot?.querySelector('.callout__close');
+            if (nextClose) nextClose.focus();
+        }
+
+        this.remove();
+
+        // Hide empty top-layer notification container
+        if (parent?.classList.contains('fz-notification-container') && parent.children.length === 0) {
+            if (supportsPopover() && parent.matches?.(':popover-open')) {
+                try { parent.hidePopover(); } catch { /* ignore */ }
+            }
         }
     }
 
@@ -1692,6 +2599,9 @@ class NotificationComponent extends CalloutComponent {
         super.connectedCallback?.();
         if (!this.hasAttribute('classification') && !this.hasAttribute('type')) {
             this.setAttribute('classification', 'notification');
+        }
+        if (!this.hasAttribute('role')) {
+            this.setAttribute('role', 'status');
         }
     }
 }
@@ -1727,7 +2637,15 @@ function notify(optionsOrMessage, maybeOptions = {}) {
         if (!containerEl) {
             containerEl = document.createElement('div');
             containerEl.className = `fz-notification-container fz-notification-container--${position}`;
+            containerEl.setAttribute('role', 'region');
+            containerEl.setAttribute('aria-label', 'Notifications');
+            if (supportsPopover()) {
+                containerEl.setAttribute('popover', 'manual');
+            }
             document.body.appendChild(containerEl);
+        }
+        if (supportsPopover() && containerEl.hasAttribute('popover') && !containerEl.matches?.(':popover-open')) {
+            try { containerEl.showPopover(); } catch { /* ignore */ }
         }
         targetContainer = containerEl;
     }
@@ -1742,7 +2660,7 @@ function notify(optionsOrMessage, maybeOptions = {}) {
         const iconEl = document.createElement('span');
         iconEl.slot = 'icon';
         if (typeof icon === 'string') {
-            iconEl.innerHTML = icon;
+            setSafeHTML(iconEl, icon, { allowSvg: true });
         } else if (icon instanceof Node) {
             iconEl.appendChild(icon);
         }
@@ -1759,7 +2677,7 @@ function notify(optionsOrMessage, maybeOptions = {}) {
     if (message) {
         const bodyEl = document.createElement('div');
         if (typeof message === 'string') {
-            bodyEl.innerHTML = message;
+            setSafeHTML(bodyEl, message);
         } else if (message instanceof Node) {
             bodyEl.appendChild(message);
         }
@@ -1768,11 +2686,58 @@ function notify(optionsOrMessage, maybeOptions = {}) {
 
     targetContainer.appendChild(callout);
 
+    // Announce visible toast text only (without control labels)
+    const spoken = [title, typeof message === 'string' ? callout.textContent.replace(title, '') : callout.textContent]
+        .map((s) => String(s || '').replace(/\s+/g, ' ').trim())
+        .filter(Boolean)
+        .join(': ');
+    announceToast(spoken);
+
     if (duration > 0) {
-        const timer = setTimeout(() => {
-            callout.dismiss();
-        }, duration);
-        callout.addEventListener('dismiss', () => clearTimeout(timer), { once: true });
+        let timer = null;
+        let remaining = duration;
+        let startedAt = Date.now();
+        let paused = false;
+
+        const start = () => {
+            if (paused || remaining <= 0) return;
+            startedAt = Date.now();
+            timer = setTimeout(() => {
+                callout.dismiss();
+            }, remaining);
+        };
+
+        const pause = () => {
+            if (paused) return;
+            paused = true;
+            if (timer !== null) {
+                clearTimeout(timer);
+                timer = null;
+            }
+            remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        };
+
+        const resume = () => {
+            if (!paused) return;
+            paused = false;
+            start();
+        };
+
+        callout.addEventListener('mouseenter', pause);
+        callout.addEventListener('mouseleave', resume);
+        callout.addEventListener('focusin', pause);
+        callout.addEventListener('focusout', (e) => {
+            if (!callout.contains(e.relatedTarget)) resume();
+        });
+        callout.addEventListener('dismiss', () => {
+            paused = true;
+            if (timer !== null) {
+                clearTimeout(timer);
+                timer = null;
+            }
+        }, { once: true });
+
+        start();
     }
 
     return callout;
@@ -1789,9 +2754,40 @@ var dialog = __webpack_require__(6981);
 ;// ./js/components/dialog/dialog.js
 
 
+
+
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
-function hasAssignedContent(slot) {
+const dialog_sheet = createStyleSheet(dialog);
+const dialog_getTemplate = createTemplate(`
+    <dialog class="dialog" part="dialog">
+        <div class="dialog__surface" part="surface">
+            <header class="dialog__header" part="header">
+                <div class="dialog__header-content">
+                    <span class="dialog__icon dialog__icon--empty" part="icon">
+                        <slot name="icon"></slot>
+                    </span>
+                    <div class="dialog__title" id="dialog-title" part="title">
+                        <slot name="title">
+                            <span class="dialog__title-fallback"></span>
+                        </slot>
+                    </div>
+                </div>
+                <button type="button" class="dialog__close" part="close" aria-label="Close dialog">
+                    ${CLOSE_ICON}
+                </button>
+            </header>
+            <div class="dialog__body" part="body">
+                <slot></slot>
+            </div>
+            <footer class="dialog__footer dialog__footer--empty" part="footer">
+                <slot name="footer"></slot>
+            </footer>
+        </div>
+    </dialog>
+`);
+
+function dialog_hasAssignedContent(slot) {
     if (!slot) return false;
     return slot.assignedNodes({ flatten: true }).some((node) => {
         if (node.nodeType === Node.ELEMENT_NODE) return true;
@@ -1834,8 +2830,6 @@ class DialogComponent extends HTMLElement {
     #footerSlot;
     #isSyncingOpen = false;
     #isClosing = false;
-    #closeTimer = null;
-    #pendingCloseReturnValue = undefined;
     #pointerDownOnBackdrop = false;
     #lastCloseReason = 'api';
 
@@ -1862,46 +2856,23 @@ class DialogComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${dialog}</style>
-            <dialog class="dialog" part="dialog">
-                <div class="dialog__surface" part="surface">
-                    <header class="dialog__header" part="header">
-                        <div class="dialog__header-content">
-                            <span class="dialog__icon dialog__icon--empty" part="icon">
-                                <slot name="icon"></slot>
-                            </span>
-                            <div class="dialog__title" id="dialog-title" part="title">
-                                <slot name="title">
-                                    <span class="dialog__title-fallback"></span>
-                                </slot>
-                            </div>
-                        </div>
-                        <button type="button" class="dialog__close" part="close" aria-label="Close dialog">
-                            ${CLOSE_ICON}
-                        </button>
-                    </header>
-                    <div class="dialog__body" part="body">
-                        <slot></slot>
-                    </div>
-                    <footer class="dialog__footer dialog__footer--empty" part="footer">
-                        <slot name="footer"></slot>
-                    </footer>
-                </div>
-            </dialog>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: dialog_getTemplate,
+            sheet: dialog_sheet,
+            cssText: dialog
+        });
 
-        this.#dialog = this.shadowRoot.querySelector('dialog.dialog');
-        this.#surface = this.shadowRoot.querySelector('.dialog__surface');
-        this.#header = this.shadowRoot.querySelector('.dialog__header');
-        this.#iconWrap = this.shadowRoot.querySelector('.dialog__icon');
-        this.#titleWrap = this.shadowRoot.querySelector('.dialog__title');
-        this.#titleFallback = this.shadowRoot.querySelector('.dialog__title-fallback');
-        this.#closeBtn = this.shadowRoot.querySelector('.dialog__close');
-        this.#footer = this.shadowRoot.querySelector('.dialog__footer');
-        this.#titleSlot = this.shadowRoot.querySelector('slot[name="title"]');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
+        this.#dialog = shadow.querySelector('dialog.dialog');
+        this.#surface = shadow.querySelector('.dialog__surface');
+        this.#header = shadow.querySelector('.dialog__header');
+        this.#iconWrap = shadow.querySelector('.dialog__icon');
+        this.#titleWrap = shadow.querySelector('.dialog__title');
+        this.#titleFallback = shadow.querySelector('.dialog__title-fallback');
+        this.#closeBtn = shadow.querySelector('.dialog__close');
+        this.#footer = shadow.querySelector('.dialog__footer');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
 
         this.#titleSlot.addEventListener('slotchange', () => {
             this.#syncHeader();
@@ -1916,8 +2887,8 @@ class DialogComponent extends HTMLElement {
         });
 
         this.#dialog.addEventListener('cancel', (event) => {
-            event.preventDefault();
             if (this.persistent || this.hasAttribute('no-escape')) {
+                event.preventDefault();
                 this.#triggerShake();
                 return;
             }
@@ -1928,36 +2899,50 @@ class DialogComponent extends HTMLElement {
                 detail: { reason: 'escape' }
             });
             this.dispatchEvent(cancelEvent);
-            if (!cancelEvent.defaultPrevented) {
+            if (cancelEvent.defaultPrevented) {
+                event.preventDefault();
+                return;
+            }
+            if (!canTransitionTopLayer()) {
+                event.preventDefault();
                 this.close('cancel', 'escape');
+            } else {
+                this.#lastCloseReason = 'escape';
             }
         });
 
-        this.#dialog.addEventListener('pointerdown', (event) => {
-            this.#pointerDownOnBackdrop = event.target === this.#dialog;
-        });
+        // Progressive enhancement fallback for browsers without native <dialog closedby>
+        if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+            this.#dialog.addEventListener('pointerdown', (event) => {
+                this.#pointerDownOnBackdrop = event.target === this.#dialog;
+            });
 
-        this.#dialog.addEventListener('click', (event) => {
-            if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
-                this.#pointerDownOnBackdrop = false;
-                if (this.persistent || this.hasAttribute('no-backdrop-close')) {
-                    this.#triggerShake();
+            this.#dialog.addEventListener('click', (event) => {
+                if (this.nonModal) {
+                    this.#pointerDownOnBackdrop = false;
                     return;
                 }
-                const cancelEvent = new CustomEvent('cancel', {
-                    bubbles: true,
-                    composed: true,
-                    cancelable: true,
-                    detail: { reason: 'backdrop' }
-                });
-                this.dispatchEvent(cancelEvent);
-                if (!cancelEvent.defaultPrevented) {
-                    this.close('cancel', 'backdrop');
+                if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
+                    this.#pointerDownOnBackdrop = false;
+                    if (this.persistent || this.hasAttribute('no-backdrop-close')) {
+                        this.#triggerShake();
+                        return;
+                    }
+                    const cancelEvent = new CustomEvent('cancel', {
+                        bubbles: true,
+                        composed: true,
+                        cancelable: true,
+                        detail: { reason: 'backdrop' }
+                    });
+                    this.dispatchEvent(cancelEvent);
+                    if (!cancelEvent.defaultPrevented) {
+                        this.close('cancel', 'backdrop');
+                    }
+                } else {
+                    this.#pointerDownOnBackdrop = false;
                 }
-            } else {
-                this.#pointerDownOnBackdrop = false;
-            }
-        });
+            });
+        }
 
         this.#dialog.addEventListener('close', () => {
             this.#clearClosingState();
@@ -1965,23 +2950,18 @@ class DialogComponent extends HTMLElement {
             this.removeAttribute('open');
             this.#isSyncingOpen = false;
 
+            const returnValue = this.#dialog.returnValue;
+            // Reset stale returnValue so subsequent dismissals without a choice yield ''
+            this.#dialog.returnValue = '';
+
             const reason = this.#lastCloseReason;
             this.#lastCloseReason = 'api';
 
             this.dispatchEvent(new CustomEvent('close', {
                 bubbles: true,
                 composed: true,
-                detail: {
-                    returnValue: this.#dialog.returnValue,
-                    reason
-                }
+                detail: { returnValue, reason }
             }));
-        });
-
-        this.#dialog.addEventListener('animationend', (event) => {
-            if (event.target === this.#dialog && event.animationName === 'fz-dialog-out' && this.#isClosing) {
-                this.#finishClose();
-            }
         });
 
         this.#surface.addEventListener('animationend', (event) => {
@@ -1996,11 +2976,8 @@ class DialogComponent extends HTMLElement {
     }
 
     set open(value) {
-        if (value) {
-            this.show();
-        } else {
-            this.close();
-        }
+        if (value) this.show();
+        else this.close();
     }
 
     get returnValue() {
@@ -2050,6 +3027,7 @@ class DialogComponent extends HTMLElement {
     connectedCallback() {
         this.addEventListener('click', this.#onHostClick);
         this.addEventListener('submit', this.#onHostSubmit);
+        this.#syncClosedBy();
         this.#syncHeader();
         this.#syncFooter();
         this.#syncAria();
@@ -2072,9 +3050,7 @@ class DialogComponent extends HTMLElement {
         if (name === 'open') {
             if (this.#isSyncingOpen) return;
             if (this.hasAttribute('open') && !this.#dialog.open) {
-                if (this.isConnected) {
-                    this.show();
-                }
+                if (this.isConnected) this.show();
             } else if (!this.hasAttribute('open') && this.#dialog.open) {
                 this.close();
             }
@@ -2083,13 +3059,14 @@ class DialogComponent extends HTMLElement {
             this.#syncAria();
         } else if (name === 'label' || name === 'aria-label' || name === 'role' || name === 'alert') {
             this.#syncAria();
+        } else if (name === 'non-modal' || name === 'modal' || name === 'persistent' || name === 'static' || name === 'no-backdrop-close') {
+            this.#syncClosedBy();
         }
     }
 
     showModal() {
         if (this.#isClosing) {
             this.#clearClosingState();
-            return;
         }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
@@ -2098,6 +3075,7 @@ class DialogComponent extends HTMLElement {
             this.#isSyncingOpen = false;
             return;
         }
+        this.#syncClosedBy();
         this.#syncHeader();
         this.#syncFooter();
         this.#syncAria();
@@ -2111,7 +3089,6 @@ class DialogComponent extends HTMLElement {
     show() {
         if (this.#isClosing) {
             this.#clearClosingState();
-            return;
         }
         if (this.#dialog.open) return;
         if (!this.isConnected) {
@@ -2121,6 +3098,7 @@ class DialogComponent extends HTMLElement {
             return;
         }
         if (this.nonModal) {
+            this.#syncClosedBy();
             this.#syncHeader();
             this.#syncFooter();
             this.#syncAria();
@@ -2134,7 +3112,7 @@ class DialogComponent extends HTMLElement {
         }
     }
 
-    close(returnValue, reason = 'api') {
+    async close(returnValue, reason = 'api') {
         if (!this.#dialog.open || this.#isClosing) return;
         const resolvedValue = returnValue !== undefined ? returnValue : this.#dialog.returnValue;
         const beforeCloseEvent = new CustomEvent('before-close', {
@@ -2147,54 +3125,61 @@ class DialogComponent extends HTMLElement {
         if (beforeCloseEvent.defaultPrevented) return;
 
         this.#lastCloseReason = reason;
-        this.#pendingCloseReturnValue = returnValue !== undefined ? String(returnValue) : undefined;
+        const valueArg = returnValue !== undefined ? String(returnValue) : undefined;
 
         const prefersReducedMotion = typeof window !== 'undefined'
             && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
-            this.#finishClose();
+
+        if (prefersReducedMotion || canTransitionTopLayer()) {
+            this.#dialog.close(valueArg);
             return;
         }
 
+        // Fallback exit animation for browsers without discrete display + overlay transitions
         this.#isClosing = true;
-        this.#dialog.classList.add('dialog--closing');
-        this.#closeTimer = setTimeout(() => {
-            if (this.#isClosing) {
-                this.#finishClose();
-            }
-        }, 220);
-    }
-
-    #finishClose() {
-        const value = this.#pendingCloseReturnValue;
+        this.#dialog.setAttribute('data-closing', '');
+        const animations = typeof this.#dialog.getAnimations === 'function'
+            ? this.#dialog.getAnimations({ subtree: true })
+            : [];
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((a) => a.finished)),
+                new Promise((resolve) => setTimeout(resolve, 300))
+            ]);
+        }
         this.#clearClosingState();
         if (this.#dialog.open) {
-            this.#dialog.close(value);
+            this.#dialog.close(valueArg);
         }
     }
 
     #clearClosingState() {
-        if (this.#closeTimer !== null) {
-            clearTimeout(this.#closeTimer);
-            this.#closeTimer = null;
-        }
         this.#isClosing = false;
-        this.#pendingCloseReturnValue = undefined;
-        this.#dialog.classList.remove('dialog--closing');
+        this.#dialog.removeAttribute('data-closing');
     }
 
     toggle() {
-        if (this.open) {
-            this.close();
+        if (this.open) this.close();
+        else this.show();
+    }
+
+    #syncClosedBy() {
+        if (!this.#dialog) return;
+        if (this.nonModal) {
+            this.#dialog.removeAttribute('closedby');
+        } else if (this.persistent) {
+            this.#dialog.setAttribute('closedby', 'none');
+        } else if (this.hasAttribute('no-backdrop-close')) {
+            this.#dialog.setAttribute('closedby', 'closerequest');
         } else {
-            this.show();
+            this.#dialog.setAttribute('closedby', 'any');
         }
     }
 
     #syncHeader() {
-        const hasTitleSlot = hasAssignedContent(this.#titleSlot);
+        const hasTitleSlot = dialog_hasAssignedContent(this.#titleSlot);
         const heading = this.getAttribute('heading') || '';
-        const hasIcon = hasAssignedContent(this.#iconSlot);
+        const hasIcon = dialog_hasAssignedContent(this.#iconSlot);
 
         this.#titleFallback.textContent = hasTitleSlot ? '' : heading;
         this.#iconWrap.classList.toggle('dialog__icon--empty', !hasIcon);
@@ -2206,12 +3191,12 @@ class DialogComponent extends HTMLElement {
     }
 
     #syncFooter() {
-        const hasFooter = hasAssignedContent(this.#footerSlot);
+        const hasFooter = dialog_hasAssignedContent(this.#footerSlot);
         this.#footer.classList.toggle('dialog__footer--empty', !hasFooter);
     }
 
     #syncAria() {
-        const hasTitleSlot = hasAssignedContent(this.#titleSlot);
+        const hasTitleSlot = dialog_hasAssignedContent(this.#titleSlot);
         const heading = this.getAttribute('heading') || '';
         const hasTitle = hasTitleSlot || heading.trim().length > 0;
 
@@ -2293,7 +3278,7 @@ function dialog_dialog(optionsOrMessage, maybeOptions = {}) {
         const iconEl = document.createElement('span');
         iconEl.slot = 'icon';
         if (typeof icon === 'string') {
-            iconEl.innerHTML = icon;
+            setSafeHTML(iconEl, icon, { allowSvg: true });
         } else if (icon instanceof Node) {
             iconEl.appendChild(icon);
         }
@@ -2310,7 +3295,7 @@ function dialog_dialog(optionsOrMessage, maybeOptions = {}) {
     if (message) {
         const bodyEl = document.createElement('div');
         if (typeof message === 'string') {
-            bodyEl.innerHTML = message;
+            setSafeHTML(bodyEl, message);
         } else if (message instanceof Node) {
             bodyEl.appendChild(message);
         }
@@ -2412,220 +3397,231 @@ var breadcrumb_item = __webpack_require__(4302);
 
 
 
+
 const SEPARATOR_MAP = {
     slash: '"/"',
     chevron: '"›"',
     gt: '">"',
     arrow: '"→"',
     dot: '"·"',
-}
+};
+
+const breadcrumbSheet = createStyleSheet(breadcrumbs);
+const getBreadcrumbTemplate = createTemplate(`
+    <nav class="breadcrumb" aria-label="Breadcrumbs" part="nav">
+        <ol class="breadcrumb__list" part="list">
+            <slot></slot>
+        </ol>
+    </nav>
+`);
+
+const breadcrumbItemSheet = createStyleSheet(breadcrumb_item);
+const getBreadcrumbItemTemplate = createTemplate(`
+    <span class="breadcrumb-item" part="base">
+        <a class="breadcrumb-item__link" part="link">
+            <slot name="icon"></slot>
+            <slot></slot>
+        </a>
+    </span>
+`);
 
 class BreadcrumbComponent extends HTMLElement {
-    #nav
-    #slot
+    #nav;
+    #slot;
 
     static get observedAttributes() {
-        return ['label', 'aria-label', 'separator', 'variant', 'bar', 'pills', 'chevron']
+        return ['label', 'aria-label', 'separator', 'variant', 'bar', 'pills', 'chevron'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${breadcrumbs}</style>
-            <nav class="breadcrumb" aria-label="Breadcrumbs">
-                <ol class="breadcrumb__list">
-                    <slot></slot>
-                </ol>
-            </nav>
-        `
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: getBreadcrumbTemplate,
+            sheet: breadcrumbSheet,
+            cssText: breadcrumbs
+        });
 
-        this.#nav = this.shadowRoot.querySelector('nav')
-        this.#slot = this.shadowRoot.querySelector('slot')
-        this.#slot.addEventListener('slotchange', () => this.#syncItems())
+        this.#nav = shadow.querySelector('nav');
+        this.#slot = shadow.querySelector('slot');
+        this.#slot.addEventListener('slotchange', () => this.#syncItems());
     }
 
     connectedCallback() {
-        this.#syncNavLabel()
-        this.#syncSeparator()
-        this.#syncItems()
+        this.#syncNavLabel();
+        this.#syncSeparator();
+        this.#syncItems();
     }
 
     attributeChangedCallback(name) {
         if (name === 'label' || name === 'aria-label') {
-            this.#syncNavLabel()
+            this.#syncNavLabel();
         } else if (name === 'separator' || name === 'chevron') {
-            this.#syncSeparator()
+            this.#syncSeparator();
         } else if (name === 'variant' || name === 'bar' || name === 'pills') {
-            this.#syncItems()
+            this.#syncItems();
         }
     }
 
     #syncNavLabel() {
-        if (!this.#nav) return
-        const label = this.getAttribute('label') || this.getAttribute('aria-label') || 'Breadcrumbs'
-        this.#nav.setAttribute('aria-label', label)
+        if (!this.#nav) return;
+        const label = this.getAttribute('label') || this.getAttribute('aria-label') || 'Breadcrumbs';
+        this.#nav.setAttribute('aria-label', label);
     }
 
     #syncSeparator() {
-        const sep = this.getAttribute('separator')
+        const sep = this.getAttribute('separator');
         if (sep) {
-            const key = sep.trim().toLowerCase()
+            const key = sep.trim().toLowerCase();
             if (SEPARATOR_MAP[key]) {
-                this.style.setProperty('--fz-breadcrumb-separator', SEPARATOR_MAP[key])
+                this.style.setProperty('--fz-breadcrumb-separator', SEPARATOR_MAP[key]);
             } else {
-                const escaped = sep.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
-                this.style.setProperty('--fz-breadcrumb-separator', `"${escaped}"`)
+                const escaped = sep.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+                this.style.setProperty('--fz-breadcrumb-separator', `"${escaped}"`);
             }
         } else if (this.hasAttribute('chevron')) {
-            this.style.setProperty('--fz-breadcrumb-separator', SEPARATOR_MAP.chevron)
+            this.style.setProperty('--fz-breadcrumb-separator', SEPARATOR_MAP.chevron);
         } else {
-            this.style.removeProperty('--fz-breadcrumb-separator')
+            this.style.removeProperty('--fz-breadcrumb-separator');
         }
     }
 
     #getVariant() {
-        const variantAttr = this.getAttribute('variant')?.toLowerCase()
+        const variantAttr = this.getAttribute('variant')?.toLowerCase();
         if (variantAttr === 'bar' || this.hasAttribute('bar') || this.classList.contains('bar') || this.classList.contains('fz-breadcrumb--bar')) {
-            return 'bar'
+            return 'bar';
         }
         if (variantAttr === 'pills' || this.hasAttribute('pills') || this.classList.contains('pills') || this.classList.contains('fz-breadcrumb--pills')) {
-            return 'pills'
+            return 'pills';
         }
-        return 'plain'
+        return 'plain';
     }
 
     #syncItems() {
         const items = this.#slot.assignedElements().filter(
             (el) => el.tagName === 'FZ-BREADCRUMB-ITEM'
-        )
-        const variant = this.#getVariant()
-        const hasExplicitCurrent = items.some((item) => item.hasAttribute('current'))
+        );
+        const variant = this.#getVariant();
+        const hasExplicitCurrent = items.some((item) => item.hasAttribute('current'));
 
         items.forEach((item, index) => {
-            if (!item.hasAttribute('role')) {
-                item.setAttribute('role', 'listitem')
-            }
-
             if (variant !== 'plain') {
-                item.setAttribute('data-variant', variant)
+                item.setAttribute('data-variant', variant);
             } else {
-                item.removeAttribute('data-variant')
+                item.removeAttribute('data-variant');
             }
 
-            const isAutoCurrent = !hasExplicitCurrent && index === items.length - 1
-            item.toggleAttribute('data-auto-current', isAutoCurrent)
+            const isAutoCurrent = !hasExplicitCurrent && index === items.length - 1;
+            item.toggleAttribute('data-auto-current', isAutoCurrent);
             if (typeof item._syncState === 'function') {
-                item._syncState()
+                item._syncState();
             }
-        })
+        });
     }
 }
 
 class BreadcrumbItemComponent extends HTMLElement {
-    #container
-    #link
-    #iconSlot
-    #defaultSlot
+    #internals;
+    #container;
+    #link;
+    #iconSlot;
+    #defaultSlot;
 
     static get observedAttributes() {
-        return ['href', 'target', 'rel', 'current', 'data-auto-current']
+        return ['href', 'target', 'rel', 'current', 'data-auto-current'];
     }
 
     constructor() {
-        super()
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${breadcrumb_item}</style>
-            <span class="breadcrumb-item">
-                <a class="breadcrumb-item__link" part="link">
-                    <slot name="icon"></slot>
-                    <slot></slot>
-                </a>
-            </span>
-        `
+        super();
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        if (this.#internals && 'role' in this.#internals) {
+            this.#internals.role = 'listitem';
+        }
+        const shadow = attachComponentShadow(this, {
+            template: getBreadcrumbItemTemplate,
+            sheet: breadcrumbItemSheet,
+            cssText: breadcrumb_item
+        });
 
-        this.#container = this.shadowRoot.querySelector('.breadcrumb-item')
-        this.#link = this.shadowRoot.querySelector('.breadcrumb-item__link')
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]')
-        this.#defaultSlot = this.shadowRoot.querySelector('slot:not([name])')
+        this.#container = shadow.querySelector('.breadcrumb-item');
+        this.#link = shadow.querySelector('.breadcrumb-item__link');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#defaultSlot = shadow.querySelector('slot:not([name])');
 
-        this.#defaultSlot.addEventListener('slotchange', () => this._syncState())
+        this.#defaultSlot.addEventListener('slotchange', () => this._syncState());
     }
 
     get current() {
-        return this.hasAttribute('current') || this.hasAttribute('data-auto-current')
+        return this.hasAttribute('current') || this.hasAttribute('data-auto-current');
     }
 
     set current(value) {
-        this.toggleAttribute('current', Boolean(value))
+        this.toggleAttribute('current', Boolean(value));
     }
 
     connectedCallback() {
-        if (!this.hasAttribute('role')) {
-            this.setAttribute('role', 'listitem')
+        if ((!this.#internals || !('role' in this.#internals)) && !this.hasAttribute('role')) {
+            this.setAttribute('role', 'listitem');
         }
-        this._syncState()
+        this._syncState();
     }
 
     attributeChangedCallback() {
-        this._syncState()
+        this._syncState();
     }
 
     _syncState() {
-        if (!this.#container || !this.#link) return
+        if (!this.#container || !this.#link) return;
 
-        const slottedAnchor = this.querySelector(':scope > a')
-        const isCurrent = this.current
+        const slottedAnchor = this.querySelector(':scope > a');
+        const isCurrent = this.current;
 
         if (slottedAnchor) {
-            // Avoid nested <a> when the consumer provides their own <a> child
             if (this.#link.parentNode === this.#container) {
-                this.#container.appendChild(this.#iconSlot)
-                this.#container.appendChild(this.#defaultSlot)
-                this.#link.remove()
+                this.#container.appendChild(this.#iconSlot);
+                this.#container.appendChild(this.#defaultSlot);
+                this.#link.remove();
             }
             if (isCurrent) {
-                slottedAnchor.setAttribute('aria-current', 'page')
+                slottedAnchor.setAttribute('aria-current', 'page');
             } else {
-                slottedAnchor.removeAttribute('aria-current')
+                slottedAnchor.removeAttribute('aria-current');
             }
-            return
+            return;
         }
 
-        if (this.#link.parentNode !== this.#container) {
-            this.#container.appendChild(this.#link)
-            this.#link.appendChild(this.#iconSlot)
-            this.#link.appendChild(this.#defaultSlot)
+        const href = this.getAttribute('href');
+        const hasHref = href !== null;
+        const desiredTag = hasHref ? 'a' : 'span';
+
+        // Avoid turning href-less items into focusable non-functional links
+        if (this.#link.localName !== desiredTag || this.#link.parentNode !== this.#container) {
+            const replacement = document.createElement(desiredTag);
+            replacement.className = 'breadcrumb-item__link';
+            replacement.setAttribute('part', 'link');
+            replacement.appendChild(this.#iconSlot);
+            replacement.appendChild(this.#defaultSlot);
+            if (this.#link.parentNode === this.#container) {
+                this.#link.replaceWith(replacement);
+            } else {
+                this.#container.appendChild(replacement);
+            }
+            this.#link = replacement;
         }
 
-        const href = this.getAttribute('href')
-        if (href !== null) {
-            this.#link.setAttribute('href', href)
-            this.#link.removeAttribute('role')
-            this.#link.removeAttribute('tabindex')
-        } else {
-            this.#link.removeAttribute('href')
-            this.#link.setAttribute('role', 'link')
-            this.#link.setAttribute('tabindex', '0')
-        }
-
-        const target = this.getAttribute('target')
-        if (target) {
-            this.#link.setAttribute('target', target)
-        } else {
-            this.#link.removeAttribute('target')
-        }
-
-        const rel = this.getAttribute('rel')
-        if (rel) {
-            this.#link.setAttribute('rel', rel)
-        } else {
-            this.#link.removeAttribute('rel')
+        if (hasHref) {
+            this.#link.setAttribute('href', href);
+            const target = this.getAttribute('target');
+            if (target) this.#link.setAttribute('target', target);
+            else this.#link.removeAttribute('target');
+            const rel = this.getAttribute('rel');
+            if (rel) this.#link.setAttribute('rel', rel);
+            else this.#link.removeAttribute('rel');
         }
 
         if (isCurrent) {
-            this.#link.setAttribute('aria-current', 'page')
+            this.#link.setAttribute('aria-current', 'page');
         } else {
-            this.#link.removeAttribute('aria-current')
+            this.#link.removeAttribute('aria-current');
         }
     }
 }
@@ -2641,7 +3637,45 @@ var tab_panel = __webpack_require__(9955);
 
 
 
+
 const tabs_CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const tabsSheet = createStyleSheet(tabs);
+const getTabsTemplate = createTemplate(`
+    <div class="tabs" part="base">
+        <div class="tabs__list" role="tablist" part="tablist">
+            <slot name="tab"></slot>
+        </div>
+        <div class="tabs__panels tabs__panels--empty" part="panels">
+            <slot></slot>
+        </div>
+    </div>
+`);
+
+const tabSheet = createStyleSheet(tab);
+const getTabTemplate = createTemplate(`
+    <span class="tab" part="tab">
+        <span class="tab__icon tab__icon--empty" part="icon">
+            <slot name="icon"></slot>
+        </span>
+        <span class="tab__label" part="label">
+            <slot></slot>
+        </span>
+        <span class="tab__badge tab__badge--empty" part="badge">
+            <slot name="badge"></slot>
+        </span>
+        <button type="button" class="tab__close" part="close" tabindex="-1" aria-label="Close tab">
+            ${tabs_CLOSE_ICON}
+        </button>
+    </span>
+`);
+
+const tabPanelSheet = createStyleSheet(tab_panel);
+const getTabPanelTemplate = createTemplate(`
+    <div class="tab-panel__body" part="body">
+        <slot></slot>
+    </div>
+`);
 
 let uidCounter = 0;
 function nextId(prefix) {
@@ -2655,6 +3689,18 @@ function tabs_hasAssignedContent(slot) {
         if (node.nodeType === Node.TEXT_NODE) return node.textContent.trim().length > 0;
         return false;
     });
+}
+
+function hidePanel(panel) {
+    if (panel.getAttribute('hidden') !== 'until-found') {
+        panel.setAttribute('hidden', 'until-found');
+    }
+}
+
+function showPanel(panel) {
+    if (panel.hasAttribute('hidden')) {
+        panel.removeAttribute('hidden');
+    }
 }
 
 class TabsComponent extends HTMLElement {
@@ -2688,6 +3734,19 @@ class TabsComponent extends HTMLElement {
         const tab = event.target.closest?.('fz-tab');
         if (!tab || tab.closest('fz-tabs') !== this || tab.disabled) return;
         this.select(tab, { focus: false, emit: true });
+    };
+
+    #onBeforeMatch = (event) => {
+        const panel = event.target.closest?.('fz-tab-panel');
+        if (!panel || panel.closest('fz-tabs') !== this) return;
+        const panels = this.#getPanels();
+        const tabs = this.#getTabs();
+        const panelIndex = panels.indexOf(panel);
+        if (panelIndex === -1) return;
+        const matchingTab = tabs.find((t, i) => this.#findPanelForTab(t, i, panels) === panel);
+        if (matchingTab && !matchingTab.disabled) {
+            this.select(matchingTab, { focus: false, emit: true });
+        }
     };
 
     #onTablistKeyDown = (event) => {
@@ -2782,22 +3841,16 @@ class TabsComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tabs}</style>
-            <div class="tabs" part="base">
-                <div class="tabs__list" role="tablist" part="tablist">
-                    <slot name="tab"></slot>
-                </div>
-                <div class="tabs__panels tabs__panels--empty" part="panels">
-                    <slot></slot>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTabsTemplate,
+            sheet: tabsSheet,
+            cssText: tabs
+        });
 
-        this.#tablist = this.shadowRoot.querySelector('.tabs__list');
-        this.#tabSlot = this.shadowRoot.querySelector('slot[name="tab"]');
-        this.#panelsWrap = this.shadowRoot.querySelector('.tabs__panels');
-        this.#panelSlot = this.shadowRoot.querySelector('slot:not([name])');
+        this.#tablist = shadow.querySelector('.tabs__list');
+        this.#tabSlot = shadow.querySelector('slot[name="tab"]');
+        this.#panelsWrap = shadow.querySelector('.tabs__panels');
+        this.#panelSlot = shadow.querySelector('slot:not([name])');
 
         this.#tabSlot.addEventListener('slotchange', () => this.#syncAll());
         this.#panelSlot.addEventListener('slotchange', () => this.#syncAll());
@@ -2852,6 +3905,7 @@ class TabsComponent extends HTMLElement {
 
     connectedCallback() {
         this.addEventListener('click', this.#onHostClick);
+        this.addEventListener('beforematch', this.#onBeforeMatch);
         this.addEventListener('fz-tab-close-request', this.#onTabCloseRequest);
         this.#tablist.addEventListener('keydown', this.#onTablistKeyDown);
         this.#syncAll();
@@ -2859,6 +3913,7 @@ class TabsComponent extends HTMLElement {
 
     disconnectedCallback() {
         this.removeEventListener('click', this.#onHostClick);
+        this.removeEventListener('beforematch', this.#onBeforeMatch);
         this.removeEventListener('fz-tab-close-request', this.#onTabCloseRequest);
         this.#tablist.removeEventListener('keydown', this.#onTablistKeyDown);
     }
@@ -2978,10 +4033,14 @@ class TabsComponent extends HTMLElement {
             if (p.hasAttribute('active') !== isActivePanel) {
                 p.toggleAttribute('active', isActivePanel);
             }
-            if (p.hidden !== !isActivePanel) {
-                p.hidden = !isActivePanel;
+            if (isActivePanel) {
+                showPanel(p);
+            } else {
+                hidePanel(p);
             }
         });
+
+        tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
 
         if (focus) {
             tab.focus();
@@ -3070,7 +4129,6 @@ class TabsComponent extends HTMLElement {
             return;
         }
 
-        // Preserve valid active selection if already tracked
         if (this.#activeIndex !== -1) {
             const currentResolved = this.#resolveTarget(this.#activeName, tabs);
             if (currentResolved && !currentResolved.tab.disabled) {
@@ -3096,18 +4154,13 @@ class TabsComponent extends HTMLElement {
                     if (p.hasAttribute('active') !== isActivePanel) {
                         p.toggleAttribute('active', isActivePanel);
                     }
-                    if (p.hidden !== !isActivePanel) {
-                        p.hidden = !isActivePanel;
-                    }
+                    if (isActivePanel) showPanel(p);
+                    else hidePanel(p);
                 });
                 return;
             }
         }
 
-        // Determine initial active tab:
-        // 1. active attribute on <fz-tabs>
-        // 2. first enabled <fz-tab active>
-        // 3. first enabled <fz-tab>
         let initial = null;
         const activeAttr = this.getAttribute('active');
         if (activeAttr !== null && activeAttr !== '') {
@@ -3133,7 +4186,7 @@ class TabsComponent extends HTMLElement {
             });
             panels.forEach((p) => {
                 p.removeAttribute('active');
-                p.hidden = true;
+                hidePanel(p);
             });
         }
     }
@@ -3152,29 +4205,17 @@ class TabComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tab}</style>
-            <span class="tab" part="tab">
-                <span class="tab__icon tab__icon--empty" part="icon">
-                    <slot name="icon"></slot>
-                </span>
-                <span class="tab__label" part="label">
-                    <slot></slot>
-                </span>
-                <span class="tab__badge tab__badge--empty" part="badge">
-                    <slot name="badge"></slot>
-                </span>
-                <button type="button" class="tab__close" part="close" tabindex="-1" aria-label="Close tab">
-                    ${tabs_CLOSE_ICON}
-                </button>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTabTemplate,
+            sheet: tabSheet,
+            cssText: tab
+        });
 
-        this.#iconWrap = this.shadowRoot.querySelector('.tab__icon');
-        this.#badgeWrap = this.shadowRoot.querySelector('.tab__badge');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#badgeSlot = this.shadowRoot.querySelector('slot[name="badge"]');
-        this.#closeBtn = this.shadowRoot.querySelector('.tab__close');
+        this.#iconWrap = shadow.querySelector('.tab__icon');
+        this.#badgeWrap = shadow.querySelector('.tab__badge');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#badgeSlot = shadow.querySelector('slot[name="badge"]');
+        this.#closeBtn = shadow.querySelector('.tab__close');
 
         this.#iconSlot.addEventListener('slotchange', () => this.#syncSlots());
         this.#badgeSlot.addEventListener('slotchange', () => this.#syncSlots());
@@ -3264,10 +4305,11 @@ class TabPanelComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tab_panel}</style>
-            <slot></slot>
-        `;
+        attachComponentShadow(this, {
+            template: getTabPanelTemplate,
+            sheet: tabPanelSheet,
+            cssText: tab_panel
+        });
     }
 
     get active() {
@@ -3302,7 +4344,25 @@ var badge = __webpack_require__(7663);
 ;// ./js/components/badge/badge.js
 
 
+
 const badge_CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const badge_sheet = createStyleSheet(badge);
+const badge_getTemplate = createTemplate(`
+    <span class="badge" part="badge">
+        <span class="badge__dot" part="dot" aria-hidden="true"></span>
+        <span class="badge__icon badge__icon--empty" part="icon">
+            <slot name="icon"></slot>
+        </span>
+        <span class="badge__label" part="label">
+            <span class="badge__value" part="value"></span>
+            <slot></slot>
+        </span>
+        <button type="button" class="badge__close" part="close" aria-label="Remove">
+            ${badge_CLOSE_ICON}
+        </button>
+    </span>
+`);
 
 function badge_hasAssignedContent(slot) {
     if (!slot) return false;
@@ -3340,30 +4400,19 @@ class BadgeComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${badge}</style>
-            <span class="badge" part="badge">
-                <span class="badge__dot" part="dot" aria-hidden="true"></span>
-                <span class="badge__icon badge__icon--empty" part="icon">
-                    <slot name="icon"></slot>
-                </span>
-                <span class="badge__label" part="label">
-                    <span class="badge__value" part="value"></span>
-                    <slot></slot>
-                </span>
-                <button type="button" class="badge__close" part="close" aria-label="Remove">
-                    ${badge_CLOSE_ICON}
-                </button>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: badge_getTemplate,
+            sheet: badge_sheet,
+            cssText: badge
+        });
 
-        this.#badge = this.shadowRoot.querySelector('.badge');
-        this.#iconWrap = this.shadowRoot.querySelector('.badge__icon');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#labelWrap = this.shadowRoot.querySelector('.badge__label');
-        this.#valueEl = this.shadowRoot.querySelector('.badge__value');
-        this.#defaultSlot = this.shadowRoot.querySelector('slot:not([name])');
-        this.#closeBtn = this.shadowRoot.querySelector('.badge__close');
+        this.#badge = shadow.querySelector('.badge');
+        this.#iconWrap = shadow.querySelector('.badge__icon');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#labelWrap = shadow.querySelector('.badge__label');
+        this.#valueEl = shadow.querySelector('.badge__value');
+        this.#defaultSlot = shadow.querySelector('slot:not([name])');
+        this.#closeBtn = shadow.querySelector('.badge__close');
 
         this.#iconSlot.addEventListener('slotchange', () => this.#sync());
         this.#defaultSlot.addEventListener('slotchange', () => this.#sync());
@@ -3432,7 +4481,7 @@ class BadgeComponent extends HTMLElement {
         this.#sync();
     }
 
-    dismiss() {
+    async dismiss() {
         const event = new CustomEvent('dismiss', {
             bubbles: true,
             composed: true,
@@ -3444,19 +4493,24 @@ class BadgeComponent extends HTMLElement {
         const reduceMotion = typeof window !== 'undefined' &&
             window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-        if (reduceMotion) {
-            this.remove();
-            this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
-            return;
+        if (!reduceMotion && typeof this.animate === 'function') {
+            try {
+                const anim = this.animate(
+                    [
+                        { opacity: 1, transform: 'scale(1)' },
+                        { opacity: 0, transform: 'scale(0.92)' }
+                    ],
+                    { duration: 150, easing: 'ease-out', fill: 'forwards' }
+                );
+                await anim.finished;
+            } catch {
+                // ignore aborted animation
+            }
         }
 
-        this.style.transition = 'opacity 0.15s ease, transform 0.15s ease';
-        this.style.opacity = '0';
-        this.style.transform = 'scale(0.92)';
-        setTimeout(() => {
-            this.remove();
-            this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
-        }, 150);
+        // Dispatch before removal so bubbling listeners still receive it
+        this.dispatchEvent(new CustomEvent('dismissed', { bubbles: true, composed: true }));
+        this.remove();
     }
 
     close() {
@@ -3544,6 +4598,12 @@ var pagination = __webpack_require__(5141);
 ;// ./js/components/pagination/pagination.js
 
 
+
+const pagination_sheet = createStyleSheet(pagination);
+const pagination_getTemplate = createTemplate(`
+    <nav class="pagination" part="base" aria-label="Pagination"></nav>
+`);
+
 function buildPageRange(current, total, siblings = 1, boundaries = 1) {
     if (total <= 0) return [];
     const totalNumbers = siblings * 2 + 3 + boundaries * 2;
@@ -3620,11 +4680,12 @@ class PaginationComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${pagination}</style>
-            <nav class="pagination" part="base" aria-label="Pagination"></nav>
-        `;
-        this.#nav = this.shadowRoot.querySelector('nav.pagination');
+        const shadow = attachComponentShadow(this, {
+            template: pagination_getTemplate,
+            sheet: pagination_sheet,
+            cssText: pagination
+        });
+        this.#nav = shadow.querySelector('nav.pagination');
 
         this.#nav.addEventListener('click', (event) => {
             const btn = event.target.closest?.('button[data-action], button[data-page]');
@@ -3852,6 +4913,19 @@ class PaginationComponent extends HTMLElement {
         const showSummary = this.hasAttribute('show-summary') || this.hasAttribute('summary');
         const pageSizes = this.#getPageSizes();
 
+        // Capture focus before rebuilding DOM so keyboard users never lose focus to <body>
+        const prevActive = this.shadowRoot?.activeElement;
+        let focusKey = null;
+        if (prevActive) {
+            if (prevActive.classList?.contains('pagination__select')) {
+                focusKey = { type: 'select' };
+            } else if (prevActive.dataset?.action) {
+                focusKey = { type: 'action', value: prevActive.dataset.action };
+            } else if (prevActive.dataset?.page) {
+                focusKey = { type: 'page', value: prevActive.dataset.page };
+            }
+        }
+
         this.#nav.replaceChildren();
 
         if (showSummary) {
@@ -3990,12 +5064,29 @@ class PaginationComponent extends HTMLElement {
         }
 
         this.#nav.appendChild(controls);
+
+        // Restore keyboard focus after re-render
+        if (focusKey) {
+            let nextFocus = null;
+            if (focusKey.type === 'select') {
+                nextFocus = this.#nav.querySelector('.pagination__select:not(:disabled)');
+            } else if (focusKey.type === 'action') {
+                nextFocus = this.#nav.querySelector(`button[data-action="${focusKey.value}"]:not(:disabled)`);
+            } else if (focusKey.type === 'page') {
+                nextFocus = this.#nav.querySelector(`button[data-page="${focusKey.value}"]:not(:disabled)`);
+            }
+            if (!nextFocus) {
+                nextFocus = this.#nav.querySelector('button[aria-current="page"]');
+            }
+            nextFocus?.focus?.();
+        }
     }
 }
 
 // EXTERNAL MODULE: ./js/components/switch/switch.scss
 var switch_switch = __webpack_require__(6937);
 ;// ./js/components/switch/switch.js
+
 
 
 function switch_hasAssignedContent(slot) {
@@ -4008,6 +5099,22 @@ function switch_hasAssignedContent(slot) {
 }
 
 let switch_uidCounter = 0;
+
+const switch_sheet = createStyleSheet(switch_switch);
+const switch_getTemplate = createTemplate(`
+    <div class="switch" part="base">
+        <button type="button" role="switch" class="switch__control" part="control" aria-checked="false">
+            <span class="switch__track-on" aria-hidden="true"></span>
+            <span class="switch__track-off" aria-hidden="true"></span>
+            <span class="switch__thumb" part="thumb">
+                <span class="switch__spinner" aria-hidden="true"></span>
+            </span>
+        </button>
+        <span class="switch__label switch__label--empty" part="label">
+            <slot></slot>
+        </span>
+    </div>
+`);
 
 class SwitchComponent extends HTMLElement {
     static formAssociated = true;
@@ -4037,49 +5144,54 @@ class SwitchComponent extends HTMLElement {
     #labelSlot;
     #defaultChecked = false;
     #hasInitialized = false;
+    #formDisabled = false;
     #labelId = `fz-switch-label-${++switch_uidCounter}`;
 
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${switch_switch}</style>
-            <div class="switch" part="base">
-                <button type="button" role="switch" class="switch__control" part="control" aria-checked="false">
-                    <span class="switch__track-on" aria-hidden="true"></span>
-                    <span class="switch__track-off" aria-hidden="true"></span>
-                    <span class="switch__thumb" part="thumb">
-                        <span class="switch__spinner" aria-hidden="true"></span>
-                    </span>
-                </button>
-                <span class="switch__label switch__label--empty" id="${this.#labelId}" part="label">
-                    <slot></slot>
-                </span>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: switch_getTemplate,
+            sheet: switch_sheet,
+            cssText: switch_switch,
+            delegatesFocus: true
+        });
 
-        this.#wrapper = this.shadowRoot.querySelector('.switch');
-        this.#control = this.shadowRoot.querySelector('.switch__control');
-        this.#onText = this.shadowRoot.querySelector('.switch__track-on');
-        this.#offText = this.shadowRoot.querySelector('.switch__track-off');
-        this.#labelEl = this.shadowRoot.querySelector('.switch__label');
-        this.#labelSlot = this.shadowRoot.querySelector('slot');
+        this.#wrapper = shadow.querySelector('.switch');
+        this.#control = shadow.querySelector('.switch__control');
+        this.#onText = shadow.querySelector('.switch__track-on');
+        this.#offText = shadow.querySelector('.switch__track-off');
+        this.#labelEl = shadow.querySelector('.switch__label');
+        this.#labelEl.id = this.#labelId;
+        this.#labelSlot = shadow.querySelector('slot');
 
         this.#labelSlot.addEventListener('slotchange', () => this.#sync());
 
         this.#wrapper.addEventListener('click', (event) => {
             event.preventDefault();
-            if (this.disabled || this.readonly || this.loading) return;
+            if (this.#isEffectivelyDisabled() || this.readonly || this.loading) return;
             this.#control.focus();
             this.toggle();
-            this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+            this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
             this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
         });
     }
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get checked() {
@@ -4164,11 +5276,22 @@ class SwitchComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        // Store separately so re-enabling an ancestor <fieldset> works cleanly
+        this.#formDisabled = Boolean(disabled);
+        this.#sync();
+    }
+
+    formStateRestoreCallback(state) {
+        if (state === null || state === undefined) {
+            this.checked = false;
+        } else {
+            this.checked = true;
+        }
+        this.#sync();
     }
 
     toggle() {
-        if (this.disabled || this.readonly) return this.checked;
+        if (this.#isEffectivelyDisabled() || this.readonly) return this.checked;
         this.checked = !this.checked;
         return this.checked;
     }
@@ -4185,16 +5308,21 @@ class SwitchComponent extends HTMLElement {
         return this.#internals ? this.#internals.reportValidity() : this.checkValidity();
     }
 
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
+    }
+
     #sync() {
         if (!this.#control) return;
 
         const isChecked = this.checked;
-        const isDisabled = this.disabled;
+        const isDisabled = this.#isEffectivelyDisabled();
         const isReadonly = this.readonly;
         const isLoading = this.loading;
 
         this.#control.setAttribute('aria-checked', isChecked ? 'true' : 'false');
         this.#control.disabled = isDisabled;
+        this.#wrapper.classList.toggle('switch--disabled', isDisabled);
 
         if (isDisabled) {
             this.#control.setAttribute('aria-disabled', 'true');
@@ -4212,6 +5340,12 @@ class SwitchComponent extends HTMLElement {
             this.#control.setAttribute('aria-busy', 'true');
         } else {
             this.#control.removeAttribute('aria-busy');
+        }
+
+        if (this.#internals?.states) {
+            this.#internals.states[isChecked ? 'add' : 'delete']('checked');
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+            this.#internals.states[isLoading ? 'add' : 'delete']('loading');
         }
 
         const onLabel = this.getAttribute('on-label') || '';
@@ -4254,6 +5388,33 @@ var spinner = __webpack_require__(4615);
 ;// ./js/components/spinner/spinner.js
 
 
+
+const spinner_sheet = createStyleSheet(spinner);
+const spinner_getTemplate = createTemplate(`
+    <span class="spinner" role="status" part="base" data-variant="ring">
+        <span class="spinner__visual" part="visual" aria-hidden="true">
+            <svg class="spinner__ring" viewBox="0 0 24 24" fill="none">
+                <circle class="spinner__track" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="3"></circle>
+                <circle class="spinner__arc" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="3"></circle>
+            </svg>
+            <span class="spinner__dots">
+                <span class="spinner__dot"></span>
+                <span class="spinner__dot"></span>
+                <span class="spinner__dot"></span>
+            </span>
+            <span class="spinner__bars">
+                <span class="spinner__bar"></span>
+                <span class="spinner__bar"></span>
+                <span class="spinner__bar"></span>
+            </span>
+        </span>
+        <span class="spinner__label spinner__label--empty" part="label">
+            <slot></slot>
+        </span>
+        <span class="sr-only">Loading</span>
+    </span>
+`);
+
 function spinner_hasAssignedContent(slot) {
     if (!slot) return false;
     return slot.assignedNodes({ flatten: true }).some((node) => {
@@ -4275,36 +5436,16 @@ class SpinnerComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${spinner}</style>
-            <span class="spinner" role="status" part="base" data-variant="ring">
-                <span class="spinner__visual" part="visual" aria-hidden="true">
-                    <svg class="spinner__ring" viewBox="0 0 24 24" fill="none">
-                        <circle class="spinner__track" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="3"></circle>
-                        <circle class="spinner__arc" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="3"></circle>
-                    </svg>
-                    <span class="spinner__dots">
-                        <span class="spinner__dot"></span>
-                        <span class="spinner__dot"></span>
-                        <span class="spinner__dot"></span>
-                    </span>
-                    <span class="spinner__bars">
-                        <span class="spinner__bar"></span>
-                        <span class="spinner__bar"></span>
-                        <span class="spinner__bar"></span>
-                    </span>
-                </span>
-                <span class="spinner__label spinner__label--empty" part="label">
-                    <slot></slot>
-                </span>
-                <span class="sr-only">Loading</span>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: spinner_getTemplate,
+            sheet: spinner_sheet,
+            cssText: spinner
+        });
 
-        this.#root = this.shadowRoot.querySelector('.spinner');
-        this.#labelWrap = this.shadowRoot.querySelector('.spinner__label');
-        this.#labelSlot = this.shadowRoot.querySelector('slot');
-        this.#srOnly = this.shadowRoot.querySelector('.sr-only');
+        this.#root = shadow.querySelector('.spinner');
+        this.#labelWrap = shadow.querySelector('.spinner__label');
+        this.#labelSlot = shadow.querySelector('slot');
+        this.#srOnly = shadow.querySelector('.sr-only');
 
         this.#labelSlot.addEventListener('slotchange', () => this.#sync());
     }
@@ -4355,6 +5496,25 @@ var progress = __webpack_require__(2063);
 ;// ./js/components/progress/progress.js
 
 
+
+const progress_sheet = createStyleSheet(progress);
+const progress_getTemplate = createTemplate(`
+    <div class="progress" part="base">
+        <div class="progress__header progress__header--empty" part="header">
+            <span class="progress__label" part="label">
+                <slot><span class="progress__label-fallback"></span></slot>
+            </span>
+            <span class="progress__value progress__value--empty" part="value"></span>
+        </div>
+        <div class="progress__track" role="progressbar" part="track">
+            <div class="progress__buffer" part="buffer"></div>
+            <div class="progress__bar" part="bar">
+                <span class="progress__inside-value progress__inside-value--empty"></span>
+            </div>
+        </div>
+    </div>
+`);
+
 function progress_hasAssignedContent(slot) {
     if (!slot) return false;
     return slot.assignedNodes({ flatten: true }).some((node) => {
@@ -4398,34 +5558,23 @@ class ProgressComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${progress}</style>
-            <div class="progress" part="base">
-                <div class="progress__header progress__header--empty" part="header">
-                    <span class="progress__label" id="${this.#labelId}" part="label">
-                        <slot><span class="progress__label-fallback"></span></slot>
-                    </span>
-                    <span class="progress__value progress__value--empty" part="value"></span>
-                </div>
-                <div class="progress__track" role="progressbar" part="track">
-                    <div class="progress__buffer" part="buffer"></div>
-                    <div class="progress__bar" part="bar">
-                        <span class="progress__inside-value progress__inside-value--empty"></span>
-                    </div>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: progress_getTemplate,
+            sheet: progress_sheet,
+            cssText: progress
+        });
 
-        this.#root = this.shadowRoot.querySelector('.progress');
-        this.#header = this.shadowRoot.querySelector('.progress__header');
-        this.#labelEl = this.shadowRoot.querySelector('.progress__label');
-        this.#labelSlot = this.shadowRoot.querySelector('slot');
-        this.#labelFallback = this.shadowRoot.querySelector('.progress__label-fallback');
-        this.#valueEl = this.shadowRoot.querySelector('.progress__value');
-        this.#track = this.shadowRoot.querySelector('.progress__track');
-        this.#bufferEl = this.shadowRoot.querySelector('.progress__buffer');
-        this.#bar = this.shadowRoot.querySelector('.progress__bar');
-        this.#insideValueEl = this.shadowRoot.querySelector('.progress__inside-value');
+        this.#root = shadow.querySelector('.progress');
+        this.#header = shadow.querySelector('.progress__header');
+        this.#labelEl = shadow.querySelector('.progress__label');
+        this.#labelEl.id = this.#labelId;
+        this.#labelSlot = shadow.querySelector('slot');
+        this.#labelFallback = shadow.querySelector('.progress__label-fallback');
+        this.#valueEl = shadow.querySelector('.progress__value');
+        this.#track = shadow.querySelector('.progress__track');
+        this.#bufferEl = shadow.querySelector('.progress__buffer');
+        this.#bar = shadow.querySelector('.progress__bar');
+        this.#insideValueEl = shadow.querySelector('.progress__inside-value');
 
         this.#labelSlot.addEventListener('slotchange', () => this.#sync());
     }
@@ -4518,12 +5667,12 @@ class ProgressComponent extends HTMLElement {
         let displayText = '';
         if (isIndeterminate) {
             this.#track.removeAttribute('aria-valuenow');
-            this.#bar.style.width = '';
+            this.#bar.style.removeProperty('--_progress-scale');
         } else {
             const pct = this.#percentOf(val, min, max);
             const clampedVal = Math.max(min, Math.min(max, val));
             this.#track.setAttribute('aria-valuenow', String(clampedVal));
-            this.#bar.style.width = `${pct}%`;
+            this.#bar.style.setProperty('--_progress-scale', String(pct / 100));
             displayText = this.getAttribute('value-text') || `${Math.round(pct)}%`;
         }
 
@@ -4535,10 +5684,10 @@ class ProgressComponent extends HTMLElement {
         }
 
         if (buffer !== null && !isIndeterminate) {
-            this.#bufferEl.style.width = `${this.#percentOf(buffer, min, max)}%`;
+            this.#bufferEl.style.setProperty('--_buffer-scale', String(this.#percentOf(buffer, min, max) / 100));
             this.#bufferEl.style.display = '';
         } else {
-            this.#bufferEl.style.width = '0%';
+            this.#bufferEl.style.setProperty('--_buffer-scale', '0');
             this.#bufferEl.style.display = 'none';
         }
 
@@ -4578,7 +5727,23 @@ var tooltip = __webpack_require__(8639);
 ;// ./js/components/tooltip/tooltip.js
 
 
+
 let tooltip_uidCounter = 0;
+
+const tooltip_sheet = createStyleSheet(tooltip);
+const tooltip_getTemplate = createTemplate(`
+    <span class="tooltip" part="base">
+        <span class="tooltip__trigger" part="trigger">
+            <slot></slot>
+        </span>
+        <span class="tooltip__bubble" role="tooltip" data-placement="top" part="bubble">
+            <span class="tooltip__arrow" aria-hidden="true"></span>
+            <slot name="content">
+                <span class="tooltip__text"></span>
+            </slot>
+        </span>
+    </span>
+`);
 
 function tooltip_hasAssignedContent(slot) {
     if (!slot) return false;
@@ -4610,12 +5775,15 @@ class TooltipComponent extends HTMLElement {
 
     #root;
     #triggerEl;
+    #triggerSlot;
     #bubble;
     #contentSlot;
     #textEl;
     #openTimer = null;
     #closeTimer = null;
     #isSyncing = false;
+    #isOpenState = false;
+    #useNativePopover = false;
     #id = `fz-tooltip-${++tooltip_uidCounter}`;
 
     #onMouseEnter = () => {
@@ -4623,6 +5791,15 @@ class TooltipComponent extends HTMLElement {
     };
 
     #onMouseLeave = () => {
+        if (this.#usesTrigger('hover')) this.#scheduleClose();
+    };
+
+    #onBubbleEnter = () => {
+        // WCAG 1.4.13 Hoverable: moving pointer onto tooltip keeps it open
+        if (this.#usesTrigger('hover')) this.#clearTimers();
+    };
+
+    #onBubbleLeave = () => {
         if (this.#usesTrigger('hover')) this.#scheduleClose();
     };
 
@@ -4654,34 +5831,59 @@ class TooltipComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpenState) {
+            positionFloatingFallback(this.#triggerEl, this.#bubble, this.placement, 8);
+        }
+    };
+
+    #onNativeToggle = (event) => {
+        const opened = event.newState === 'open';
+        this.#isOpenState = opened;
+        this.#root.classList.toggle('tooltip--open', opened);
+        this.#isSyncing = true;
+        this.toggleAttribute('open', opened);
+        this.#isSyncing = false;
+        if (opened) {
+            if (!supportsAnchorPositioning()) {
+                positionFloatingFallback(this.#triggerEl, this.#bubble, this.placement, 8);
+                window.addEventListener('scroll', this.#onReposition, true);
+                window.addEventListener('resize', this.#onReposition);
+            }
+        } else {
+            this.#cleanupRepositionListeners();
+            clearFloatingFallback(this.#bubble);
+        }
+    };
+
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${tooltip}</style>
-            <span class="tooltip" part="base">
-                <span class="tooltip__trigger" aria-describedby="${this.#id}" part="trigger">
-                    <slot></slot>
-                </span>
-                <span class="tooltip__bubble" id="${this.#id}" role="tooltip" data-placement="top" part="bubble">
-                    <span class="tooltip__arrow" aria-hidden="true"></span>
-                    <slot name="content">
-                        <span class="tooltip__text"></span>
-                    </slot>
-                </span>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: tooltip_getTemplate,
+            sheet: tooltip_sheet,
+            cssText: tooltip
+        });
 
-        this.#root = this.shadowRoot.querySelector('.tooltip');
-        this.#triggerEl = this.shadowRoot.querySelector('.tooltip__trigger');
-        this.#bubble = this.shadowRoot.querySelector('.tooltip__bubble');
-        this.#contentSlot = this.shadowRoot.querySelector('slot[name="content"]');
-        this.#textEl = this.shadowRoot.querySelector('.tooltip__text');
+        this.#root = shadow.querySelector('.tooltip');
+        this.#triggerEl = shadow.querySelector('.tooltip__trigger');
+        this.#triggerSlot = shadow.querySelector('slot:not([name])');
+        this.#bubble = shadow.querySelector('.tooltip__bubble');
+        this.#bubble.id = this.#id;
+        this.#contentSlot = shadow.querySelector('slot[name="content"]');
+        this.#textEl = shadow.querySelector('.tooltip__text');
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#bubble.setAttribute('popover', supportsPopoverHint() ? 'hint' : 'manual');
+            this.#bubble.addEventListener('toggle', this.#onNativeToggle);
+        }
 
         this.#contentSlot.addEventListener('slotchange', () => this.#sync());
+        this.#triggerSlot.addEventListener('slotchange', () => this.#syncAriaDescription());
     }
 
     get open() {
-        return this.#root.classList.contains('tooltip--open');
+        return this.#isOpenState;
     }
 
     set open(value) {
@@ -4714,11 +5916,14 @@ class TooltipComponent extends HTMLElement {
     connectedCallback() {
         this.addEventListener('mouseenter', this.#onMouseEnter);
         this.addEventListener('mouseleave', this.#onMouseLeave);
+        this.#bubble.addEventListener('mouseenter', this.#onBubbleEnter);
+        this.#bubble.addEventListener('mouseleave', this.#onBubbleLeave);
         this.addEventListener('focusin', this.#onFocusIn);
         this.addEventListener('focusout', this.#onFocusOut);
         this.addEventListener('keydown', this.#onKeyDown);
         this.#triggerEl.addEventListener('click', this.#onTriggerClick);
         this.#sync();
+        this.#syncAriaDescription();
         if (this.hasAttribute('open')) {
             this.show();
         }
@@ -4728,11 +5933,17 @@ class TooltipComponent extends HTMLElement {
         this.#clearTimers();
         this.removeEventListener('mouseenter', this.#onMouseEnter);
         this.removeEventListener('mouseleave', this.#onMouseLeave);
+        this.#bubble.removeEventListener('mouseenter', this.#onBubbleEnter);
+        this.#bubble.removeEventListener('mouseleave', this.#onBubbleLeave);
         this.removeEventListener('focusin', this.#onFocusIn);
         this.removeEventListener('focusout', this.#onFocusOut);
         this.removeEventListener('keydown', this.#onKeyDown);
         this.#triggerEl.removeEventListener('click', this.#onTriggerClick);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#bubble.matches?.(':popover-open')) {
+            try { this.#bubble.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name) {
@@ -4742,6 +5953,8 @@ class TooltipComponent extends HTMLElement {
             else this.hide();
         } else {
             this.#sync();
+            this.#syncAriaDescription();
+            this.#onReposition();
         }
     }
 
@@ -4749,6 +5962,22 @@ class TooltipComponent extends HTMLElement {
         this.#clearTimers();
         if (this.disabled || !this.#hasContent()) return;
         this.#sync();
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#bubble.matches?.(':popover-open')) {
+                    this.#bubble.showPopover();
+                }
+                if (this.#usesTrigger('click')) {
+                    document.addEventListener('click', this.#onDocumentClick);
+                }
+                return;
+            } catch {
+                // Fall back to class-based rendering
+            }
+        }
+
+        this.#isOpenState = true;
         this.#root.classList.add('tooltip--open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
@@ -4760,16 +5989,36 @@ class TooltipComponent extends HTMLElement {
 
     hide() {
         this.#clearTimers();
+        document.removeEventListener('click', this.#onDocumentClick);
+
+        if (this.#useNativePopover && this.#bubble.matches?.(':popover-open')) {
+            try {
+                this.#bubble.hidePopover();
+                return;
+            } catch {
+                // Fall through
+            }
+        }
+
+        this.#isOpenState = false;
         this.#root.classList.remove('tooltip--open');
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
-        document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#bubble);
     }
 
     toggle() {
         if (this.open) this.hide();
         else this.show();
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
     }
 
     #usesTrigger(mode) {
@@ -4815,6 +6064,30 @@ class TooltipComponent extends HTMLElement {
         return text.trim().length > 0 || tooltip_hasAssignedContent(this.#contentSlot);
     }
 
+    #getDescriptionText() {
+        const text = (this.getAttribute('content') ?? this.getAttribute('text') ?? '').trim();
+        if (text) return text;
+        return this.#contentSlot
+            .assignedNodes({ flatten: true })
+            .map((n) => n.textContent || '')
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    #syncAriaDescription() {
+        const slottedTrigger = this.#triggerSlot?.assignedElements?.()[0];
+        if (!slottedTrigger) return;
+        if ('ariaDescribedByElements' in slottedTrigger) {
+            slottedTrigger.ariaDescribedByElements = [this.#bubble];
+        } else if (!slottedTrigger.hasAttribute('aria-describedby') && !slottedTrigger.hasAttribute('aria-description')) {
+            const desc = this.#getDescriptionText();
+            if (desc) {
+                slottedTrigger.setAttribute('aria-description', desc);
+            }
+        }
+    }
+
     #sync() {
         if (!this.#bubble) return;
         this.#bubble.setAttribute('data-placement', this.placement);
@@ -4829,6 +6102,7 @@ var popover = __webpack_require__(2831);
 ;// ./js/components/popover/popover.js
 
 
+
 const popover_CLOSE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 
 const VALID_PLACEMENTS = new Set([
@@ -4836,6 +6110,36 @@ const VALID_PLACEMENTS = new Set([
     'top', 'top-start', 'top-end',
     'left', 'right'
 ]);
+
+const popover_sheet = createStyleSheet(popover);
+const popover_getTemplate = createTemplate(`
+    <div class="popover" part="base">
+        <span class="popover__trigger" part="trigger">
+            <slot name="trigger"></slot>
+        </span>
+        <div class="popover__panel" role="dialog" data-placement="bottom" part="panel">
+            <div class="popover__content">
+                <span class="popover__arrow" aria-hidden="true"></span>
+                <header class="popover__header popover__header--hidden" part="header">
+                    <div class="popover__title" part="title">
+                        <slot name="title">
+                            <span class="popover__title-fallback"></span>
+                        </slot>
+                    </div>
+                    <button type="button" class="popover__close" part="close" aria-label="Close">
+                        ${popover_CLOSE_ICON}
+                    </button>
+                </header>
+                <div class="popover__body" part="body">
+                    <slot></slot>
+                </div>
+                <footer class="popover__footer popover__footer--empty" part="footer">
+                    <slot name="footer"></slot>
+                </footer>
+            </div>
+        </div>
+    </div>
+`);
 
 function popover_hasAssignedContent(slot) {
     if (!slot) return false;
@@ -4863,6 +6167,8 @@ class PopoverComponent extends HTMLElement {
     #footer;
     #footerSlot;
     #isSyncing = false;
+    #useNativePopover = false;
+    #isOpenState = false;
 
     #onTriggerClick = () => {
         if (this.disabled) return;
@@ -4909,47 +6215,61 @@ class PopoverComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpenState) {
+            positionFloatingFallback(this.#triggerWrap, this.#panel, this.placement, 10);
+        }
+    };
+
+    #onNativeToggle = (event) => {
+        const opened = event.newState === 'open';
+        if (opened === this.#isOpenState) return;
+        this.#isOpenState = opened;
+        this.#root.classList.toggle('popover--open', opened);
+        this.#isSyncing = true;
+        this.toggleAttribute('open', opened);
+        this.#isSyncing = false;
+        this.#syncTriggerExpanded(opened);
+
+        if (opened) {
+            if (!supportsAnchorPositioning()) {
+                positionFloatingFallback(this.#triggerWrap, this.#panel, this.placement, 10);
+                window.addEventListener('scroll', this.#onReposition, true);
+                window.addEventListener('resize', this.#onReposition);
+            }
+            this.dispatchEvent(new CustomEvent('open', { bubbles: true, composed: true }));
+        } else {
+            this.#cleanupRepositionListeners();
+            clearFloatingFallback(this.#panel);
+            this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
+        }
+    };
+
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${popover}</style>
-            <div class="popover" part="base">
-                <span class="popover__trigger" part="trigger">
-                    <slot name="trigger"></slot>
-                </span>
-                <div class="popover__panel" role="dialog" data-placement="bottom" part="panel">
-                    <span class="popover__arrow" aria-hidden="true"></span>
-                    <header class="popover__header popover__header--hidden" part="header">
-                        <div class="popover__title" part="title">
-                            <slot name="title">
-                                <span class="popover__title-fallback"></span>
-                            </slot>
-                        </div>
-                        <button type="button" class="popover__close" part="close" aria-label="Close">
-                            ${popover_CLOSE_ICON}
-                        </button>
-                    </header>
-                    <div class="popover__body" part="body">
-                        <slot></slot>
-                    </div>
-                    <footer class="popover__footer popover__footer--empty" part="footer">
-                        <slot name="footer"></slot>
-                    </footer>
-                </div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: popover_getTemplate,
+            sheet: popover_sheet,
+            cssText: popover
+        });
 
-        this.#root = this.shadowRoot.querySelector('.popover');
-        this.#triggerSlot = this.shadowRoot.querySelector('slot[name="trigger"]');
-        this.#triggerWrap = this.shadowRoot.querySelector('.popover__trigger');
-        this.#panel = this.shadowRoot.querySelector('.popover__panel');
-        this.#header = this.shadowRoot.querySelector('.popover__header');
-        this.#titleWrap = this.shadowRoot.querySelector('.popover__title');
-        this.#titleFallback = this.shadowRoot.querySelector('.popover__title-fallback');
-        this.#titleSlot = this.shadowRoot.querySelector('slot[name="title"]');
-        this.#closeBtn = this.shadowRoot.querySelector('.popover__close');
-        this.#footer = this.shadowRoot.querySelector('.popover__footer');
-        this.#footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
+        this.#root = shadow.querySelector('.popover');
+        this.#triggerSlot = shadow.querySelector('slot[name="trigger"]');
+        this.#triggerWrap = shadow.querySelector('.popover__trigger');
+        this.#panel = shadow.querySelector('.popover__panel');
+        this.#header = shadow.querySelector('.popover__header');
+        this.#titleWrap = shadow.querySelector('.popover__title');
+        this.#titleFallback = shadow.querySelector('.popover__title-fallback');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#closeBtn = shadow.querySelector('.popover__close');
+        this.#footer = shadow.querySelector('.popover__footer');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#syncPopoverMode();
+            this.#panel.addEventListener('toggle', this.#onNativeToggle);
+        }
 
         this.#titleSlot.addEventListener('slotchange', () => this.#sync());
         this.#footerSlot.addEventListener('slotchange', () => this.#sync());
@@ -4961,7 +6281,7 @@ class PopoverComponent extends HTMLElement {
     }
 
     get open() {
-        return this.#root.classList.contains('popover--open');
+        return this.#isOpenState;
     }
 
     set open(value) {
@@ -4995,6 +6315,7 @@ class PopoverComponent extends HTMLElement {
         this.addEventListener('focusout', this.#onFocusOut);
         this.addEventListener('keydown', this.#onKeyDown);
         this.addEventListener('click', this.#onHostClick);
+        this.#syncPopoverMode();
         this.#sync();
         if (this.hasAttribute('open')) {
             this.show();
@@ -5010,6 +6331,10 @@ class PopoverComponent extends HTMLElement {
         this.removeEventListener('keydown', this.#onKeyDown);
         this.removeEventListener('click', this.#onHostClick);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#panel.matches?.(':popover-open')) {
+            try { this.#panel.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name) {
@@ -5018,13 +6343,29 @@ class PopoverComponent extends HTMLElement {
             if (this.hasAttribute('open')) this.show();
             else this.hide();
         } else {
+            if (name === 'trigger') this.#syncPopoverMode();
             this.#sync();
+            this.#onReposition();
         }
     }
 
     show() {
         if (this.disabled || this.open) return;
+        this.#syncPopoverMode();
         this.#sync();
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#panel.matches?.(':popover-open')) {
+                    this.#panel.showPopover();
+                }
+                return;
+            } catch {
+                // Fall back to class-based rendering if showPopover throws
+            }
+        }
+
+        this.#isOpenState = true;
         this.#root.classList.add('popover--open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
@@ -5038,12 +6379,25 @@ class PopoverComponent extends HTMLElement {
 
     hide() {
         if (!this.open && !this.hasAttribute('open')) return;
+
+        if (this.#useNativePopover && this.#panel.matches?.(':popover-open')) {
+            try {
+                this.#panel.hidePopover();
+                return;
+            } catch {
+                // Fall through to manual cleanup
+            }
+        }
+
+        this.#isOpenState = false;
         this.#root.classList.remove('popover--open');
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
         this.#syncTriggerExpanded(false);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#panel);
         this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
     }
 
@@ -5054,6 +6408,21 @@ class PopoverComponent extends HTMLElement {
     toggle() {
         if (this.open) this.hide();
         else this.show();
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
+    }
+
+    #syncPopoverMode() {
+        if (!this.#useNativePopover || !this.#panel) return;
+        const mode = this.#usesTrigger('manual') || this.#usesTrigger('hover') ? 'manual' : 'auto';
+        if (this.#panel.getAttribute('popover') !== mode) {
+            this.#panel.setAttribute('popover', mode);
+        }
     }
 
     #usesTrigger(mode) {
@@ -5101,11 +6470,42 @@ var combobox = __webpack_require__(343);
 ;// ./js/components/combobox/combobox.js
 
 
+
+
 const CHEVRON_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 const combobox_CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 const CHECK_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
 let combobox_uidCounter = 0;
+
+const combobox_sheet = createStyleSheet(combobox);
+const combobox_getTemplate = createTemplate(`
+    <div class="combobox" part="base">
+        <div class="combobox__control" part="control">
+            <div class="combobox__values" part="values">
+                <input
+                    type="text"
+                    class="combobox__input"
+                    part="input"
+                    role="combobox"
+                    autocomplete="off"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                />
+            </div>
+            <span class="combobox__actions">
+                <button type="button" class="combobox__clear" part="clear" tabindex="-1" aria-label="Clear selection">
+                    ${combobox_CLOSE_ICON}
+                </button>
+                <button type="button" class="combobox__caret" part="caret" tabindex="-1" aria-label="Toggle options">
+                    ${CHEVRON_ICON}
+                </button>
+            </span>
+        </div>
+        <ul class="combobox__listbox" role="listbox" part="listbox"></ul>
+        <div class="combobox__source" aria-hidden="true"><slot></slot></div>
+    </div>
+`);
 
 class ComboboxComponent extends HTMLElement {
     static formAssociated = true;
@@ -5145,6 +6545,8 @@ class ComboboxComponent extends HTMLElement {
     #isSyncing = false;
     #observer = null;
     #hasInitialized = false;
+    #formDisabled = false;
+    #useNativePopover = false;
     #listboxId = `fz-combobox-list-${++combobox_uidCounter}`;
 
     #onDocumentClick = (event) => {
@@ -5153,50 +6555,41 @@ class ComboboxComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpen) {
+            positionFloatingFallback(this.#control, this.#listbox, 'bottom-start', 4, { matchWidth: true });
+        }
+    };
+
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${combobox}</style>
-            <div class="combobox" part="base">
-                <div class="combobox__control" part="control">
-                    <div class="combobox__values" part="values">
-                        <input
-                            type="text"
-                            class="combobox__input"
-                            part="input"
-                            role="combobox"
-                            autocomplete="off"
-                            aria-autocomplete="list"
-                            aria-expanded="false"
-                            aria-controls="${this.#listboxId}"
-                        />
-                    </div>
-                    <span class="combobox__actions">
-                        <button type="button" class="combobox__clear" part="clear" tabindex="-1" aria-label="Clear selection">
-                            ${combobox_CLOSE_ICON}
-                        </button>
-                        <button type="button" class="combobox__caret" part="caret" tabindex="-1" aria-label="Toggle options">
-                            ${CHEVRON_ICON}
-                        </button>
-                    </span>
-                </div>
-                <ul class="combobox__listbox" id="${this.#listboxId}" role="listbox" part="listbox"></ul>
-                <div class="combobox__source" aria-hidden="true"><slot></slot></div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: combobox_getTemplate,
+            sheet: combobox_sheet,
+            cssText: combobox,
+            delegatesFocus: true
+        });
 
-        this.#root = this.shadowRoot.querySelector('.combobox');
-        this.#control = this.shadowRoot.querySelector('.combobox__control');
-        this.#valuesWrap = this.shadowRoot.querySelector('.combobox__values');
-        this.#input = this.shadowRoot.querySelector('.combobox__input');
-        this.#clearBtn = this.shadowRoot.querySelector('.combobox__clear');
-        this.#caretBtn = this.shadowRoot.querySelector('.combobox__caret');
-        this.#listbox = this.shadowRoot.querySelector('.combobox__listbox');
+        this.#root = shadow.querySelector('.combobox');
+        this.#control = shadow.querySelector('.combobox__control');
+        this.#valuesWrap = shadow.querySelector('.combobox__values');
+        this.#input = shadow.querySelector('.combobox__input');
+        this.#clearBtn = shadow.querySelector('.combobox__clear');
+        this.#caretBtn = shadow.querySelector('.combobox__caret');
+        this.#listbox = shadow.querySelector('.combobox__listbox');
+
+        this.#listbox.id = this.#listboxId;
+        this.#input.setAttribute('aria-controls', this.#listboxId);
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#listbox.setAttribute('popover', 'manual');
+        }
 
         this.#control.addEventListener('click', (e) => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             if (e.target.closest('.combobox__clear') || e.target.closest('.combobox__caret') || e.target.closest('.combobox__chip-remove')) return;
             this.#input.focus();
             if (!this.#isOpen) this.open();
@@ -5204,14 +6597,14 @@ class ComboboxComponent extends HTMLElement {
 
         this.#caretBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.toggle();
             this.#input.focus();
         });
 
         this.#clearBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.#selected = [];
             this.#query = '';
             this.#input.value = '';
@@ -5222,15 +6615,16 @@ class ComboboxComponent extends HTMLElement {
         });
 
         this.#input.addEventListener('input', () => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.#query = this.#input.value;
             if (!this.#isOpen) this.open();
             this.#filterAndRender(true);
-            this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+            this.#onReposition();
+            this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
         });
 
         this.#input.addEventListener('focus', () => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             if (!this.multiple && this.#selected.length > 0 && !this.#isOpen) {
                 this.#input.select();
             }
@@ -5239,7 +6633,6 @@ class ComboboxComponent extends HTMLElement {
         this.#input.addEventListener('keydown', (e) => this.#onKeyDown(e));
 
         this.#listbox.addEventListener('mousedown', (e) => {
-            // Keep focus inside input
             e.preventDefault();
         });
 
@@ -5254,6 +6647,18 @@ class ComboboxComponent extends HTMLElement {
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get multiple() {
@@ -5392,6 +6797,10 @@ class ComboboxComponent extends HTMLElement {
         this.#observer?.disconnect();
         this.#observer = null;
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#listbox.matches?.(':popover-open')) {
+            try { this.#listbox.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -5414,7 +6823,18 @@ class ComboboxComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        this.#formDisabled = Boolean(disabled);
+        this.#syncState();
+        this.#syncSelection();
+    }
+
+    formStateRestoreCallback(state) {
+        if (state === null || state === undefined) return;
+        if (state instanceof FormData) {
+            this.selectedValues = state.getAll(this.name).map(String);
+        } else {
+            this.value = String(state);
+        }
     }
 
     checkValidity() {
@@ -5426,14 +6846,31 @@ class ComboboxComponent extends HTMLElement {
     }
 
     open() {
-        if (this.disabled || this.readonly || this.#isOpen) return;
+        if (this.#isEffectivelyDisabled() || this.readonly || this.#isOpen) return;
         this.#isOpen = true;
         this.#root.classList.add('combobox--open');
         this.#input.setAttribute('aria-expanded', 'true');
+        if (this.#internals?.states) this.#internals.states.add('open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
         this.#isSyncing = false;
         this.#filterAndRender(true);
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#listbox.matches?.(':popover-open')) {
+                    this.#listbox.showPopover();
+                }
+                if (!supportsAnchorPositioning()) {
+                    positionFloatingFallback(this.#control, this.#listbox, 'bottom-start', 4, { matchWidth: true });
+                    window.addEventListener('scroll', this.#onReposition, true);
+                    window.addEventListener('resize', this.#onReposition);
+                }
+            } catch {
+                // Fallback to regular positioning
+            }
+        }
+
         document.addEventListener('click', this.#onDocumentClick);
         this.dispatchEvent(new CustomEvent('open', { bubbles: true, composed: true }));
     }
@@ -5444,12 +6881,20 @@ class ComboboxComponent extends HTMLElement {
         this.#root.classList.remove('combobox--open');
         this.#input.setAttribute('aria-expanded', 'false');
         this.#input.removeAttribute('aria-activedescendant');
+        if (this.#internals?.states) this.#internals.states.delete('open');
         this.#highlightIndex = -1;
         this.#query = '';
         this.#syncInputText();
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
+
+        if (this.#useNativePopover && this.#listbox.matches?.(':popover-open')) {
+            try { this.#listbox.hidePopover(); } catch { /* ignore */ }
+        }
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#listbox);
+
         document.removeEventListener('click', this.#onDocumentClick);
         this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
     }
@@ -5457,6 +6902,17 @@ class ComboboxComponent extends HTMLElement {
     toggle() {
         if (this.#isOpen) this.close();
         else this.open();
+    }
+
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
     }
 
     #readLightDomOptions() {
@@ -5489,10 +6945,16 @@ class ComboboxComponent extends HTMLElement {
 
     #syncState() {
         if (!this.#input) return;
-        this.#input.disabled = this.disabled;
+        const isDisabled = this.#isEffectivelyDisabled();
+        this.#input.disabled = isDisabled;
         this.#input.readOnly = this.readonly;
-        this.#clearBtn.disabled = this.disabled;
-        this.#caretBtn.disabled = this.disabled;
+        this.#clearBtn.disabled = isDisabled;
+        this.#caretBtn.disabled = isDisabled;
+        this.#control.classList.toggle('combobox__control--disabled', isDisabled);
+
+        if (this.#internals?.states) {
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+        }
 
         const placeholder = this.getAttribute('placeholder') || 'Select…';
         this.#input.placeholder = (this.multiple && this.#selected.length > 0) ? '' : placeholder;
@@ -5506,8 +6968,8 @@ class ComboboxComponent extends HTMLElement {
 
     #syncSelection() {
         if (!this.#valuesWrap) return;
+        const isDisabled = this.#isEffectivelyDisabled();
 
-        // Render chips for multiple mode
         this.#valuesWrap.querySelectorAll('.combobox__chip').forEach((el) => el.remove());
         if (this.multiple) {
             for (const val of this.#selected) {
@@ -5521,10 +6983,10 @@ class ComboboxComponent extends HTMLElement {
                 removeBtn.type = 'button';
                 removeBtn.className = 'combobox__chip-remove';
                 removeBtn.setAttribute('aria-label', `Remove ${text.textContent}`);
-                removeBtn.innerHTML = combobox_CLOSE_ICON;
+                setSafeHTML(removeBtn, combobox_CLOSE_ICON, { allowSvg: true });
                 removeBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (this.disabled || this.readonly) return;
+                    if (this.#isEffectivelyDisabled() || this.readonly) return;
                     this.#selected = this.#selected.filter((v) => v !== val);
                     this.#syncSelection();
                     this.#emitChange();
@@ -5544,7 +7006,7 @@ class ComboboxComponent extends HTMLElement {
             this.#syncInputText();
         }
 
-        this.#clearBtn.classList.toggle('combobox__clear--visible', this.clearable && this.#selected.length > 0 && !this.disabled);
+        this.#clearBtn.classList.toggle('combobox__clear--visible', this.clearable && this.#selected.length > 0 && !isDisabled);
 
         this.#isSyncing = true;
         if (this.#selected.length > 0) {
@@ -5555,7 +7017,7 @@ class ComboboxComponent extends HTMLElement {
         this.#isSyncing = false;
 
         if (this.#internals) {
-            if (this.disabled || this.#selected.length === 0) {
+            if (isDisabled || this.#selected.length === 0) {
                 this.#internals.setFormValue(null);
             } else if (this.multiple && this.name && typeof FormData !== 'undefined') {
                 const fd = new FormData();
@@ -5565,10 +7027,14 @@ class ComboboxComponent extends HTMLElement {
                 this.#internals.setFormValue(this.#selected[0] ?? null);
             }
 
-            if (this.required && this.#selected.length === 0 && !this.disabled) {
+            const isInvalid = this.required && this.#selected.length === 0 && !isDisabled;
+            if (isInvalid) {
                 this.#internals.setValidity({ valueMissing: true }, 'Please select an option.', this.#input);
             } else {
                 this.#internals.setValidity({});
+            }
+            if (this.#internals.states) {
+                this.#internals.states[isInvalid ? 'add' : 'delete']('invalid');
             }
         }
     }
@@ -5645,7 +7111,7 @@ class ComboboxComponent extends HTMLElement {
 
             const checkSpan = document.createElement('span');
             checkSpan.className = 'combobox__check';
-            checkSpan.innerHTML = CHECK_ICON;
+            setSafeHTML(checkSpan, CHECK_ICON, { allowSvg: true });
 
             li.appendChild(labelSpan);
             li.appendChild(checkSpan);
@@ -5670,6 +7136,7 @@ class ComboboxComponent extends HTMLElement {
             this.#syncSelection();
             this.#emitChange();
             this.#filterAndRender(false);
+            this.#onReposition();
         } else {
             const changed = this.#selected[0] !== item.value;
             this.#selected = [item.value];
@@ -5698,7 +7165,7 @@ class ComboboxComponent extends HTMLElement {
     }
 
     #onKeyDown(event) {
-        if (this.disabled || this.readonly) return;
+        if (this.#isEffectivelyDisabled() || this.readonly) return;
 
         if (event.key === 'ArrowDown') {
             event.preventDefault();
@@ -5722,11 +7189,14 @@ class ComboboxComponent extends HTMLElement {
             }
             this.#renderList();
         } else if (event.key === 'Enter' && this.#isOpen) {
+            // IME-safe: ignore Enter confirming composition text
+            if (event.isComposing) return;
             event.preventDefault();
             const item = this.#filtered[this.#highlightIndex];
             if (item && !item.disabled) this.#selectOption(item);
         } else if (event.key === 'Escape' && this.#isOpen) {
             event.preventDefault();
+            event.stopPropagation();
             this.close();
         } else if (event.key === 'Tab' && this.#isOpen) {
             this.close();
@@ -5744,9 +7214,31 @@ var file_upload = __webpack_require__(9815);
 ;// ./js/components/file-upload/file-upload.js
 
 
+
+
 const UPLOAD_ICON = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>`;
 const FILE_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
 const REMOVE_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const file_upload_sheet = createStyleSheet(file_upload);
+const file_upload_getTemplate = createTemplate(`
+    <div class="upload" part="base">
+        <input type="file" class="upload__input" tabindex="-1" aria-hidden="true" />
+        <div class="upload__dropzone" role="button" tabindex="0" part="dropzone">
+            <span class="upload__icon" part="icon">
+                <slot name="icon">${UPLOAD_ICON}</slot>
+            </span>
+            <div class="upload__text">
+                <span class="upload__label" part="label">
+                    <slot><span class="upload__label-fallback"></span></slot>
+                </span>
+                <span class="upload__hint upload__hint--empty" part="hint"></span>
+            </div>
+        </div>
+        <ul class="upload__errors upload__errors--empty" role="alert" part="errors"></ul>
+        <ul class="upload__list upload__list--empty" part="list"></ul>
+    </div>
+`);
 
 function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
@@ -5765,12 +7257,8 @@ function matchesAccept(file, acceptAttr) {
     const type = (file.type || '').toLowerCase();
 
     return rules.some((rule) => {
-        if (rule.startsWith('.')) {
-            return name.endsWith(rule);
-        }
-        if (rule.endsWith('/*')) {
-            return type.startsWith(rule.slice(0, -1));
-        }
+        if (rule.startsWith('.')) return name.endsWith(rule);
+        if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1));
         return type === rule;
     });
 }
@@ -5792,41 +7280,37 @@ class FileUploadComponent extends HTMLElement {
     #files = [];
     #objectUrls = new Map();
     #dragDepth = 0;
+    #formDisabled = false;
 
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${file_upload}</style>
-            <div class="upload" part="base">
-                <input type="file" class="upload__input" tabindex="-1" aria-hidden="true" />
-                <div class="upload__dropzone" role="button" tabindex="0" part="dropzone">
-                    <span class="upload__icon" part="icon">
-                        <slot name="icon">${UPLOAD_ICON}</slot>
-                    </span>
-                    <div class="upload__text">
-                        <span class="upload__label" part="label">
-                            <slot><span class="upload__label-fallback"></span></slot>
-                        </span>
-                        <span class="upload__hint upload__hint--empty" part="hint"></span>
-                    </div>
-                </div>
-                <ul class="upload__errors upload__errors--empty" role="alert" part="errors"></ul>
-                <ul class="upload__list upload__list--empty" part="list"></ul>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: file_upload_getTemplate,
+            sheet: file_upload_sheet,
+            cssText: file_upload,
+            delegatesFocus: true
+        });
 
-        this.#input = this.shadowRoot.querySelector('.upload__input');
-        this.#dropzone = this.shadowRoot.querySelector('.upload__dropzone');
-        this.#labelEl = this.shadowRoot.querySelector('.upload__label-fallback');
-        this.#hintEl = this.shadowRoot.querySelector('.upload__hint');
-        this.#errorsEl = this.shadowRoot.querySelector('.upload__errors');
-        this.#listEl = this.shadowRoot.querySelector('.upload__list');
+        this.#input = shadow.querySelector('.upload__input');
+        this.#dropzone = shadow.querySelector('.upload__dropzone');
+        this.#labelEl = shadow.querySelector('.upload__label-fallback');
+        this.#hintEl = shadow.querySelector('.upload__hint');
+        this.#errorsEl = shadow.querySelector('.upload__errors');
+        this.#listEl = shadow.querySelector('.upload__list');
 
         this.#dropzone.addEventListener('click', () => this.openPicker());
         this.#dropzone.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this.openPicker();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+            }
+        });
+        this.#dropzone.addEventListener('keyup', (e) => {
+            if (e.key === ' ') {
                 e.preventDefault();
                 this.openPicker();
             }
@@ -5834,7 +7318,7 @@ class FileUploadComponent extends HTMLElement {
 
         this.#dropzone.addEventListener('dragenter', (e) => {
             e.preventDefault();
-            if (this.disabled) return;
+            if (this.#isEffectivelyDisabled()) return;
             this.#dragDepth += 1;
             this.#dropzone.classList.add('upload__dropzone--dragging');
         });
@@ -5855,7 +7339,7 @@ class FileUploadComponent extends HTMLElement {
             e.preventDefault();
             this.#dragDepth = 0;
             this.#dropzone.classList.remove('upload__dropzone--dragging');
-            if (this.disabled) return;
+            if (this.#isEffectivelyDisabled()) return;
             const dropped = Array.from(e.dataTransfer?.files || []);
             if (dropped.length > 0) this.#addFiles(dropped);
         });
@@ -5869,6 +7353,18 @@ class FileUploadComponent extends HTMLElement {
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get files() {
@@ -5925,11 +7421,24 @@ class FileUploadComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        this.#formDisabled = Boolean(disabled);
+        this.#sync();
+    }
+
+    formStateRestoreCallback() {
+        this.#syncFormValue();
+    }
+
+    checkValidity() {
+        return this.#internals ? this.#internals.checkValidity() : !(this.required && this.#files.length === 0);
+    }
+
+    reportValidity() {
+        return this.#internals ? this.#internals.reportValidity() : this.checkValidity();
     }
 
     openPicker() {
-        if (this.disabled) return;
+        if (this.#isEffectivelyDisabled()) return;
         this.#input?.click();
     }
 
@@ -5959,6 +7468,10 @@ class FileUploadComponent extends HTMLElement {
             detail: { file: removed, files: this.files }
         }));
         this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    }
+
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
     }
 
     #revokeAllUrls() {
@@ -6058,7 +7571,7 @@ class FileUploadComponent extends HTMLElement {
                 img.alt = '';
                 preview.appendChild(img);
             } else {
-                preview.innerHTML = FILE_ICON;
+                setSafeHTML(preview, FILE_ICON, { allowSvg: true });
             }
 
             const meta = document.createElement('div');
@@ -6076,7 +7589,7 @@ class FileUploadComponent extends HTMLElement {
             removeBtn.type = 'button';
             removeBtn.className = 'upload__remove';
             removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
-            removeBtn.innerHTML = REMOVE_ICON;
+            setSafeHTML(removeBtn, REMOVE_ICON, { allowSvg: true });
             removeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 this.removeFile(index);
@@ -6090,8 +7603,9 @@ class FileUploadComponent extends HTMLElement {
     }
 
     #syncFormValue() {
+        const isDisabled = this.#isEffectivelyDisabled();
         if (!this.#internals) return;
-        if (this.disabled || this.#files.length === 0) {
+        if (isDisabled || this.#files.length === 0) {
             this.#internals.setFormValue(null);
         } else if (this.multiple && this.name && typeof FormData !== 'undefined') {
             const fd = new FormData();
@@ -6101,7 +7615,7 @@ class FileUploadComponent extends HTMLElement {
             this.#internals.setFormValue(this.#files[0] ?? null);
         }
 
-        if (this.required && this.#files.length === 0 && !this.disabled) {
+        if (this.required && this.#files.length === 0 && !isDisabled) {
             this.#internals.setValidity({ valueMissing: true }, 'Please select a file.', this.#dropzone);
         } else {
             this.#internals.setValidity({});
@@ -6111,16 +7625,21 @@ class FileUploadComponent extends HTMLElement {
     #sync() {
         if (!this.#input) return;
 
+        const isDisabled = this.#isEffectivelyDisabled();
         const accept = this.getAttribute('accept');
         if (accept) this.#input.setAttribute('accept', accept);
         else this.#input.removeAttribute('accept');
 
         this.#input.multiple = this.multiple;
-        this.#input.disabled = this.disabled;
+        this.#input.disabled = isDisabled;
 
-        this.#dropzone.classList.toggle('upload__dropzone--disabled', this.disabled);
-        this.#dropzone.setAttribute('tabindex', this.disabled ? '-1' : '0');
-        this.#dropzone.setAttribute('aria-disabled', this.disabled ? 'true' : 'false');
+        this.#dropzone.classList.toggle('upload__dropzone--disabled', isDisabled);
+        this.#dropzone.setAttribute('tabindex', isDisabled ? '-1' : '0');
+        this.#dropzone.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+
+        if (this.#internals?.states) {
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+        }
 
         const labelText = this.getAttribute('label') || 'Click to upload or drag and drop';
         this.#labelEl.textContent = labelText;
@@ -6138,7 +7657,37 @@ var drawer = __webpack_require__(4863);
 ;// ./js/components/drawer/drawer.js
 
 
+
 const drawer_CLOSE_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+const drawer_sheet = createStyleSheet(drawer);
+const drawer_getTemplate = createTemplate(`
+    <dialog class="drawer" data-placement="right" part="dialog">
+        <div class="drawer__surface" part="surface">
+            <header class="drawer__header" part="header">
+                <div class="drawer__header-content">
+                    <span class="drawer__icon drawer__icon--empty" part="icon">
+                        <slot name="icon"></slot>
+                    </span>
+                    <div class="drawer__title" id="drawer-title" part="title">
+                        <slot name="title">
+                            <span class="drawer__title-fallback"></span>
+                        </slot>
+                    </div>
+                </div>
+                <button type="button" class="drawer__close" part="close" aria-label="Close drawer">
+                    ${drawer_CLOSE_ICON}
+                </button>
+            </header>
+            <div class="drawer__body" part="body">
+                <slot></slot>
+            </div>
+            <footer class="drawer__footer drawer__footer--empty" part="footer">
+                <slot name="footer"></slot>
+            </footer>
+        </div>
+    </dialog>
+`);
 
 function drawer_hasAssignedContent(slot) {
     if (!slot) return false;
@@ -6186,6 +7735,7 @@ class DrawerComponent extends HTMLElement {
     #iconSlot;
     #footerSlot;
     #isSyncingOpen = false;
+    #isClosing = false;
     #pointerDownOnBackdrop = false;
     #lastCloseReason = 'api';
 
@@ -6213,46 +7763,23 @@ class DrawerComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${drawer}</style>
-            <dialog class="drawer" data-placement="right" part="dialog">
-                <div class="drawer__surface" part="surface">
-                    <header class="drawer__header" part="header">
-                        <div class="drawer__header-content">
-                            <span class="drawer__icon drawer__icon--empty" part="icon">
-                                <slot name="icon"></slot>
-                            </span>
-                            <div class="drawer__title" id="drawer-title" part="title">
-                                <slot name="title">
-                                    <span class="drawer__title-fallback"></span>
-                                </slot>
-                            </div>
-                        </div>
-                        <button type="button" class="drawer__close" part="close" aria-label="Close drawer">
-                            ${drawer_CLOSE_ICON}
-                        </button>
-                    </header>
-                    <div class="drawer__body" part="body">
-                        <slot></slot>
-                    </div>
-                    <footer class="drawer__footer drawer__footer--empty" part="footer">
-                        <slot name="footer"></slot>
-                    </footer>
-                </div>
-            </dialog>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: drawer_getTemplate,
+            sheet: drawer_sheet,
+            cssText: drawer
+        });
 
-        this.#dialog = this.shadowRoot.querySelector('dialog.drawer');
-        this.#surface = this.shadowRoot.querySelector('.drawer__surface');
-        this.#header = this.shadowRoot.querySelector('.drawer__header');
-        this.#iconWrap = this.shadowRoot.querySelector('.drawer__icon');
-        this.#titleWrap = this.shadowRoot.querySelector('.drawer__title');
-        this.#titleFallback = this.shadowRoot.querySelector('.drawer__title-fallback');
-        this.#closeBtn = this.shadowRoot.querySelector('.drawer__close');
-        this.#footer = this.shadowRoot.querySelector('.drawer__footer');
-        this.#titleSlot = this.shadowRoot.querySelector('slot[name="title"]');
-        this.#iconSlot = this.shadowRoot.querySelector('slot[name="icon"]');
-        this.#footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
+        this.#dialog = shadow.querySelector('dialog.drawer');
+        this.#surface = shadow.querySelector('.drawer__surface');
+        this.#header = shadow.querySelector('.drawer__header');
+        this.#iconWrap = shadow.querySelector('.drawer__icon');
+        this.#titleWrap = shadow.querySelector('.drawer__title');
+        this.#titleFallback = shadow.querySelector('.drawer__title-fallback');
+        this.#closeBtn = shadow.querySelector('.drawer__close');
+        this.#footer = shadow.querySelector('.drawer__footer');
+        this.#titleSlot = shadow.querySelector('slot[name="title"]');
+        this.#iconSlot = shadow.querySelector('slot[name="icon"]');
+        this.#footerSlot = shadow.querySelector('slot[name="footer"]');
 
         this.#titleSlot.addEventListener('slotchange', () => {
             this.#syncHeader();
@@ -6267,8 +7794,8 @@ class DrawerComponent extends HTMLElement {
         });
 
         this.#dialog.addEventListener('cancel', (event) => {
-            event.preventDefault();
             if (this.persistent || this.hasAttribute('no-escape')) {
+                event.preventDefault();
                 this.#triggerShake();
                 return;
             }
@@ -6279,41 +7806,59 @@ class DrawerComponent extends HTMLElement {
                 detail: { reason: 'escape' }
             });
             this.dispatchEvent(cancelEvent);
-            if (!cancelEvent.defaultPrevented) {
+            if (cancelEvent.defaultPrevented) {
+                event.preventDefault();
+                return;
+            }
+            if (!canTransitionTopLayer()) {
+                event.preventDefault();
                 this.close('cancel', 'escape');
+            } else {
+                this.#lastCloseReason = 'escape';
             }
         });
 
-        this.#dialog.addEventListener('pointerdown', (event) => {
-            this.#pointerDownOnBackdrop = event.target === this.#dialog;
-        });
+        // Progressive enhancement fallback for browsers without native <dialog closedby>
+        if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+            this.#dialog.addEventListener('pointerdown', (event) => {
+                this.#pointerDownOnBackdrop = event.target === this.#dialog;
+            });
 
-        this.#dialog.addEventListener('click', (event) => {
-            if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
-                this.#pointerDownOnBackdrop = false;
-                if (this.persistent || this.hasAttribute('no-backdrop-close')) {
-                    this.#triggerShake();
+            this.#dialog.addEventListener('click', (event) => {
+                if (this.nonModal) {
+                    this.#pointerDownOnBackdrop = false;
                     return;
                 }
-                const cancelEvent = new CustomEvent('cancel', {
-                    bubbles: true,
-                    composed: true,
-                    cancelable: true,
-                    detail: { reason: 'backdrop' }
-                });
-                this.dispatchEvent(cancelEvent);
-                if (!cancelEvent.defaultPrevented) {
-                    this.close('cancel', 'backdrop');
+                if (event.target === this.#dialog && this.#pointerDownOnBackdrop) {
+                    this.#pointerDownOnBackdrop = false;
+                    if (this.persistent || this.hasAttribute('no-backdrop-close')) {
+                        this.#triggerShake();
+                        return;
+                    }
+                    const cancelEvent = new CustomEvent('cancel', {
+                        bubbles: true,
+                        composed: true,
+                        cancelable: true,
+                        detail: { reason: 'backdrop' }
+                    });
+                    this.dispatchEvent(cancelEvent);
+                    if (!cancelEvent.defaultPrevented) {
+                        this.close('cancel', 'backdrop');
+                    }
+                } else {
+                    this.#pointerDownOnBackdrop = false;
                 }
-            } else {
-                this.#pointerDownOnBackdrop = false;
-            }
-        });
+            });
+        }
 
         this.#dialog.addEventListener('close', () => {
+            this.#clearClosingState();
             this.#isSyncingOpen = true;
             this.removeAttribute('open');
             this.#isSyncingOpen = false;
+
+            const returnValue = this.#dialog.returnValue;
+            this.#dialog.returnValue = '';
 
             const reason = this.#lastCloseReason;
             this.#lastCloseReason = 'api';
@@ -6321,7 +7866,7 @@ class DrawerComponent extends HTMLElement {
             this.dispatchEvent(new CustomEvent('close', {
                 bubbles: true,
                 composed: true,
-                detail: { returnValue: this.#dialog.returnValue, reason }
+                detail: { returnValue, reason }
             }));
         });
 
@@ -6402,6 +7947,7 @@ class DrawerComponent extends HTMLElement {
     connectedCallback() {
         this.addEventListener('click', this.#onHostClick);
         this.addEventListener('submit', this.#onHostSubmit);
+        this.#syncClosedBy();
         this.#syncPlacement();
         this.#syncHeader();
         this.#syncFooter();
@@ -6415,6 +7961,7 @@ class DrawerComponent extends HTMLElement {
     disconnectedCallback() {
         this.removeEventListener('click', this.#onHostClick);
         this.removeEventListener('submit', this.#onHostSubmit);
+        this.#clearClosingState();
         if (this.#dialog.open) {
             this.#dialog.close();
         }
@@ -6435,10 +7982,13 @@ class DrawerComponent extends HTMLElement {
             this.#syncAria();
         } else if (name === 'label' || name === 'aria-label' || name === 'role') {
             this.#syncAria();
+        } else if (name === 'non-modal' || name === 'modal' || name === 'persistent' || name === 'static' || name === 'no-backdrop-close') {
+            this.#syncClosedBy();
         }
     }
 
     showModal() {
+        if (this.#isClosing) this.#clearClosingState();
         if (this.#dialog.open) return;
         if (!this.isConnected) {
             this.#isSyncingOpen = true;
@@ -6446,6 +7996,7 @@ class DrawerComponent extends HTMLElement {
             this.#isSyncingOpen = false;
             return;
         }
+        this.#syncClosedBy();
         this.#syncPlacement();
         this.#syncHeader();
         this.#syncFooter();
@@ -6458,6 +8009,7 @@ class DrawerComponent extends HTMLElement {
     }
 
     show() {
+        if (this.#isClosing) this.#clearClosingState();
         if (this.#dialog.open) return;
         if (!this.isConnected) {
             this.#isSyncingOpen = true;
@@ -6466,6 +8018,7 @@ class DrawerComponent extends HTMLElement {
             return;
         }
         if (this.nonModal) {
+            this.#syncClosedBy();
             this.#syncPlacement();
             this.#syncHeader();
             this.#syncFooter();
@@ -6480,8 +8033,8 @@ class DrawerComponent extends HTMLElement {
         }
     }
 
-    close(returnValue, reason = 'api') {
-        if (!this.#dialog.open) return;
+    async close(returnValue, reason = 'api') {
+        if (!this.#dialog.open || this.#isClosing) return;
         const resolvedValue = returnValue !== undefined ? returnValue : this.#dialog.returnValue;
         const beforeCloseEvent = new CustomEvent('before-close', {
             bubbles: true,
@@ -6493,12 +8046,54 @@ class DrawerComponent extends HTMLElement {
         if (beforeCloseEvent.defaultPrevented) return;
 
         this.#lastCloseReason = reason;
-        this.#dialog.close(returnValue !== undefined ? String(returnValue) : undefined);
+        const valueArg = returnValue !== undefined ? String(returnValue) : undefined;
+
+        const prefersReducedMotion = typeof window !== 'undefined'
+            && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion || canTransitionTopLayer()) {
+            this.#dialog.close(valueArg);
+            return;
+        }
+
+        this.#isClosing = true;
+        this.#dialog.setAttribute('data-closing', '');
+        const animations = typeof this.#dialog.getAnimations === 'function'
+            ? this.#dialog.getAnimations({ subtree: true })
+            : [];
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((a) => a.finished)),
+                new Promise((resolve) => setTimeout(resolve, 350))
+            ]);
+        }
+        this.#clearClosingState();
+        if (this.#dialog.open) {
+            this.#dialog.close(valueArg);
+        }
+    }
+
+    #clearClosingState() {
+        this.#isClosing = false;
+        this.#dialog.removeAttribute('data-closing');
     }
 
     toggle() {
         if (this.open) this.close();
         else this.show();
+    }
+
+    #syncClosedBy() {
+        if (!this.#dialog) return;
+        if (this.nonModal) {
+            this.#dialog.removeAttribute('closedby');
+        } else if (this.persistent) {
+            this.#dialog.setAttribute('closedby', 'none');
+        } else if (this.hasAttribute('no-backdrop-close')) {
+            this.#dialog.setAttribute('closedby', 'closerequest');
+        } else {
+            this.#dialog.setAttribute('closedby', 'any');
+        }
     }
 
     #syncPlacement() {
@@ -6558,6 +8153,18 @@ var skeleton = __webpack_require__(8175);
 ;// ./js/components/skeleton/skeleton.js
 
 
+
+const skeleton_sheet = createStyleSheet(skeleton);
+const skeleton_getTemplate = createTemplate(`
+    <div class="skeleton" part="base" data-variant="text" data-effect="shimmer">
+        <div class="skeleton__bones" part="bones" aria-hidden="true"></div>
+        <span class="sr-only"></span>
+    </div>
+    <div class="skeleton__content skeleton__content--hidden" part="content">
+        <slot></slot>
+    </div>
+`);
+
 function skeleton_hasAssignedContent(slot) {
     if (!slot) return false;
     return slot.assignedNodes({ flatten: true }).some((node) => {
@@ -6602,6 +8209,7 @@ class SkeletonComponent extends HTMLElement {
         ];
     }
 
+    #internals;
     #root;
     #bones;
     #contentWrap;
@@ -6610,22 +8218,18 @@ class SkeletonComponent extends HTMLElement {
 
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${skeleton}</style>
-            <div class="skeleton" part="base" data-variant="text" data-effect="shimmer">
-                <div class="skeleton__bones" part="bones" aria-hidden="true"></div>
-                <span class="sr-only"></span>
-            </div>
-            <div class="skeleton__content skeleton__content--hidden" part="content">
-                <slot></slot>
-            </div>
-        `;
+        this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+        const shadow = attachComponentShadow(this, {
+            template: skeleton_getTemplate,
+            sheet: skeleton_sheet,
+            cssText: skeleton
+        });
 
-        this.#root = this.shadowRoot.querySelector('.skeleton');
-        this.#bones = this.shadowRoot.querySelector('.skeleton__bones');
-        this.#contentWrap = this.shadowRoot.querySelector('.skeleton__content');
-        this.#slot = this.shadowRoot.querySelector('slot');
-        this.#srOnly = this.shadowRoot.querySelector('.sr-only');
+        this.#root = shadow.querySelector('.skeleton');
+        this.#bones = shadow.querySelector('.skeleton__bones');
+        this.#contentWrap = shadow.querySelector('.skeleton__content');
+        this.#slot = shadow.querySelector('slot');
+        this.#srOnly = shadow.querySelector('.sr-only');
 
         this.#slot.addEventListener('slotchange', () => this.#sync());
     }
@@ -6734,12 +8338,17 @@ class SkeletonComponent extends HTMLElement {
         }
 
         const label = this.getAttribute('label') || this.getAttribute('aria-label') || '';
-        if (showSkeleton) {
-            if (hasSlottedContent) {
+        const setBusy = (busy) => {
+            if (this.#internals && 'ariaBusy' in this.#internals) {
+                this.#internals.ariaBusy = busy ? 'true' : null;
+            } else if (busy) {
                 this.setAttribute('aria-busy', 'true');
             } else {
                 this.removeAttribute('aria-busy');
             }
+        };
+        if (showSkeleton) {
+            setBusy(hasSlottedContent);
             if (label) {
                 this.#root.setAttribute('role', 'status');
                 this.#srOnly.textContent = label;
@@ -6748,11 +8357,373 @@ class SkeletonComponent extends HTMLElement {
                 this.#srOnly.textContent = '';
             }
         } else {
-            this.removeAttribute('aria-busy');
+            setBusy(false);
             this.#root.removeAttribute('role');
             this.#srOnly.textContent = '';
         }
     }
+}
+
+// EXTERNAL MODULE: ./js/components/button-group/button-group.scss
+var button_group = __webpack_require__(1845);
+;// ./js/components/button-group/button-group.js
+
+
+
+const button_group_sheet = createStyleSheet(button_group);
+const button_group_getTemplate = createTemplate(`
+    <div class="button-group" role="group" part="group">
+        <slot></slot>
+    </div>
+`);
+
+class ButtonGroupComponent extends HTMLElement {
+    static get observedAttributes() {
+        return ['label', 'aria-label', 'orientation', 'vertical'];
+    }
+
+    #group;
+
+    constructor() {
+        super();
+        const shadow = attachComponentShadow(this, {
+            template: button_group_getTemplate,
+            sheet: button_group_sheet,
+            cssText: button_group
+        });
+        this.#group = shadow.querySelector('.button-group');
+    }
+
+    get orientation() {
+        if (this.hasAttribute('vertical') || this.getAttribute('orientation') === 'vertical') {
+            return 'vertical';
+        }
+        return 'horizontal';
+    }
+
+    set orientation(value) {
+        if (value === 'vertical') {
+            this.setAttribute('orientation', 'vertical');
+        } else {
+            this.removeAttribute('vertical');
+            this.setAttribute('orientation', 'horizontal');
+        }
+    }
+
+    get vertical() {
+        return this.orientation === 'vertical';
+    }
+
+    set vertical(value) {
+        this.toggleAttribute('vertical', Boolean(value));
+    }
+
+    connectedCallback() {
+        this.#syncGroup();
+    }
+
+    attributeChangedCallback() {
+        this.#syncGroup();
+    }
+
+    #syncGroup() {
+        if (!this.#group) return;
+
+        const label = this.getAttribute('label') || this.getAttribute('aria-label');
+        if (label) {
+            this.#group.setAttribute('aria-label', label);
+        } else {
+            this.#group.removeAttribute('aria-label');
+        }
+
+        const orientation = this.orientation;
+        this.#group.setAttribute('data-orientation', orientation);
+        if (orientation === 'vertical') {
+            this.#group.setAttribute('aria-orientation', 'vertical');
+        } else {
+            this.#group.removeAttribute('aria-orientation');
+        }
+    }
+}
+
+;// ./js/utils/form-validation.js
+const FIELD_SELECTOR = 'input, select, textarea';
+
+function getOrCreateAnnouncer() {
+    let el = document.querySelector('[data-fz-validation-announcer]');
+    if (!el) {
+        el = document.createElement('div');
+        el.setAttribute('aria-live', 'polite');
+        el.setAttribute('data-fz-validation-announcer', '');
+        el.className = 'fz-visually-hidden';
+        document.body.appendChild(el);
+    }
+    return el;
+}
+
+function getFieldLabel(field) {
+    if (field.labels && field.labels.length > 0) {
+        return field.labels[0].textContent.trim();
+    }
+    const ariaLabel = field.getAttribute('aria-label');
+    if (ariaLabel) return ariaLabel.trim();
+    const labelledBy = field.getAttribute('aria-labelledby');
+    if (labelledBy) {
+        const labelEl = document.getElementById(labelledBy);
+        if (labelEl) return labelEl.textContent.trim();
+    }
+    return field.name || 'Field';
+}
+
+function getSpokenErrorText(node) {
+    if (!node) return '';
+    const clone = node.cloneNode(true);
+    clone.querySelectorAll?.('[aria-hidden="true"]').forEach((n) => n.remove());
+    clone.querySelectorAll?.('[role="img"][aria-label]').forEach((n) => {
+        n.replaceWith(`${n.getAttribute('aria-label')}: `);
+    });
+    return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function toggleDescribedBy(field, id, add) {
+    if (!id) return;
+    const current = (field.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(Boolean);
+    const has = current.includes(id);
+    if (add && !has) {
+        current.push(id);
+        field.setAttribute('aria-describedby', current.join(' '));
+    } else if (!add && has) {
+        const next = current.filter((token) => token !== id);
+        if (next.length > 0) {
+            field.setAttribute('aria-describedby', next.join(' '));
+        } else {
+            field.removeAttribute('aria-describedby');
+        }
+    }
+}
+
+/**
+ * Synchronize programmatic ARIA error states (`aria-invalid`, dynamic
+ * `aria-describedby` from `[data-error]`, and a single polite live region)
+ * with visual `:user-invalid` feedback. Includes a lightweight WeakMap fallback
+ * when `:user-invalid` is not natively supported.
+ *
+ * @param {ParentNode} [root=document]
+ * @returns {{ destroy: () => void }}
+ */
+function enhanceFormValidation(root = document) {
+    if (typeof document === 'undefined' || !root) {
+        return { destroy() {} };
+    }
+
+    const supportsUserInvalid =
+        typeof CSS !== 'undefined' &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('selector(:user-invalid)');
+    const supportsHas =
+        typeof CSS !== 'undefined' &&
+        typeof CSS.supports === 'function' &&
+        CSS.supports('selector(:has(a))');
+
+    const announcer = getOrCreateAnnouncer();
+    const interactionState = new WeakMap();
+    const flagged = new WeakSet();
+    const announced = new WeakSet();
+    const timers = new WeakMap();
+
+    const getErrorEl = (field) => {
+        const errorId = field.getAttribute('data-error');
+        return errorId ? document.getElementById(errorId) : null;
+    };
+
+    const isFieldUserInvalid = (field) => {
+        if (supportsUserInvalid) {
+            return field.matches(':user-invalid');
+        }
+        return field.classList.contains('user-invalid-fallback');
+    };
+
+    const syncParentHasFallback = (field) => {
+        if (supportsHas) return;
+        const container = field.closest?.('.form-element');
+        if (!container) return;
+        const hasErr = Boolean(
+            container.querySelector(':is(:user-invalid, .user-invalid-fallback)')
+        );
+        container.classList.toggle('has-error-fallback', hasErr);
+    };
+
+    const updateFallbackClasses = (field, { forceShow = false } = {}) => {
+        if (supportsUserInvalid || !('validity' in field)) return;
+        let state = interactionState.get(field);
+        if (!state) {
+            state = { hasInteracted: false, hasBlurred: false };
+            interactionState.set(field, state);
+        }
+        if (forceShow) {
+            state.hasInteracted = true;
+            state.hasBlurred = true;
+        }
+        const shouldShow = state.hasInteracted && state.hasBlurred;
+        if (!shouldShow) {
+            field.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+            return;
+        }
+        if (field.validity.valid) {
+            field.classList.remove('user-invalid-fallback');
+            field.classList.add('user-valid-fallback');
+        } else {
+            field.classList.add('user-invalid-fallback');
+            field.classList.remove('user-valid-fallback');
+        }
+    };
+
+    const clearTimer = (field) => {
+        const id = timers.get(field);
+        if (id !== undefined) {
+            clearTimeout(id);
+            timers.delete(field);
+        }
+    };
+
+    const syncAria = (field, { announce = false } = {}) => {
+        if (!field || !field.matches?.(FIELD_SELECTOR)) return;
+        const errorId = field.getAttribute('data-error');
+        const errorEl = getErrorEl(field);
+        const invalid = isFieldUserInvalid(field);
+
+        if (invalid) {
+            field.setAttribute('aria-invalid', 'true');
+            flagged.add(field);
+            if (errorId) toggleDescribedBy(field, errorId, true);
+
+            if (announce && !announced.has(field)) {
+                clearTimer(field);
+                const msg = getSpokenErrorText(errorEl) || field.validationMessage || 'Invalid value.';
+                const label = getFieldLabel(field);
+                const timerId = setTimeout(() => {
+                    if (isFieldUserInvalid(field)) {
+                        announcer.textContent = '';
+                        announcer.textContent = `${label}: ${msg}`;
+                        announced.add(field);
+                    }
+                    timers.delete(field);
+                }, 500);
+                timers.set(field, timerId);
+            }
+        } else if (flagged.has(field)) {
+            clearTimer(field);
+            field.setAttribute('aria-invalid', 'false');
+            flagged.delete(field);
+            announced.delete(field);
+            if (errorId) toggleDescribedBy(field, errorId, false);
+            announcer.textContent = '';
+        }
+
+        syncParentHasFallback(field);
+    };
+
+    // Initialize fields without overwriting server-set aria-invalid="true"
+    root.querySelectorAll(FIELD_SELECTOR).forEach((field) => {
+        if (!field.hasAttribute('aria-invalid')) {
+            field.setAttribute('aria-invalid', 'false');
+        }
+    });
+
+    const onInput = (event) => {
+        const field = event.target;
+        if (!field?.matches?.(FIELD_SELECTOR)) return;
+        if (!supportsUserInvalid) {
+            let state = interactionState.get(field);
+            if (!state) {
+                state = { hasInteracted: false, hasBlurred: false };
+                interactionState.set(field, state);
+            }
+            state.hasInteracted = true;
+            updateFallbackClasses(field);
+        }
+        syncAria(field, { announce: false });
+    };
+
+    const onChange = (event) => {
+        const field = event.target;
+        if (!field?.matches?.(FIELD_SELECTOR)) return;
+        if (!supportsUserInvalid) {
+            let state = interactionState.get(field);
+            if (!state) {
+                state = { hasInteracted: false, hasBlurred: false };
+                interactionState.set(field, state);
+            }
+            state.hasInteracted = true;
+            state.hasBlurred = true;
+            updateFallbackClasses(field);
+        }
+        syncAria(field, { announce: true });
+    };
+
+    const onBlur = (event) => {
+        const field = event.target;
+        if (!field?.matches?.(FIELD_SELECTOR)) return;
+        if (!supportsUserInvalid) {
+            let state = interactionState.get(field);
+            if (!state) {
+                state = { hasInteracted: false, hasBlurred: false };
+                interactionState.set(field, state);
+            }
+            state.hasBlurred = true;
+            updateFallbackClasses(field);
+        }
+        syncAria(field, { announce: true });
+    };
+
+    const onInvalid = (event) => {
+        const field = event.target;
+        if (!field?.matches?.(FIELD_SELECTOR)) return;
+        announced.add(field);
+        if (!supportsUserInvalid) {
+            updateFallbackClasses(field, { forceShow: true });
+        }
+        syncAria(field, { announce: false });
+    };
+
+    const onReset = (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+        setTimeout(() => {
+            form.querySelectorAll(FIELD_SELECTOR).forEach((field) => {
+                interactionState.delete(field);
+                field.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+                announced.delete(field);
+                clearTimer(field);
+                if (flagged.has(field)) {
+                    field.setAttribute('aria-invalid', 'false');
+                    flagged.delete(field);
+                    const errorId = field.getAttribute('data-error');
+                    if (errorId) toggleDescribedBy(field, errorId, false);
+                }
+                syncParentHasFallback(field);
+            });
+            announcer.textContent = '';
+        }, 0);
+    };
+
+    root.addEventListener('input', onInput);
+    root.addEventListener('change', onChange, true);
+    root.addEventListener('blur', onBlur, true);
+    root.addEventListener('invalid', onInvalid, true);
+    root.addEventListener('reset', onReset, true);
+
+    return {
+        destroy() {
+            root.removeEventListener('input', onInput);
+            root.removeEventListener('change', onChange, true);
+            root.removeEventListener('blur', onBlur, true);
+            root.removeEventListener('invalid', onInvalid, true);
+            root.removeEventListener('reset', onReset, true);
+        }
+    };
 }
 
 ;// ./js/fzui.js
@@ -6781,35 +8752,45 @@ class SkeletonComponent extends HTMLElement {
 
 
 
+
+
+
+function defineElement(name, constructor) {
+    if (!customElements.get(name)) {
+        customElements.define(name, constructor);
+    }
+}
+
 function initialize() {
-    customElements.define('fz-callout', CalloutComponent)
-    customElements.define('fz-notification', NotificationComponent)
-    customElements.define('fz-dialog', DialogComponent)
-    customElements.define('fz-drawer', DrawerComponent)
-    customElements.define('fz-badge', BadgeComponent)
-    customElements.define('fz-pagination', PaginationComponent)
-    customElements.define('fz-switch', SwitchComponent)
-    customElements.define('fz-spinner', SpinnerComponent)
-    customElements.define('fz-progress', ProgressComponent)
-    customElements.define('fz-skeleton', SkeletonComponent)
-    customElements.define('fz-tooltip', TooltipComponent)
-    customElements.define('fz-popover', PopoverComponent)
-    customElements.define('fz-combobox', ComboboxComponent)
-    customElements.define('fz-file-upload', FileUploadComponent)
-    customElements.define('fz-card', CardComponent)
-    customElements.define('fz-dropdown', DropdownComponent)
-    customElements.define('fz-menu', MenuComponent)
-    customElements.define('fz-menu-item', MenuItemComponent)
-    customElements.define('fz-menu-separator', MenuSeparatorComponent)
-    customElements.define('fz-app-frame', AppFrameComponent)
-    customElements.define('fz-avatar', AvatarComponent)
-    customElements.define('fz-sidebar', SidebarComponent)
-    customElements.define('fz-sidebar-item', SidebarItemComponent)
-    customElements.define('fz-breadcrumb', BreadcrumbComponent)
-    customElements.define('fz-breadcrumb-item', BreadcrumbItemComponent)
-    customElements.define('fz-tabs', TabsComponent)
-    customElements.define('fz-tab', TabComponent)
-    customElements.define('fz-tab-panel', TabPanelComponent)
+    defineElement('fz-callout', CalloutComponent)
+    defineElement('fz-notification', NotificationComponent)
+    defineElement('fz-dialog', DialogComponent)
+    defineElement('fz-drawer', DrawerComponent)
+    defineElement('fz-badge', BadgeComponent)
+    defineElement('fz-pagination', PaginationComponent)
+    defineElement('fz-switch', SwitchComponent)
+    defineElement('fz-spinner', SpinnerComponent)
+    defineElement('fz-progress', ProgressComponent)
+    defineElement('fz-skeleton', SkeletonComponent)
+    defineElement('fz-tooltip', TooltipComponent)
+    defineElement('fz-popover', PopoverComponent)
+    defineElement('fz-combobox', ComboboxComponent)
+    defineElement('fz-file-upload', FileUploadComponent)
+    defineElement('fz-card', CardComponent)
+    defineElement('fz-dropdown', DropdownComponent)
+    defineElement('fz-menu', MenuComponent)
+    defineElement('fz-menu-item', MenuItemComponent)
+    defineElement('fz-menu-separator', MenuSeparatorComponent)
+    defineElement('fz-app-frame', AppFrameComponent)
+    defineElement('fz-avatar', AvatarComponent)
+    defineElement('fz-sidebar', SidebarComponent)
+    defineElement('fz-sidebar-item', SidebarItemComponent)
+    defineElement('fz-breadcrumb', BreadcrumbComponent)
+    defineElement('fz-breadcrumb-item', BreadcrumbItemComponent)
+    defineElement('fz-tabs', TabsComponent)
+    defineElement('fz-tab', TabComponent)
+    defineElement('fz-tab-panel', TabPanelComponent)
+    defineElement('fz-button-group', ButtonGroupComponent)
 }
 
 })();

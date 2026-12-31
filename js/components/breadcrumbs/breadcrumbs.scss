@@ -4,16 +4,20 @@
   font-family: inherit;
 }
 
+:host([hidden]) {
+  display: none;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 .breadcrumb {
   display: block;
-  width: 100%;
+  inline-size: 100%;
   font-size: var(--fz-breadcrumb-font-size, 1.35em);
   line-height: var(--fz-breadcrumb-line-height, 1.3);
-  color: var(--fz-breadcrumb-text-color, #494949);
+  color: var(--fz-breadcrumb-text-color, var(--fz-text, #494949));
 }
 
 .breadcrumb__list {
@@ -33,8 +37,8 @@
   .breadcrumb {
     display: inline-block;
     max-width: 100%;
-    background-color: var(--fz-breadcrumb-bar-bg, #f8fafc);
-    border: 1px solid var(--fz-breadcrumb-bar-border, #dbdbdb);
+    background-color: var(--fz-breadcrumb-bar-bg, var(--fz-surface-subtle, #f8fafc));
+    border: 1px solid var(--fz-breadcrumb-bar-border, var(--fz-border-subtle, #dbdbdb));
     border-radius: var(--fz-breadcrumb-border-radius, 3px);
     box-shadow: var(--fz-breadcrumb-box-shadow, none);
     overflow: clip;

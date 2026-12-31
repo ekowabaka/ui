@@ -2,7 +2,11 @@
     display: block;
     box-sizing: border-box;
     font-family: inherit;
-    width: var(--fz-skeleton-host-width, auto);
+    inline-size: var(--fz-skeleton-host-width, auto);
+}
+
+:host([hidden]) {
+    display: none;
 }
 
 :host(:is([circle], [avatar], [button], [variant="circle"], [variant="avatar"], [variant="button"])) {
@@ -16,10 +20,10 @@
 
 @keyframes fz-skeleton-shimmer {
     from {
-        background-position: 200% 0;
+        transform: translateX(-100%);
     }
     to {
-        background-position: -200% 0;
+        transform: translateX(100%);
     }
 }
 
@@ -34,7 +38,7 @@
 
 .skeleton {
     display: block;
-    width: 100%;
+    inline-size: 100%;
 
     &--hidden {
         display: none;
@@ -45,58 +49,62 @@
     display: flex;
     flex-direction: column;
     gap: var(--fz-skeleton-gap, 0.55rem);
-    width: 100%;
+    inline-size: 100%;
 }
 
 .skeleton__bone {
     display: block;
     position: relative;
     overflow: hidden;
-    background-color: var(--fz-skeleton-bg, #e5e7eb);
+    background-color: var(--fz-skeleton-bg, color-mix(in oklab, var(--fz-text, #242424) 12%, transparent));
     border-radius: var(--fz-skeleton-border-radius, 4px);
 }
 
-// Effects
-.skeleton[data-effect="shimmer"] .skeleton__bone {
-    background-image: linear-gradient(
-        90deg,
-        var(--fz-skeleton-bg, #e5e7eb) 25%,
-        var(--fz-skeleton-sheen, #f3f4f6) 50%,
-        var(--fz-skeleton-bg, #e5e7eb) 75%
-    );
-    background-size: 200% 100%;
-    animation: fz-skeleton-shimmer var(--fz-skeleton-speed, 1.6s) linear infinite;
+// GPU-composited shimmer overlay via pseudo-element transform
+@media (prefers-reduced-motion: no-preference) {
+    .skeleton[data-effect="shimmer"] .skeleton__bone::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--fz-skeleton-sheen, color-mix(in oklab, var(--fz-surface, #ffffff) 48%, transparent)) 50%,
+            transparent 100%
+        );
+        animation: fz-skeleton-shimmer var(--fz-skeleton-speed, 1.6s) linear infinite;
+        pointer-events: none;
+    }
+
+    .skeleton[data-effect="pulse"] .skeleton__bone {
+        animation: fz-skeleton-pulse var(--fz-skeleton-speed, 1.5s) ease-in-out infinite;
+    }
 }
 
-.skeleton[data-effect="pulse"] .skeleton__bone {
-    animation: fz-skeleton-pulse var(--fz-skeleton-speed, 1.5s) ease-in-out infinite;
-}
-
-// Variants / Shapes
 .skeleton[data-variant="text"] .skeleton__bone {
-    width: var(--fz-skeleton-width, 100%);
-    height: var(--fz-skeleton-line-height, 0.9rem);
+    inline-size: var(--fz-skeleton-width, 100%);
+    block-size: var(--fz-skeleton-line-height, 0.9rem);
 
     &:not(:only-child):last-child {
-        width: var(--fz-skeleton-last-line-width, 65%);
+        inline-size: var(--fz-skeleton-last-line-width, 65%);
     }
 }
 
 .skeleton[data-variant="rect"] .skeleton__bone {
-    width: var(--fz-skeleton-width, 100%);
-    height: var(--fz-skeleton-height, 120px);
+    inline-size: var(--fz-skeleton-width, 100%);
+    block-size: var(--fz-skeleton-height, 120px);
     aspect-ratio: var(--fz-skeleton-aspect-ratio, auto);
 }
 
 .skeleton[data-variant="circle"] .skeleton__bone {
-    width: var(--fz-skeleton-width, var(--fz-skeleton-avatar-size, 40px));
-    height: var(--fz-skeleton-height, var(--fz-skeleton-avatar-size, 40px));
+    inline-size: var(--fz-skeleton-width, var(--fz-skeleton-avatar-size, 40px));
+    block-size: var(--fz-skeleton-height, var(--fz-skeleton-avatar-size, 40px));
     border-radius: 50%;
 }
 
 .skeleton[data-variant="button"] .skeleton__bone {
-    width: var(--fz-skeleton-width, 96px);
-    height: var(--fz-skeleton-height, var(--fz-skeleton-button-height, 34px));
+    inline-size: var(--fz-skeleton-width, 96px);
+    block-size: var(--fz-skeleton-height, var(--fz-skeleton-button-height, 34px));
     border-radius: var(--fz-skeleton-border-radius, 3px);
 }
 
@@ -115,21 +123,15 @@
     padding: 0;
     margin: -1px;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .skeleton[data-effect="shimmer"] .skeleton__bone,
-    .skeleton[data-effect="pulse"] .skeleton__bone {
-        animation: none;
-        background-image: none;
-    }
-}
-
 @media (forced-colors: active) {
     .skeleton__bone {
+        forced-color-adjust: none;
+        background-color: GrayText;
         border: 1px solid GrayText;
     }
 }

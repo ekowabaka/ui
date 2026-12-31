@@ -49,432 +49,482 @@
   --fz-form-submit-h-pad: #{sizes.$mega-horizontal-padding};
 }
 
-// Base form styles & defaults
-:is(form, .form, .form-grid) {
-  @include form-size-normal;
-  --fz-form-control-color: #{colors.$blue};
-  --fz-form-focus-border: #{colors.$light-blue};
+@mixin marked-element($color, $focus-color) {
+  --fz-form-mark-border: #{$color};
+  --fz-form-mark-shadow: inset 1px 1px 3px color-mix(in oklab, #{$color} 22%, transparent);
+  --fz-form-mark-bg: color-mix(in oklab, #{$color} 10%, var(--fz-surface, #ffffff));
+  --fz-form-mark-color: light-dark(#{color.adjust($color, $lightness: -32%)}, #{colors.light-shade($color)});
+  --fz-form-focus-border: #{$focus-color};
+}
 
-  // Form size modifiers (BEM classes, utility classes, and attributes)
-  &:is(.form--normal, .form-grid--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  // Base form styles & defaults
+  :is(form, .form, .form-grid) {
     @include form-size-normal;
-  }
+    --fz-form-control-color: var(--fz-accent, #{colors.$blue});
+    --fz-form-focus-border: var(--fz-focus-ring, #{colors.$light-blue});
+    accent-color: var(--fz-form-control-color);
 
-  &:is(.form--large, .form-grid--large, .large, [large], [size="large"]) {
-    @include form-size-large;
-  }
+    &:is(.form--normal, .form-grid--normal, .normal, [normal], [size="normal"]) {
+      @include form-size-normal;
+    }
 
-  &:is(.form--mega, .form-grid--mega, .mega, [mega], [size="mega"]) {
-    @include form-size-mega;
-  }
+    &:is(.form--large, .form-grid--large, .large, [large], [size="large"]) {
+      @include form-size-large;
+    }
 
-  // Form color modifiers
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.form--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-form-control-color: #{$color-val};
-        --fz-form-focus-border: #{colors.light-shade($color-val)};
+    &:is(.form--mega, .form-grid--mega, .mega, [mega], [size="mega"]) {
+      @include form-size-mega;
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.form--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-form-control-color: #{colors.adaptive($color-name)};
+          --fz-form-focus-border: light-dark(#{colors.light-shade($color-val)}, #{colors.dark-fg($color-name)});
+        }
       }
     }
   }
-}
 
-.form-element {
-  padding-bottom: 10px;
-
-  input:focus,
-  textarea:focus,
-  select:focus {
-    outline: none;
-    border-color: var(--fz-form-focus-border, #{colors.$light-blue});
-  }
-
-  > label {
-    display: block;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    font-weight: bold;
-    font-size: var(--fz-form-label-font-size, #{sizes.$normal-label-font-size});
-    transition: color 0.15s ease;
-  }
-
-  > input,
-  > select,
-  textarea {
-    border: 1px solid colors.$gray-5;
-    border-radius: 3px;
-    padding: var(--fz-form-control-padding, #{sizes.$normal-input-vertical-padding} #{sizes.$normal-input-horizontal-padding});
-    width: 100%;
-    box-sizing: border-box;
-    box-shadow: inset 1px 1px 3px rgba(color.adjust(colors.$gray-5, $lightness: -30%), 0.2);
-    color: colors.$gray-0;
-    font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
-    font-family: inherit;
-    background-color: colors.$white;
-    line-height: normal;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  > input:not([type="checkbox"]):not([type="radio"]),
-  > select {
-    height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-  }
-
-  > input[type="checkbox"],
-  > input[type=checkbox],
-  > input[type="radio"],
-  > input[type=radio] {
-    border: none;
-    box-shadow: none;
-    width: auto;
-    padding: 0;
-  }
-
-  > input[type="text"]::placeholder,
-  > input[type=text]::placeholder,
-  > input[type="password"]::placeholder,
-  > input[type=password]::placeholder {
-    color: #a0a0a0;
-  }
-
-  > span {
-    font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
-    color: colors.$gray-3;
-    display: block;
-    margin-top: 5px;
-  }
-
-  textarea {
-    height: var(--fz-form-textarea-height, 80px);
-  }
-
-  .check-group {
-    label {
-      display: block;
-      font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
-    }
-  }
-
-  > select {
-    width: auto;
-    max-width: 100%;
-    padding-top: 0;
-    padding-bottom: 0;
-    vertical-align: middle;
-  }
-
-  ul {
-    margin: 0px;
-    font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
-    padding-top: 5px;
-    padding-bottom: 5px;
-    padding-left: 0px;
-    color: colors.$gray-1;
-    list-style: none;
-    transition: color 0.15s ease;
-  }
-
-  // Size modifiers for individual form elements
-  &--normal {
-    --fz-form-control-font-size: #{sizes.$normal-font-size};
-    --fz-form-control-padding: #{sizes.$normal-input-vertical-padding} #{sizes.$normal-input-horizontal-padding};
-    --fz-form-control-height: #{sizes.$normal-control-height};
-    --fz-form-label-font-size: #{sizes.$normal-label-font-size};
-    --fz-form-help-font-size: #{sizes.$normal-help-font-size};
-  }
-
-  &--large {
-    --fz-form-control-font-size: #{sizes.$large-font-size};
-    --fz-form-control-padding: #{sizes.$large-input-vertical-padding} #{sizes.$large-input-horizontal-padding};
-    --fz-form-control-height: #{sizes.$large-control-height};
-    --fz-form-label-font-size: #{sizes.$large-label-font-size};
-    --fz-form-help-font-size: #{sizes.$large-help-font-size};
-  }
-
-  // Size modifiers for individual form elements
-  &--mega {
-    --fz-form-control-font-size: #{sizes.$mega-font-size};
-    --fz-form-control-padding: #{sizes.$mega-input-vertical-padding} #{sizes.$mega-input-horizontal-padding};
-    --fz-form-control-height: #{sizes.$mega-control-height};
-    --fz-form-label-font-size: #{sizes.$mega-label-font-size};
-    --fz-form-help-font-size: #{sizes.$mega-help-font-size};
-  }
-
-  // Color modifiers for individual form elements
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-form-control-color: #{$color-val};
-        --fz-form-focus-border: #{colors.light-shade($color-val)};
-      }
-    }
-  }
-}
-
-.form-submit-area {
-  padding-top: 10px;
-
-  :is(input[type="submit"], button[type="submit"], button, .button) {
-    &:not(:is(.button-mini, .button--mini, .button-small, .button--small, .button-normal, .button--normal, .button-large, .button--large, .button-mega, .button--mega, .mini, .small, .normal, .large, .mega, [mini], [small], [normal], [large], [mega], [size])) {
-      --fz-btn-font-size: var(--fz-form-submit-font-size, #{sizes.$normal-font-size});
-      --fz-btn-v-pad: var(--fz-form-submit-v-pad, #{sizes.$normal-vertical-padding});
-      --fz-btn-h-pad: var(--fz-form-submit-h-pad, #{sizes.$normal-horizontal-padding});
-      height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-    }
-  }
-}
-
-// Default blue color for <input type="submit"> when no explicit color modifier is present
-:where(.form-submit-area) input[type="submit"] {
-  @include buttons.button-color-vars(colors.$blue);
-}
-
-.form-grid {
   .form-element {
-    white-space: nowrap;
-    font-size: 0;
+    padding-block-end: 0.625rem;
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$blue}));
+      outline-offset: 2px;
+      border-color: var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$light-blue}));
+    }
 
     > label {
-      display: inline-block;
-      width: 30%;
-      box-sizing: border-box;
+      display: block;
+      padding-block: 0.3125rem;
+      font-weight: 700;
       font-size: var(--fz-form-label-font-size, #{sizes.$normal-label-font-size});
-      line-height: 1.5;
-      padding-top: calc((var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2);
-      padding-bottom: calc((var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2);
-      text-align: right;
-      padding-right: 10px;
-      margin-top: 10px;
-      vertical-align: top;
+      color: var(--fz-text, #{colors.$gray-0});
+      transition: color 0.15s ease;
     }
 
     > input,
     > select,
-    > fz-combobox,
-    > .fz-combobox,
-    textarea,
-    .check-group,
-    .input-wrapper {
-      width: 70%;
-      display: inline-block;
+    textarea {
+      border: 1px solid var(--fz-border, #{colors.$gray-5});
+      border-radius: 3px;
+      padding: var(--fz-form-control-padding, #{sizes.$normal-input-vertical-padding} #{sizes.$normal-input-horizontal-padding});
+      inline-size: 100%;
       box-sizing: border-box;
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.08);
+      color: var(--fz-text, #{colors.$gray-0});
       font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
-      margin-top: 10px;
-      vertical-align: top;
+      font-family: inherit;
+      background-color: var(--fz-surface, #{colors.$white});
+      line-height: normal;
+      accent-color: var(--fz-form-control-color, var(--fz-accent));
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    > fz-switch,
-    > .fz-switch {
-      width: auto;
-      display: inline-flex;
-      align-items: center;
-      height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-      margin-top: 10px;
-      vertical-align: top;
-    }
-
-    .check-group,
-    .input-wrapper {
-      line-height: 1.5;
-      padding-top: calc((var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2);
-      padding-bottom: calc((var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2);
-    }
-
-    > input:not([type="checkbox"]):not([type="radio"]),
+    > input:not([type="checkbox"], [type="radio"]),
     > select {
-      height: var(--fz-form-control-height, #{sizes.$normal-control-height});
+      min-block-size: var(--fz-form-control-height, #{sizes.$normal-control-height});
     }
 
     > input[type="checkbox"],
-    > input[type=checkbox],
-    > input[type="radio"],
-    > input[type=radio] {
-      width: initial;
-      height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-      margin-top: 10px;
+    > input[type="radio"] {
+      border: none;
+      box-shadow: none;
+      inline-size: auto;
       padding: 0;
-      vertical-align: top;
     }
 
-    > select {
-      width: auto;
-      max-width: 70%;
-      padding-top: 0;
-      padding-bottom: 0;
-      vertical-align: top;
+    > input::placeholder,
+    textarea::placeholder {
+      color: var(--fz-placeholder, #646464);
     }
 
     > span {
-      margin-left: 30%;
       font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
-      white-space: normal;
+      color: var(--fz-text-muted, #{colors.$gray-2});
+      display: block;
+      margin-block-start: 0.3125rem;
     }
 
-    > ul {
-      margin-left: 30%;
-      white-space: normal;
-      font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
-
-      li {
-        font-size: inherit;
-      }
+    textarea {
+      min-block-size: var(--fz-form-textarea-height, 5rem);
+      field-sizing: content;
+      resize: vertical;
     }
 
     .check-group {
       label {
         display: block;
-        width: auto;
-        text-align: left;
         font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
+        color: var(--fz-text, #{colors.$gray-0});
+      }
+    }
+
+    > select {
+      inline-size: auto;
+      max-inline-size: 100%;
+      padding-block: 0;
+      vertical-align: middle;
+    }
+
+    ul {
+      margin: 0;
+      font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
+      padding-block: 0.3125rem;
+      padding-inline-start: 0;
+      color: var(--fz-text-muted, #{colors.$gray-1});
+      list-style: none;
+      transition: color 0.15s ease;
+    }
+
+    // Native interaction-aware validation (:user-invalid) + fallback class
+    input:not([type="range"]):is(:user-invalid, .user-invalid-fallback),
+    select:is(:user-invalid, .user-invalid-fallback),
+    textarea:is(:user-invalid, .user-invalid-fallback) {
+      @include marked-element(colors.$light-red, colors.$red);
+      border-color: var(--fz-form-mark-border);
+      box-shadow: var(--fz-form-mark-shadow);
+      background-color: var(--fz-form-mark-bg);
+      color: var(--fz-form-mark-color);
+    }
+
+    &:has(:is(input:not([type="range"]), select, textarea):is(:user-invalid, .user-invalid-fallback)),
+    &.has-error-fallback {
+      @include marked-element(colors.$light-red, colors.$red);
+
+      > label,
+      > ul {
+        color: var(--fz-form-mark-color);
+      }
+
+      .fz-error-message {
+        display: block;
+        color: var(--fz-form-mark-color);
+      }
+    }
+
+    .fz-error-message {
+      display: none;
+      font-size: var(--fz-form-help-font-size, #{sizes.$normal-help-font-size});
+      margin-block-start: 0.3125rem;
+    }
+
+    // Size modifiers for individual form elements
+    &--normal {
+      --fz-form-control-font-size: #{sizes.$normal-font-size};
+      --fz-form-control-padding: #{sizes.$normal-input-vertical-padding} #{sizes.$normal-input-horizontal-padding};
+      --fz-form-control-height: #{sizes.$normal-control-height};
+      --fz-form-label-font-size: #{sizes.$normal-label-font-size};
+      --fz-form-help-font-size: #{sizes.$normal-help-font-size};
+    }
+
+    &--large {
+      --fz-form-control-font-size: #{sizes.$large-font-size};
+      --fz-form-control-padding: #{sizes.$large-input-vertical-padding} #{sizes.$large-input-horizontal-padding};
+      --fz-form-control-height: #{sizes.$large-control-height};
+      --fz-form-label-font-size: #{sizes.$large-label-font-size};
+      --fz-form-help-font-size: #{sizes.$large-help-font-size};
+    }
+
+    &--mega {
+      --fz-form-control-font-size: #{sizes.$mega-font-size};
+      --fz-form-control-padding: #{sizes.$mega-input-vertical-padding} #{sizes.$mega-input-horizontal-padding};
+      --fz-form-control-height: #{sizes.$mega-control-height};
+      --fz-form-label-font-size: #{sizes.$mega-label-font-size};
+      --fz-form-help-font-size: #{sizes.$mega-help-font-size};
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-form-control-color: #{colors.adaptive($color-name)};
+          --fz-form-focus-border: light-dark(#{colors.light-shade($color-val)}, #{colors.dark-fg($color-name)});
+        }
       }
     }
   }
 
   .form-submit-area {
-    text-align: right;
-  }
-}
+    padding-block-start: 0.625rem;
 
-@mixin marked-element($color, $focus-color) {
-  --fz-form-mark-border: #{$color};
-  --fz-form-mark-shadow: inset 1px 1px 3px #{rgba(color.adjust($color, $lightness: -60%), 0.2)};
-  --fz-form-mark-bg: #{color.adjust($color, $lightness: 50%)};
-  --fz-form-mark-color: #{color.adjust($color, $lightness: -30%)};
-  --fz-form-focus-border: #{$focus-color};
-}
-
-:is(.form-error, .form-warning, .form-success) {
-  input,
-  select,
-  textarea {
-    border-color: var(--fz-form-mark-border);
-    box-shadow: var(--fz-form-mark-shadow);
-    background-color: var(--fz-form-mark-bg);
-    color: var(--fz-form-mark-color);
-
-    &:focus {
-      border-color: var(--fz-form-focus-border);
+    :is(input[type="submit"], button[type="submit"], button, .button) {
+      &:not(:is(.button-mini, .button--mini, .button-small, .button--small, .button-normal, .button--normal, .button-large, .button--large, .button-mega, .button--mega, .mini, .small, .normal, .large, .mega, [mini], [small], [normal], [large], [mega], [size])) {
+        --fz-btn-font-size: var(--fz-form-submit-font-size, #{sizes.$normal-font-size});
+        --fz-btn-v-pad: var(--fz-form-submit-v-pad, #{sizes.$normal-vertical-padding});
+        --fz-btn-h-pad: var(--fz-form-submit-h-pad, #{sizes.$normal-horizontal-padding});
+        min-block-size: var(--fz-form-control-height, #{sizes.$normal-control-height});
+      }
     }
   }
 
-  :is(fz-combobox, .fz-combobox) {
-    --fz-combobox-bg: var(--fz-form-mark-bg);
-    --fz-combobox-border-color: var(--fz-form-mark-border);
-    --fz-combobox-control-shadow: var(--fz-form-mark-shadow);
-    --fz-combobox-text-color: var(--fz-form-mark-color);
-    --fz-combobox-focus-border-color: var(--fz-form-focus-border);
+  // Default blue color for <input type="submit"> when no explicit color modifier is present
+  :where(.form-submit-area) input[type="submit"] {
+    @include buttons.button-color-vars('blue');
   }
 
-  label,
-  ul {
-    color: var(--fz-form-mark-color);
+  // Modern CSS Grid + Container-Query .form-grid
+  .form-grid {
+    container-type: inline-size;
+
+    .form-element:not(.elements-inline) {
+      display: grid;
+      grid-template-columns: minmax(8rem, 30%) minmax(0, 1fr);
+      column-gap: 0.75rem;
+      row-gap: 0.25rem;
+      align-items: start;
+      padding-block-start: 0.625rem;
+      padding-block-end: 0.375rem;
+
+      > label {
+        grid-column: 1;
+        text-align: end;
+        line-height: 1.5;
+        padding-block: calc(max(0px, (var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2));
+        padding-inline: 0;
+        margin: 0;
+      }
+
+      > input,
+      > select,
+      > fz-combobox,
+      > .fz-combobox,
+      > textarea,
+      > .check-group,
+      > .input-wrapper,
+      > fz-switch,
+      > .fz-switch,
+      > fz-file-upload,
+      > .fz-file-upload {
+        grid-column: 2;
+        margin: 0;
+      }
+
+      > fz-switch,
+      > .fz-switch {
+        inline-size: auto;
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--fz-form-control-height, #{sizes.$normal-control-height});
+      }
+
+      > input[type="checkbox"],
+      > input[type="radio"] {
+        justify-self: start;
+        align-self: center;
+        min-block-size: 1.125rem;
+        min-inline-size: 1.125rem;
+      }
+
+      > select {
+        justify-self: start;
+        inline-size: auto;
+        max-inline-size: 100%;
+      }
+
+      .check-group,
+      .input-wrapper {
+        line-height: 1.5;
+        padding-block: calc(max(0px, (var(--fz-form-control-height, #{sizes.$normal-control-height}) - 1.5em) / 2));
+      }
+
+      > span,
+      > ul,
+      > .fz-error-message {
+        grid-column: 2;
+        margin: 0;
+      }
+
+      .check-group label {
+        display: block;
+        inline-size: auto;
+        text-align: start;
+        font-size: var(--fz-form-control-font-size, #{sizes.$normal-font-size});
+      }
+    }
+
+    .form-submit-area {
+      text-align: end;
+    }
   }
-}
 
-.form-error {
-  @include marked-element(colors.$light-red, colors.$red);
-}
+  // Collapse .form-grid to single column when narrow (container-aware)
+  @container (inline-size < 32rem) {
+    .form-grid .form-element:not(.elements-inline) {
+      grid-template-columns: 1fr;
 
-.form-warning {
-  @include marked-element(colors.$light-yellow, colors.$yellow);
-}
+      > label {
+        grid-column: 1;
+        text-align: start;
+        padding-block: 0 0.25rem;
+      }
 
-.form-success {
-  @include marked-element(colors.$light-green, colors.$green);
-}
-
-fieldset {
-  border: 1px solid colors.$gray-5;
-  border-radius: 3px;
-  padding: var(--fz-form-fieldset-padding, #{sizes.$normal-fieldset-padding});
-  padding-top: var(--fz-form-fieldset-padding-top, #{sizes.$normal-fieldset-padding-top});
-  position: relative;
-  margin: 0px;
-  margin-top: 10px;
-
-  legend {
-    font-weight: bold;
-    font-size: var(--fz-form-legend-font-size, #{sizes.$normal-legend-font-size});
-    position: absolute;
-    left: 0px;
-    top: 0px;
-    width: 100%;
-    color: colors.$gray-2;
-    border-bottom: 1px dotted colors.$gray-5;
-    padding: var(--fz-form-legend-padding, #{sizes.$normal-fieldset-padding});
-    box-sizing: border-box;
-  }
-}
-
-.form-element.elements-inline {
-  white-space: normal;
-  font-size: initial;
-  margin-top: 10px;
-
-  > label,
-  > input,
-  > select,
-  > textarea {
-    display: inline-block;
-    width: auto;
-    margin: 0px;
-    margin-right: 5px;
-    vertical-align: middle;
+      > input,
+      > select,
+      > fz-combobox,
+      > .fz-combobox,
+      > textarea,
+      > .check-group,
+      > .input-wrapper,
+      > fz-switch,
+      > .fz-switch,
+      > fz-file-upload,
+      > .fz-file-upload,
+      > span,
+      > ul,
+      > .fz-error-message {
+        grid-column: 1;
+      }
+    }
   }
 
-  > fz-combobox,
-  > .fz-combobox {
-    display: inline-block;
-    width: auto;
-    min-width: 140px;
-    margin: 0px;
-    margin-right: 5px;
-    vertical-align: middle;
+  :is(.form-error, .form-warning, .form-success) {
+    input,
+    select,
+    textarea {
+      border-color: var(--fz-form-mark-border);
+      box-shadow: var(--fz-form-mark-shadow);
+      background-color: var(--fz-form-mark-bg);
+      color: var(--fz-form-mark-color);
+
+      &:focus-visible {
+        border-color: var(--fz-form-focus-border);
+        outline-color: var(--fz-form-focus-border);
+      }
+    }
+
+    :is(fz-combobox, .fz-combobox) {
+      --fz-combobox-bg: var(--fz-form-mark-bg);
+      --fz-combobox-border-color: var(--fz-form-mark-border);
+      --fz-combobox-control-shadow: var(--fz-form-mark-shadow);
+      --fz-combobox-text-color: var(--fz-form-mark-color);
+      --fz-combobox-focus-border-color: var(--fz-form-focus-border);
+    }
+
+    label,
+    ul {
+      color: var(--fz-form-mark-color);
+    }
   }
 
-  > fz-switch,
-  > .fz-switch {
-    display: inline-flex;
+  .form-error {
+    @include marked-element(colors.$light-red, colors.$red);
+  }
+
+  .form-warning {
+    @include marked-element(colors.$light-yellow, colors.$yellow);
+  }
+
+  .form-success {
+    @include marked-element(colors.$light-green, colors.$green);
+  }
+
+  fieldset {
+    border: 1px solid var(--fz-border-subtle, #{colors.$gray-5});
+    border-radius: 3px;
+    padding: var(--fz-form-fieldset-padding, #{sizes.$normal-fieldset-padding});
+    padding-block-start: var(--fz-form-fieldset-padding-top, #{sizes.$normal-fieldset-padding-top});
+    margin: 0;
+    margin-block-start: 0.75rem;
+    min-inline-size: 0;
+
+    // Normal-flow legend so wrapped legends never clip or collide with fields
+    legend {
+      float: inline-start;
+      inline-size: 100%;
+      font-weight: 700;
+      font-size: var(--fz-form-legend-font-size, #{sizes.$normal-legend-font-size});
+      color: var(--fz-text-muted, #{colors.$gray-2});
+      border-block-end: 1px dotted var(--fz-border-subtle, #{colors.$gray-5});
+      padding-block-end: 0.5rem;
+      margin-block-end: 0.5rem;
+      box-sizing: border-box;
+
+      + * {
+        clear: both;
+      }
+    }
+  }
+
+  .form-element.elements-inline {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-    margin: 0px;
-    margin-right: 5px;
-    vertical-align: middle;
+    gap: 0.5rem;
+    margin-block-start: 0.625rem;
+
+    > label,
+    > input,
+    > select,
+    > textarea {
+      display: inline-block;
+      inline-size: auto;
+      margin: 0;
+    }
+
+    > fz-combobox,
+    > .fz-combobox {
+      display: inline-block;
+      inline-size: auto;
+      min-inline-size: 8.75rem;
+      margin: 0;
+    }
+
+    > fz-switch,
+    > .fz-switch {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--fz-form-control-height, #{sizes.$normal-control-height});
+      margin: 0;
+    }
+
+    > input:not([type="checkbox"], [type="radio"]),
+    > select {
+      min-block-size: var(--fz-form-control-height, #{sizes.$normal-control-height});
+    }
+
+    > select {
+      padding-block: 0;
+    }
+
+    > label {
+      padding: 0;
+      line-height: 1.4;
+      font-size: var(--fz-form-label-font-size, #{sizes.$normal-label-font-size});
+    }
+
+    > ul,
+    > span,
+    > .fz-error-message {
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
   }
 
-  > input:not([type="checkbox"]):not([type="radio"]),
-  > select {
-    height: var(--fz-form-control-height, #{sizes.$normal-control-height});
+  @media (prefers-reduced-motion: reduce) {
+    .form-element > label,
+    .form-element > input,
+    .form-element > select,
+    .form-element textarea,
+    .form-element ul {
+      transition: none;
+    }
   }
 
-  > select {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
+  @media (forced-colors: active) {
+    .form-element > input,
+    .form-element > select,
+    .form-element textarea,
+    fieldset {
+      border-color: CanvasText;
+    }
 
-  > label {
-    padding: 0px;
-    height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-    line-height: var(--fz-form-control-height, #{sizes.$normal-control-height});
-    vertical-align: middle;
-    font-size: var(--fz-form-label-font-size, #{sizes.$normal-label-font-size});
-  }
-}
-
-.form-element.elements-inline.form-error,
-.form-element.elements-inline.form-warning,
-.form-element.elements-inline.form-success {
-  ul {
-    margin-left: 0px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .form-element > label,
-  .form-element > input,
-  .form-element > select,
-  .form-element textarea,
-  .form-element ul {
-    transition: none;
+    .form-element :is(input, textarea, select):focus-visible {
+      outline: 2px solid Highlight;
+    }
   }
 }

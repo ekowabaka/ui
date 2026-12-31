@@ -4,35 +4,6 @@
 @use 'modifiers';
 @use 'sizes';
 
-@function badge-luminance($c) {
-  $r: color.channel($c, 'red', $space: rgb);
-  $g: color.channel($c, 'green', $space: rgb);
-  $b: color.channel($c, 'blue', $space: rgb);
-  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
-}
-
-@function badge-solid-text($val) {
-  @if badge-luminance($val) < 0.65 {
-    @return #ffffff;
-  } @else {
-    @return #1a1a1a;
-  }
-}
-
-@function badge-soft-bg($val) {
-  @if $val == colors.$white {
-    @return #f8fafc;
-  }
-  @return color.mix($val, #ffffff, 14%);
-}
-
-@function badge-soft-border($val) {
-  @if $val == colors.$white {
-    @return colors.$gray-5;
-  }
-  @return rgba($val, 0.3);
-}
-
 @function badge-dark-text($val) {
   $l: color.channel($val, 'lightness', $space: hsl);
   @if $l > 30% {
@@ -43,297 +14,299 @@
 }
 
 $badge-classifications: (
-  'notification': colors.$blue,
-  'info': colors.$blue,
-  'success': colors.$green,
-  'warning': colors.$yellow,
-  'error': colors.$red,
-  'danger': colors.$red,
-  'neutral': colors.$gray-2,
+  'notification': 'blue',
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+  'danger': 'red',
+  'neutral': 'gray-2',
 );
 
-:is(fz-badge, .fz-badge) {
-  box-sizing: border-box;
-  --fz-badge-accent: #{colors.$blue};
-  --fz-badge-bg: #{colors.$blue};
-  --fz-badge-color: #{badge-solid-text(colors.$blue)};
-  --fz-badge-border-width: 1px;
-  --fz-badge-border-color: transparent;
-  --fz-badge-border-radius: 999px;
-  --fz-badge-box-shadow: none;
-  --fz-badge-font-size: 12px;
-  --fz-badge-font-weight: 600;
-  --fz-badge-padding: 0.25em 0.65em;
-  --fz-badge-line-height: 1.25;
-  --fz-badge-dot-size: 0.55em;
-  --fz-badge-dot-color: currentColor;
-  --fz-badge-dot-bg: var(--fz-badge-accent);
-  --fz-badge-standalone-dot-size: 10px;
-  --fz-badge-pulse-color: #{rgba(colors.$blue, 0.55)};
-  --fz-badge-soft-bg: #{badge-soft-bg(colors.$blue)};
-  --fz-badge-soft-border: #{badge-soft-border(colors.$blue)};
-  --fz-badge-soft-color: #{badge-dark-text(colors.$blue)};
-
-  // Size modifiers
-  &:is(.fz-badge--mini, .mini, [mini], [size="mini"]) {
-    --fz-badge-font-size: 10px;
-    --fz-badge-padding: 0.15em 0.45em;
-    --fz-badge-standalone-dot-size: 7px;
-  }
-
-  &:is(.fz-badge--small, .small, [small], [size="small"]) {
-    --fz-badge-font-size: 11px;
-    --fz-badge-padding: 0.2em 0.55em;
-    --fz-badge-standalone-dot-size: 8px;
-  }
-
-  &:is(.fz-badge--normal, .normal, [normal], [size="normal"]) {
-    --fz-badge-font-size: 12px;
-    --fz-badge-padding: 0.25em 0.65em;
-    --fz-badge-standalone-dot-size: 10px;
-  }
-
-  &:is(.fz-badge--large, .large, [large], [size="large"]) {
-    --fz-badge-font-size: 14px;
-    --fz-badge-padding: 0.3em 0.8em;
-    --fz-badge-standalone-dot-size: 12px;
-  }
-
-  &:is(.fz-badge--mega, .mega, [mega], [size="mega"]) {
-    --fz-badge-font-size: 16px;
-    --fz-badge-padding: 0.35em 0.95em;
-    --fz-badge-standalone-dot-size: 14px;
-  }
-
-  // Corner radius modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-badge--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      @if $modifier == 'circle' {
-        --fz-badge-border-radius: 999px;
-      } @else {
-        --fz-badge-border-radius: #{$radius};
-      }
-    }
-  }
-
-  &:is(.fz-badge--pill, .pill, [pill], [corner="pill"], [radius="pill"]) {
+@layer fzui.components {
+  :is(fz-badge, .fz-badge) {
+    box-sizing: border-box;
+    --fz-badge-accent: #{colors.adaptive('blue')};
+    --fz-badge-bg: #{colors.adaptive('blue')};
+    --fz-badge-color: #{colors.on-adaptive('blue')};
+    --fz-badge-border-width: 1px;
+    --fz-badge-border-color: transparent;
     --fz-badge-border-radius: 999px;
-  }
+    --fz-badge-box-shadow: none;
+    --fz-badge-font-size: 0.75rem;
+    --fz-badge-font-weight: 600;
+    --fz-badge-padding: 0.25em 0.65em;
+    --fz-badge-line-height: 1.25;
+    --fz-badge-dot-size: 0.55em;
+    --fz-badge-dot-color: currentColor;
+    --fz-badge-dot-bg: var(--fz-badge-accent);
+    --fz-badge-standalone-dot-size: 10px;
+    --fz-badge-pulse-color: color-mix(in oklab, #{colors.adaptive('blue')} 55%, transparent);
+    --fz-badge-soft-bg: color-mix(in oklab, #{colors.adaptive('blue')} 14%, var(--fz-surface, #ffffff));
+    --fz-badge-soft-border: color-mix(in oklab, #{colors.adaptive('blue')} 35%, transparent);
+    --fz-badge-soft-color: light-dark(#{badge-dark-text(colors.$blue)}, #{colors.dark-fg('blue')});
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-badge--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-badge-box-shadow: #{modifiers.layer($layer)};
+    &:is(.fz-badge--mini, .mini, [mini], [size="mini"]) {
+      --fz-badge-font-size: 0.625rem;
+      --fz-badge-padding: 0.15em 0.45em;
+      --fz-badge-standalone-dot-size: 7px;
     }
-  }
 
-  // Classification modifiers
-  @each $name, $color-val in $badge-classifications {
-    &:is(.fz-badge--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-badge-accent: #{$color-val};
-      --fz-badge-bg: #{$color-val};
-      --fz-badge-color: #{badge-solid-text($color-val)};
-      --fz-badge-border-color: transparent;
-      --fz-badge-pulse-color: #{rgba($color-val, 0.55)};
-      --fz-badge-soft-bg: #{badge-soft-bg($color-val)};
-      --fz-badge-soft-border: #{badge-soft-border($color-val)};
-      --fz-badge-soft-color: #{badge-dark-text($color-val)};
+    &:is(.fz-badge--small, .small, [small], [size="small"]) {
+      --fz-badge-font-size: 0.6875rem;
+      --fz-badge-padding: 0.2em 0.55em;
+      --fz-badge-standalone-dot-size: 8px;
     }
-  }
 
-  // Color modifiers
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name == 'white' {
-      &:is(.fz-badge--white, .white, [white], [color="white"]) {
-        --fz-badge-accent: #{colors.$gray-2};
-        --fz-badge-bg: #ffffff;
-        --fz-badge-color: #{colors.$gray-0};
-        --fz-badge-border-color: #{colors.$gray-5};
-        --fz-badge-pulse-color: #{rgba(colors.$gray-2, 0.45)};
-        --fz-badge-soft-bg: #f8fafc;
-        --fz-badge-soft-border: #{colors.$gray-5};
-        --fz-badge-soft-color: #{colors.$gray-0};
+    &:is(.fz-badge--normal, .normal, [normal], [size="normal"]) {
+      --fz-badge-font-size: 0.75rem;
+      --fz-badge-padding: 0.25em 0.65em;
+      --fz-badge-standalone-dot-size: 10px;
+    }
+
+    &:is(.fz-badge--large, .large, [large], [size="large"]) {
+      --fz-badge-font-size: 0.875rem;
+      --fz-badge-padding: 0.3em 0.8em;
+      --fz-badge-standalone-dot-size: 12px;
+    }
+
+    &:is(.fz-badge--mega, .mega, [mega], [size="mega"]) {
+      --fz-badge-font-size: 1rem;
+      --fz-badge-padding: 0.35em 0.95em;
+      --fz-badge-standalone-dot-size: 14px;
+    }
+
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-badge--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        @if $modifier == 'circle' {
+          --fz-badge-border-radius: 999px;
+        } @else {
+          --fz-badge-border-radius: #{$radius};
+        }
       }
-    } @else {
-      &:is(.fz-badge--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-badge-accent: #{$color-val};
-        --fz-badge-bg: #{$color-val};
-        --fz-badge-color: #{badge-solid-text($color-val)};
+    }
+
+    &:is(.fz-badge--pill, .pill, [pill], [corner="pill"], [radius="pill"]) {
+      --fz-badge-border-radius: 999px;
+    }
+
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-badge--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-badge-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    @each $name, $color-name in $badge-classifications {
+      $color-val: map.get(colors.$all-colors, $color-name);
+      &:is(.fz-badge--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-badge-accent: #{colors.adaptive($color-name)};
+        --fz-badge-bg: #{colors.adaptive($color-name)};
+        --fz-badge-color: #{colors.on-adaptive($color-name)};
         --fz-badge-border-color: transparent;
-        --fz-badge-pulse-color: #{rgba($color-val, 0.55)};
-        --fz-badge-soft-bg: #{badge-soft-bg($color-val)};
-        --fz-badge-soft-border: #{badge-soft-border($color-val)};
-        --fz-badge-soft-color: #{badge-dark-text($color-val)};
+        --fz-badge-pulse-color: color-mix(in oklab, #{colors.adaptive($color-name)} 55%, transparent);
+        --fz-badge-soft-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 14%, var(--fz-surface, #ffffff));
+        --fz-badge-soft-border: color-mix(in oklab, #{colors.adaptive($color-name)} 35%, transparent);
+        --fz-badge-soft-color: light-dark(#{badge-dark-text($color-val)}, #{colors.dark-fg($color-name)});
+      }
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name == 'white' {
+        &:is(.fz-badge--white, .white, [white], [color="white"]) {
+          --fz-badge-accent: #{colors.adaptive('gray-2')};
+          --fz-badge-bg: var(--fz-surface-elevated, #ffffff);
+          --fz-badge-color: var(--fz-text, #{colors.$gray-0});
+          --fz-badge-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+          --fz-badge-pulse-color: color-mix(in oklab, #{colors.adaptive('gray-2')} 45%, transparent);
+          --fz-badge-soft-bg: var(--fz-surface-subtle, #f8fafc);
+          --fz-badge-soft-border: var(--fz-border-subtle, #{colors.$gray-5});
+          --fz-badge-soft-color: var(--fz-text, #{colors.$gray-0});
+        }
+      } @else {
+        &:is(.fz-badge--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-badge-accent: #{colors.adaptive($color-name)};
+          --fz-badge-bg: #{colors.adaptive($color-name)};
+          --fz-badge-color: #{colors.on-adaptive($color-name)};
+          --fz-badge-border-color: transparent;
+          --fz-badge-pulse-color: color-mix(in oklab, #{colors.adaptive($color-name)} 55%, transparent);
+          --fz-badge-soft-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 14%, var(--fz-surface, #ffffff));
+          --fz-badge-soft-border: color-mix(in oklab, #{colors.adaptive($color-name)} 35%, transparent);
+          --fz-badge-soft-color: light-dark(#{badge-dark-text($color-val)}, #{colors.dark-fg($color-name)});
+        }
+      }
+    }
+
+    &:is(.fz-badge--soft, .soft, [soft], [tinted], [variant="soft"]) {
+      --fz-badge-bg: var(--fz-badge-soft-bg);
+      --fz-badge-color: var(--fz-badge-soft-color);
+      --fz-badge-border-color: var(--fz-badge-soft-border);
+      --fz-badge-dot-color: var(--fz-badge-accent);
+    }
+
+    &:is(.fz-badge--outline, .fz-badge--outlined, .outline, .outlined, [outline], [outlined], [variant="outline"]) {
+      --fz-badge-bg: transparent;
+      --fz-badge-color: var(--fz-badge-soft-color);
+      --fz-badge-border-color: var(--fz-badge-accent);
+      --fz-badge-dot-color: var(--fz-badge-accent);
+    }
+
+    // Overlay positioning inside .fz-badge-anchor (logical insets)
+    &:is([overlay], .overlay, .fz-badge--overlay) {
+      position: absolute;
+      z-index: 2;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      transform: translate(45%, -45%);
+      --fz-badge-dot-border: 2px solid var(--fz-surface, #{colors.$white});
+
+      &:is([position="top-left"], .fz-badge--top-left) {
+        inset-inline-end: auto;
+        inset-inline-start: 0;
+        transform: translate(-45%, -45%);
+      }
+
+      &:is([position="bottom-right"], .fz-badge--bottom-right) {
+        inset-block-start: auto;
+        inset-block-end: 0;
+        transform: translate(45%, 45%);
+      }
+
+      &:is([position="bottom-left"], .fz-badge--bottom-left) {
+        inset-block-start: auto;
+        inset-inline-end: auto;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        transform: translate(-45%, 45%);
       }
     }
   }
 
-  // Fill variants (placed after classification & color loops)
-  &:is(.fz-badge--soft, .soft, [soft], [tinted], [variant="soft"]) {
-    --fz-badge-bg: var(--fz-badge-soft-bg);
-    --fz-badge-color: var(--fz-badge-soft-color);
-    --fz-badge-border-color: var(--fz-badge-soft-border);
-    --fz-badge-dot-color: var(--fz-badge-accent);
+  fz-badge {
+    display: inline-flex;
+    vertical-align: middle;
   }
 
-  &:is(.fz-badge--outline, .fz-badge--outlined, .outline, .outlined, [outline], [outlined], [variant="outline"]) {
-    --fz-badge-bg: transparent;
-    --fz-badge-color: var(--fz-badge-soft-color);
-    --fz-badge-border-color: var(--fz-badge-accent);
-    --fz-badge-dot-color: var(--fz-badge-accent);
-  }
-
-  // Overlay positioning inside .fz-badge-anchor
-  &:is([overlay], .overlay, .fz-badge--overlay) {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    right: 0;
-    transform: translate(45%, -45%);
-    --fz-badge-dot-border: 2px solid #{colors.$white};
-
-    &:is([position="top-left"], .fz-badge--top-left) {
-      right: auto;
-      left: 0;
-      transform: translate(-45%, -45%);
-    }
-
-    &:is([position="bottom-right"], .fz-badge--bottom-right) {
-      top: auto;
-      bottom: 0;
-      transform: translate(45%, 45%);
-    }
-
-    &:is([position="bottom-left"], .fz-badge--bottom-left) {
-      top: auto;
-      right: auto;
-      bottom: 0;
-      left: 0;
-      transform: translate(-45%, 45%);
-    }
-  }
-}
-
-fz-badge {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.fz-badge-anchor {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-}
-
-@keyframes fz-css-badge-pulse {
-  0% {
-    box-shadow: 0 0 0 0 var(--fz-badge-pulse-color, rgba(33, 173, 211, 0.55));
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(33, 173, 211, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(33, 173, 211, 0);
-  }
-}
-
-// Pure CSS .fz-badge component styles
-.fz-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35em;
-  padding: var(--fz-badge-padding);
-  font-family: inherit;
-  font-size: var(--fz-badge-font-size);
-  font-weight: var(--fz-badge-font-weight);
-  line-height: var(--fz-badge-line-height);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-  vertical-align: middle;
-  background-color: var(--fz-badge-bg);
-  color: var(--fz-badge-color);
-  border: var(--fz-badge-border-width) solid var(--fz-badge-border-color);
-  border-radius: var(--fz-badge-border-radius);
-  box-shadow: var(--fz-badge-box-shadow);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-
-  &--numeric {
-    min-width: 1.75em;
-    padding-inline: 0.45em;
-  }
-
-  &__dot {
-    display: inline-block;
-    width: var(--fz-badge-dot-size);
-    height: var(--fz-badge-dot-size);
-    border-radius: 50%;
-    background-color: var(--fz-badge-dot-color);
-    flex-shrink: 0;
-  }
-
-  &__close {
+  .fz-badge-anchor {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.1em;
-    margin-inline-end: -0.2em;
-    border: none;
-    background: transparent;
-    color: currentColor;
-    opacity: 0.72;
-    border-radius: 999px;
-    cursor: pointer;
-    line-height: 1;
+    vertical-align: middle;
+  }
 
-    &:hover {
-      opacity: 1;
-      background-color: rgba(0, 0, 0, 0.12);
+  @keyframes fz-css-badge-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--fz-badge-pulse-color, color-mix(in oklab, var(--fz-badge-bg) 55%, transparent));
+    }
+    70% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
     }
   }
 
-  &--dot {
-    width: var(--fz-badge-standalone-dot-size);
-    height: var(--fz-badge-standalone-dot-size);
-    min-width: 0;
-    padding: 0;
-    border-radius: 50%;
-    background-color: var(--fz-badge-dot-bg);
-    border: var(--fz-badge-dot-border, none);
-  }
-
-  &--pulse {
-    &.fz-badge--dot,
-    .fz-badge__dot {
-      animation: fz-css-badge-pulse 1.8s ease-out infinite;
-    }
-  }
-
-  &:is(a, button, .fz-badge--interactive) {
-    cursor: pointer;
-    user-select: none;
-
-    &:hover {
-      filter: brightness(0.95);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fz-badge,
-  .fz-badge--pulse.fz-badge--dot,
-  .fz-badge--pulse .fz-badge__dot {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-@media (forced-colors: active) {
   .fz-badge {
-    border: 1px solid CanvasText;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    padding: var(--fz-badge-padding);
+    font-family: inherit;
+    font-size: var(--fz-badge-font-size);
+    font-weight: var(--fz-badge-font-weight);
+    line-height: var(--fz-badge-line-height);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    vertical-align: middle;
+    background-color: var(--fz-badge-bg);
+    color: var(--fz-badge-color);
+    border: var(--fz-badge-border-width) solid var(--fz-badge-border-color);
+    border-radius: var(--fz-badge-border-radius);
+    box-shadow: var(--fz-badge-box-shadow);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    &--numeric {
+      min-inline-size: 1.75em;
+      padding-inline: 0.45em;
+    }
+
+    &__dot {
+      display: inline-block;
+      inline-size: var(--fz-badge-dot-size);
+      block-size: var(--fz-badge-dot-size);
+      border-radius: 50%;
+      background-color: var(--fz-badge-dot-color);
+      flex-shrink: 0;
+    }
+
+    &__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.1em;
+      margin-inline-end: -0.2em;
+      border: none;
+      background: transparent;
+      color: currentColor;
+      opacity: 0.72;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+
+      &:hover {
+        opacity: 1;
+        background-color: rgba(0, 0, 0, 0.12);
+      }
+
+      &:focus-visible {
+        opacity: 1;
+        outline: 2px solid currentColor;
+        outline-offset: 1px;
+      }
+    }
+
+    &--dot {
+      inline-size: var(--fz-badge-standalone-dot-size);
+      block-size: var(--fz-badge-standalone-dot-size);
+      min-inline-size: 0;
+      padding: 0;
+      border-radius: 50%;
+      background-color: var(--fz-badge-dot-bg);
+      border: var(--fz-badge-dot-border, none);
+    }
+
+    &--pulse {
+      &.fz-badge--dot,
+      .fz-badge__dot {
+        animation: fz-css-badge-pulse 1.8s ease-out infinite;
+      }
+    }
+
+    &:is(a, button, .fz-badge--interactive) {
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        filter: brightness(0.95);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fz-badge,
+    .fz-badge--pulse.fz-badge--dot,
+    .fz-badge--pulse .fz-badge__dot {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fz-badge {
+      border: 1px solid CanvasText;
+    }
   }
 }

@@ -1,218 +1,218 @@
-@use 'sass:color';
 @use 'sass:map';
 @use 'colors';
 @use 'modifiers';
 @use 'sizes';
 
-@function switch-luminance($c) {
-  $r: color.channel($c, 'red', $space: rgb);
-  $g: color.channel($c, 'green', $space: rgb);
-  $b: color.channel($c, 'blue', $space: rgb);
-  @return calc((0.299 * $r + 0.587 * $g + 0.114 * $b) / 255);
-}
-
-@function switch-on-text($val) {
-  @if switch-luminance($val) < 0.65 {
-    @return #ffffff;
-  } @else {
-    @return #1a1a1a;
-  }
-}
-
 $switch-classifications: (
-  'info': colors.$blue,
-  'success': colors.$green,
-  'warning': colors.$yellow,
-  'error': colors.$red,
-  'danger': colors.$red,
+  'info': 'blue',
+  'success': 'green',
+  'warning': 'yellow',
+  'error': 'red',
+  'danger': 'red',
 );
 
-:is(fz-switch, .fz-switch) {
-  box-sizing: border-box;
-  --fz-switch-width: 42px;
-  --fz-switch-height: 24px;
-  --fz-switch-inset: 2px;
-  --fz-switch-gap: 0.6em;
-  --fz-switch-font-size: #{sizes.$normal-font-size};
-  --fz-switch-radius: 999px;
-  --fz-switch-thumb-radius: 999px;
-  --fz-switch-box-shadow: none;
-  --fz-switch-off-bg: #cbd5e1;
-  --fz-switch-off-border: #cbd5e1;
-  --fz-switch-off-text: #{colors.$gray-1};
-  --fz-switch-on-bg: #{colors.$blue};
-  --fz-switch-on-text: #{switch-on-text(colors.$blue)};
-  --fz-switch-focus-color: #{colors.$blue};
-  --fz-switch-thumb-bg: #{colors.$white};
-  --fz-switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  --fz-switch-label-color: #{colors.$gray-0};
-
-  // Wider track when inline track labels are provided
-  &:is([on-label], [off-label]) {
-    --fz-switch-width: 58px;
-  }
-
-  // Size modifiers
-  &:is(.fz-switch--mini, .mini, [mini], [size="mini"]) {
-    --fz-switch-width: 30px;
-    --fz-switch-height: 16px;
-    --fz-switch-inset: 2px;
-    --fz-switch-font-size: #{sizes.$mini-font-size};
-  }
-
-  &:is(.fz-switch--small, .small, [small], [size="small"]) {
-    --fz-switch-width: 36px;
-    --fz-switch-height: 20px;
-    --fz-switch-inset: 2px;
-    --fz-switch-font-size: 13px;
-  }
-
-  &:is(.fz-switch--normal, .normal, [normal], [size="normal"]) {
+@layer fzui.components {
+  :is(fz-switch, .fz-switch) {
+    box-sizing: border-box;
     --fz-switch-width: 42px;
     --fz-switch-height: 24px;
     --fz-switch-inset: 2px;
+    --fz-switch-gap: 0.6em;
     --fz-switch-font-size: #{sizes.$normal-font-size};
-  }
-
-  &:is(.fz-switch--large, .large, [large], [size="large"]) {
-    --fz-switch-width: 52px;
-    --fz-switch-height: 28px;
-    --fz-switch-inset: 2px;
-    --fz-switch-font-size: #{sizes.$large-font-size};
-  }
-
-  &:is(.fz-switch--mega, .mega, [mega], [size="mega"]) {
-    --fz-switch-width: 62px;
-    --fz-switch-height: 34px;
-    --fz-switch-inset: 3px;
-    --fz-switch-font-size: #{sizes.$mega-font-size};
-  }
-
-  // Corner modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-switch--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      @if $modifier == 'circle' {
-        --fz-switch-radius: 999px;
-        --fz-switch-thumb-radius: 999px;
-      } @else {
-        --fz-switch-radius: #{$radius};
-        --fz-switch-thumb-radius: max(0px, #{$radius});
-      }
-    }
-  }
-
-  &:is(.fz-switch--pill, .pill, [pill]) {
     --fz-switch-radius: 999px;
     --fz-switch-thumb-radius: 999px;
-  }
+    --fz-switch-box-shadow: none;
+    --fz-switch-off-bg: light-dark(#cbd5e1, #494949);
+    --fz-switch-off-border: light-dark(#94a3b8, #7a7a7a);
+    --fz-switch-off-text: light-dark(#334155, #dbdbdb);
+    --fz-switch-on-bg: #{colors.adaptive('blue')};
+    --fz-switch-on-text: #{colors.on-adaptive('blue')};
+    --fz-switch-focus-color: var(--fz-focus-ring, #{colors.$blue});
+    --fz-switch-thumb-bg: #{colors.$white};
+    --fz-switch-thumb-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    --fz-switch-label-color: var(--fz-text, #{colors.$gray-0});
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-switch--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-switch-box-shadow: #{modifiers.layer($layer)};
+    &:is([on-label], [off-label]) {
+      --fz-switch-width: 58px;
     }
-  }
 
-  // Classification modifiers
-  @each $name, $color-val in $switch-classifications {
-    &:is(.fz-switch--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
-      --fz-switch-on-bg: #{$color-val};
-      --fz-switch-on-text: #{switch-on-text($color-val)};
-      --fz-switch-focus-color: #{$color-val};
+    &:is(.fz-switch--mini, .mini, [mini], [size="mini"]) {
+      --fz-switch-width: 30px;
+      --fz-switch-height: 16px;
+      --fz-switch-inset: 2px;
+      --fz-switch-font-size: #{sizes.$mini-font-size};
     }
-  }
 
-  // Color modifiers (excluding white)
-  @each $color-name, $color-val in colors.$all-colors {
-    @if $color-name != 'white' {
-      &:is(.fz-switch--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-        --fz-switch-on-bg: #{$color-val};
-        --fz-switch-on-text: #{switch-on-text($color-val)};
-        --fz-switch-focus-color: #{$color-val};
+    &:is(.fz-switch--small, .small, [small], [size="small"]) {
+      --fz-switch-width: 36px;
+      --fz-switch-height: 20px;
+      --fz-switch-inset: 2px;
+      --fz-switch-font-size: 0.8125rem;
+    }
+
+    &:is(.fz-switch--normal, .normal, [normal], [size="normal"]) {
+      --fz-switch-width: 42px;
+      --fz-switch-height: 24px;
+      --fz-switch-inset: 2px;
+      --fz-switch-font-size: #{sizes.$normal-font-size};
+    }
+
+    &:is(.fz-switch--large, .large, [large], [size="large"]) {
+      --fz-switch-width: 52px;
+      --fz-switch-height: 28px;
+      --fz-switch-inset: 2px;
+      --fz-switch-font-size: #{sizes.$large-font-size};
+    }
+
+    &:is(.fz-switch--mega, .mega, [mega], [size="mega"]) {
+      --fz-switch-width: 62px;
+      --fz-switch-height: 34px;
+      --fz-switch-inset: 3px;
+      --fz-switch-font-size: #{sizes.$mega-font-size};
+    }
+
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-switch--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        @if $modifier == 'circle' {
+          --fz-switch-radius: 999px;
+          --fz-switch-thumb-radius: 999px;
+        } @else {
+          --fz-switch-radius: #{$radius};
+          --fz-switch-thumb-radius: max(0px, #{$radius});
+        }
+      }
+    }
+
+    &:is(.fz-switch--pill, .pill, [pill]) {
+      --fz-switch-radius: 999px;
+      --fz-switch-thumb-radius: 999px;
+    }
+
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-switch--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-switch-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    @each $name, $color-name in $switch-classifications {
+      &:is(.fz-switch--#{$name}, .#{$name}, [#{$name}], [classification="#{$name}"], [type="#{$name}"]) {
+        --fz-switch-on-bg: #{colors.adaptive($color-name)};
+        --fz-switch-on-text: #{colors.on-adaptive($color-name)};
+        --fz-switch-focus-color: #{colors.adaptive($color-name)};
+      }
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      @if $color-name != 'white' {
+        &:is(.fz-switch--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+          --fz-switch-on-bg: #{colors.adaptive($color-name)};
+          --fz-switch-on-text: #{colors.on-adaptive($color-name)};
+          --fz-switch-focus-color: #{colors.adaptive($color-name)};
+        }
       }
     }
   }
-}
 
-fz-switch {
-  display: inline-flex;
-  vertical-align: middle;
-}
+  fz-switch {
+    display: inline-flex;
+    vertical-align: middle;
+  }
 
-// Pure CSS .fz-switch styles
-.fz-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--fz-switch-gap);
-  font-family: inherit;
-  font-size: var(--fz-switch-font-size);
-  color: var(--fz-switch-label-color);
-  cursor: pointer;
-  user-select: none;
-  vertical-align: middle;
+  // Pure CSS .fz-switch styles
+  .fz-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fz-switch-gap);
+    font-family: inherit;
+    font-size: var(--fz-switch-font-size);
+    color: var(--fz-switch-label-color);
+    cursor: pointer;
+    user-select: none;
+    vertical-align: middle;
 
-  > input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    pointer-events: none;
+    > input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: 0;
+      pointer-events: none;
 
-    &:focus-visible + .fz-switch__track {
-      outline: 2px solid var(--fz-switch-focus-color);
-      outline-offset: 2px;
+      &:focus-visible + .fz-switch__track {
+        outline: 2px solid var(--fz-switch-focus-color);
+        outline-offset: 2px;
+      }
+
+      &:checked + .fz-switch__track {
+        background-color: var(--fz-switch-on-bg);
+        border-color: var(--fz-switch-on-bg);
+
+        &::after {
+          transform: translateX(calc(var(--fz-switch-width) - var(--fz-switch-height)));
+        }
+      }
+
+      &:dir(rtl):checked + .fz-switch__track::after {
+        transform: translateX(calc((var(--fz-switch-width) - var(--fz-switch-height)) * -1));
+      }
+
+      &:disabled + .fz-switch__track {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
     }
 
-    &:checked + .fz-switch__track {
-      background-color: var(--fz-switch-on-bg);
-      border-color: var(--fz-switch-on-bg);
+    &__track {
+      position: relative;
+      display: inline-block;
+      inline-size: var(--fz-switch-width);
+      block-size: var(--fz-switch-height);
+      background-color: var(--fz-switch-off-bg);
+      border: 1px solid var(--fz-switch-off-border);
+      border-radius: var(--fz-switch-radius);
+      box-shadow: var(--fz-switch-box-shadow);
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
 
       &::after {
-        transform: translateX(calc(var(--fz-switch-width) - var(--fz-switch-height)));
+        content: "";
+        position: absolute;
+        inset-block-start: var(--fz-switch-inset);
+        inset-inline-start: var(--fz-switch-inset);
+        inline-size: calc(var(--fz-switch-height) - var(--fz-switch-inset) * 2 - 2px);
+        block-size: calc(var(--fz-switch-height) - var(--fz-switch-inset) * 2 - 2px);
+        border-radius: var(--fz-switch-thumb-radius);
+        background-color: var(--fz-switch-thumb-bg);
+        box-shadow: var(--fz-switch-thumb-shadow);
+        transition: transform 0.18s ease;
       }
     }
 
-    &:disabled + .fz-switch__track {
-      opacity: 0.55;
-      cursor: not-allowed;
+    &__label {
+      line-height: 1.4;
     }
   }
 
-  &__track {
-    position: relative;
-    display: inline-block;
-    width: var(--fz-switch-width);
-    height: var(--fz-switch-height);
-    background-color: var(--fz-switch-off-bg);
-    border: 1px solid var(--fz-switch-off-border);
-    border-radius: var(--fz-switch-radius);
-    box-shadow: var(--fz-switch-box-shadow);
-    flex-shrink: 0;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-
-    &::after {
-      content: "";
-      position: absolute;
-      top: var(--fz-switch-inset);
-      left: var(--fz-switch-inset);
-      width: calc(var(--fz-switch-height) - var(--fz-switch-inset) * 2 - 2px);
-      height: calc(var(--fz-switch-height) - var(--fz-switch-inset) * 2 - 2px);
-      border-radius: var(--fz-switch-thumb-radius);
-      background-color: var(--fz-switch-thumb-bg);
-      box-shadow: var(--fz-switch-thumb-shadow);
-      transition: transform 0.18s ease;
+  @media (prefers-reduced-motion: reduce) {
+    .fz-switch__track,
+    .fz-switch__track::after {
+      transition: none;
     }
   }
 
-  &__label {
-    line-height: 1.4;
-  }
-}
+  @media (forced-colors: active) {
+    .fz-switch__track {
+      border: 1px solid ButtonText;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .fz-switch__track,
-  .fz-switch__track::after {
-    transition: none;
+    .fz-switch > input[type="checkbox"]:checked + .fz-switch__track {
+      background-color: Highlight;
+      border-color: Highlight;
+    }
+
+    .fz-switch__track::after {
+      background-color: ButtonFace;
+      border: 1px solid ButtonText;
+    }
   }
 }

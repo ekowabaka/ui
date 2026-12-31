@@ -4,116 +4,128 @@
 @use "sizes";
 @use "modifiers";
 
-// Base Menu Block (Custom element & pure CSS classes)
-:is(.fz-menu, .menu, fz-menu) {
-  display: flex;
-  flex-direction: column;
-  list-style: none;
-  padding: var(--fz-menu-padding, 4px 0);
-  margin: 0;
-  cursor: default;
-  user-select: none;
-  background-color: var(--fz-menu-bg, transparent);
-  border-radius: var(--fz-menu-border-radius, #{map.get(modifiers.$corner-radii, 'subtle')});
-  box-shadow: var(--fz-menu-box-shadow, none);
-  min-width: var(--fz-menu-min-width, 140px);
+@layer fzui.components {
+  :is(.fz-menu, .menu, fz-menu) {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: var(--fz-menu-padding, 4px 0);
+    margin: 0;
+    cursor: default;
+    user-select: none;
+    background-color: var(--fz-menu-bg, transparent);
+    border-radius: var(--fz-menu-border-radius, #{map.get(modifiers.$corner-radii, 'subtle')});
+    box-shadow: var(--fz-menu-box-shadow, none);
+    min-inline-size: var(--fz-menu-min-width, 140px);
 
-  // CSS variables for child components (fz-menu-item, fz-menu-separator)
-  --fz-menu-item-color: #{colors.$gray-2};
-  --fz-menu-item-hover-bg: #{color.adjust(colors.$gray-5, $lightness: 8%)};
-  --fz-menu-item-hover-color: #{colors.$gray-0};
-  --fz-menu-item-disabled-color: #{colors.$gray-4};
-  --fz-menu-separator-color: #{colors.$gray-5};
-  --fz-menu-item-font-size: 14px;
-  --fz-menu-item-padding: 6px 12px;
+    --fz-menu-item-color: var(--fz-text-muted, #{colors.$gray-2});
+    --fz-menu-item-hover-bg: var(--fz-surface-hover, #f1f5f9);
+    --fz-menu-item-hover-color: var(--fz-text, #{colors.$gray-0});
+    --fz-menu-item-disabled-color: var(--fz-text-muted, #{colors.$gray-4});
+    --fz-menu-separator-color: var(--fz-divider, #{colors.$gray-5});
+    --fz-menu-item-font-size: 0.875rem;
+    --fz-menu-item-padding: 0.375rem 0.75rem;
 
-  // Corner radius modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.fz-menu--#{$modifier}, .menu--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --fz-menu-border-radius: #{$radius};
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.fz-menu--#{$modifier}, .menu--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --fz-menu-border-radius: #{$radius};
+      }
+    }
+
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.fz-menu--layer-#{$layer}, .menu--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --fz-menu-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    &:is(.fz-menu--mini, .menu--mini, .mini, [mini], [size="mini"]) {
+      --fz-menu-item-font-size: #{sizes.$mini-font-size};
+      --fz-menu-item-padding: #{sizes.$mini-vertical-padding} #{sizes.$mini-horizontal-padding};
+    }
+
+    &:is(.fz-menu--small, .menu--small, .small, [small], [size="small"]) {
+      --fz-menu-item-font-size: #{sizes.$small-font-size};
+      --fz-menu-item-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
+    }
+
+    &:is(.fz-menu--large, .menu--large, .large, [large], [size="large"]) {
+      --fz-menu-item-font-size: #{sizes.$large-font-size};
+      --fz-menu-item-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
+    }
+
+    &:is(.fz-menu--mega, .menu--mega, .mega, [mega], [size="mega"]) {
+      --fz-menu-item-font-size: #{sizes.$mega-font-size};
+      --fz-menu-item-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      &:is(.fz-menu--#{$color-name}, .menu--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        --fz-menu-item-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 18%, transparent);
+        --fz-menu-item-hover-color: light-dark(#{color.adjust($color-val, $lightness: -15%)}, #{colors.dark-fg($color-name)});
+        --fz-menu-separator-color: color-mix(in oklab, #{colors.adaptive($color-name)} 32%, transparent);
+      }
     }
   }
 
-  // Layer modifiers
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.fz-menu--layer-#{$layer}, .menu--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --fz-menu-box-shadow: #{modifiers.layer($layer)};
+  :is(.fz-menu > li, .menu > li, fz-menu > li, .fz-menu__item, .menu__item) {
+    display: flex;
+    align-items: center;
+    padding: var(--fz-menu-item-padding, 0.375rem 0.75rem);
+    font-size: var(--fz-menu-item-font-size, 0.875rem);
+    white-space: nowrap;
+    color: var(--fz-item-color, var(--fz-menu-item-color, var(--fz-text-muted, #{colors.$gray-2})));
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--fz-item-hover-bg, var(--fz-menu-item-hover-bg, var(--fz-surface-hover, #f1f5f9)));
+      color: var(--fz-item-hover-color, var(--fz-menu-item-hover-color, var(--fz-text, #{colors.$gray-0})));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+      outline-offset: -2px;
+    }
+
+    &:is(.fz-menu__item--disabled, .menu__item--disabled, .disabled, [disabled]) {
+      color: var(--fz-menu-item-disabled-color, var(--fz-text-muted, #{colors.$gray-4}));
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+      background-color: transparent;
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      &:is(.fz-menu__item--#{$color-name}, .menu__item--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        --fz-item-color: light-dark(#{$color-val}, #{colors.dark-fg($color-name)});
+        --fz-item-hover-bg: color-mix(in oklab, #{colors.adaptive($color-name)} 18%, transparent);
+        --fz-item-hover-color: light-dark(#{color.adjust($color-val, $lightness: -15%)}, #{colors.dark-fg($color-name)});
+      }
     }
   }
 
-  // Size modifiers
-  &:is(.fz-menu--mini, .menu--mini, .mini, [mini], [size="mini"]) {
-    --fz-menu-item-font-size: #{sizes.$mini-font-size};
-    --fz-menu-item-padding: #{sizes.$mini-vertical-padding} #{sizes.$mini-horizontal-padding};
-  }
-
-  &:is(.fz-menu--small, .menu--small, .small, [small], [size="small"]) {
-    --fz-menu-item-font-size: #{sizes.$small-font-size};
-    --fz-menu-item-padding: #{sizes.$small-vertical-padding} #{sizes.$small-horizontal-padding};
-  }
-
-  &:is(.fz-menu--large, .menu--large, .large, [large], [size="large"]) {
-    --fz-menu-item-font-size: #{sizes.$large-font-size};
-    --fz-menu-item-padding: #{sizes.$large-vertical-padding} #{sizes.$large-horizontal-padding};
-  }
-
-  &:is(.fz-menu--mega, .menu--mega, .mega, [mega], [size="mega"]) {
-    --fz-menu-item-font-size: #{sizes.$mega-font-size};
-    --fz-menu-item-padding: #{sizes.$mega-vertical-padding} #{sizes.$mega-horizontal-padding};
-  }
-
-  // Color modifiers loop on Menu: Background remains white/transparent, colors affect accents
-  @each $color-name, $color-val in colors.$all-colors {
-    &:is(.fz-menu--#{$color-name}, .menu--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-      --fz-menu-item-hover-bg: #{rgba($color-val, 0.1)};
-      --fz-menu-item-hover-color: #{color.adjust($color-val, $lightness: -10%)};
-      --fz-menu-separator-color: #{rgba($color-val, 0.25)};
-    }
-  }
-}
-
-// Pure CSS Menu Item Element (inside menu or standalone)
-:is(.fz-menu > li, .menu > li, fz-menu > li, .fz-menu__item, .menu__item) {
-  display: flex;
-  align-items: center;
-  padding: var(--fz-menu-item-padding, 6px 12px);
-  font-size: var(--fz-menu-item-font-size, 14px);
-  white-space: nowrap;
-  color: var(--fz-item-color, var(--fz-menu-item-color, #{colors.$gray-2}));
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background-color: var(--fz-item-hover-bg, var(--fz-menu-item-hover-bg, #{color.adjust(colors.$gray-5, $lightness: 8%)}));
-    color: var(--fz-item-hover-color, var(--fz-menu-item-hover-color, #{colors.$gray-0}));
-  }
-
-  &:is(.fz-menu__item--disabled, .menu__item--disabled, .disabled, [disabled]) {
-    color: var(--fz-menu-item-disabled-color, #{colors.$gray-4});
-    cursor: not-allowed;
+  .fz-menu > hr,
+  .menu > hr,
+  fz-menu > hr,
+  .fz-menu__separator,
+  .menu__separator {
+    block-size: 1px;
+    margin: var(--fz-menu-separator-margin, 4px 0);
+    background-color: var(--fz-menu-separator-color, var(--fz-divider, #{colors.$gray-5}));
+    border: none;
     pointer-events: none;
-    background-color: transparent;
   }
 
-  // Individual item color modifiers
-  @each $color-name, $color-val in colors.$all-colors {
-    &:is(.fz-menu__item--#{$color-name}, .menu__item--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-      --fz-item-color: #{$color-val};
-      --fz-item-hover-bg: #{rgba($color-val, 0.1)};
-      --fz-item-hover-color: #{color.adjust($color-val, $lightness: -10%)};
+  @media (prefers-reduced-motion: reduce) {
+    :is(.fz-menu > li, .menu > li, fz-menu > li, .fz-menu__item, .menu__item) {
+      transition: none;
     }
   }
-}
 
-// Pure CSS Menu Separator (inside menu or standalone)
-.fz-menu > hr,
-.menu > hr,
-fz-menu > hr,
-.fz-menu__separator,
-.menu__separator {
-  height: 1px;
-  margin: var(--fz-menu-separator-margin, 4px 0);
-  background-color: var(--fz-menu-separator-color, #{colors.$gray-5});
-  border: none;
-  pointer-events: none;
+  @media (forced-colors: active) {
+    :is(.fz-menu > li, .menu > li, fz-menu > li, .fz-menu__item, .menu__item):focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
 }

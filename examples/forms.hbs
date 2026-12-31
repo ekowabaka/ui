@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
         <title>Fahodzi UI - Forms</title>
         <link rel="stylesheet" href="../dist/fzui.css" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
@@ -31,45 +32,45 @@
                 box-sizing: border-box;
             }
             .forms-column:first-child {
-                border-right: 1px solid #e2e8f0;
-                padding-right: 3.5em;
+                border-inline-end: 1px solid var(--fz-border-subtle, #dbdbdb);
+                padding-inline-end: 3.5em;
             }
             .forms-column:last-child {
-                padding-left: 3.5em;
+                padding-inline-start: 3.5em;
             }
             .forms-column .group-header {
-                margin-bottom: 2em;
-                padding-bottom: 0.75em;
-                border-bottom: 2px solid #0f172a;
+                margin-block-end: 2em;
+                padding-block-end: 0.75em;
+                border-block-end: 2px solid var(--fz-text, #242424);
             }
             .forms-column .group-header h2 {
                 margin: 0;
                 font-size: 1.5em;
-                color: #0f172a;
+                color: var(--fz-text, #242424);
             }
             .forms-column .variant {
-                width: 100%;
-                margin-bottom: 4em;
+                inline-size: 100%;
+                margin-block-end: 4em;
             }
             .forms-column .variant:last-child {
-                margin-bottom: 0;
+                margin-block-end: 0;
             }
-            @media (max-width: 1200px) {
+            @media (width <= 1200px) {
                 body > article {
-                    max-width: 800px;
+                    max-inline-size: 800px;
                 }
                 body > article .component.forms-container {
                     grid-template-columns: 1fr;
                 }
                 .forms-column:first-child {
-                    border-right: none;
-                    border-bottom: 1px solid #e2e8f0;
-                    padding-right: 0;
-                    padding-bottom: 3.5em;
-                    margin-bottom: 3.5em;
+                    border-inline-end: none;
+                    border-block-end: 1px solid var(--fz-border-subtle, #e2e8f0);
+                    padding-inline-end: 0;
+                    padding-block-end: 3.5em;
+                    margin-block-end: 3.5em;
                 }
                 .forms-column:last-child {
-                    padding-left: 0;
+                    padding-inline-start: 0;
                 }
             }
         </style>
@@ -78,14 +79,54 @@
     </head>
     <body>
         <article>
-            <header>
+            <header class="demo-header">
                 <h1>Fahodzi UI</h1>
+                <div class="demo-theme-switch" role="group" aria-label="Color theme">
+                    <button type="button" class="button small outline" data-theme-choice="system">System</button>
+                    <button type="button" class="button small outline" data-theme-choice="light">Light</button>
+                    <button type="button" class="button small outline" data-theme-choice="dark">Dark</button>
+                </div>
             </header>
             <p><a href="index.html">&larr; Back to the component examples</a></p>
 <div class="component-header">
     <h2>Forms</h2>
     <p>Forms are used to collect user input and submit data to a server.</p>
 </div>
+
+<section class="component" style="margin-bottom: 2em;">
+    <div class="variant">
+        <h3>Interaction-Aware Validation (<code>:user-invalid</code> + accessible live announcements)</h3>
+        <form id="validation-demo" class="form-grid" novalidate style="max-width: 640px;">
+            <div class="form-element">
+                <label for="val-email">Email</label>
+                <input id="val-email" name="email" type="email" required autocomplete="email" data-error="val-email-error" placeholder="you@example.com" />
+                <span id="val-email-error" class="fz-error-message">Please enter a valid email address.</span>
+            </div>
+            <div class="form-element">
+                <label for="val-name">Full name</label>
+                <input id="val-name" name="fullname" type="text" required minlength="2" autocomplete="name" data-error="val-name-error" placeholder="Ama Mensah" />
+                <span id="val-name-error" class="fz-error-message">Please enter at least 2 characters.</span>
+            </div>
+            <div class="form-submit-area">
+                <button type="submit" class="blue">Validate</button>
+            </div>
+        </form>
+        <script>
+            fzui.enhanceFormValidation(document.getElementById('validation-demo'));
+            document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const choice = btn.dataset.themeChoice;
+                    document.documentElement.style.colorScheme = choice === 'system' ? 'light dark' : choice;
+                });
+            });
+            document.getElementById('validation-demo').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const firstInvalid = e.target.querySelector(':invalid');
+                if (firstInvalid) firstInvalid.reportValidity();
+            });
+        </script>
+    </div>
+</section>
 
 <section class="component forms-container">
     {{#form-groups}}

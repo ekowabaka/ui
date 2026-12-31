@@ -6,9 +6,20 @@
     pointer-events: none;
 }
 
+:host([hidden]) {
+    display: none;
+}
+
 .menu-separator {
-    height: 1px;
+    block-size: 1px;
     margin: var(--fz-menu-separator-margin, 4px 0);
-    background-color: var(--fz-menu-separator-color, colors.$gray-5);
+    background-color: var(--fz-menu-separator-color, var(--fz-divider, #{colors.$gray-5}));
     border: none;
+}
+
+@media (forced-colors: active) {
+    .menu-separator {
+        border-block-start: 1px solid CanvasText;
+        background-color: transparent;
+    }
 }

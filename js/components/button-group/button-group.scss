@@ -1,0 +1,69 @@
+:host {
+    display: inline-flex;
+    vertical-align: middle;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+:host([hidden]) {
+    display: none;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.button-group {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+}
+
+:host(:is([vertical], [orientation="vertical"], .vertical, .button-group--vertical)) .button-group,
+.button-group[data-orientation="vertical"] {
+    flex-direction: column;
+}
+
+:host(:is([full], [full-width], [block], .full, .button-group--full)) {
+    display: flex;
+    width: 100%;
+}
+
+::slotted(:is(button, .button)) {
+    border-radius: 0;
+}
+
+::slotted(:is(.dropdown, fz-dropdown)) {
+    display: inline-flex;
+    align-items: stretch;
+    position: relative;
+}
+
+:host(:is([vertical], [orientation="vertical"], .vertical, .button-group--vertical)) ::slotted(:is(.dropdown, fz-dropdown)) {
+    width: 100%;
+}
+
+:host(:not([vertical]):not([orientation="vertical"]):not(.vertical):not(.button-group--vertical)) ::slotted(:is(button, .button):first-child) {
+    border-start-start-radius: var(--fz-btn-group-radius, 3px);
+    border-end-start-radius: var(--fz-btn-group-radius, 3px);
+}
+
+:host(:not([vertical]):not([orientation="vertical"]):not(.vertical):not(.button-group--vertical)) ::slotted(:is(button, .button):last-child) {
+    border-start-end-radius: var(--fz-btn-group-radius, 3px);
+    border-end-end-radius: var(--fz-btn-group-radius, 3px);
+}
+
+:host(:is([vertical], [orientation="vertical"], .vertical, .button-group--vertical)) ::slotted(:is(button, .button):first-child) {
+    border-start-start-radius: var(--fz-btn-group-radius, 3px);
+    border-start-end-radius: var(--fz-btn-group-radius, 3px);
+}
+
+:host(:is([vertical], [orientation="vertical"], .vertical, .button-group--vertical)) ::slotted(:is(button, .button):last-child) {
+    border-end-start-radius: var(--fz-btn-group-radius, 3px);
+    border-end-end-radius: var(--fz-btn-group-radius, 3px);
+}
+
+::slotted(:is(button, .button):only-child) {
+    border-radius: var(--fz-btn-group-radius, 3px);
+}

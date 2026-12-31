@@ -1,6 +1,31 @@
 import style from './tooltip.scss';
+import {
+    attachComponentShadow,
+    clearFloatingFallback,
+    createStyleSheet,
+    createTemplate,
+    positionFloatingFallback,
+    supportsAnchorPositioning,
+    supportsPopover,
+    supportsPopoverHint
+} from '../../utils/shadow.js';
 
 let uidCounter = 0;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <span class="tooltip" part="base">
+        <span class="tooltip__trigger" part="trigger">
+            <slot></slot>
+        </span>
+        <span class="tooltip__bubble" role="tooltip" data-placement="top" part="bubble">
+            <span class="tooltip__arrow" aria-hidden="true"></span>
+            <slot name="content">
+                <span class="tooltip__text"></span>
+            </slot>
+        </span>
+    </span>
+`);
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -32,12 +57,15 @@ export class TooltipComponent extends HTMLElement {
 
     #root;
     #triggerEl;
+    #triggerSlot;
     #bubble;
     #contentSlot;
     #textEl;
     #openTimer = null;
     #closeTimer = null;
     #isSyncing = false;
+    #isOpenState = false;
+    #useNativePopover = false;
     #id = `fz-tooltip-${++uidCounter}`;
 
     #onMouseEnter = () => {
@@ -45,6 +73,15 @@ export class TooltipComponent extends HTMLElement {
     };
 
     #onMouseLeave = () => {
+        if (this.#usesTrigger('hover')) this.#scheduleClose();
+    };
+
+    #onBubbleEnter = () => {
+        // WCAG 1.4.13 Hoverable: moving pointer onto tooltip keeps it open
+        if (this.#usesTrigger('hover')) this.#clearTimers();
+    };
+
+    #onBubbleLeave = () => {
         if (this.#usesTrigger('hover')) this.#scheduleClose();
     };
 
@@ -76,34 +113,59 @@ export class TooltipComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpenState) {
+            positionFloatingFallback(this.#triggerEl, this.#bubble, this.placement, 8);
+        }
+    };
+
+    #onNativeToggle = (event) => {
+        const opened = event.newState === 'open';
+        this.#isOpenState = opened;
+        this.#root.classList.toggle('tooltip--open', opened);
+        this.#isSyncing = true;
+        this.toggleAttribute('open', opened);
+        this.#isSyncing = false;
+        if (opened) {
+            if (!supportsAnchorPositioning()) {
+                positionFloatingFallback(this.#triggerEl, this.#bubble, this.placement, 8);
+                window.addEventListener('scroll', this.#onReposition, true);
+                window.addEventListener('resize', this.#onReposition);
+            }
+        } else {
+            this.#cleanupRepositionListeners();
+            clearFloatingFallback(this.#bubble);
+        }
+    };
+
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <span class="tooltip" part="base">
-                <span class="tooltip__trigger" aria-describedby="${this.#id}" part="trigger">
-                    <slot></slot>
-                </span>
-                <span class="tooltip__bubble" id="${this.#id}" role="tooltip" data-placement="top" part="bubble">
-                    <span class="tooltip__arrow" aria-hidden="true"></span>
-                    <slot name="content">
-                        <span class="tooltip__text"></span>
-                    </slot>
-                </span>
-            </span>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style
+        });
 
-        this.#root = this.shadowRoot.querySelector('.tooltip');
-        this.#triggerEl = this.shadowRoot.querySelector('.tooltip__trigger');
-        this.#bubble = this.shadowRoot.querySelector('.tooltip__bubble');
-        this.#contentSlot = this.shadowRoot.querySelector('slot[name="content"]');
-        this.#textEl = this.shadowRoot.querySelector('.tooltip__text');
+        this.#root = shadow.querySelector('.tooltip');
+        this.#triggerEl = shadow.querySelector('.tooltip__trigger');
+        this.#triggerSlot = shadow.querySelector('slot:not([name])');
+        this.#bubble = shadow.querySelector('.tooltip__bubble');
+        this.#bubble.id = this.#id;
+        this.#contentSlot = shadow.querySelector('slot[name="content"]');
+        this.#textEl = shadow.querySelector('.tooltip__text');
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#bubble.setAttribute('popover', supportsPopoverHint() ? 'hint' : 'manual');
+            this.#bubble.addEventListener('toggle', this.#onNativeToggle);
+        }
 
         this.#contentSlot.addEventListener('slotchange', () => this.#sync());
+        this.#triggerSlot.addEventListener('slotchange', () => this.#syncAriaDescription());
     }
 
     get open() {
-        return this.#root.classList.contains('tooltip--open');
+        return this.#isOpenState;
     }
 
     set open(value) {
@@ -136,11 +198,14 @@ export class TooltipComponent extends HTMLElement {
     connectedCallback() {
         this.addEventListener('mouseenter', this.#onMouseEnter);
         this.addEventListener('mouseleave', this.#onMouseLeave);
+        this.#bubble.addEventListener('mouseenter', this.#onBubbleEnter);
+        this.#bubble.addEventListener('mouseleave', this.#onBubbleLeave);
         this.addEventListener('focusin', this.#onFocusIn);
         this.addEventListener('focusout', this.#onFocusOut);
         this.addEventListener('keydown', this.#onKeyDown);
         this.#triggerEl.addEventListener('click', this.#onTriggerClick);
         this.#sync();
+        this.#syncAriaDescription();
         if (this.hasAttribute('open')) {
             this.show();
         }
@@ -150,11 +215,17 @@ export class TooltipComponent extends HTMLElement {
         this.#clearTimers();
         this.removeEventListener('mouseenter', this.#onMouseEnter);
         this.removeEventListener('mouseleave', this.#onMouseLeave);
+        this.#bubble.removeEventListener('mouseenter', this.#onBubbleEnter);
+        this.#bubble.removeEventListener('mouseleave', this.#onBubbleLeave);
         this.removeEventListener('focusin', this.#onFocusIn);
         this.removeEventListener('focusout', this.#onFocusOut);
         this.removeEventListener('keydown', this.#onKeyDown);
         this.#triggerEl.removeEventListener('click', this.#onTriggerClick);
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#bubble.matches?.(':popover-open')) {
+            try { this.#bubble.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name) {
@@ -164,6 +235,8 @@ export class TooltipComponent extends HTMLElement {
             else this.hide();
         } else {
             this.#sync();
+            this.#syncAriaDescription();
+            this.#onReposition();
         }
     }
 
@@ -171,6 +244,22 @@ export class TooltipComponent extends HTMLElement {
         this.#clearTimers();
         if (this.disabled || !this.#hasContent()) return;
         this.#sync();
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#bubble.matches?.(':popover-open')) {
+                    this.#bubble.showPopover();
+                }
+                if (this.#usesTrigger('click')) {
+                    document.addEventListener('click', this.#onDocumentClick);
+                }
+                return;
+            } catch {
+                // Fall back to class-based rendering
+            }
+        }
+
+        this.#isOpenState = true;
         this.#root.classList.add('tooltip--open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
@@ -182,16 +271,36 @@ export class TooltipComponent extends HTMLElement {
 
     hide() {
         this.#clearTimers();
+        document.removeEventListener('click', this.#onDocumentClick);
+
+        if (this.#useNativePopover && this.#bubble.matches?.(':popover-open')) {
+            try {
+                this.#bubble.hidePopover();
+                return;
+            } catch {
+                // Fall through
+            }
+        }
+
+        this.#isOpenState = false;
         this.#root.classList.remove('tooltip--open');
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
-        document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#bubble);
     }
 
     toggle() {
         if (this.open) this.hide();
         else this.show();
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
     }
 
     #usesTrigger(mode) {
@@ -235,6 +344,30 @@ export class TooltipComponent extends HTMLElement {
     #hasContent() {
         const text = this.getAttribute('content') ?? this.getAttribute('text') ?? '';
         return text.trim().length > 0 || hasAssignedContent(this.#contentSlot);
+    }
+
+    #getDescriptionText() {
+        const text = (this.getAttribute('content') ?? this.getAttribute('text') ?? '').trim();
+        if (text) return text;
+        return this.#contentSlot
+            .assignedNodes({ flatten: true })
+            .map((n) => n.textContent || '')
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    #syncAriaDescription() {
+        const slottedTrigger = this.#triggerSlot?.assignedElements?.()[0];
+        if (!slottedTrigger) return;
+        if ('ariaDescribedByElements' in slottedTrigger) {
+            slottedTrigger.ariaDescribedByElements = [this.#bubble];
+        } else if (!slottedTrigger.hasAttribute('aria-describedby') && !slottedTrigger.hasAttribute('aria-description')) {
+            const desc = this.#getDescriptionText();
+            if (desc) {
+                slottedTrigger.setAttribute('aria-description', desc);
+            }
+        }
     }
 
     #sync() {

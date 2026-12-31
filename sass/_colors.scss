@@ -1,5 +1,6 @@
 @use "sass:color";
 @use "sass:map";
+@use "sass:math";
 
 // Colour functions
 @function light-shade($color) {
@@ -10,22 +11,61 @@
   @return color.adjust($color, $lightness: -20%);
 }
 
+// Convert a single 0..255 sRGB channel to linear light (WCAG 2.1)
+@function _linearize-channel($channel) {
+  $c: math.div($channel, 255);
+  @if $c <= 0.03928 {
+    @return math.div($c, 12.92);
+  }
+  @return math.pow(math.div($c + 0.055, 1.055), 2.4);
+}
+
+// WCAG 2.1 relative luminance (0..1)
+@function relative-luminance($c) {
+  $r: _linearize-channel(color.channel($c, 'red', $space: rgb));
+  $g: _linearize-channel(color.channel($c, 'green', $space: rgb));
+  $b: _linearize-channel(color.channel($c, 'blue', $space: rgb));
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+// WCAG 2.1 contrast ratio between two opaque colors
+@function contrast-ratio($c1, $c2) {
+  $l1: relative-luminance($c1);
+  $l2: relative-luminance($c2);
+  @if $l1 > $l2 {
+    @return math.div($l1 + 0.05, $l2 + 0.05);
+  }
+  @return math.div($l2 + 0.05, $l1 + 0.05);
+}
+
+// Greys
+$black:     black;
+$gray-0:    #242424;
+$gray-1:    #494949;
+$gray-2:    #6d6d6d;
+$gray-3:    #929292;
+$gray-4:    #b6b6b6;
+$gray-5:    #dbdbdb;
+$white:     white;
+
 // Base colours
 $colors: (
-  'red':    #fc4e4e,
-  'blue':   #21add3,
-  'yellow': #ffb724,
-  'green':  #3bbf7e,
-  'purple': #c36ad1,
-  'brown':  #d06f06,
+  'red':      #fc4e4e,
+  'blue':     #21add3,
+  'yellow':   #ffb724,
+  'green':    #3bbf7e,
+  'purple':   #c36ad1,
+  'brown':    #d06f06,
+  'charcoal': $gray-3,
 );
 
-$red:    map.get($colors, 'red');
-$blue:   map.get($colors, 'blue');
-$yellow: map.get($colors, 'yellow');
-$green:  map.get($colors, 'green');
-$purple: map.get($colors, 'purple');
-$brown:  map.get($colors, 'brown');
+$red:      map.get($colors, 'red');
+$blue:     map.get($colors, 'blue');
+$yellow:   map.get($colors, 'yellow');
+$green:    map.get($colors, 'green');
+$purple:   map.get($colors, 'purple');
+$brown:    map.get($colors, 'brown');
+$charcoal: map.get($colors, 'charcoal');
 
 // Shades
 $light-red: light-shade($red);
@@ -40,16 +80,18 @@ $light-purple: light-shade($purple);
 $dark-purple:  dark-shade($purple);
 $light-brown: light-shade($brown);
 $dark-brown:  dark-shade($brown);
+$light-charcoal: $gray-5;
+$dark-charcoal:  $gray-1;
 
-// Greys
-$black:     black;
-$gray-0:    #242424;
-$gray-1:    #494949;
-$gray-2:    #6d6d6d;
-$gray-3:    #929292;
-$gray-4:    #b6b6b6;
-$gray-5:    #dbdbdb;
-$white:     white;
+// Pick whichever text color ($dark or $light) has higher WCAG contrast on $bg
+@function contrast-text($bg, $dark: $gray-0, $light: $white) {
+  $ratio-dark: contrast-ratio($bg, $dark);
+  $ratio-light: contrast-ratio($bg, $light);
+  @if $ratio-dark >= $ratio-light {
+    @return $dark;
+  }
+  @return $light;
+}
 
 // All colors map (base, shades, greys)
 $all-colors: (
@@ -68,9 +110,12 @@ $all-colors: (
   'purple':       $purple,
   'light-purple': $light-purple,
   'dark-purple':  $dark-purple,
-  'brown':        $brown,
-  'light-brown':  $light-brown,
-  'dark-brown':   $dark-brown,
+  'brown':          $brown,
+  'light-brown':    $light-brown,
+  'dark-brown':     $dark-brown,
+  'charcoal':       $charcoal,
+  'light-charcoal': $light-charcoal,
+  'dark-charcoal':  $dark-charcoal,
   'black':        $black,
   'gray-0':       $gray-0,
   'gray-1':       $gray-1,
@@ -81,22 +126,211 @@ $all-colors: (
   'white':        $white,
 );
 
+// Dark-mode palette: darker chromatic variants + inverted neutral/gray scale
+$dark-all-colors: (
+  'red':            #c93838,
+  'light-red':      #df6464,
+  'dark-red':       #8f2020,
+  'blue':           #1881a0,
+  'light-blue':     #3aa9c9,
+  'dark-blue':      #10566b,
+  'yellow':         #c98c12,
+  'light-yellow':   #e0ae48,
+  'dark-yellow':    #8f6006,
+  'green':          #268555,
+  'light-green':    #4db581,
+  'dark-green':     #195939,
+  'purple':         #9546a3,
+  'light-purple':   #b86fc4,
+  'dark-purple':    #682973,
+  'brown':          #a65606,
+  'light-brown':    #cf7d25,
+  'dark-brown':     #663504,
+  'charcoal':       #6d6d6d,
+  'light-charcoal': #333333,
+  'dark-charcoal':  #b6b6b6,
+  'black':          #ffffff,
+  'gray-0':         #dbdbdb,
+  'gray-1':         #b6b6b6,
+  'gray-2':         #929292,
+  'gray-3':         #6d6d6d,
+  'gray-4':         #4d4d4d,
+  'gray-5':         #333333,
+  'white':          #1c1c1c,
+);
+
+@function dark-color($name) {
+  @return map.get($dark-all-colors, $name);
+}
+
+@function adaptive($name) {
+  @return var(--fz-color-#{$name}, #{map.get($all-colors, $name)});
+}
+
+@function on-adaptive($name) {
+  @return var(--fz-on-color-#{$name}, #{contrast-text(map.get($all-colors, $name))});
+}
+
+// Ensure dark-mode foreground/accent text achieves >= 4.5:1 contrast on #242424
+@function dark-fg($name) {
+  $c: map.get($dark-all-colors, $name);
+  $i: 0;
+  @while contrast-ratio($c, #242424) < 4.5 and $i < 6 {
+    $c: color.mix(#ffffff, $c, 14%);
+    $i: $i + 1;
+  }
+  @return $c;
+}
+
 @mixin color-utilities {
-  // CSS Custom Properties for all palette colors
-  :root {
-    @each $name, $val in $all-colors {
-      --fz-color-#{$name}: #{$val};
+  @layer fzui.theme {
+    :root {
+      color-scheme: light dark;
+
+      // Adaptive palette custom properties (light fallbacks)
+      @each $name, $val in $all-colors {
+        --fz-color-#{$name}: #{$val};
+        --fz-on-color-#{$name}: #{contrast-text($val)};
+      }
+
+      // Raw light / dark semantic pairs (neutral $gray-0 dark surfaces)
+      --fz-surface-light: #ffffff;
+      --fz-surface-dark: #242424;
+      --fz-surface-subtle-light: #f8fafc;
+      --fz-surface-subtle-dark: #2d2d2d;
+      --fz-surface-elevated-light: #ffffff;
+      --fz-surface-elevated-dark: #323232;
+      --fz-surface-hover-light: #f1f5f9;
+      --fz-surface-hover-dark: #3d3d3d;
+
+      --fz-text-light: #242424;
+      --fz-text-dark: #ececec;
+      --fz-text-muted-light: #595959;
+      --fz-text-muted-dark: #a8a8a8;
+      --fz-placeholder-light: #646464;
+      --fz-placeholder-dark: #9c9c9c;
+
+      --fz-border-light: #767676;
+      --fz-border-dark: #828282;
+      --fz-border-subtle-light: #dbdbdb;
+      --fz-border-subtle-dark: #424242;
+      --fz-divider-light: #e5e7eb;
+      --fz-divider-dark: #383838;
+
+      --fz-accent-light: #198fb0;
+      --fz-accent-dark: #3aa9c9;
+      --fz-focus-ring-light: #0d6e8a;
+      --fz-focus-ring-dark: #5ec8e8;
+
+      --fz-backdrop-light: rgba(15, 23, 42, 0.55);
+      --fz-backdrop-dark: rgba(0, 0, 0, 0.72);
+
+      --fz-scrollbar-thumb-light: #6b7280;
+      --fz-scrollbar-thumb-dark: #6d6d6d;
+      --fz-scrollbar-track-light: #f1f5f9;
+      --fz-scrollbar-track-dark: #2d2d2d;
+
+      // Fallback values for pre-light-dark() browsers
+      --fz-surface: var(--fz-surface-light);
+      --fz-surface-subtle: var(--fz-surface-subtle-light);
+      --fz-surface-elevated: var(--fz-surface-elevated-light);
+      --fz-surface-hover: var(--fz-surface-hover-light);
+      --fz-text: var(--fz-text-light);
+      --fz-text-muted: var(--fz-text-muted-light);
+      --fz-placeholder: var(--fz-placeholder-light);
+      --fz-border: var(--fz-border-light);
+      --fz-border-subtle: var(--fz-border-subtle-light);
+      --fz-divider: var(--fz-divider-light);
+      --fz-accent: var(--fz-accent-light);
+      --fz-focus-ring: var(--fz-focus-ring-light);
+      --fz-backdrop: var(--fz-backdrop-light);
+      --fz-scrollbar-thumb: var(--fz-scrollbar-thumb-light);
+      --fz-scrollbar-track: var(--fz-scrollbar-track-light);
+
+      @media (prefers-color-scheme: dark) {
+        @each $name, $dark-val in $dark-all-colors {
+          --fz-color-#{$name}: #{$dark-val};
+          --fz-on-color-#{$name}: #{contrast-text($dark-val)};
+        }
+
+        --fz-surface: var(--fz-surface-dark);
+        --fz-surface-subtle: var(--fz-surface-subtle-dark);
+        --fz-surface-elevated: var(--fz-surface-elevated-dark);
+        --fz-surface-hover: var(--fz-surface-hover-dark);
+        --fz-text: var(--fz-text-dark);
+        --fz-text-muted: var(--fz-text-muted-dark);
+        --fz-placeholder: var(--fz-placeholder-dark);
+        --fz-border: var(--fz-border-dark);
+        --fz-border-subtle: var(--fz-border-subtle-dark);
+        --fz-divider: var(--fz-divider-dark);
+        --fz-accent: var(--fz-accent-dark);
+        --fz-focus-ring: var(--fz-focus-ring-dark);
+        --fz-backdrop: var(--fz-backdrop-dark);
+        --fz-scrollbar-thumb: var(--fz-scrollbar-thumb-dark);
+        --fz-scrollbar-track: var(--fz-scrollbar-track-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        @each $name, $val in $all-colors {
+          $dark-val: map.get($dark-all-colors, $name);
+          $l-on: contrast-text($val);
+          $d-on: contrast-text($dark-val);
+          --fz-color-#{$name}: light-dark(#{$val}, #{$dark-val});
+          @if $l-on != $d-on {
+            --fz-on-color-#{$name}: light-dark(#{$l-on}, #{$d-on});
+          } @else {
+            --fz-on-color-#{$name}: #{$l-on};
+          }
+        }
+
+        --fz-surface: light-dark(var(--fz-surface-light), var(--fz-surface-dark));
+        --fz-surface-subtle: light-dark(var(--fz-surface-subtle-light), var(--fz-surface-subtle-dark));
+        --fz-surface-elevated: light-dark(var(--fz-surface-elevated-light), var(--fz-surface-elevated-dark));
+        --fz-surface-hover: light-dark(var(--fz-surface-hover-light), var(--fz-surface-hover-dark));
+        --fz-text: light-dark(var(--fz-text-light), var(--fz-text-dark));
+        --fz-text-muted: light-dark(var(--fz-text-muted-light), var(--fz-text-muted-dark));
+        --fz-placeholder: light-dark(var(--fz-placeholder-light), var(--fz-placeholder-dark));
+        --fz-border: light-dark(var(--fz-border-light), var(--fz-border-dark));
+        --fz-border-subtle: light-dark(var(--fz-border-subtle-light), var(--fz-border-subtle-dark));
+        --fz-divider: light-dark(var(--fz-divider-light), var(--fz-divider-dark));
+        --fz-accent: light-dark(var(--fz-accent-light), var(--fz-accent-dark));
+        --fz-focus-ring: light-dark(var(--fz-focus-ring-light), var(--fz-focus-ring-dark));
+        --fz-backdrop: light-dark(var(--fz-backdrop-light), var(--fz-backdrop-dark));
+        --fz-scrollbar-thumb: light-dark(var(--fz-scrollbar-thumb-light), var(--fz-scrollbar-thumb-dark));
+        --fz-scrollbar-track: light-dark(var(--fz-scrollbar-track-light), var(--fz-scrollbar-track-dark));
+      }
+
+      accent-color: var(--fz-accent);
+      scrollbar-color: var(--fz-scrollbar-thumb) var(--fz-scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      :root {
+        scrollbar-width: auto;
+      }
+      ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--fz-scrollbar-thumb);
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--fz-scrollbar-track);
+      }
     }
   }
 
-  // Background and Foreground color utility classes
-  @each $name, $val in $all-colors {
-    .bg-#{$name} {
-      background-color: var(--fz-color-#{$name}, #{$val});
-    }
+  @layer fzui.utilities {
+    // Background and Foreground color utility classes
+    @each $name, $val in $all-colors {
+      .bg-#{$name} {
+        background-color: var(--fz-color-#{$name}, #{$val});
+      }
 
-    .fg-#{$name} {
-      color: var(--fz-color-#{$name}, #{$val});
+      .fg-#{$name} {
+        color: var(--fz-color-#{$name}, #{$val});
+      }
     }
   }
 }

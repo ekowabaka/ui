@@ -1,4 +1,5 @@
 import style from './switch.scss';
+import { attachComponentShadow, createStyleSheet, createTemplate } from '../../utils/shadow.js';
 
 function hasAssignedContent(slot) {
     if (!slot) return false;
@@ -10,6 +11,22 @@ function hasAssignedContent(slot) {
 }
 
 let uidCounter = 0;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="switch" part="base">
+        <button type="button" role="switch" class="switch__control" part="control" aria-checked="false">
+            <span class="switch__track-on" aria-hidden="true"></span>
+            <span class="switch__track-off" aria-hidden="true"></span>
+            <span class="switch__thumb" part="thumb">
+                <span class="switch__spinner" aria-hidden="true"></span>
+            </span>
+        </button>
+        <span class="switch__label switch__label--empty" part="label">
+            <slot></slot>
+        </span>
+    </div>
+`);
 
 export class SwitchComponent extends HTMLElement {
     static formAssociated = true;
@@ -39,49 +56,54 @@ export class SwitchComponent extends HTMLElement {
     #labelSlot;
     #defaultChecked = false;
     #hasInitialized = false;
+    #formDisabled = false;
     #labelId = `fz-switch-label-${++uidCounter}`;
 
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="switch" part="base">
-                <button type="button" role="switch" class="switch__control" part="control" aria-checked="false">
-                    <span class="switch__track-on" aria-hidden="true"></span>
-                    <span class="switch__track-off" aria-hidden="true"></span>
-                    <span class="switch__thumb" part="thumb">
-                        <span class="switch__spinner" aria-hidden="true"></span>
-                    </span>
-                </button>
-                <span class="switch__label switch__label--empty" id="${this.#labelId}" part="label">
-                    <slot></slot>
-                </span>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style,
+            delegatesFocus: true
+        });
 
-        this.#wrapper = this.shadowRoot.querySelector('.switch');
-        this.#control = this.shadowRoot.querySelector('.switch__control');
-        this.#onText = this.shadowRoot.querySelector('.switch__track-on');
-        this.#offText = this.shadowRoot.querySelector('.switch__track-off');
-        this.#labelEl = this.shadowRoot.querySelector('.switch__label');
-        this.#labelSlot = this.shadowRoot.querySelector('slot');
+        this.#wrapper = shadow.querySelector('.switch');
+        this.#control = shadow.querySelector('.switch__control');
+        this.#onText = shadow.querySelector('.switch__track-on');
+        this.#offText = shadow.querySelector('.switch__track-off');
+        this.#labelEl = shadow.querySelector('.switch__label');
+        this.#labelEl.id = this.#labelId;
+        this.#labelSlot = shadow.querySelector('slot');
 
         this.#labelSlot.addEventListener('slotchange', () => this.#sync());
 
         this.#wrapper.addEventListener('click', (event) => {
             event.preventDefault();
-            if (this.disabled || this.readonly || this.loading) return;
+            if (this.#isEffectivelyDisabled() || this.readonly || this.loading) return;
             this.#control.focus();
             this.toggle();
-            this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+            this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
             this.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
         });
     }
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get checked() {
@@ -166,11 +188,22 @@ export class SwitchComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        // Store separately so re-enabling an ancestor <fieldset> works cleanly
+        this.#formDisabled = Boolean(disabled);
+        this.#sync();
+    }
+
+    formStateRestoreCallback(state) {
+        if (state === null || state === undefined) {
+            this.checked = false;
+        } else {
+            this.checked = true;
+        }
+        this.#sync();
     }
 
     toggle() {
-        if (this.disabled || this.readonly) return this.checked;
+        if (this.#isEffectivelyDisabled() || this.readonly) return this.checked;
         this.checked = !this.checked;
         return this.checked;
     }
@@ -187,16 +220,21 @@ export class SwitchComponent extends HTMLElement {
         return this.#internals ? this.#internals.reportValidity() : this.checkValidity();
     }
 
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
+    }
+
     #sync() {
         if (!this.#control) return;
 
         const isChecked = this.checked;
-        const isDisabled = this.disabled;
+        const isDisabled = this.#isEffectivelyDisabled();
         const isReadonly = this.readonly;
         const isLoading = this.loading;
 
         this.#control.setAttribute('aria-checked', isChecked ? 'true' : 'false');
         this.#control.disabled = isDisabled;
+        this.#wrapper.classList.toggle('switch--disabled', isDisabled);
 
         if (isDisabled) {
             this.#control.setAttribute('aria-disabled', 'true');
@@ -214,6 +252,12 @@ export class SwitchComponent extends HTMLElement {
             this.#control.setAttribute('aria-busy', 'true');
         } else {
             this.#control.removeAttribute('aria-busy');
+        }
+
+        if (this.#internals?.states) {
+            this.#internals.states[isChecked ? 'add' : 'delete']('checked');
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+            this.#internals.states[isLoading ? 'add' : 'delete']('loading');
         }
 
         const onLabel = this.getAttribute('on-label') || '';

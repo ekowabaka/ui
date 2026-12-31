@@ -1,10 +1,49 @@
 import style from './combobox.scss';
+import {
+    attachComponentShadow,
+    clearFloatingFallback,
+    createStyleSheet,
+    createTemplate,
+    positionFloatingFallback,
+    supportsAnchorPositioning,
+    supportsPopover
+} from '../../utils/shadow.js';
+import { setSafeHTML } from '../../utils/sanitize.js';
 
 const CHEVRON_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 const CLOSE_ICON = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
 const CHECK_ICON = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
 let uidCounter = 0;
+
+const sheet = createStyleSheet(style);
+const getTemplate = createTemplate(`
+    <div class="combobox" part="base">
+        <div class="combobox__control" part="control">
+            <div class="combobox__values" part="values">
+                <input
+                    type="text"
+                    class="combobox__input"
+                    part="input"
+                    role="combobox"
+                    autocomplete="off"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                />
+            </div>
+            <span class="combobox__actions">
+                <button type="button" class="combobox__clear" part="clear" tabindex="-1" aria-label="Clear selection">
+                    ${CLOSE_ICON}
+                </button>
+                <button type="button" class="combobox__caret" part="caret" tabindex="-1" aria-label="Toggle options">
+                    ${CHEVRON_ICON}
+                </button>
+            </span>
+        </div>
+        <ul class="combobox__listbox" role="listbox" part="listbox"></ul>
+        <div class="combobox__source" aria-hidden="true"><slot></slot></div>
+    </div>
+`);
 
 export class ComboboxComponent extends HTMLElement {
     static formAssociated = true;
@@ -44,6 +83,8 @@ export class ComboboxComponent extends HTMLElement {
     #isSyncing = false;
     #observer = null;
     #hasInitialized = false;
+    #formDisabled = false;
+    #useNativePopover = false;
     #listboxId = `fz-combobox-list-${++uidCounter}`;
 
     #onDocumentClick = (event) => {
@@ -52,50 +93,41 @@ export class ComboboxComponent extends HTMLElement {
         }
     };
 
+    #onReposition = () => {
+        if (this.#useNativePopover && !supportsAnchorPositioning() && this.#isOpen) {
+            positionFloatingFallback(this.#control, this.#listbox, 'bottom-start', 4, { matchWidth: true });
+        }
+    };
+
     constructor() {
         super();
         this.#internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
 
-        this.attachShadow({ mode: 'open' }).innerHTML = `
-            <style>${style}</style>
-            <div class="combobox" part="base">
-                <div class="combobox__control" part="control">
-                    <div class="combobox__values" part="values">
-                        <input
-                            type="text"
-                            class="combobox__input"
-                            part="input"
-                            role="combobox"
-                            autocomplete="off"
-                            aria-autocomplete="list"
-                            aria-expanded="false"
-                            aria-controls="${this.#listboxId}"
-                        />
-                    </div>
-                    <span class="combobox__actions">
-                        <button type="button" class="combobox__clear" part="clear" tabindex="-1" aria-label="Clear selection">
-                            ${CLOSE_ICON}
-                        </button>
-                        <button type="button" class="combobox__caret" part="caret" tabindex="-1" aria-label="Toggle options">
-                            ${CHEVRON_ICON}
-                        </button>
-                    </span>
-                </div>
-                <ul class="combobox__listbox" id="${this.#listboxId}" role="listbox" part="listbox"></ul>
-                <div class="combobox__source" aria-hidden="true"><slot></slot></div>
-            </div>
-        `;
+        const shadow = attachComponentShadow(this, {
+            template: getTemplate,
+            sheet,
+            cssText: style,
+            delegatesFocus: true
+        });
 
-        this.#root = this.shadowRoot.querySelector('.combobox');
-        this.#control = this.shadowRoot.querySelector('.combobox__control');
-        this.#valuesWrap = this.shadowRoot.querySelector('.combobox__values');
-        this.#input = this.shadowRoot.querySelector('.combobox__input');
-        this.#clearBtn = this.shadowRoot.querySelector('.combobox__clear');
-        this.#caretBtn = this.shadowRoot.querySelector('.combobox__caret');
-        this.#listbox = this.shadowRoot.querySelector('.combobox__listbox');
+        this.#root = shadow.querySelector('.combobox');
+        this.#control = shadow.querySelector('.combobox__control');
+        this.#valuesWrap = shadow.querySelector('.combobox__values');
+        this.#input = shadow.querySelector('.combobox__input');
+        this.#clearBtn = shadow.querySelector('.combobox__clear');
+        this.#caretBtn = shadow.querySelector('.combobox__caret');
+        this.#listbox = shadow.querySelector('.combobox__listbox');
+
+        this.#listbox.id = this.#listboxId;
+        this.#input.setAttribute('aria-controls', this.#listboxId);
+
+        this.#useNativePopover = supportsPopover();
+        if (this.#useNativePopover) {
+            this.#listbox.setAttribute('popover', 'manual');
+        }
 
         this.#control.addEventListener('click', (e) => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             if (e.target.closest('.combobox__clear') || e.target.closest('.combobox__caret') || e.target.closest('.combobox__chip-remove')) return;
             this.#input.focus();
             if (!this.#isOpen) this.open();
@@ -103,14 +135,14 @@ export class ComboboxComponent extends HTMLElement {
 
         this.#caretBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.toggle();
             this.#input.focus();
         });
 
         this.#clearBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.#selected = [];
             this.#query = '';
             this.#input.value = '';
@@ -121,15 +153,16 @@ export class ComboboxComponent extends HTMLElement {
         });
 
         this.#input.addEventListener('input', () => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             this.#query = this.#input.value;
             if (!this.#isOpen) this.open();
             this.#filterAndRender(true);
-            this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+            this.#onReposition();
+            this.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
         });
 
         this.#input.addEventListener('focus', () => {
-            if (this.disabled || this.readonly) return;
+            if (this.#isEffectivelyDisabled() || this.readonly) return;
             if (!this.multiple && this.#selected.length > 0 && !this.#isOpen) {
                 this.#input.select();
             }
@@ -138,7 +171,6 @@ export class ComboboxComponent extends HTMLElement {
         this.#input.addEventListener('keydown', (e) => this.#onKeyDown(e));
 
         this.#listbox.addEventListener('mousedown', (e) => {
-            // Keep focus inside input
             e.preventDefault();
         });
 
@@ -153,6 +185,18 @@ export class ComboboxComponent extends HTMLElement {
 
     get form() {
         return this.#internals?.form ?? null;
+    }
+
+    get validity() {
+        return this.#internals?.validity;
+    }
+
+    get validationMessage() {
+        return this.#internals?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.#internals?.willValidate ?? false;
     }
 
     get multiple() {
@@ -291,6 +335,10 @@ export class ComboboxComponent extends HTMLElement {
         this.#observer?.disconnect();
         this.#observer = null;
         document.removeEventListener('click', this.#onDocumentClick);
+        this.#cleanupRepositionListeners();
+        if (this.#useNativePopover && this.#listbox.matches?.(':popover-open')) {
+            try { this.#listbox.hidePopover(); } catch { /* ignore */ }
+        }
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -313,7 +361,18 @@ export class ComboboxComponent extends HTMLElement {
     }
 
     formDisabledCallback(disabled) {
-        this.disabled = disabled;
+        this.#formDisabled = Boolean(disabled);
+        this.#syncState();
+        this.#syncSelection();
+    }
+
+    formStateRestoreCallback(state) {
+        if (state === null || state === undefined) return;
+        if (state instanceof FormData) {
+            this.selectedValues = state.getAll(this.name).map(String);
+        } else {
+            this.value = String(state);
+        }
     }
 
     checkValidity() {
@@ -325,14 +384,31 @@ export class ComboboxComponent extends HTMLElement {
     }
 
     open() {
-        if (this.disabled || this.readonly || this.#isOpen) return;
+        if (this.#isEffectivelyDisabled() || this.readonly || this.#isOpen) return;
         this.#isOpen = true;
         this.#root.classList.add('combobox--open');
         this.#input.setAttribute('aria-expanded', 'true');
+        if (this.#internals?.states) this.#internals.states.add('open');
         this.#isSyncing = true;
         this.setAttribute('open', '');
         this.#isSyncing = false;
         this.#filterAndRender(true);
+
+        if (this.#useNativePopover && this.isConnected) {
+            try {
+                if (!this.#listbox.matches?.(':popover-open')) {
+                    this.#listbox.showPopover();
+                }
+                if (!supportsAnchorPositioning()) {
+                    positionFloatingFallback(this.#control, this.#listbox, 'bottom-start', 4, { matchWidth: true });
+                    window.addEventListener('scroll', this.#onReposition, true);
+                    window.addEventListener('resize', this.#onReposition);
+                }
+            } catch {
+                // Fallback to regular positioning
+            }
+        }
+
         document.addEventListener('click', this.#onDocumentClick);
         this.dispatchEvent(new CustomEvent('open', { bubbles: true, composed: true }));
     }
@@ -343,12 +419,20 @@ export class ComboboxComponent extends HTMLElement {
         this.#root.classList.remove('combobox--open');
         this.#input.setAttribute('aria-expanded', 'false');
         this.#input.removeAttribute('aria-activedescendant');
+        if (this.#internals?.states) this.#internals.states.delete('open');
         this.#highlightIndex = -1;
         this.#query = '';
         this.#syncInputText();
         this.#isSyncing = true;
         this.removeAttribute('open');
         this.#isSyncing = false;
+
+        if (this.#useNativePopover && this.#listbox.matches?.(':popover-open')) {
+            try { this.#listbox.hidePopover(); } catch { /* ignore */ }
+        }
+        this.#cleanupRepositionListeners();
+        clearFloatingFallback(this.#listbox);
+
         document.removeEventListener('click', this.#onDocumentClick);
         this.dispatchEvent(new CustomEvent('close', { bubbles: true, composed: true }));
     }
@@ -356,6 +440,17 @@ export class ComboboxComponent extends HTMLElement {
     toggle() {
         if (this.#isOpen) this.close();
         else this.open();
+    }
+
+    #isEffectivelyDisabled() {
+        return this.disabled || this.#formDisabled;
+    }
+
+    #cleanupRepositionListeners() {
+        if (typeof window !== 'undefined') {
+            window.removeEventListener('scroll', this.#onReposition, true);
+            window.removeEventListener('resize', this.#onReposition);
+        }
     }
 
     #readLightDomOptions() {
@@ -388,10 +483,16 @@ export class ComboboxComponent extends HTMLElement {
 
     #syncState() {
         if (!this.#input) return;
-        this.#input.disabled = this.disabled;
+        const isDisabled = this.#isEffectivelyDisabled();
+        this.#input.disabled = isDisabled;
         this.#input.readOnly = this.readonly;
-        this.#clearBtn.disabled = this.disabled;
-        this.#caretBtn.disabled = this.disabled;
+        this.#clearBtn.disabled = isDisabled;
+        this.#caretBtn.disabled = isDisabled;
+        this.#control.classList.toggle('combobox__control--disabled', isDisabled);
+
+        if (this.#internals?.states) {
+            this.#internals.states[isDisabled ? 'add' : 'delete']('disabled');
+        }
 
         const placeholder = this.getAttribute('placeholder') || 'Select…';
         this.#input.placeholder = (this.multiple && this.#selected.length > 0) ? '' : placeholder;
@@ -405,8 +506,8 @@ export class ComboboxComponent extends HTMLElement {
 
     #syncSelection() {
         if (!this.#valuesWrap) return;
+        const isDisabled = this.#isEffectivelyDisabled();
 
-        // Render chips for multiple mode
         this.#valuesWrap.querySelectorAll('.combobox__chip').forEach((el) => el.remove());
         if (this.multiple) {
             for (const val of this.#selected) {
@@ -420,10 +521,10 @@ export class ComboboxComponent extends HTMLElement {
                 removeBtn.type = 'button';
                 removeBtn.className = 'combobox__chip-remove';
                 removeBtn.setAttribute('aria-label', `Remove ${text.textContent}`);
-                removeBtn.innerHTML = CLOSE_ICON;
+                setSafeHTML(removeBtn, CLOSE_ICON, { allowSvg: true });
                 removeBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    if (this.disabled || this.readonly) return;
+                    if (this.#isEffectivelyDisabled() || this.readonly) return;
                     this.#selected = this.#selected.filter((v) => v !== val);
                     this.#syncSelection();
                     this.#emitChange();
@@ -443,7 +544,7 @@ export class ComboboxComponent extends HTMLElement {
             this.#syncInputText();
         }
 
-        this.#clearBtn.classList.toggle('combobox__clear--visible', this.clearable && this.#selected.length > 0 && !this.disabled);
+        this.#clearBtn.classList.toggle('combobox__clear--visible', this.clearable && this.#selected.length > 0 && !isDisabled);
 
         this.#isSyncing = true;
         if (this.#selected.length > 0) {
@@ -454,7 +555,7 @@ export class ComboboxComponent extends HTMLElement {
         this.#isSyncing = false;
 
         if (this.#internals) {
-            if (this.disabled || this.#selected.length === 0) {
+            if (isDisabled || this.#selected.length === 0) {
                 this.#internals.setFormValue(null);
             } else if (this.multiple && this.name && typeof FormData !== 'undefined') {
                 const fd = new FormData();
@@ -464,10 +565,14 @@ export class ComboboxComponent extends HTMLElement {
                 this.#internals.setFormValue(this.#selected[0] ?? null);
             }
 
-            if (this.required && this.#selected.length === 0 && !this.disabled) {
+            const isInvalid = this.required && this.#selected.length === 0 && !isDisabled;
+            if (isInvalid) {
                 this.#internals.setValidity({ valueMissing: true }, 'Please select an option.', this.#input);
             } else {
                 this.#internals.setValidity({});
+            }
+            if (this.#internals.states) {
+                this.#internals.states[isInvalid ? 'add' : 'delete']('invalid');
             }
         }
     }
@@ -544,7 +649,7 @@ export class ComboboxComponent extends HTMLElement {
 
             const checkSpan = document.createElement('span');
             checkSpan.className = 'combobox__check';
-            checkSpan.innerHTML = CHECK_ICON;
+            setSafeHTML(checkSpan, CHECK_ICON, { allowSvg: true });
 
             li.appendChild(labelSpan);
             li.appendChild(checkSpan);
@@ -569,6 +674,7 @@ export class ComboboxComponent extends HTMLElement {
             this.#syncSelection();
             this.#emitChange();
             this.#filterAndRender(false);
+            this.#onReposition();
         } else {
             const changed = this.#selected[0] !== item.value;
             this.#selected = [item.value];
@@ -597,7 +703,7 @@ export class ComboboxComponent extends HTMLElement {
     }
 
     #onKeyDown(event) {
-        if (this.disabled || this.readonly) return;
+        if (this.#isEffectivelyDisabled() || this.readonly) return;
 
         if (event.key === 'ArrowDown') {
             event.preventDefault();
@@ -621,11 +727,14 @@ export class ComboboxComponent extends HTMLElement {
             }
             this.#renderList();
         } else if (event.key === 'Enter' && this.#isOpen) {
+            // IME-safe: ignore Enter confirming composition text
+            if (event.isComposing) return;
             event.preventDefault();
             const item = this.#filtered[this.#highlightIndex];
             if (item && !item.disabled) this.#selectOption(item);
         } else if (event.key === 'Escape' && this.#isOpen) {
             event.preventDefault();
+            event.stopPropagation();
             this.close();
         } else if (event.key === 'Tab' && this.#isOpen) {
             this.close();

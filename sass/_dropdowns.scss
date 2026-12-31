@@ -5,7 +5,6 @@
 
 $default-layer: "1";
 
-// Function to generate a lighter outline shade of a color
 @function dropdown-outline-color($c) {
   @if $c == colors.$white {
     @return colors.$gray-5;
@@ -16,122 +15,130 @@ $default-layer: "1";
   }
 }
 
-// Base Dropdown Block (Custom element & pure CSS classes)
-:is(.dropdown, .fz-dropdown, fz-dropdown) {
-  position: relative;
-  display: inline-block;
+@layer fzui.components {
+  // Base Dropdown Block (Custom element & pure CSS classes)
+  :is(.dropdown, .fz-dropdown, fz-dropdown) {
+    position: relative;
+    display: inline-block;
 
-  --dropdown-arrow: "▼";
-  --dropdown-arrow-padding: 10px;
-  --dropdown-arrow-display: inline;
+    --dropdown-arrow: "▼";
+    --dropdown-arrow-padding: 10px;
+    --dropdown-arrow-display: inline;
 
-  // CSS variables for Web Components & Shadow DOM
-  --dropdown-contents-background-color: #{colors.$white};
-  --dropdown-contents-color: #{colors.$gray-1};
-  --dropdown-contents-border-color: #{colors.$gray-5};
-  --dropdown-contents-border: 1px solid var(--dropdown-contents-border-color);
-  --dropdown-contents-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
-  --dropdown-contents-box-shadow: #{modifiers.layer($default-layer)};
-  --dropdown-contents-margin: 5px 0;
-  --dropdown-contents-left: 0;
-  --dropdown-contents-right: auto;
-  --dropdown-contents-top: 100%;
-  --dropdown-contents-bottom: auto;
+    --dropdown-contents-background-color: var(--fz-surface-elevated, #{colors.$white});
+    --dropdown-contents-color: var(--fz-text, #{colors.$gray-1});
+    --dropdown-contents-border-color: var(--fz-border-subtle, #{colors.$gray-5});
+    --dropdown-contents-border: 1px solid var(--dropdown-contents-border-color);
+    --dropdown-contents-border-radius: #{map.get(modifiers.$corner-radii, 'subtle')};
+    --dropdown-contents-box-shadow: #{modifiers.layer($default-layer)};
+    --dropdown-contents-margin: 5px 0;
+    --dropdown-contents-left: 0;
+    --dropdown-contents-right: auto;
+    --dropdown-contents-top: 100%;
+    --dropdown-contents-bottom: auto;
 
-  // Arrow disabling modifiers
-  &:is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]) {
-    --dropdown-arrow: "";
-    --dropdown-arrow-padding: 0;
-    --dropdown-arrow-display: none;
-  }
+    &:is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]) {
+      --dropdown-arrow: none;
+      --dropdown-arrow-padding: 0;
+      --dropdown-arrow-display: none;
+    }
 
-  // Positioning modifiers
-  &:is(.dropdown--right, .fz-dropdown--right, .dropdown-right, [right]) {
-    --dropdown-contents-left: auto;
-    --dropdown-contents-right: 0;
-  }
+    &:is(.dropdown--right, .fz-dropdown--right, .dropdown-right, [right]) {
+      --dropdown-contents-left: auto;
+      --dropdown-contents-right: 0;
+    }
 
-  &:is(.dropdown--dropup, .fz-dropdown--dropup, .dropdown--up, .fz-dropdown--up, .dropup, [dropup], [up]) {
-    --dropdown-contents-top: auto;
-    --dropdown-contents-bottom: 100%;
-    --dropdown-contents-margin: 0 0 5px 0;
-  }
+    &:is(.dropdown--dropup, .fz-dropdown--dropup, .dropdown--up, .fz-dropdown--up, .dropup, [dropup], [up]) {
+      --dropdown-contents-top: auto;
+      --dropdown-contents-bottom: 100%;
+      --dropdown-contents-margin: 0 0 5px 0;
+    }
 
-  // Corner radius modifiers
-  @each $modifier, $radius in modifiers.$corner-radii {
-    &:is(.dropdown--#{$modifier}, .fz-dropdown--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
-      --dropdown-contents-border-radius: #{$radius};
+    @each $modifier, $radius in modifiers.$corner-radii {
+      &:is(.dropdown--#{$modifier}, .fz-dropdown--#{$modifier}, .#{$modifier}, [#{$modifier}], [corner="#{$modifier}"], [radius="#{$modifier}"]) {
+        --dropdown-contents-border-radius: #{$radius};
+      }
+    }
+
+    @each $layer, $offset in modifiers.$layers {
+      &:is(.dropdown--layer-#{$layer}, .fz-dropdown--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
+        --dropdown-contents-box-shadow: #{modifiers.layer($layer)};
+      }
+    }
+
+    @each $color-name, $color-val in colors.$all-colors {
+      $outline-light: dropdown-outline-color($color-val);
+      $outline-dark: colors.dark-color($color-name);
+
+      &:is(.dropdown--#{$color-name}, .fz-dropdown--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
+        --dropdown-contents-border-color: light-dark(#{$outline-light}, #{$outline-dark});
+      }
+    }
+
+    &:is(.dropdown--active, .fz-dropdown--active, .active) {
+      :is(.dropdown__contents, .fz-dropdown__contents, .dropdown-contents) {
+        display: block;
+      }
     }
   }
 
-  // BEM Layer / Shadow modifiers loop (layer-0, layer-1, layer-2, layer-3)
-  @each $layer, $offset in modifiers.$layers {
-    &:is(.dropdown--layer-#{$layer}, .fz-dropdown--layer-#{$layer}, .layer-#{$layer}, [layer="#{$layer}"], [layer-#{$layer}]) {
-      --dropdown-contents-box-shadow: #{modifiers.layer($layer)};
-    }
-  }
+  // Pure CSS Dropdown Contents Element
+  .dropdown__contents,
+  .fz-dropdown__contents,
+  .dropdown-contents {
+    display: none;
+    position: absolute;
+    inset-block-start: var(--dropdown-contents-top, 100%);
+    inset-block-end: var(--dropdown-contents-bottom, auto);
+    inset-inline-start: var(--dropdown-contents-left, 0);
+    inset-inline-end: var(--dropdown-contents-right, auto);
+    z-index: 1000;
+    margin: var(--dropdown-contents-margin, 5px 0);
+    background-color: var(--dropdown-contents-background-color, var(--fz-surface-elevated, #{colors.$white}));
+    color: var(--dropdown-contents-color, var(--fz-text, #{colors.$gray-1}));
+    border: var(--dropdown-contents-border, 1px solid var(--fz-border-subtle, #{colors.$gray-5}));
+    border-radius: var(--dropdown-contents-border-radius, #{map.get(modifiers.$corner-radii, "subtle")});
+    box-shadow: var(--dropdown-contents-box-shadow, #{modifiers.layer($default-layer)});
+    min-inline-size: 140px;
 
-  // Color modifiers loop: Outline is a lighter shade of the color
-  @each $color-name, $color-val in colors.$all-colors {
-    $outline-color: dropdown-outline-color($color-val);
-
-    &:is(.dropdown--#{$color-name}, .fz-dropdown--#{$color-name}, .#{$color-name}, [#{$color-name}], [color="#{$color-name}"]) {
-      --dropdown-contents-border-color: #{$outline-color};
-    }
-  }
-
-  // Active state for pure CSS dropdowns
-  &:is(.dropdown--active, .fz-dropdown--active, .active) {
-    :is(.dropdown__contents, .fz-dropdown__contents, .dropdown-contents) {
+    &--active,
+    &.active {
       display: block;
     }
   }
-}
 
-// Pure CSS Dropdown Contents Element
-.dropdown__contents,
-.fz-dropdown__contents,
-.dropdown-contents {
-  display: none;
-  position: absolute;
-  top: var(--dropdown-contents-top, 100%);
-  bottom: var(--dropdown-contents-bottom, auto);
-  left: var(--dropdown-contents-left, 0);
-  right: var(--dropdown-contents-right, auto);
-  z-index: 1000;
-  margin: var(--dropdown-contents-margin, 5px 0);
-  background-color: var(--dropdown-contents-background-color, #{colors.$white});
-  color: var(--dropdown-contents-color, #{colors.$gray-1});
-  border: var(--dropdown-contents-border, 1px solid #{colors.$gray-5});
-  border-radius: var(--dropdown-contents-border-radius, #{map.get(modifiers.$corner-radii, "subtle")});
-  box-shadow: var(--dropdown-contents-box-shadow, #{modifiers.layer($default-layer)});
-  min-width: 140px;
+  // Pure CSS dropdown button arrow support (for non-web-component containers)
+  :is(.dropdown, .fz-dropdown):not(fz-dropdown) {
+    > :is(button, .button, [class*="button--"]):not(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, .button--no-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"])::after {
+      content: var(--dropdown-arrow, "▼") / "";
+      padding-inline-start: var(--dropdown-arrow-padding, 10px);
+      display: var(--dropdown-arrow-display, inline);
+    }
 
-  &--active,
-  &.active {
-    display: block;
-  }
-}
+    > :is(button, .button, [class*="button--"]):empty::after {
+      padding-inline-start: 0;
+    }
 
-// Pure CSS dropdown button arrow support (for non-web-component containers)
-:is(.dropdown, .fz-dropdown):not(fz-dropdown) {
-  > :is(button, .button, [class*="button--"]):not(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, .button--no-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]):after {
-    content: var(--dropdown-arrow, "▼");
-    padding-left: var(--dropdown-arrow-padding, 10px);
-    display: var(--dropdown-arrow-display, inline);
-  }
+    &:is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]) {
+      > :is(button, .button, [class*="button--"])::after {
+        content: none;
+        display: none;
+        padding-inline-start: 0;
+      }
+    }
 
-  &:is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]) {
-    > :is(button, .button, [class*="button--"]):after {
-      content: none !important;
-      display: none !important;
-      padding-left: 0 !important;
+    > :is(button, .button, [class*="button--"]):is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, .button--no-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"])::after {
+      content: none;
+      display: none;
+      padding-inline-start: 0;
     }
   }
 
-  > :is(button, .button, [class*="button--"]):is(.dropdown--no-arrow, .fz-dropdown--no-arrow, .no-arrow, .no-caret, .without-arrow, .button--no-arrow, [no-arrow], [no-caret], [without-arrow], [arrow="none"], [arrow="false"]):after {
-    content: none !important;
-    display: none !important;
-    padding-left: 0 !important;
+  @media (forced-colors: active) {
+    .dropdown__contents,
+    .fz-dropdown__contents,
+    .dropdown-contents {
+      border: 1px solid CanvasText;
+    }
   }
 }
