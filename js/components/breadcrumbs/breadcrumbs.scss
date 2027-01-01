@@ -2,6 +2,8 @@
   display: block;
   box-sizing: border-box;
   font-family: inherit;
+  margin: var(--fz-breadcrumb-margin, 0 0 1rem 0);
+  padding: var(--fz-breadcrumb-padding, 0.25rem 0);
 }
 
 :host([hidden]) {
@@ -27,6 +29,7 @@
   gap: var(--fz-breadcrumb-gap, 0.1rem);
   list-style: none;
   margin: 0;
+  margin-inline-start: calc(-1 * var(--fz-breadcrumb-item-padding-inline, 0.35em));
   padding: 0;
 }
 
@@ -47,6 +50,7 @@
   .breadcrumb__list {
     flex-wrap: nowrap;
     gap: 0;
+    margin-inline-start: 0;
   }
 }
 
@@ -68,6 +72,7 @@
 :host(:is([pills], [variant="pills"], .pills, .fz-breadcrumb--pills)) {
   .breadcrumb__list {
     gap: var(--fz-breadcrumb-gap, 0.35rem);
+    margin-inline-start: 0;
   }
 }
 

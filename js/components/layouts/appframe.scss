@@ -74,7 +74,7 @@ header {
   gap: 5px;
   inline-size: 100%;
   min-block-size: 64px;
-  padding-inline: 10px;
+  padding-inline: var(--fz-app-frame-header-padding-inline, 15px);
   position: relative;
   z-index: 10;
 
@@ -83,7 +83,7 @@ header {
     align-items: center;
     block-size: 100%;
     box-sizing: border-box;
-    padding: 8px 5px;
+    padding: 8px 0;
 
     &::slotted(img) {
       block-size: 100%;
@@ -114,9 +114,15 @@ header {
 
 aside {
   grid-area: sidebar;
+  box-sizing: border-box;
   min-inline-size: 0;
+  padding: var(--fz-app-frame-sidebar-padding, 1.25rem 0 1.25rem 14px);
   overflow-y: auto;
   overflow-x: hidden;
+
+  @media (width > 600px) and (width <= 1024px) {
+    padding-inline: 0;
+  }
 
   @media (width <= 600px) {
     grid-area: main;
@@ -126,6 +132,7 @@ aside {
     z-index: 2;
     inline-size: var(--fz-app-frame-drawer-width, 280px);
     max-inline-size: 85%;
+    padding: var(--fz-app-frame-sidebar-padding, 1.25rem 14px);
     background: var(--fz-app-frame-drawer-bg, var(--fz-surface-elevated, #ffffff));
     transform: translateX(-100%);
     visibility: hidden;
@@ -177,7 +184,9 @@ aside {
 
 main {
   grid-area: main;
+  box-sizing: border-box;
   min-inline-size: 0;
+  padding: var(--fz-app-frame-main-padding, 1.25rem);
   overflow: auto;
 }
 

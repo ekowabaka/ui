@@ -92,7 +92,7 @@ related: ["app-frame.md","tabs.md"]
 | `fz-breadcrumb-item` | default slot | Label text or direct `<a>` (avoids nested anchors automatically). |
 | `fz-breadcrumb-item` | `::part(link)` | Internal `<a class="breadcrumb-item__link">`. |
 
-**CSS custom properties** (`--fz-breadcrumb-*`): `font-size`, `line-height`, `text-color`, `gap`, `separator`, `separator-size`, `separator-weight`, `separator-color`, `separator-margin`, `item-padding`, `item-radius`, `link-color`, `link-decoration`, `link-hover-color`, `link-hover-bg`, `current-color`, `current-bg`, `current-weight`, `focus-color`, `focus-offset`, `border-radius`, `box-shadow`, `bar-bg`, `bar-border`, `bar-item-padding`, `bar-hover-bg`, `bar-current-bg`, `bar-stacked-radius`, `pill-hover-bg`, `pill-current-bg`, `pill-current-color`.
+**CSS custom properties** (`--fz-breadcrumb-*`): `font-size`, `line-height`, `margin`, `padding`, `text-color`, `gap`, `separator`, `separator-size`, `separator-weight`, `separator-color`, `separator-margin`, `item-padding`, `item-radius`, `link-color`, `link-decoration`, `link-hover-color`, `link-hover-bg`, `current-color`, `current-bg`, `current-weight`, `focus-color`, `focus-offset`, `border-radius`, `box-shadow`, `bar-bg`, `bar-border`, `bar-item-padding`, `bar-hover-bg`, `bar-current-bg`, `bar-stacked-radius`, `pill-hover-bg`, `pill-current-bg`, `pill-current-color`.
 
 **Responsive & A11y:** Bar variant stacks vertically at `@container (max-width: 420px)`. Separators use empty alt text (`/ ""`) so screen readers skip them. Exports: `BreadcrumbComponent`, `BreadcrumbItemComponent` (from `js/fzui.js`). No custom events.
 

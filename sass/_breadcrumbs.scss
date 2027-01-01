@@ -22,6 +22,8 @@ $hover-tint: 8% !default;
     box-sizing: border-box;
     --fz-breadcrumb-font-size: 1.35em;
     --fz-breadcrumb-line-height: 1.3;
+    --fz-breadcrumb-margin: 0 0 1rem 0;
+    --fz-breadcrumb-padding: 0.25rem 0;
     --fz-breadcrumb-gap: 0.1rem;
     --fz-breadcrumb-separator: "/";
     --fz-breadcrumb-separator-size: 1.6em;
@@ -115,6 +117,8 @@ $hover-tint: 8% !default;
 
   .fz-breadcrumb {
     display: block;
+    margin: var(--fz-breadcrumb-margin, 0 0 1rem 0);
+    padding: var(--fz-breadcrumb-padding, 0.25rem 0);
     font-size: var(--fz-breadcrumb-font-size, 1.35em);
     line-height: var(--fz-breadcrumb-line-height, 1.3);
     color: var(--fz-breadcrumb-current-color, var(--fz-text, #{colors.$gray-0}));
@@ -126,6 +130,7 @@ $hover-tint: 8% !default;
       gap: var(--fz-breadcrumb-gap, 0.1rem);
       list-style: none;
       margin: 0;
+      margin-inline-start: calc(-1 * var(--fz-breadcrumb-item-padding-inline, 0.35em));
       padding: 0;
 
       > li {
@@ -197,6 +202,7 @@ $hover-tint: 8% !default;
         display: inline-flex;
         flex-wrap: nowrap;
         gap: 0;
+        margin-inline-start: 0;
         max-inline-size: 100%;
         background-color: var(--fz-breadcrumb-bar-bg);
         border: 1px solid var(--fz-breadcrumb-bar-border);
@@ -273,6 +279,7 @@ $hover-tint: 8% !default;
     &:is(.fz-breadcrumb--pills, .pills, [pills], [variant="pills"]) {
       > ol {
         gap: 0.35rem;
+        margin-inline-start: 0;
 
         > li > a {
           padding: 0.25em 0.75em;

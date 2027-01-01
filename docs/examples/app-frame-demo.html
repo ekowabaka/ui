@@ -19,7 +19,6 @@
       border-radius: 6px;
       font-family: inherit;
     }
-    .demo-main { padding: 1.5rem; }
   </style>
 </head>
 <body>
@@ -64,12 +63,12 @@
       </fz-sidebar-item>
     </fz-sidebar>
 
-    <div class="demo-main fz-stack fz-stack--gap-md">
-      <fz-breadcrumb chevron size="small">
-        <fz-breadcrumb-item href="#home">Home</fz-breadcrumb-item>
-        <fz-breadcrumb-item href="#projects">Projects</fz-breadcrumb-item>
-        <fz-breadcrumb-item>Dashboard</fz-breadcrumb-item>
-      </fz-breadcrumb>
+    <fz-breadcrumb chevron size="small">
+      <fz-breadcrumb-item href="#home">Home</fz-breadcrumb-item>
+      <fz-breadcrumb-item href="#projects">Projects</fz-breadcrumb-item>
+      <fz-breadcrumb-item>Dashboard</fz-breadcrumb-item>
+    </fz-breadcrumb>
+    <div class="fz-stack fz-stack--gap-md">
       <fz-callout info>
         <span slot="title">Responsive Shell</span>
         <div>Resize this window: collapses to an icon rail at <strong>&le; 1024px</strong> and an off-canvas drawer at <strong>&le; 600px</strong>.</div>
