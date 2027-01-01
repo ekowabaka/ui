@@ -74,7 +74,7 @@ header {
   gap: 5px;
   inline-size: 100%;
   min-block-size: 64px;
-  padding-inline: var(--fz-app-frame-header-padding-inline, 15px);
+  padding-inline: var(--fz-app-frame-header-padding-inline, 5px);
   position: relative;
   z-index: 10;
 
@@ -116,7 +116,7 @@ aside {
   grid-area: sidebar;
   box-sizing: border-box;
   min-inline-size: 0;
-  padding: var(--fz-app-frame-sidebar-padding, 1.25rem 0 1.25rem 14px);
+  padding: var(--fz-app-frame-sidebar-padding, 0.625rem 0 0.625rem 4px);
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -132,7 +132,7 @@ aside {
     z-index: 2;
     inline-size: var(--fz-app-frame-drawer-width, 280px);
     max-inline-size: 85%;
-    padding: var(--fz-app-frame-sidebar-padding, 1.25rem 14px);
+    padding: var(--fz-app-frame-sidebar-padding, 0.625rem 4px);
     background: var(--fz-app-frame-drawer-bg, var(--fz-surface-elevated, #ffffff));
     transform: translateX(-100%);
     visibility: hidden;
@@ -186,8 +186,12 @@ main {
   grid-area: main;
   box-sizing: border-box;
   min-inline-size: 0;
-  padding: var(--fz-app-frame-main-padding, 1.25rem);
+  padding: var(--fz-app-frame-main-padding, 0.625rem 0.625rem 0.625rem 0.25rem);
   overflow: auto;
+
+  @media (width <= 600px) {
+    padding: var(--fz-app-frame-main-padding, 0.625rem);
+  }
 }
 
 footer {

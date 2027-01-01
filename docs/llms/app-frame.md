@@ -121,9 +121,9 @@ Because `<fz-app-frame>` is a full-viewport layout shell, the demo below runs in
 | `--fz-app-frame-sidebar-collapsed-width` | `64px` (active `<= 1024px`) |
 | `--fz-app-frame-drawer-width` | `280px` (active `<= 600px`, `max-width: 85%`) |
 | `--fz-app-frame-drawer-bg` | `#fff` |
-| `--fz-app-frame-header-padding-inline` | `15px` |
-| `--fz-app-frame-sidebar-padding` | `1.25rem 0 1.25rem 14px` |
-| `--fz-app-frame-main-padding` | `1.25rem` |
+| `--fz-app-frame-header-padding-inline` | `5px` |
+| `--fz-app-frame-sidebar-padding` | `0.625rem 0 0.625rem 4px` |
+| `--fz-app-frame-main-padding` | `0.625rem 0.625rem 0.625rem 0.25rem` (`0.625rem` at `<= 600px`) |
 
 > **Exports & Pure CSS:** `AppFrameComponent`, `SidebarComponent`, and `SidebarItemComponent` are exported from `js/components/layouts/layouts.js` and registered by `fzui.initialize()`, though not re-exported at the root of `js/fzui.js`. `dist/css/sidebar.css` provides color-variable modifiers (`.fz-sidebar--<color>`, `.fz-sidebar-item--<color>`) for all 26 colors; `<fz-app-frame>` has no pure-CSS equivalent.
 
