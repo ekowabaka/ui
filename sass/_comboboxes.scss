@@ -16,7 +16,7 @@
     --fz-combobox-box-shadow: #{modifiers.layer('2')};
     --fz-combobox-text-color: var(--fz-text, #{colors.$gray-0});
     --fz-combobox-focus-color: var(--fz-form-control-color, var(--fz-accent, #{colors.$blue}));
-    --fz-combobox-focus-border-color: var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$light-blue}));
+    --fz-combobox-focus-border-color: var(--fz-form-focus-border, light-dark(#{colors.$light-blue}, #{colors.dark-fg('blue')}));
     --fz-combobox-hover-bg: color-mix(in oklab, #{colors.adaptive('blue')} 14%, transparent);
     --fz-combobox-hover-color: light-dark(#{color.adjust(colors.$blue, $lightness: -25%)}, #{colors.dark-fg('blue')});
     --fz-combobox-active-color: light-dark(#{color.adjust(colors.$blue, $lightness: -25%)}, #{colors.dark-fg('blue')});

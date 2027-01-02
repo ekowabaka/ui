@@ -37,8 +37,8 @@
     }
 
     &:has(.combobox__input:focus-visible) {
-        outline: 2px solid var(--fz-focus-ring, #0d6e8a);
-        outline-offset: 2px;
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-combobox-focus-border-color, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
+        outline-offset: 1px;
     }
 
     &--disabled {
@@ -102,7 +102,7 @@
 
     &:focus-visible {
         opacity: 1;
-        outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-combobox-focus-border-color, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
         outline-offset: 1px;
     }
 }
@@ -157,7 +157,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-combobox-focus-border-color, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
         outline-offset: 1px;
     }
 
@@ -305,5 +305,12 @@
 
     .combobox__option--highlighted {
         outline: 1px solid Highlight;
+    }
+
+    .combobox__control:has(.combobox__input:focus-visible),
+    .combobox__chip-remove:focus-visible,
+    .combobox__clear:focus-visible,
+    .combobox__caret:focus-visible {
+        outline: 2px solid Highlight;
     }
 }

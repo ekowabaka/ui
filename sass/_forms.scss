@@ -62,7 +62,7 @@
   :is(form, .form, .form-grid) {
     @include form-size-normal;
     --fz-form-control-color: var(--fz-accent, #{colors.$blue});
-    --fz-form-focus-border: var(--fz-focus-ring, #{colors.$light-blue});
+    --fz-form-focus-border: light-dark(#{colors.$light-blue}, #{colors.dark-fg('blue')});
     accent-color: var(--fz-form-control-color);
 
     &:is(.form--normal, .form-grid--normal, .normal, [normal], [size="normal"]) {
@@ -93,8 +93,8 @@
     input:focus-visible,
     textarea:focus-visible,
     select:focus-visible {
-      outline: 2px solid var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$blue}));
-      outline-offset: 2px;
+      outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$light-blue})) 25%, transparent));
+      outline-offset: 1px;
       border-color: var(--fz-form-focus-border, var(--fz-focus-ring, #{colors.$light-blue}));
     }
 
@@ -393,7 +393,7 @@
 
       &:focus-visible {
         border-color: var(--fz-form-focus-border);
-        outline-color: var(--fz-form-focus-border);
+        outline-color: var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-form-focus-border) 25%, transparent));
       }
     }
 

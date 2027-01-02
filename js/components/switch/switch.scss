@@ -66,8 +66,8 @@
     transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 
     &:focus-visible {
-        outline: 2px solid var(--fz-switch-focus-color, var(--fz-focus-ring, #0d6e8a));
-        outline-offset: 2px;
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-switch-focus-color, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
+        outline-offset: 1px;
     }
 
     &[aria-checked="true"] {
@@ -184,5 +184,9 @@
     .switch__thumb {
         background-color: ButtonFace;
         border: 1px solid ButtonText;
+    }
+
+    .switch__control:focus-visible {
+        outline: 2px solid Highlight;
     }
 }

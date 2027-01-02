@@ -139,8 +139,8 @@ $switch-classifications: (
       pointer-events: none;
 
       &:focus-visible + .fz-switch__track {
-        outline: 2px solid var(--fz-switch-focus-color);
-        outline-offset: 2px;
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-switch-focus-color, var(--fz-focus-ring, #{colors.$blue})) 25%, transparent));
+        outline-offset: 1px;
       }
 
       &:checked + .fz-switch__track {
@@ -213,6 +213,10 @@ $switch-classifications: (
     .fz-switch__track::after {
       background-color: ButtonFace;
       border: 1px solid ButtonText;
+    }
+
+    .fz-switch > input[type="checkbox"]:focus-visible + .fz-switch__track {
+      outline: 2px solid Highlight;
     }
   }
 }

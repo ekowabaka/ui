@@ -48,8 +48,8 @@
 
     &:focus-visible:not(.upload__dropzone--disabled) {
         border-color: var(--fz-upload-accent, var(--fz-accent, #198fb0));
-        outline: 2px solid var(--fz-focus-ring, #0d6e8a);
-        outline-offset: 2px;
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-upload-focus-ring, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
+        outline-offset: 1px;
     }
 
     &--disabled {
@@ -200,7 +200,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid var(--fz-focus-ring, #0d6e8a);
+        outline: 2px solid var(--fz-form-focus-ring, color-mix(in oklab, var(--fz-upload-focus-ring, var(--fz-focus-ring, #0d6e8a)) 25%, transparent));
         outline-offset: 1px;
     }
 }
@@ -216,5 +216,10 @@
     .upload__dropzone,
     .upload__item {
         border-color: CanvasText;
+    }
+
+    .upload__dropzone:focus-visible:not(.upload__dropzone--disabled),
+    .upload__remove:focus-visible {
+        outline: 2px solid Highlight;
     }
 }
